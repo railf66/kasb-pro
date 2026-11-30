@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Спутники над тобой</title>
+<meta name="description" content="Какие спутники сейчас над вами: МКС, Starlink, GPS. Радар неба по вашему местоположению и время, когда МКС можно увидеть глазом.">
+<meta name="theme-color" content="#070b1a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#070b1a;--card:#111833;--line:#25305a;--fg:#e8ecff;--mut:#8f9bc7;--acc:#5cc8ff;--iss:#ffd24a;--ok:#5be39a}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{padding:0 16px calc(24px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+header{display:flex;align-items:center;gap:10px;padding:14px 0 6px}
+header h1{font-size:20px;margin:0;flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mut);padding:6px 10px;font:600 14px system-ui;cursor:pointer}
+.lang button.on{background:var(--acc);color:#04121f}
+.status{color:var(--mut);font-size:14px;min-height:20px}
+.big{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.big b{font-size:40px;line-height:1;color:var(--acc)}
+.big span{color:var(--mut)}
+.wrap{position:relative;margin:10px auto 6px;width:100%;max-width:440px;aspect-ratio:1}
+canvas{width:100%;height:100%;display:block;touch-action:manipulation}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:7px 12px;font:600 14px system-ui;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip.off{opacity:.45}
+.chip.btn{background:#1b2550}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card h2{font-size:16px;margin:0 0 8px}
+.sel h3{margin:0 0 6px;font-size:18px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:15px}
+.kv span{color:var(--mut)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);cursor:pointer}
+.list li:first-child{border-top:0}
+.list li i{width:10px;height:10px;border-radius:50%;flex:none}
+.list li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list li .e{color:var(--mut);font-size:14px;white-space:nowrap}
+.pass{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.pass:first-of-type{border-top:0}
+.pass .eye{color:var(--ok);font-weight:600}
+.muted{color:var(--mut);font-size:14px}
+.hint{color:var(--mut);font-size:13px;margin-top:6px}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="6" height="6" rx="1" fill="#5cc8ff"/><path d="M2 5l5 5M17 14l5 5M10 9 6 5M14 15l4 4" stroke="#5cc8ff" stroke-width="2"/><rect x="1" y="2" width="6" height="4" transform="rotate(45 4 4)" fill="#3f6fd6"/><rect x="17" y="18" width="6" height="4" transform="rotate(45 20 20)" fill="#3f6fd6"/></svg>
+  <h1 data-t="title">Спутники над тобой</h1>
+  <div class="lang"><button data-l="ru">RU</button><button data-l="uz">UZ</button></div>
+</header>
+
+<div class="status" id="status"></div>
+<div class="big"><b id="count">…</b><span data-t="over">спутников сейчас над вами</span></div>
+
+<div class="wrap"><canvas id="radar"></canvas></div>
+
+<div class="row" id="groups"></div>
+<div class="row">
+  <button class="chip btn" id="compass" data-t="compass">🧭 Навести на небо</button>
+  <button class="chip btn" id="locate" data-t="locate">📍 Моё место</button>
+</div>
+<div class="hint" data-t="hint">Центр круга — прямо над головой, край — горизонт. Нажмите на точку, чтобы узнать, что это за спутник.</div>
+
+<div class="card sel" id="sel" hidden></div>
+
+<div class="card" id="isscard">
+  <h2 data-t="isspass">Когда МКС пролетит над вами</h2>
+  <div id="passes" class="muted" data-t="calc">Считаю…</div>
+</div>
+
+<div class="card">
+  <h2 data-t="highest">Выше всех сейчас</h2>
+  <ul class="list" id="list"></ul>
+</div>
+
+<p class="muted" data-t="src">Данные орбит: CelesTrak (обновляются несколько раз в день). Расчёт идёт прямо в телефоне.</p>
+<p class="muted"><a href="/">Kasb Pro</a></p>
+
+<script src="satellite.min.js"></script>
+<script>
+(function(){
+'use strict';
+var S=window.satellite;
+var tg=window.Telegram&&window.Telegram.WebApp;
+if(tg&&tg.initData){try{tg.ready();tg.expand();}catch(e){}}
+
+/* ---------- texts ---------- */
+var T={
+ru:{title:'Спутники над тобой',over:'спутников сейчас над вами',compass:'🧭 Навести на небо',compassOn:'🧭 Компас включён',locate:'📍 Моё место',
+hint:'Центр круга — прямо над головой, край — горизонт. Нажмите на точку, чтобы узнать, что это за спутник.',
+isspass:'Когда МКС пролетит над вами',calc:'Считаю…',highest:'Выше всех сейчас',
+src:'Данные орбит: CelesTrak (обновляются несколько раз в день). Расчёт идёт прямо в телефоне.',
+g_visual:'Яркие',g_stations:'МКС и станции',g_starlink:'Starlink',g_gps:'GPS',g_glonass:'ГЛОНАСС',g_weather:'Погода',
+locWait:'Определяю местоположение…',locOk:'Ваше место',locDef:'Ташкент (разрешите геолокацию, чтобы точнее)',
+loading:'Загружаю орбиты…',loadErr:'Не удалось загрузить орбиты. Проверьте интернет.',old:'(сохранённые данные)',
+height:'Высота',dist:'Расстояние',dir:'Направление',angle:'Над горизонтом',speed:'Скорость',kmh:'км/ч',km:'км',
+none:'Сейчас нет',noPass:'В ближайшие 5 дней высоких пролётов нет.',eye:'👁 можно увидеть глазом',noeye:'не видно (день или тень Земли)',
+maxh:'макс.',from:'с',to:'до',today:'сегодня',tomorrow:'завтра',lookAt:'Смотреть на',
+dirs:['север','северо-восток','восток','юго-восток','юг','юго-запад','запад','северо-запад'],
+N:'С',E:'В',S:'Ю',W:'З',iss:'МКС — Международная космическая станция',noCompass:'Компас не доступен на этом устройстве',
+starlinkLoad:'Starlink: много спутников, загрузка может занять пару секунд'},
+uz:{title:'Tepangizdagi sun\'iy yo\'ldoshlar',over:'ta sun\'iy yo\'ldosh hozir tepangizda',compass:'🧭 Osmonga qarating',compassOn:'🧭 Kompas yoqilgan',locate:'📍 Mening joyim',
+hint:'Doira markazi — boshingiz ustida, cheti — ufq. Qaysi yo\'ldosh ekanini bilish uchun nuqtani bosing.',
+isspass:'XKS tepangizdan qachon o\'tadi',calc:'Hisoblayapman…',highest:'Hozir eng balandda',
+src:'Orbita ma\'lumotlari: CelesTrak (kuniga bir necha marta yangilanadi). Hisob telefoningizning o\'zida bajariladi.',
+g_visual:'Yorqinlar',g_stations:'XKS va stansiyalar',g_starlink:'Starlink',g_gps:'GPS',g_glonass:'GLONASS',g_weather:'Ob-havo',
+locWait:'Joylashuvingizni aniqlayapman…',locOk:'Sizning joyingiz',locDef:'Toshkent (aniqroq bo\'lishi uchun geolokatsiyaga ruxsat bering)',
+loading:'Orbitalar yuklanmoqda…',loadErr:'Orbitalarni yuklab bo\'lmadi. Internetni tekshiring.',old:'(saqlangan ma\'lumot)',
+height:'Balandlik',dist:'Masofa',dir:'Yo\'nalish',angle:'Ufqdan balandligi',speed:'Tezlik',kmh:'km/soat',km:'km',
+none:'Hozir yo\'q',noPass:'Yaqin 5 kunda baland o\'tishlar yo\'q.',eye:'👁 ko\'z bilan ko\'rish mumkin',noeye:'ko\'rinmaydi (kunduz yoki Yer soyasi)',
+maxh:'maks.',from:'',to:'—',today:'bugun',tomorrow:'ertaga',lookAt:'Qarang:',
+dirs:['shimol','shimoli-sharq','sharq','janubi-sharq','janub','janubi-g\'arb','g\'arb','shimoli-g\'arb'],
+N:'Sh',E:'Shq',S:'J',W:'G\'',iss:'XKS — Xalqaro kosmik stansiya',noCompass:'Bu qurilmada kompas mavjud emas',
+starlinkLoad:'Starlink: yo\'ldoshlar ko\'p, yuklash bir necha soniya olishi mumkin'}
+};
+var lang='ru';
+try{lang=localStorage.getItem('sp_lang')||((navigator.language||'').slice(0,2)==='uz'?'uz':'ru');}catch(e){}
+function t(k){return (T[lang]&&T[lang][k]!=null)?T[lang][k]:T.ru[k];}
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.title=t('title');
+  document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.getAttribute('data-t'));});
+  document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===lang);});
+  if(compassOn)$('compass').textContent=t('compassOn');
+  renderGroups();setStatus();renderPasses();renderSel();lastList='';
+}
+function $(id){return document.getElementById(id);}
+
+/* ---------- groups ---------- */
+var GROUPS=[
+  {id:'stations',g:'stations',color:'#ffd24a',on:true},
+  {id:'visual',g:'visual',color:'#5cc8ff',on:true},
+  {id:'starlink',g:'starlink',color:'#c48bff',on:false},
+  {id:'gps',g:'gps-ops',color:'#5be39a',on:false},
+  {id:'glonass',g:'glo-ops',color:'#ff8a5c',on:false},
+  {id:'weather',g:'weather',color:'#4ad3c8',on:false}
+];
+try{var saved=JSON.parse(localStorage.getItem('sp_groups')||'null');if(saved)GROUPS.forEach(function(g){if(g.id in saved)g.on=!!saved[g.id];});}catch(e){}
+var sats={};      // groupId -> [{id,name,rec,gid,color}]
+var loadState={}; // groupId -> 'loading'|'ok'|'err'|'old'
+function renderGroups(){
+  var box=$('groups');box.innerHTML='';
+  GROUPS.forEach(function(g){
+    var b=document.createElement('button');
+    b.className='chip'+(g.on?'':' off');
+    b.innerHTML='<i style="background:'+g.color+'"></i>'+t('g_'+g.id)+(loadState[g.id]==='loading'?' …':'');
+    b.onclick=function(){
+      g.on=!g.on;
+      try{var o={};GROUPS.forEach(function(x){o[x.id]=x.on;});localStorage.setItem('sp_groups',JSON.stringify(o));}catch(e){}
+      if(g.on)loadGroup(g);
+      renderGroups();tick(true);
+    };
+    box.appendChild(b);
+  });
+}
+
+function parseTLE(text,g){
+  var lines=text.split(/\r?\n/).map(function(s){return s.trimEnd();}).filter(Boolean);
+  var out=[];
+  for(var i=0;i+2<lines.length+0;i++){
+    if(lines[i+1]&&lines[i+1][0]==='1'&&lines[i+2]&&lines[i+2][0]==='2'){
+      try{
+        var rec=S.twoline2satrec(lines[i+1],lines[i+2]);
+        var name=lines[i].trim();
+        out.push({id:lines[i+1].slice(2,7).trim(),name:name,rec:rec,gid:g.id,color:g.color,iss:/^ISS \(ZARYA\)/.test(name)});
+      }catch(e){}
+      i+=2;
+    }
+  }
+  return out;
+}
+var CACHE_MS=8*3600*1000;
+function loadGroup(g){
+  if(sats[g.id]&&loadState[g.id]==='ok')return;
+  var key='sp_tle_'+g.id,cached=null;
+  try{cached=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
+  if(cached&&cached.txt){sats[g.id]=parseTLE(cached.txt,g);loadState[g.id]='old';}
+  if(cached&&cached.ts&&Date.now()-cached.ts<CACHE_MS){loadState[g.id]='ok';afterLoad();return;}
+  loadState[g.id]='loading';setStatus();
+  var url='https://celestrak.org/NORAD/elements/gp.php?GROUP='+g.g+'&FORMAT=tle';
+  fetch(url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){
+    var arr=parseTLE(txt,g);
+    if(!arr.length)throw new Error('empty');
+    sats[g.id]=arr;loadState[g.id]='ok';
+    try{localStorage.setItem(key,JSON.stringify({ts:Date.now(),txt:txt}));}catch(e){
+      // storage full (Starlink is big): drop the biggest cache and keep going
+      try{if(g.id!=='starlink')localStorage.removeItem('sp_tle_starlink');localStorage.setItem(key,JSON.stringify({ts:Date.now(),txt:txt}));}catch(e2){}
+    }
+    afterLoad();
+  }).catch(function(){
+    loadState[g.id]=sats[g.id]&&sats[g.id].length?'old':'err';afterLoad();
+  });
+}
+function afterLoad(){renderGroups();setStatus();tick(true);if(sats.stations)computePasses();}
+
+/* ---------- location ---------- */
+var loc={lat:41.3111,lon:69.2797,h:0.45,src:'def'};
+try{var sl=JSON.parse(localStorage.getItem('sp_loc')||'null');if(sl&&sl.lat!=null){loc=sl;loc.src='saved';}}catch(e){}
+function gd(){return {latitude:S.degreesToRadians(loc.lat),longitude:S.degreesToRadians(loc.lon),height:loc.h||0};}
+function askLocation(){
+  if(!navigator.geolocation){return;}
+  loc.src=loc.src==='def'?'wait':loc.src;setStatus();
+  navigator.geolocation.getCurrentPosition(function(p){
+    loc={lat:p.coords.latitude,lon:p.coords.longitude,h:Math.max(0,(p.coords.altitude||450))/1000,src:'gps'};
+    try{localStorage.setItem('sp_loc',JSON.stringify(loc));}catch(e){}
+    setStatus();tick(true);computePasses();
+  },function(){if(loc.src==='wait')loc.src='def';setStatus();},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+}
+function setStatus(){
+  var parts=[];
+  if(loc.src==='wait')parts.push(t('locWait'));
+  else if(loc.src==='def')parts.push(t('locDef'));
+  else parts.push(t('locOk')+': '+loc.lat.toFixed(2)+'°, '+loc.lon.toFixed(2)+'°');
+  var anyLoading=GROUPS.some(function(g){return g.on&&loadState[g.id]==='loading';});
+  var anyErr=GROUPS.some(function(g){return g.on&&loadState[g.id]==='err';});
+  var anyOld=GROUPS.some(function(g){return g.on&&loadState[g.id]==='old';});
+  if(anyLoading)parts.push(t('loading'));
+  else if(anyErr)parts.push(t('loadErr'));
+  else if(anyOld)parts.push(t('old'));
+  $('status').textContent=parts.join(' · ');
+}
+
+/* ---------- sun (low precision, enough for "is it dark / is the satellite lit") ---------- */
+function sunEci(date){
+  var jd=date.getTime()/86400000+2440587.5,n=jd-2451545.0;
+  var L=(280.460+0.9856474*n)%360,g=S.degreesToRadians((357.528+0.9856003*n)%360);
+  var lam=S.degreesToRadians(L+1.915*Math.sin(g)+0.020*Math.sin(2*g));
+  var eps=S.degreesToRadians(23.439-0.0000004*n);
+  var R=149597870.7*(1.00014-0.01671*Math.cos(g)-0.00014*Math.cos(2*g));
+  return {x:R*Math.cos(lam),y:R*Math.cos(eps)*Math.sin(lam),z:R*Math.sin(eps)*Math.sin(lam)};
+}
+function sunElevation(date,obs){
+  var s=sunEci(date),gm=S.gstime(date);
+  return S.ecfToLookAngles(obs,S.eciToEcf(s,gm)).elevation*180/Math.PI;
+}
+function sunlit(pos,date){
+  var s=sunEci(date),sl=Math.hypot(s.x,s.y,s.z);
+  var ux=s.x/sl,uy=s.y/sl,uz=s.z/sl;
+  var d=pos.x*ux+pos.y*uy+pos.z*uz;
+  if(d>0)return true;
+  var px=pos.x-d*ux,py=pos.y-d*uy,pz=pos.z-d*uz;
+  return Math.hypot(px,py,pz)>6371;
+}
+
+/* ---------- compute ---------- */
+function look(s,date,obs,gm){
+  var pv=S.propagate(s.rec,date);
+  if(!pv||!pv.position||typeof pv.position==='boolean'||isNaN(pv.position.x))return null;
+  var la=S.ecfToLookAngles(obs,S.eciToEcf(pv.position,gm));
+  return {az:la.azimuth*180/Math.PI,el:la.elevation*180/Math.PI,range:la.rangeSat,pos:pv.position,vel:pv.velocity};
+}
+var visible=[];
+var selId=null,selInfo=null;
+function allOn(){
+  var seen={},arr=[];
+  GROUPS.forEach(function(g){if(!g.on||!sats[g.id])return;sats[g.id].forEach(function(s){if(!seen[s.id]){seen[s.id]=1;arr.push(s);}});});
+  return arr;
+}
+function findSat(id){
+  for(var k in sats){var a=sats[k];for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];}
+  return null;
+}
+var lastList='';
+function tick(force){
+  var now=new Date(),obs=gd(),gm=S.gstime(now);
+  var arr=allOn(),vis=[];
+  for(var i=0;i<arr.length;i++){
+    var l=look(arr[i],now,obs,gm);
+    if(l&&l.el>0){l.s=arr[i];vis.push(l);}
+  }
+  vis.sort(function(a,b){return b.el-a.el;});
+  visible=vis;
+  $('count').textContent=vis.length;
+  if(selId){
+    var s=findSat(selId);
+    if(s){var l2=look(s,now,obs,gm);if(l2){l2.s=s;var g2=S.eciToGeodetic(l2.pos,gm);l2.hgt=g2.height;l2.spd=Math.hypot(l2.vel.x,l2.vel.y,l2.vel.z)*3600;}selInfo=l2;}
+  }
+  draw();renderSel();renderList();
+}
+
+/* ---------- radar ---------- */
+var cv=$('radar'),ctx=cv.getContext('2d'),heading=0,compassOn=false,pts=[];
+function size(){
+  var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+  cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
+  ctx.setTransform(d,0,0,d,0,0);
+}
+function xy(az,el,cx,cy,R){
+  var r=(90-el)/90*R,a=(az-heading)*Math.PI/180;
+  return [cx+r*Math.sin(a),cy-r*Math.cos(a)];
+}
+function draw(){
+  var w=cv.clientWidth,h=cv.clientHeight,cx=w/2,cy=h/2,R=Math.min(w,h)/2-30;
+  if(R<20)return;
+  ctx.clearRect(0,0,w,h);
+  var grd=ctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  grd.addColorStop(0,'#13204a');grd.addColorStop(1,'#0a1028');
+  ctx.fillStyle=grd;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+  ctx.strokeStyle='#2a3870';ctx.lineWidth=1;
+  [30,60].forEach(function(e){ctx.beginPath();ctx.arc(cx,cy,(90-e)/90*R,0,7);ctx.stroke();});
+  ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.strokeStyle='#3a4a8a';ctx.lineWidth=2;ctx.stroke();
+  ctx.lineWidth=1;ctx.strokeStyle='#22305f';
+  for(var a=0;a<360;a+=45){var p=xy(a,0,cx,cy,R);ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(p[0],p[1]);ctx.stroke();}
+  ctx.font='600 14px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  [['N',0],['E',90],['S',180],['W',270]].forEach(function(d){
+    var p=xy(d[1],-9,cx,cy,R);ctx.fillStyle=d[0]==='N'?'#ff6b6b':'#8f9bc7';ctx.fillText(t(d[0]),p[0],p[1]);
+  });
+  // you
+  ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,cy,3,0,7);ctx.fill();
+  pts=[];
+  var many=visible.length>300;
+  for(var i=visible.length-1;i>=0;i--){
+    var v=visible[i],q=xy(v.az,v.el,cx,cy,R),big=v.s.iss,sel=v.s.id===selId;
+    pts.push({x:q[0],y:q[1],id:v.s.id});
+    ctx.fillStyle=v.s.color;
+    ctx.beginPath();ctx.arc(q[0],q[1],big?7:(many?2:3.5),0,7);ctx.fill();
+    if(big){ctx.fillStyle='#ffd24a';ctx.font='700 12px system-ui';ctx.fillText(lang==='uz'?'XKS':'МКС',q[0],q[1]-15);}
+    if(sel){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],11,0,7);ctx.stroke();}
+  }
+  if(compassOn){ // phone direction mark
+    ctx.fillStyle='#ff6b6b';ctx.beginPath();ctx.moveTo(cx,cy-R-2);ctx.lineTo(cx-7,cy-R+12);ctx.lineTo(cx+7,cy-R+12);ctx.fill();
+  }
+}
+cv.addEventListener('click',function(e){
+  var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=24*24;
+  pts.forEach(function(p){var d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);if(d<bd){bd=d;best=p;}});
+  selId=best?best.id:null;tick();
+  if(best)$('sel').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+
+/* ---------- panels ---------- */
+function dirName(az){return t('dirs')[Math.round(((az%360)+360)%360/45)%8];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function prettyName(s){return s.iss?t('iss'):s.name;}
+function renderSel(){
+  var box=$('sel');
+  if(!selId||!selInfo){box.hidden=true;return;}
+  var v=selInfo;box.hidden=false;
+  box.innerHTML='<h3><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+v.s.color+'"></i> '+esc(prettyName(v.s))+'</h3>'+
+  '<div class="kv">'+
+  '<span>'+t('angle')+'</span><b>'+(v.el>0?Math.round(v.el)+'°':'— ('+t('none').toLowerCase()+')')+'</b>'+
+  '<span>'+t('dir')+'</span><b>'+dirName(v.az)+' ('+Math.round(v.az)+'°)</b>'+
+  '<span>'+t('height')+'</span><b>'+fmt(v.hgt)+' '+t('km')+'</b>'+
+  '<span>'+t('dist')+'</span><b>'+fmt(v.range)+' '+t('km')+'</b>'+
+  '<span>'+t('speed')+'</span><b>'+fmt(v.spd)+' '+t('kmh')+'</b>'+
+  '</div><div class="muted" style="margin-top:6px">'+t(v.s.gid==='starlink'?'g_starlink':'g_'+v.s.gid)+' · NORAD '+v.s.id+'</div>';
+}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function renderList(){
+  var top=visible.slice(0,15);
+  var key=lang+top.map(function(v){return v.s.id+':'+Math.round(v.el);}).join(',');
+  if(key===lastList)return;lastList=key;
+  var ul=$('list');
+  if(!top.length){ul.innerHTML='<li class="muted">'+t('none')+'</li>';return;}
+  ul.innerHTML=top.map(function(v){
+    return '<li data-id="'+v.s.id+'"><i style="background:'+v.s.color+'"></i><span class="n">'+esc(prettyName(v.s))+'</span><span class="e">'+Math.round(v.el)+'° · '+dirName(v.az)+'</span></li>';
+  }).join('');
+}
+$('list').addEventListener('click',function(e){
+  var li=e.target.closest('li[data-id]');if(!li)return;
+  selId=li.getAttribute('data-id');tick();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- ISS passes ---------- */
+var passes=null;
+function computePasses(){
+  var iss=(sats.stations||[]).filter(function(s){return s.iss;})[0];
+  if(!iss){return;}
+  var obs=gd(),start=Date.now(),step=30000,end=start+5*86400000,res=[],cur=null;
+  for(var tm=start;tm<end;tm+=step){
+    var d=new Date(tm),l=look(iss,d,obs,S.gstime(d));
+    if(!l)continue;
+    if(l.el>=10){
+      if(!cur)cur={start:tm,max:l.el,maxT:tm,maxAz:l.az,startAz:l.az,pos:l.pos};
+      if(l.el>cur.max){cur.max=l.el;cur.maxT=tm;cur.maxAz=l.az;cur.pos=l.pos;}
+      cur.end=tm;cur.endAz=l.az;
+    }else if(cur){res.push(cur);cur=null;}
+  }
+  if(cur)res.push(cur);
+  res.forEach(function(p){
+    var d=new Date(p.maxT);
+    p.eye=sunElevation(d,obs)<-6&&sunlit(p.pos,d);
+  });
+  // first 3 passes + the next visible-by-eye ones, at most 6 in total
+  var pick=res.slice(0,3),eyes=res.filter(function(p){return p.eye&&pick.indexOf(p)<0;});
+  res=pick.concat(eyes.slice(0,6-pick.length)).sort(function(a,b){return a.start-b.start;});
+  passes=res;renderPasses();
+}
+function hm(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
+function dayName(ms){
+  var d=new Date(ms),n=new Date();
+  var a=new Date(d.getFullYear(),d.getMonth(),d.getDate()),b=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+  var diff=Math.round((a-b)/86400000);
+  if(diff===0)return t('today');if(diff===1)return t('tomorrow');
+  var M=lang==='uz'?['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr']:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  return d.getDate()+(lang==='uz'?'-':' ')+M[d.getMonth()];
+}
+function renderPasses(){
+  var box=$('passes');
+  if(!passes){box.textContent=t('calc');return;}
+  if(!passes.length){box.textContent=t('noPass');return;}
+  box.className='';
+  box.innerHTML=passes.map(function(p){
+    return '<div class="pass"><b>'+dayName(p.start)+', '+t('from')+' '+hm(p.start)+' '+t('to')+' '+hm(p.end+30000)+'</b><br>'+
+      '<span class="muted">'+t('lookAt')+' '+dirName(p.startAz)+' → '+dirName(p.endAz)+', '+t('maxh')+' '+Math.round(p.max)+'°</span><br>'+
+      (p.eye?'<span class="eye">'+t('eye')+'</span>':'<span class="muted">'+t('noeye')+'</span>')+'</div>';
+  }).join('');
+}
+
+/* ---------- compass ---------- */
+function onOrient(e){
+  var hd=null;
+  if(typeof e.webkitCompassHeading==='number')hd=e.webkitCompassHeading;
+  else if(e.absolute&&typeof e.alpha==='number')hd=360-e.alpha;
+  if(hd==null)return;
+  var so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+  heading=(hd+so+360)%360;draw();
+}
+$('compass').onclick=function(){
+  if(compassOn){
+    compassOn=false;heading=0;
+    window.removeEventListener('deviceorientationabsolute',onOrient);window.removeEventListener('deviceorientation',onOrient);
+    this.textContent=t('compass');draw();return;
+  }
+  var btn=this;
+  function start(){
+    compassOn=true;btn.textContent=t('compassOn');
+    var got=false;
+    var mark=function(){got=true;window.removeEventListener('deviceorientationabsolute',mark);window.removeEventListener('deviceorientation',mark);};
+    window.addEventListener('deviceorientationabsolute',mark);window.addEventListener('deviceorientation',mark);
+    if('ondeviceorientationabsolute' in window)window.addEventListener('deviceorientationabsolute',onOrient);
+    else window.addEventListener('deviceorientation',onOrient);
+    setTimeout(function(){if(compassOn&&!got){alertMsg(t('noCompass'));$('compass').click();}},2500);
+  }
+  if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')start();else alertMsg(t('noCompass'));}).catch(function(){alertMsg(t('noCompass'));});
+  }else start();
+};
+function alertMsg(m){$('status').textContent=m;setTimeout(setStatus,4000);}
+$('locate').onclick=function(){askLocation();};
+
+/* ---------- start ---------- */
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('sp_lang',lang);}catch(e){}applyLang();};
+});
+window.addEventListener('resize',function(){size();draw();});
+size();applyLang();
+GROUPS.forEach(function(g){if(g.on||g.id==='stations')loadGroup(g);});
+askLocation();
+setInterval(function(){if(!document.hidden)tick();},2000);
+setInterval(function(){if(!document.hidden)computePasses();},10*60000);
+})();
+</script>
+</body>
+</html>
