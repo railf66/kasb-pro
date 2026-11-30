@@ -286,7 +286,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-11-30-r11';
+window.GAME_BUILD = '2026-11-30-r12';
 // visit counter: where the player came from (?from=yt on the Shorts link, else by referrer); "u=1" = first open today on this device
 (function () {
   try {
@@ -2218,7 +2218,7 @@ setMute(muted);
 $('quit').onclick = () => toMenu();
 $('resume').onclick = () => { paused = false; $('pause').classList.add('hidden'); if (!isTouch) lockPointer(); clock.getDelta(); };
 function pauseGame() { if (state !== 'play' || paused) return; paused = true; mouseDown = false; firing = false; $('pause').classList.remove('hidden'); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseGame(); if (AC && AC.state === 'running') AC.suspend(); } else if (AC) AC.resume(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseGame(); look.id = null; joy.id = null; joy.x = joy.y = 0; if (AC && AC.state === 'running') AC.suspend(); } else if (AC) AC.resume(); });
 function applySettings() {
   renderer.setPixelRatio(SET.q === 'auto' ? autoPR : QPR[SET.q]); renderer.setSize(innerWidth, innerHeight);
   wGeo.setDrawRange(0, SET.q === 'low' ? 300 : SET.q === 'mid' ? 600 : WN);
@@ -2313,8 +2313,8 @@ const tl = $('touch');
 function btn(id, down, up) {
   const el = $(id);
   el.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); el.classList.add('on'); down(e); }, { passive: false });
-  el.addEventListener('touchend', e => { e.preventDefault(); e.stopPropagation(); el.classList.remove('on'); up && up(e); }, { passive: false });
-  el.addEventListener('touchcancel', e => { el.classList.remove('on'); up && up(e); });
+  el.addEventListener('touchend', e => { e.preventDefault(); e.stopPropagation(); el.classList.remove('on'); up && up(e); touchEnd(e); }, { passive: false });
+  el.addEventListener('touchcancel', e => { el.classList.remove('on'); up && up(e); touchEnd(e); });
 }
 btn('bFire', e => { firing = true; audioInit(); const t = e.changedTouches[0]; if (look.id === null) { look.id = t.identifier; look.x = t.clientX; look.y = t.clientY; } }, () => firing = false);
 btn('bReload', () => reload());
@@ -2327,6 +2327,12 @@ btn('bPause', () => pauseGame());
 btn('bSnd', () => { setMute(!muted); $('bSnd').textContent = muted ? '🔇' : '🔊'; });
 $('bSnd').textContent = muted ? '🔇' : '🔊';
 btn('bZoom', () => setZoom(!(zoom || ads)));
+function touchSync(e) {
+  const live = new Set([...e.touches].map(t => t.identifier));
+  if (look.id !== null && !live.has(look.id)) look.id = null;
+  if (joy.id !== null && !live.has(joy.id)) { joy.id = null; joy.x = joy.y = 0; $('joyBase').style.display = 'none'; $('joyKnob').style.transform = ''; }
+}
+addEventListener('touchstart', touchSync, { capture: true, passive: true });
 tl.addEventListener('touchstart', e => {
   e.preventDefault(); audioInit();
   for (const t of e.changedTouches) {
