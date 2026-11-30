@@ -29,6 +29,7 @@ canvas{width:100%;height:100%;display:block;touch-action:manipulation}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .chip.off{opacity:.45}
 .chip.btn{background:#1b2550}
+select.chip{appearance:none;-webkit-appearance:none;max-width:100%}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .card h2{font-size:16px;margin:0 0 8px}
 .sel h3{margin:0 0 6px;font-size:18px}
@@ -61,9 +62,11 @@ a{color:var(--acc)}
 <div class="wrap"><canvas id="radar"></canvas></div>
 
 <div class="row" id="groups"></div>
+<div class="card" id="locmsg" hidden style="border-color:#8a6a2a;background:#2a2112"></div>
 <div class="row">
   <button class="chip btn" id="compass" data-t="compass">🧭 Навести на небо</button>
   <button class="chip btn" id="locate" data-t="locate">📍 Моё место</button>
+  <select class="chip btn" id="city" aria-label="city"></select>
 </div>
 <div class="hint" data-t="hint">Центр круга — прямо над головой, край — горизонт. Нажмите на точку, чтобы узнать, что это за спутник.</div>
 
@@ -97,7 +100,7 @@ hint:'Центр круга — прямо над головой, край — �
 isspass:'Когда МКС пролетит над вами',calc:'Считаю…',highest:'Выше всех сейчас',
 src:'Данные орбит: CelesTrak (обновляются несколько раз в день). Расчёт идёт прямо в телефоне.',
 g_visual:'Яркие',g_stations:'МКС и станции',g_starlink:'Starlink',g_gps:'GPS',g_glonass:'ГЛОНАСС',g_weather:'Погода',
-locWait:'Определяю местоположение…',locOk:'Ваше место',locDef:'Ташкент (разрешите геолокацию, чтобы точнее)',
+locWait:'Определяю местоположение…',locCity:'Город',pickCity:'🏙 Или выберите город',locDenied:'Доступ к местоположению для этого сайта запрещён. Чтобы включить: нажмите на значок слева от адреса kasbpro.uz → «Разрешения» → «Местоположение» → «Разрешить» и обновите страницу. Или просто выберите свой город ниже.',locFail:'Телефон не смог определить место. Проверьте, что GPS включён, и попробуйте ещё раз у окна или на улице. Или выберите свой город ниже.',locTg:'Telegram не дал доступ к местоположению. Разрешите его в настройках бота (⋮ → Настройки → Местоположение) или выберите город ниже.',locNo:'Этот браузер не даёт местоположение. Откройте страницу в Chrome или выберите свой город ниже.',locOk:'Ваше место',locDef:'Ташкент (разрешите геолокацию, чтобы точнее)',
 loading:'Загружаю орбиты…',loadErr:'Не удалось загрузить орбиты. Проверьте интернет.',old:'(сохранённые данные)',
 height:'Высота',dist:'Расстояние',dir:'Направление',angle:'Над горизонтом',speed:'Скорость',kmh:'км/ч',km:'км',
 none:'Сейчас нет',noPass:'В ближайшие 5 дней высоких пролётов нет.',eye:'👁 можно увидеть глазом',noeye:'не видно (день или тень Земли)',
@@ -110,7 +113,7 @@ hint:'Doira markazi — boshingiz ustida, cheti — ufq. Qaysi yo\'ldosh ekanini
 isspass:'XKS tepangizdan qachon o\'tadi',calc:'Hisoblayapman…',highest:'Hozir eng balandda',
 src:'Orbita ma\'lumotlari: CelesTrak (kuniga bir necha marta yangilanadi). Hisob telefoningizning o\'zida bajariladi.',
 g_visual:'Yorqinlar',g_stations:'XKS va stansiyalar',g_starlink:'Starlink',g_gps:'GPS',g_glonass:'GLONASS',g_weather:'Ob-havo',
-locWait:'Joylashuvingizni aniqlayapman…',locOk:'Sizning joyingiz',locDef:'Toshkent (aniqroq bo\'lishi uchun geolokatsiyaga ruxsat bering)',
+locWait:'Joylashuvingizni aniqlayapman…',locCity:'Shahar',pickCity:'🏙 Yoki shaharni tanlang',locDenied:'Bu sayt uchun joylashuvga ruxsat berilmagan. Yoqish uchun: kasbpro.uz manzili chap tomonidagi belgini bosing → «Ruxsatlar» → «Joylashuv» → «Ruxsat berish» va sahifani yangilang. Yoki quyida shahringizni tanlang.',locFail:'Telefon joyni aniqlay olmadi. GPS yoqilganini tekshiring va deraza yonida yoki ko\'chada qayta urinib ko\'ring. Yoki quyida shahringizni tanlang.',locTg:'Telegram joylashuvga ruxsat bermadi. Bot sozlamalarida ruxsat bering (⋮ → Sozlamalar → Joylashuv) yoki quyida shaharni tanlang.',locNo:'Bu brauzer joylashuvni bermaydi. Sahifani Chrome\'da oching yoki quyida shahringizni tanlang.',locOk:'Sizning joyingiz',locDef:'Toshkent (aniqroq bo\'lishi uchun geolokatsiyaga ruxsat bering)',
 loading:'Orbitalar yuklanmoqda…',loadErr:'Orbitalarni yuklab bo\'lmadi. Internetni tekshiring.',old:'(saqlangan ma\'lumot)',
 height:'Balandlik',dist:'Masofa',dir:'Yo\'nalish',angle:'Ufqdan balandligi',speed:'Tezlik',kmh:'km/soat',km:'km',
 none:'Hozir yo\'q',noPass:'Yaqin 5 kunda baland o\'tishlar yo\'q.',eye:'👁 ko\'z bilan ko\'rish mumkin',noeye:'ko\'rinmaydi (kunduz yoki Yer soyasi)',
@@ -128,7 +131,8 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.getAttribute('data-t'));});
   document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===lang);});
   if(compassOn)$('compass').textContent=t('compassOn');
-  renderGroups();setStatus();renderPasses();renderSel();lastList='';
+  renderGroups();renderCities();setStatus();renderPasses();renderSel();lastList='';
+  var lm=$('locmsg');if(lm&&lm.getAttribute('data-k'))lm.textContent=t(lm.getAttribute('data-k'));
 }
 function $(id){return document.getElementById(id);}
 
@@ -203,19 +207,62 @@ function afterLoad(){renderGroups();setStatus();tick(true);if(sats.stations)comp
 var loc={lat:41.3111,lon:69.2797,h:0.45,src:'def'};
 try{var sl=JSON.parse(localStorage.getItem('sp_loc')||'null');if(sl&&sl.lat!=null){loc=sl;loc.src='saved';}}catch(e){}
 function gd(){return {latitude:S.degreesToRadians(loc.lat),longitude:S.degreesToRadians(loc.lon),height:loc.h||0};}
-function askLocation(){
-  if(!navigator.geolocation){return;}
-  loc.src=loc.src==='def'?'wait':loc.src;setStatus();
-  navigator.geolocation.getCurrentPosition(function(p){
-    loc={lat:p.coords.latitude,lon:p.coords.longitude,h:Math.max(0,(p.coords.altitude||450))/1000,src:'gps'};
-    try{localStorage.setItem('sp_loc',JSON.stringify(loc));}catch(e){}
-    setStatus();tick(true);computePasses();
-  },function(){if(loc.src==='wait')loc.src='def';setStatus();},{enableHighAccuracy:false,timeout:15000,maximumAge:600000});
+var CITIES=[['Ташкент','Toshkent',41.311,69.280],['Самарканд','Samarqand',39.654,66.976],['Бухара','Buxoro',39.768,64.421],['Наманган','Namangan',41.000,71.672],['Андижан','Andijon',40.783,72.344],['Фергана','Farg\'ona',40.384,71.786],['Наманган','Namangan',41.000,71.672],['Нукус','Nukus',42.460,59.603],['Карши','Qarshi',38.861,65.790],['Термез','Termiz',37.224,67.278],['Ургенч','Urganch',41.550,60.631],['Навои','Navoiy',40.103,65.374],['Джизак','Jizzax',40.116,67.842],['Гулистан','Guliston',40.490,68.781]].filter(function(c,i,a){return a.findIndex(function(x){return x[0]===c[0];})===i;});
+function renderCities(){
+  var sel=$('city');if(!sel)return;
+  sel.innerHTML='<option value="">'+t('pickCity')+'</option>'+CITIES.map(function(c,i){return '<option value="'+i+'">'+(lang==='uz'?c[1]:c[0])+'</option>';}).join('');
+}
+function setLoc(lat,lon,h,src,name){
+  loc={lat:lat,lon:lon,h:h,src:src,name:name||''};
+  try{localStorage.setItem('sp_loc',JSON.stringify(loc));}catch(e){}
+  locMsg('');setStatus();tick(true);computePasses();
+}
+function locMsg(key){
+  var box=$('locmsg');if(!box)return;
+  if(!key){box.hidden=true;box.removeAttribute('data-k');return;}
+  box.hidden=false;box.setAttribute('data-k',key);box.textContent=t(key);
+}
+function geoError(code){
+  if(loc.src==='wait')loc.src=loc.prev||'def';
+  setStatus();
+  locMsg(code===1?'locDenied':code==='tg'?'locTg':code==='no'?'locNo':'locFail');
+}
+function askLocation(fromButton){
+  loc.prev=loc.src==='wait'?loc.prev:loc.src;
+  loc.src='wait';setStatus();locMsg('');
+  // inside Telegram: use Telegram's own location access (Bot API 8.0+)
+  var lm=tg&&tg.initData&&tg.LocationManager;
+  if(lm&&tg.isVersionAtLeast&&tg.isVersionAtLeast('8.0')){
+    var go=function(){
+      if(!lm.isLocationAvailable)return browserGeo(fromButton);
+      lm.getLocation(function(d){
+        if(d&&d.latitude!=null)setLoc(d.latitude,d.longitude,Math.max(0,d.altitude||450)/1000,'gps');
+        else{geoError('tg');if(fromButton&&lm.isAccessRequested&&!lm.isAccessGranted){try{lm.openSettings();}catch(e){}}}
+      });
+    };
+    if(lm.isInited)go();else lm.init(go);
+    return;
+  }
+  browserGeo(fromButton);
+}
+function browserGeo(fromButton){
+  if(!navigator.geolocation||!window.isSecureContext){geoError('no');return;}
+  var ask=function(){
+    navigator.geolocation.getCurrentPosition(function(p){
+      setLoc(p.coords.latitude,p.coords.longitude,Math.max(0,(p.coords.altitude||450))/1000,'gps');
+    },function(err){geoError(err&&err.code);},{enableHighAccuracy:!!fromButton,timeout:20000,maximumAge:600000});
+  };
+  if(navigator.permissions&&navigator.permissions.query){
+    navigator.permissions.query({name:'geolocation'}).then(function(st){
+      if(st.state==='denied')geoError(1);else ask();
+    },ask);
+  }else ask();
 }
 function setStatus(){
   var parts=[];
   if(loc.src==='wait')parts.push(t('locWait'));
   else if(loc.src==='def')parts.push(t('locDef'));
+  else if(loc.src==='city')parts.push(t('locCity')+': '+loc.name);
   else parts.push(t('locOk')+': '+loc.lat.toFixed(2)+'°, '+loc.lon.toFixed(2)+'°');
   var anyLoading=GROUPS.some(function(g){return g.on&&loadState[g.id]==='loading';});
   var anyErr=GROUPS.some(function(g){return g.on&&loadState[g.id]==='err';});
@@ -444,7 +491,11 @@ $('compass').onclick=function(){
   }else start();
 };
 function alertMsg(m){$('status').textContent=m;setTimeout(setStatus,4000);}
-$('locate').onclick=function(){askLocation();};
+$('locate').onclick=function(){askLocation(true);};
+$('city').onchange=function(){
+  var c=CITIES[+this.value];if(!c)return;
+  setLoc(c[2],c[3],0.4,'city',lang==='uz'?c[1]:c[0]);this.value='';
+};
 
 /* ---------- start ---------- */
 document.querySelectorAll('.lang button').forEach(function(b){
@@ -453,7 +504,7 @@ document.querySelectorAll('.lang button').forEach(function(b){
 window.addEventListener('resize',function(){size();draw();});
 size();applyLang();
 GROUPS.forEach(function(g){if(g.on||g.id==='stations')loadGroup(g);});
-askLocation();
+askLocation(false);
 setInterval(function(){if(!document.hidden)tick();},2000);
 setInterval(function(){if(!document.hidden)computePasses();},10*60000);
 })();
