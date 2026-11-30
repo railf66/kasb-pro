@@ -279,7 +279,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-11-26-r10';
+window.GAME_BUILD = '2026-11-30-r11';
 // visit counter: where the player came from (?from=yt on the Shorts link, else by referrer); "u=1" = first open today on this device
 (function () {
   try {
@@ -1491,7 +1491,7 @@ function explode(p, w, enemy, ghost) {
   for (const b of bots) {
     if (!b.active || !b.alive) continue;
     const d = Math.hypot(p.x - b.p.x, (p.y - 1) * .7, p.z - b.p.z);
-    if (d < r) { any = true; b.boomHit = true; addMark(b, new THREE.Vector3(b.p.x + (p.x - b.p.x) * .3, 1.1 * b.scale, b.p.z + (p.z - b.p.z) * .3), 1.8); if (b.damage(w.proj.dmg * (1 - d / r * .6))) onKill(false, ' 💥'); b.boomHit = false; }
+    if (d < r) { any = true; b.boomHit = true; blastMark(b, p); if (b.damage(w.proj.dmg * (1 - d / r * .6))) onKill(false, ' 💥'); b.boomHit = false; }
   }
   if (any) { P.hits++; $('cross').className = 'hud hit'; clearTimeout(hitTO); hitTO = setTimeout(() => $('cross').className = 'hud', 150); }
   const dp = Math.hypot(p.x - P.pos.x, (p.y - 1) * .7, p.z - P.pos.z);
@@ -1751,7 +1751,7 @@ function clearHoles() { while (holes.length) scene.remove(holes.pop().m); }
 
 // ---------- bodies that stay on the ground + hit marks (no gore: soot marks, robots lose metal parts) ----------
 const bodies = [], BODY_MAX = 10, BODY_LIFE = 90;
-const markGeo = new THREE.SphereGeometry(.055, 8, 6), markMat = new THREE.MeshBasicMaterial({ color: 0x0a0a0a }), markRim = new THREE.MeshBasicMaterial({ color: 0xe08a30 });
+const markGeo = new THREE.SphereGeometry(.055, 8, 6), markMat = new THREE.MeshBasicMaterial({ color: 0x0a0a0a }), markRim = new THREE.MeshBasicMaterial({ color: 0x3a2b20 });
 function addMark(b, p, big = 1) {
   if (!b || !b.g) return;
   b.marks = b.marks || [];
@@ -1760,6 +1760,15 @@ function addMark(b, p, big = 1) {
   const m = new THREE.Mesh(markGeo, markMat); m.position.copy(b.g.worldToLocal(p.clone())); m.scale.setScalar(big / b.scale);
   const rim = new THREE.Mesh(markGeo, markRim); rim.scale.setScalar(1.5); rim.position.z = -.012; m.add(rim);
   b.g.add(m); b.marks.push(m);
+}
+// soot mark from a blast: put it on the robot's surface facing the blast (before it floated in the air next to the enemy)
+const _mr = new THREE.Raycaster();
+function blastMark(b, p) {
+  const c = new THREE.Vector3(b.p.x, 1.1 * b.scale, b.p.z), from = new THREE.Vector3(p.x, c.y, p.z);
+  const dir = c.clone().sub(from); const len = dir.length(); if (len < .05) return;
+  _mr.set(from, dir.normalize()); _mr.far = len + 1; _mr.camera = camera;
+  const h = _mr.intersectObject(b.g, true).find(o => o.object.visible && !b.marks?.includes(o.object) && o.object.material !== markRim && o.object.material !== markMat);
+  if (h) addMark(b, h.point, 1.4);
 }
 function clearMarks(b) { if (b.marks) b.marks.forEach(o => o.parent && o.parent.remove(o)); b.marks = []; }
 // robots (drones, boss) lose the head unit on a head shot or explosion; soldiers only drop the helmet look-alike? no: soldiers stay whole
