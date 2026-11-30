@@ -47,6 +47,17 @@ select.chip{appearance:none;-webkit-appearance:none;max-width:100%}
 .muted{color:var(--mut);font-size:14px}
 .hint{color:var(--mut);font-size:13px;margin-top:6px}
 a{color:var(--acc)}
+.tabs{display:flex;gap:6px;margin:4px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;border:0;background:none;color:var(--mut);font:700 15px system-ui;padding:9px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--acc);color:#04121f}
+body.sky .only-sat{display:none!important}
+body:not(.sky) .only-sky{display:none!important}
+.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.trow input{flex:1 1 100%;accent-color:var(--acc)}
+.skynote{color:#ffd78a;font-size:14px;min-height:0}
+.skyitem{padding:7px 0;border-top:1px solid var(--line);font-size:15px;cursor:pointer}
+.skyitem:first-child{border-top:0}
+.skyitem .muted{font-size:13px}
 </style>
 </head>
 <body>
@@ -56,21 +67,32 @@ a{color:var(--acc)}
   <div class="lang"><button data-l="ru">RU</button><button data-l="uz">UZ</button></div>
 </header>
 
+<div class="tabs"><button data-tab="sat" class="on" data-t="tabSat">🛰 Спутники</button><button data-tab="sky" data-t="tabSky">✨ Звёзды</button></div>
 <div class="status" id="status"></div>
-<div class="big"><b id="count">…</b><span data-t="over">спутников сейчас над вами</span></div>
+<div class="big only-sat"><b id="count">…</b><span data-t="over">спутников сейчас над вами</span></div>
 
-<div class="wrap"><canvas id="radar"></canvas></div>
+<div class="wrap only-sat"><canvas id="radar"></canvas></div>
+<div class="row only-sat" id="groups"></div>
 
-<div class="row" id="groups"></div>
+<div class="only-sky">
+  <div class="skynote" id="skynote"></div>
+  <div class="wrap"><canvas id="sky"></canvas></div>
+  <div class="trow"><span data-t="when">Время:</span> <b id="skytime">сейчас</b>
+    <input type="range" id="skyh" min="0" max="24" step="0.25" value="0" aria-label="time"></div>
+  <div class="row"><select class="chip btn" id="consel" aria-label="constellation"></select></div>
+</div>
 <div class="card" id="locmsg" hidden style="border-color:#8a6a2a;background:#2a2112"></div>
 <div class="row">
   <button class="chip btn" id="compass" data-t="compass">🧭 Навести на небо</button>
   <button class="chip btn" id="locate" data-t="locate">📍 Моё место</button>
   <select class="chip btn" id="city" aria-label="city"></select>
 </div>
-<div class="hint" data-t="hint">Центр круга — прямо над головой, край — горизонт. Нажмите на точку, чтобы узнать, что это за спутник.</div>
+<div class="hint only-sat" data-t="hint">Центр круга — прямо над головой, край — горизонт. Нажмите на точку, чтобы узнать, что это за спутник.</div>
 
-<div class="card sel" id="sel" hidden></div>
+<div class="hint only-sky" data-t="hintSky">Центр — прямо над головой, край — горизонт. Нажмите на звезду или планету, чтобы узнать, что это. Включите компас и держите телефон экраном вниз над головой или направьте верх телефона на север.</div>
+<div class="card sel only-sky" id="skysel" hidden></div>
+<div class="card only-sky"><h2 data-t="nowSky">Что сейчас на небе</h2><div id="skylist"></div></div>
+<div class="only-sat"><div class="card sel" id="sel" hidden></div>
 
 <div class="card" id="isscard">
   <h2 data-t="isspass">Когда МКС пролетит над вами</h2>
@@ -81,8 +103,10 @@ a{color:var(--acc)}
   <h2 data-t="highest">Выше всех сейчас</h2>
   <ul class="list" id="list"></ul>
 </div>
+</div>
 
-<p class="muted" data-t="src">Данные орбит: CelesTrak (обновляются несколько раз в день). Расчёт идёт прямо в телефоне.</p>
+<p class="muted only-sky" data-t="srcSky">Звёзды и созвездия: каталог Hipparcos / d3-celestial. Планеты и Луна считаются прямо в телефоне.</p>
+<p class="muted only-sat" data-t="src">Данные орбит: CelesTrak (обновляются несколько раз в день). Расчёт идёт прямо в телефоне.</p>
 <p class="muted"><a href="/">Kasb Pro</a></p>
 
 <script src="satellite.min.js"></script>
@@ -95,7 +119,7 @@ if(tg&&tg.initData){try{tg.ready();tg.expand();}catch(e){}}
 
 /* ---------- texts ---------- */
 var T={
-ru:{title:'Спутники над тобой',over:'спутников сейчас над вами',compass:'🧭 Навести на небо',compassOn:'🧭 Компас включён',locate:'📍 Моё место',
+ru:{tabSat:'🛰 Спутники',tabSky:'✨ Звёзды',when:'Время:',nowW:'сейчас',hintSky:'Центр — прямо над головой, край — горизонт. Нажмите на звезду или планету, чтобы узнать, что это. Включите компас и направьте верх телефона туда, куда смотрите.',nowSky:'Что сейчас на небе',srcSky:'Звёзды и созвездия: каталог Hipparcos / d3-celestial. Планеты и Луна считаются прямо в телефоне.',pickCon:'⭐ Найти созвездие',day:'Сейчас светло, звёзд не видно. Сдвиньте время на вечер ползунком ниже.',twilight:'Сумерки: видны только самые яркие звёзды и планеты.',con:'Созвездие',star:'Звезда',high:'высота',P:{sun:'Солнце',moon:'Луна',mercury:'Меркурий',venus:'Венера',mars:'Марс',jupiter:'Юпитер',saturn:'Сатурн'},cons:'Созвездия над вами',lookDir:'смотреть на',title:'Спутники над тобой',over:'спутников сейчас над вами',compass:'🧭 Навести на небо',compassOn:'🧭 Компас включён',locate:'📍 Моё место',
 hint:'Центр круга — прямо над головой, край — горизонт. Нажмите на точку, чтобы узнать, что это за спутник.',
 isspass:'Когда МКС пролетит над вами',calc:'Считаю…',highest:'Выше всех сейчас',
 src:'Данные орбит: CelesTrak (обновляются несколько раз в день). Расчёт идёт прямо в телефоне.',
@@ -108,7 +132,7 @@ maxh:'макс.',from:'с',to:'до',today:'сегодня',tomorrow:'завтр
 dirs:['север','северо-восток','восток','юго-восток','юг','юго-запад','запад','северо-запад'],
 N:'С',E:'В',S:'Ю',W:'З',iss:'МКС — Международная космическая станция',noCompass:'Компас не доступен на этом устройстве',
 starlinkLoad:'Starlink: много спутников, загрузка может занять пару секунд'},
-uz:{title:'Tepangizdagi sun\'iy yo\'ldoshlar',over:'ta sun\'iy yo\'ldosh hozir tepangizda',compass:'🧭 Osmonga qarating',compassOn:'🧭 Kompas yoqilgan',locate:'📍 Mening joyim',
+uz:{tabSat:'🛰 Yo\'ldoshlar',tabSky:'✨ Yulduzlar',when:'Vaqt:',nowW:'hozir',hintSky:'Markaz — boshingiz ustida, cheti — ufq. Nima ekanini bilish uchun yulduz yoki sayyorani bosing. Kompasni yoqing va telefon tepasini qarayotgan tomonga yo\'naltiring.',nowSky:'Hozir osmonda nima bor',srcSky:'Yulduzlar va yulduz turkumlari: Hipparcos / d3-celestial katalogi. Sayyoralar va Oy telefonning o\'zida hisoblanadi.',pickCon:'⭐ Yulduz turkumini topish',day:'Hozir yorug\', yulduzlar ko\'rinmaydi. Quyidagi slayder bilan vaqtni kechqurunga suring.',twilight:'Shom: faqat eng yorqin yulduzlar va sayyoralar ko\'rinadi.',con:'Yulduz turkumi',star:'Yulduz',high:'balandlik',P:{sun:'Quyosh',moon:'Oy',mercury:'Merkuriy',venus:'Venera (Zuhro)',mars:'Mars (Mirrix)',jupiter:'Yupiter (Mushtariy)',saturn:'Saturn (Zuhal)'},cons:'Tepangizdagi yulduz turkumlari',lookDir:'qarang:',title:'Tepangizdagi sun\'iy yo\'ldoshlar',over:'ta sun\'iy yo\'ldosh hozir tepangizda',compass:'🧭 Osmonga qarating',compassOn:'🧭 Kompas yoqilgan',locate:'📍 Mening joyim',
 hint:'Doira markazi — boshingiz ustida, cheti — ufq. Qaysi yo\'ldosh ekanini bilish uchun nuqtani bosing.',
 isspass:'XKS tepangizdan qachon o\'tadi',calc:'Hisoblayapman…',highest:'Hozir eng balandda',
 src:'Orbita ma\'lumotlari: CelesTrak (kuniga bir necha marta yangilanadi). Hisob telefoningizning o\'zida bajariladi.',
@@ -131,7 +155,7 @@ function applyLang(){
   document.querySelectorAll('[data-t]').forEach(function(el){el.textContent=t(el.getAttribute('data-t'));});
   document.querySelectorAll('.lang button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-l')===lang);});
   if(compassOn)$('compass').textContent=t('compassOn');
-  renderGroups();renderCities();setStatus();renderPasses();renderSel();lastList='';
+  renderGroups();renderCities();if(skyOn){skyLang();lastSkyList='';}setStatus();renderPasses();renderSel();lastList='';
   var lm=$('locmsg');if(lm&&lm.getAttribute('data-k'))lm.textContent=t(lm.getAttribute('data-k'));
 }
 function $(id){return document.getElementById(id);}
@@ -329,6 +353,7 @@ function tick(force){
     if(s){var l2=look(s,now,obs,gm);if(l2){l2.s=s;var g2=S.eciToGeodetic(l2.pos,gm);l2.hgt=g2.height;l2.spd=Math.hypot(l2.vel.x,l2.vel.y,l2.vel.z)*3600;}selInfo=l2;}
   }
   draw();renderSel();renderList();
+  if(skyOn)drawSky();
 }
 
 /* ---------- radar ---------- */
@@ -468,13 +493,13 @@ function onOrient(e){
   else if(e.absolute&&typeof e.alpha==='number')hd=360-e.alpha;
   if(hd==null)return;
   var so=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
-  heading=(hd+so+360)%360;draw();
+  heading=(hd+so+360)%360;redraw();
 }
 $('compass').onclick=function(){
   if(compassOn){
     compassOn=false;heading=0;
     window.removeEventListener('deviceorientationabsolute',onOrient);window.removeEventListener('deviceorientation',onOrient);
-    this.textContent=t('compass');draw();return;
+    this.textContent=t('compass');redraw();return;
   }
   var btn=this;
   function start(){
@@ -497,14 +522,250 @@ $('city').onchange=function(){
   setLoc(c[2],c[3],0.4,'city',lang==='uz'?c[1]:c[0]);this.value='';
 };
 
+/* ---------- stars tab ---------- */
+var skyOn=false,skyData=null,skyPts=[],skySel=null,skyCon='',skyOffH=0,skyCv=$('sky'),sctx=skyCv.getContext('2d'),skyVis=null;
+var D2R=Math.PI/180;
+function sxy(az,el,cx,cy,R){var r=(90-el)/90*R,a=(az-heading)*D2R;return [cx-r*Math.sin(a),cy-r*Math.cos(a)];}
+var placed=[];
+function label(txt,x,y,font,color,align){
+  sctx.font=font;var w=sctx.measureText(txt).width,h=13,x0=align==='left'?x:x-w/2,b=[x0-2,y-h/2-1,x0+w+2,y+h/2+1];
+  for(var i=0;i<placed.length;i++){var p=placed[i];if(b[0]<p[2]&&b[2]>p[0]&&b[1]<p[3]&&b[3]>p[1])return false;}
+  placed.push(b);sctx.fillStyle=color;sctx.textAlign=align||'center';sctx.fillText(txt,x,y);return true;
+}
+function redraw(){if(skyOn)drawSky();else draw();}
+function skySize(){
+  var r=skyCv.getBoundingClientRect(),d=window.devicePixelRatio||1;
+  if(!r.width)return;
+  skyCv.width=Math.round(r.width*d);skyCv.height=Math.round(r.height*d);sctx.setTransform(d,0,0,d,0,0);
+}
+function skyDate(){return new Date(Date.now()+skyOffH*3600000);}
+// RA/Dec (deg) -> [az, alt] (deg) for observer
+function altaz(ra,dec,lst,lat){
+  var ha=(lst-ra)*D2R,d=dec*D2R,la=lat*D2R;
+  var sa=Math.sin(d)*Math.sin(la)+Math.cos(d)*Math.cos(la)*Math.cos(ha);
+  var alt=Math.asin(Math.max(-1,Math.min(1,sa)));
+  var az=Math.atan2(-Math.cos(d)*Math.sin(ha),Math.sin(d)*Math.cos(la)-Math.cos(d)*Math.sin(la)*Math.cos(ha));
+  return [(az/D2R+360)%360,alt/D2R];
+}
+function lstDeg(date){return (S.gstime(date)/D2R+loc.lon+720)%360;}
+function eqFromEcl(lam,bet,date){ // ecliptic (deg) -> [ra,dec] deg
+  var jd=date.getTime()/86400000+2440587.5,eps=(23.439-0.0000004*(jd-2451545))*D2R;
+  var l=lam*D2R,b=bet*D2R;
+  var x=Math.cos(b)*Math.cos(l),y=Math.cos(b)*Math.sin(l)*Math.cos(eps)-Math.sin(b)*Math.sin(eps),z=Math.cos(b)*Math.sin(l)*Math.sin(eps)+Math.sin(b)*Math.cos(eps);
+  return [(Math.atan2(y,x)/D2R+360)%360,Math.asin(z)/D2R];
+}
+// planets: JPL approximate Keplerian elements (1800-2050)
+var PL={
+ mercury:[0.38709927,0.20563593,7.00497902,252.25032350,77.45779628,48.33076593,0.00000037,0.00001906,-0.00594749,149472.67411175,0.16047689,-0.12534081],
+ venus:[0.72333566,0.00677672,3.39467605,181.97909950,131.60246718,76.67984255,0.00000390,-0.00004107,-0.00078890,58517.81538729,0.00268329,-0.27769418],
+ earth:[1.00000261,0.01671123,-0.00001531,100.46457166,102.93768193,0,0.00000562,-0.00004392,-0.01294668,35999.37244981,0.32327364,0],
+ mars:[1.52371034,0.09339410,1.84969142,-4.55343205,-23.94362959,49.55953891,0.00001847,0.00007882,-0.00813131,19140.30268499,0.44441088,-0.29257343],
+ jupiter:[5.20288700,0.04838624,1.30439695,34.39644051,14.72847983,100.47390909,-0.00011607,-0.00013253,-0.00183714,3034.74612775,0.21252668,0.20469106],
+ saturn:[9.53667594,0.05386179,2.48599187,49.95424423,92.59887831,113.66242448,-0.00125060,-0.00050991,0.00193609,1222.49362201,-0.41897216,-0.28867794]
+};
+function helio(k,T){
+  var e0=PL[k],a=e0[0]+e0[6]*T,e=e0[1]+e0[7]*T,I=(e0[2]+e0[8]*T)*D2R,L=e0[3]+e0[9]*T,wb=e0[4]+e0[10]*T,O=e0[5]+e0[11]*T;
+  var w=(wb-O)*D2R,M=((L-wb)%360+540)%360-180;M*=D2R;O*=D2R;
+  var E=M+e*Math.sin(M);for(var i=0;i<8;i++)E=E-(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+  var xp=a*(Math.cos(E)-e),yp=a*Math.sqrt(1-e*e)*Math.sin(E);
+  var cw=Math.cos(w),sw=Math.sin(w),cO=Math.cos(O),sO=Math.sin(O),cI=Math.cos(I),sI=Math.sin(I);
+  return [(cw*cO-sw*sO*cI)*xp+(-sw*cO-cw*sO*cI)*yp,(cw*sO+sw*cO*cI)*xp+(-sw*sO+cw*cO*cI)*yp,(sw*sI)*xp+(cw*sI)*yp];
+}
+function bodies(date){
+  var jd=date.getTime()/86400000+2440587.5,T=(jd-2451545)/36525,E=helio('earth',T),out=[];
+  ['mercury','venus','mars','jupiter','saturn'].forEach(function(k){
+    var p=helio(k,T),x=p[0]-E[0],y=p[1]-E[1],z=p[2]-E[2];
+    var lam=Math.atan2(y,x)/D2R,bet=Math.atan2(z,Math.hypot(x,y))/D2R;
+    var eq=eqFromEcl(lam,bet,date);
+    out.push({id:k,ra:eq[0],dec:eq[1],mag:{mercury:0,venus:-4,mars:1,jupiter:-2.2,saturn:0.7}[k],col:{mercury:'#c9b8a0',venus:'#fff6d8',mars:'#ff8a5c',jupiter:'#ffe2b0',saturn:'#f0d79a'}[k]});
+  });
+  // Moon, low precision
+  var r=function(x){return Math.sin(x*D2R);};
+  var ml=218.32+481267.881*T+6.29*r(135.0+477198.87*T)-1.27*r(259.3-413335.36*T)+0.66*r(235.7+890534.22*T)+0.21*r(269.9+954397.74*T)-0.19*r(357.5+35999.05*T)-0.11*r(186.5+966404.03*T);
+  var mb=5.13*r(93.3+483202.02*T)+0.28*r(228.2+960400.89*T)-0.28*r(318.3+6003.15*T)-0.17*r(217.6-407332.21*T);
+  var meq=eqFromEcl(((ml%360)+360)%360,mb,date);
+  out.push({id:'moon',ra:meq[0],dec:meq[1],mag:-12,col:'#f4f1e6'});
+  var se=sunEci(date),sra=(Math.atan2(se.y,se.x)/D2R+360)%360,sde=Math.asin(se.z/Math.hypot(se.x,se.y,se.z))/D2R;
+  out.push({id:'sun',ra:sra,dec:sde,mag:-26,col:'#ffd24a'});
+  // moon phase: elongation from the sun
+  var mo=out[out.length-2];
+  var cosE=Math.sin(mo.dec*D2R)*Math.sin(sde*D2R)+Math.cos(mo.dec*D2R)*Math.cos(sde*D2R)*Math.cos((mo.ra-sra)*D2R);
+  mo.phase=(1-cosE)/2; // 0 new .. 1 full
+  return out;
+}
+function starColor(bv){
+  if(bv<0)return '#a9c8ff';if(bv<0.3)return '#dfe8ff';if(bv<0.6)return '#fff8ec';if(bv<1.0)return '#ffe7b8';if(bv<1.4)return '#ffcf96';return '#ffb27a';
+}
+function conName(c){return lang==='uz'?c.uz:c.ru;}
+function loadSky(cb){
+  if(window.SKY){skyData=window.SKY;return cb();}
+  var sc=document.createElement('script');sc.src='stars-data.js';
+  sc.onload=function(){skyData=window.SKY;cb();};
+  sc.onerror=function(){$('skynote').textContent=t('loadErr');};
+  document.head.appendChild(sc);
+}
+function skyLang(){
+  if(!skyData)return;
+  var sel=$('consel'),date=skyDate(),lst=lstDeg(date);
+  var list=skyData.c.map(function(c){return {c:c,alt:altaz(c.c[0],c.c[1],lst,loc.lat)[1]};})
+    .filter(function(x){return x.alt>5;}).sort(function(a,b){return conName(a.c).localeCompare(conName(b.c));});
+  sel.innerHTML='<option value="">'+t('pickCon')+'</option>'+list.map(function(x){return '<option value="'+x.c.id+'"'+(x.c.id===skyCon?' selected':'')+'>'+esc(conName(x.c))+'</option>';}).join('');
+  updTime();
+}
+function updTime(){
+  var d=skyDate();
+  $('skytime').textContent=skyOffH?(dayName(d.getTime())+', '+hm(d.getTime())):t('nowW')+' ('+hm(d.getTime())+')';
+}
+function drawSky(){
+  if(!skyData)return;
+  var w=skyCv.clientWidth,h=skyCv.clientHeight,cx=w/2,cy=h/2,R=Math.min(w,h)/2-30;
+  if(R<20)return;
+  var date=skyDate(),lst=lstDeg(date),lat=loc.lat,obs=gd();
+  var bs=bodies(date),sun=bs[bs.length-1],sunAlt=altaz(sun.ra,sun.dec,lst,lat)[1];
+  var dark=sunAlt<-12?1:sunAlt<0?(-sunAlt/12):0;
+  $('skynote').textContent=sunAlt>-1?t('day'):sunAlt>-10?t('twilight'):'';
+  var limit=sunAlt>-1?1.0:sunAlt>-6?2.0:sunAlt>-10?3.5:5.0;
+  sctx.clearRect(0,0,w,h);
+  var g=sctx.createRadialGradient(cx,cy,0,cx,cy,R);
+  var top=dark>=1?'#060a1c':dark>0.4?'#101a3e':'#2a4a86',edge=dark>=1?'#0d1430':dark>0.4?'#1d2c5c':'#5a7fb8';
+  g.addColorStop(0,top);g.addColorStop(1,edge);
+  sctx.fillStyle=g;sctx.beginPath();sctx.arc(cx,cy,R,0,7);sctx.fill();
+  sctx.save();sctx.beginPath();sctx.arc(cx,cy,R,0,7);sctx.clip();
+  var P=function(ra,dec){var a=altaz(ra,dec,lst,lat);var q=sxy(a[0],a[1],cx,cy,R);return [q[0],q[1],a[1],a[0]];};
+  // constellation lines
+  skyData.c.forEach(function(c){
+    var hl=c.id===skyCon;
+    sctx.strokeStyle=hl?'rgba(255,210,74,.95)':'rgba(120,150,230,'+(0.25+0.3*dark)+')';
+    sctx.lineWidth=hl?2.2:1;
+    c.l.forEach(function(seg){
+      sctx.beginPath();var started=false,prev=null;
+      seg.forEach(function(pt){
+        var p=P(pt[0],pt[1]);
+        if(p[2]<-3){started=false;prev=null;return;}
+        if(!started){sctx.moveTo(p[0],p[1]);started=true;}else sctx.lineTo(p[0],p[1]);
+      });
+      sctx.stroke();
+    });
+  });
+  // stars
+  skyPts=[];
+  var st=skyData.s;
+  for(var i=st.length-1;i>=0;i--){
+    var s=st[i];if(s[2]>limit)continue;
+    var p=P(s[0],s[1]);if(p[2]<0)continue;
+    var rad=Math.max(0.6,(5.6-s[2])*0.75);
+    sctx.fillStyle=starColor(s[3]);sctx.beginPath();sctx.arc(p[0],p[1],rad,0,7);sctx.fill();
+    if(s[4])skyPts.push({x:p[0],y:p[1],kind:'star',s:s,alt:p[2],az:p[3]});
+  }
+  placed=[];
+  // planets, moon, sun
+  skyVis=[];
+  bs.forEach(function(b){
+    var p=P(b.ra,b.dec);b.alt=p[2];b.az=p[3];
+    if(p[2]<0)return;
+    skyVis.push(b);
+    var big=b.id==='sun'?10:b.id==='moon'?9:4.5;
+    sctx.fillStyle=b.col;sctx.beginPath();sctx.arc(p[0],p[1],big,0,7);sctx.fill();
+    if(b.id==='moon'&&b.phase<0.97){ // dark part of the moon
+      sctx.save();sctx.beginPath();sctx.arc(p[0],p[1],big,0,7);sctx.clip();sctx.fillStyle='rgba(6,10,28,.8)';sctx.beginPath();sctx.arc(p[0]+big*2*(b.phase),p[1],big,0,7);sctx.fill();sctx.restore();
+    }
+    label(t('P')[b.id],p[0]+big+4,p[1]+1,'700 12px system-ui',b.col,'left');
+    skyPts.push({x:p[0],y:p[1],kind:'body',b:b,alt:p[2],az:p[3]});
+  });
+  // brightest star names
+  sctx.textBaseline='middle';
+  skyPts.forEach(function(q){
+    if(q.kind==='star'&&q.s[2]<1.2)label(lang==='uz'?q.s[5]:q.s[4],q.x+6,q.y-7,'600 12px system-ui','rgba(255,245,220,.9)','left');
+  });
+  // constellation names (selected first)
+  var cl=skyData.c.slice().sort(function(a,b){return (b.id===skyCon)-(a.id===skyCon)||a.r-b.r;});
+  cl.forEach(function(c){
+    if(c.r>1&&c.id!==skyCon)return;
+    var p=P(c.c[0],c.c[1]);if(p[2]<8)return;
+    skyPts.push({x:p[0],y:p[1],kind:'con',c:c,alt:p[2],az:p[3]});
+    label(conName(c).replace(/ \(.*\)$/,''),p[0],p[1],(c.id===skyCon?'700 13px':'600 11px')+' system-ui',c.id===skyCon?'#ffd24a':'rgba(160,180,240,'+(0.5+0.3*dark)+')');
+  });
+  if(skySel){
+    var f=null;
+    skyPts.forEach(function(q){if(q.kind===skySel.kind&&((q.s&&q.s===skySel.s)||(q.b&&skySel.b&&q.b.id===skySel.b.id)||(q.c&&q.c===skySel.c)))f=q;});
+    if(f){sctx.strokeStyle='#fff';sctx.lineWidth=2;sctx.beginPath();sctx.arc(f.x,f.y,12,0,7);sctx.stroke();skySel=f;}
+  }
+  sctx.restore();
+  // ring, compass letters
+  sctx.beginPath();sctx.arc(cx,cy,R,0,7);sctx.strokeStyle='#3a4a8a';sctx.lineWidth=2;sctx.stroke();
+  sctx.font='600 14px system-ui';sctx.textAlign='center';sctx.textBaseline='middle';
+  [['N',0],['E',90],['S',180],['W',270]].forEach(function(d){
+    var p=sxy(d[1],-9,cx,cy,R);sctx.fillStyle=d[0]==='N'?'#ff6b6b':'#8f9bc7';sctx.fillText(t(d[0]),p[0],p[1]);
+  });
+  if(compassOn){sctx.fillStyle='#ff6b6b';sctx.beginPath();sctx.moveTo(cx,cy-R-2);sctx.lineTo(cx-7,cy-R+12);sctx.lineTo(cx+7,cy-R+12);sctx.fill();}
+  renderSkySel();renderSkyList(lst);
+}
+var lastSkyList='';
+function renderSkyList(lst){
+  var bodiesUp=(skyVis||[]).filter(function(b){return b.id!=='sun';}).sort(function(a,b){return a.mag-b.mag;});
+  var cons=skyData.c.map(function(c){return {c:c,alt:altaz(c.c[0],c.c[1],lst,loc.lat)[1]};}).filter(function(x){return x.alt>20&&x.c.r<=1;}).sort(function(a,b){return b.alt-a.alt;}).slice(0,8);
+  var key=lang+bodiesUp.map(function(b){return b.id+Math.round(b.alt/5);}).join()+cons.map(function(x){return x.c.id;}).join();
+  if(key===lastSkyList)return;lastSkyList=key;
+  var html=bodiesUp.map(function(b){
+    return '<div class="skyitem" data-b="'+b.id+'"><b style="color:'+b.col+'">● '+t('P')[b.id]+'</b> <span class="muted">— '+t('lookDir')+' '+dirName(b.az)+', '+t('high')+' '+Math.round(b.alt)+'°</span></div>';
+  }).join('');
+  html+='<div class="muted" style="margin:8px 0 2px">'+t('cons')+':</div>'+cons.map(function(x){
+    return '<div class="skyitem" data-c="'+x.c.id+'">'+esc(conName(x.c))+' <span class="muted">— '+dirName(altaz(x.c.c[0],x.c.c[1],lst,loc.lat)[0])+', '+Math.round(x.alt)+'°</span></div>';
+  }).join('');
+  $('skylist').innerHTML=html;
+}
+function renderSkySel(){
+  var box=$('skysel');
+  if(!skySel){box.hidden=true;return;}
+  var q=skySel,h='';
+  if(q.kind==='star'){
+    var c=skyData.c.filter(function(x){return x.id===q.s[6];})[0];
+    h='<h3>⭐ '+esc(lang==='uz'?q.s[5]:q.s[4])+'</h3><div class="kv">'+(c?'<span>'+t('con')+'</span><b>'+esc(conName(c))+'</b>':'');
+  }else if(q.kind==='body'){
+    h='<h3 style="color:'+q.b.col+'">● '+t('P')[q.b.id]+'</h3><div class="kv">';
+  }else{
+    h='<h3>✨ '+esc(conName(q.c))+'</h3><div class="kv"><span>'+t('con')+'</span><b>'+q.c.id+'</b>';
+  }
+  h+='<span>'+t('dir')+'</span><b>'+dirName(q.az)+' ('+Math.round(q.az)+'°)</b><span>'+t('angle')+'</span><b>'+Math.round(q.alt)+'°</b></div>';
+  box.innerHTML=h;box.hidden=false;
+}
+skyCv.addEventListener('click',function(e){
+  var r=skyCv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,best=null,bd=26*26;
+  skyPts.forEach(function(p){var d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);if(p.kind==='con')d*=1.6;if(d<bd){bd=d;best=p;}});
+  skySel=best;
+  if(best&&best.kind==='con'){skyCon=best.c.id;$('consel').value=skyCon;}
+  else if(best&&best.kind==='star'&&best.s[6]){skyCon=best.s[6];$('consel').value=skyCon;}
+  drawSky();
+});
+$('consel').onchange=function(){skyCon=this.value;skySel=null;drawSky();};
+$('skyh').oninput=function(){skyOffH=+this.value;updTime();drawSky();};
+$('skylist').addEventListener('click',function(e){
+  var it=e.target.closest('.skyitem');if(!it)return;
+  var id=it.getAttribute('data-b'),cid=it.getAttribute('data-c');
+  skyPts.forEach(function(q){if((id&&q.kind==='body'&&q.b.id===id)||(cid&&q.kind==='con'&&q.c.id===cid))skySel=q;});
+  if(cid){skyCon=cid;$('consel').value=cid;}
+  drawSky();window.scrollTo({top:0,behavior:'smooth'});
+});
+function setTab(tab){
+  skyOn=tab==='sky';
+  document.body.classList.toggle('sky',skyOn);
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')===tab);});
+  try{localStorage.setItem('sp_tab',tab);}catch(e){}
+  if(skyOn)loadSky(function(){skySize();skyLang();drawSky();});
+  else{size();draw();}
+}
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){setTab(b.getAttribute('data-tab'));};});
+window.addEventListener('resize',function(){if(skyOn){skySize();drawSky();}});
+
 /* ---------- start ---------- */
 document.querySelectorAll('.lang button').forEach(function(b){
   b.onclick=function(){lang=b.getAttribute('data-l');try{localStorage.setItem('sp_lang',lang);}catch(e){}applyLang();};
 });
-window.addEventListener('resize',function(){size();draw();});
+window.addEventListener('resize',function(){if(!skyOn){size();draw();}});
 size();applyLang();
 GROUPS.forEach(function(g){if(g.on||g.id==='stations')loadGroup(g);});
 askLocation(false);
+try{if(localStorage.getItem('sp_tab')==='sky')setTab('sky');}catch(e){}
 setInterval(function(){if(!document.hidden)tick();},2000);
 setInterval(function(){if(!document.hidden)computePasses();},10*60000);
 })();
