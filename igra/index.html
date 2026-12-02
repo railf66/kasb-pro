@@ -191,9 +191,9 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="screen">
   <div class="card">
     <div class="logo">СТАЛЬНОЙ<br>ДВОР<span>3 ЭТАПА · БОССЫ · МАГАЗИН</span></div>
-    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 26.11 · r10</div>
+    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 02.12 · r13</div>
     <p class="sub">Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.<br>Или выберите «Схватку»: 3 минуты боя на счёт.</p>
-    <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
+    <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="trek">🌲 Вылазка</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
     <div id="netBox" class="hidden"><label class="help" style="display:block;margin:4px 0">Ваше имя в игре</label><input id="nick" maxlength="16" autocomplete="off"></div>
     <div class="diff" id="stageSel"></div>
     <div class="diff" id="diff"><button data-d="easy">Лёгкий</button><button data-d="normal">Средний</button><button data-d="hard">Сложный</button></div>
@@ -286,7 +286,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-11-30-r12';
+window.GAME_BUILD = '2026-12-02-r13';
 // visit counter: where the player came from (?from=yt on the Shorts link, else by referrer); "u=1" = first open today on this device
 (function () {
   try {
@@ -329,7 +329,7 @@ import * as THREE from './three.module.min.js';
 
 const $ = id => document.getElementById(id);
 const isTouch = ('ontouchstart' in window) || matchMedia('(pointer: coarse)').matches;
-const ROUND = 180, H = 36, BOTS = 9;
+const ROUND = 180, BOTS = 9; let H = 36; // H = half size of the map (the forest map is bigger)
 const SET = { sens: 1, q: 'auto', big: 0, assist: isTouch ? 1 : 0, fps: 0 };
 try { Object.assign(SET, JSON.parse(localStorage.getItem('sd_set') || '{}')); } catch (e) {}
 function saveSet() { try { localStorage.setItem('sd_set', JSON.stringify(SET)); } catch (e) {} }
@@ -478,9 +478,24 @@ Object.assign(M, {
   pipe: new THREE.MeshLambertMaterial({ color: 0x9a6b35 }),
   barrel: new THREE.MeshLambertMaterial({ color: 0x2f5c8a }),
 });
+const grassTex = tex((g, s) => {
+  g.fillStyle = '#26331f'; g.fillRect(0, 0, s, s); grain(g, s, 2600, .2);
+  for (let i = 0; i < 700; i++) { g.strokeStyle = Math.random() < .5 ? 'rgba(90,120,60,.35)' : 'rgba(20,30,15,.4)'; g.lineWidth = 1; const x = Math.random() * s, y = Math.random() * s; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rand(-2, 2), y - rand(3, 7)); g.stroke(); }
+}, 256, 46);
+const hayTex = tex((g, s) => { g.fillStyle = '#9c8541'; g.fillRect(0, 0, s, s); for (let i = 0; i < 900; i++) { g.strokeStyle = Math.random() < .5 ? 'rgba(230,200,110,.4)' : 'rgba(60,45,15,.35)'; const x = Math.random() * s, y = Math.random() * s; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rand(-8, 8), y + rand(-3, 3)); g.stroke(); } }, 128, 2, 1);
+Object.assign(M, {
+  grass: new THREE.MeshLambertMaterial({ map: grassTex }),
+  bark: new THREE.MeshLambertMaterial({ color: 0x4a3828 }),
+  leaf: new THREE.MeshLambertMaterial({ color: 0xffffff }),
+  bush: new THREE.MeshLambertMaterial({ color: 0x2c4a26 }),
+  hay: new THREE.MeshLambertMaterial({ map: hayTex }),
+  rock: new THREE.MeshLambertMaterial({ color: 0x5d605b }),
+  gate: new THREE.MeshLambertMaterial({ map: contTex, color: 0x6a7480 }),
+  dirt: new THREE.MeshLambertMaterial({ color: 0x3e3326, polygonOffset: true, polygonOffsetFactor: -2 }),
+});
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(H * 2 + 2, H * 2 + 2), M.ground);
 ground.rotation.x = -Math.PI / 2; scene.add(ground);
-const SKY = { sklad: ['#03060c', '#14243a', '#1d3047'], gorod: ['#07061a', '#2a1a3e', '#4a2a48'], zavod: ['#050705', '#1a2214', '#2a3420'] };
+const SKY = { sklad: ['#03060c', '#14243a', '#1d3047'], gorod: ['#07061a', '#2a1a3e', '#4a2a48'], zavod: ['#050705', '#1a2214', '#2a3420'], les: ['#03070a', '#0f1d22', '#1a2c2a'] };
 function skyTex(c) {
   return tex((g, s) => {
     const gr = g.createLinearGradient(0, 0, 0, s); gr.addColorStop(0, c[0]); gr.addColorStop(.42, c[1]); gr.addColorStop(.5, c[2]); gr.addColorStop(1, c[2]);
@@ -596,6 +611,8 @@ const MAPS = {
       [[-14, 0], [14, 0], [0, 14], [0, -14]].forEach(([x, z]) => addLamp(x, z, 0xffd38a));
     }
   },
+  // «Вылазка»: walled workshop yard in the south, field and forest in the middle, walled warehouse in the north
+  les: { name: 'Лес', fog: 0x0c1411, ground: 'grass', size: 90, wild: true, packs: [[13, 82], [-9, 42], [15, -18], [-16, -64], [17, -82]], build() { buildTrek(); } },
 };
 function placePacks(list) {
   packs = list.map(([x, z]) => {
@@ -607,20 +624,23 @@ function placePacks(list) {
   });
 }
 function buildMap(id) {
-  const mp = MAPS[id]; curMap = id;
-  for (const c of [...mapGroup.children]) { mapGroup.remove(c); if (c.geometry) c.geometry.dispose(); }
+  const mp = MAPS[id]; curMap = id; H = mp.size || 36; ground.scale.set(H / 36, H / 36, 1);
+  camera.far = mp.wild ? 80 : 200; camera.updateProjectionMatrix(); // the fog hides everything past 80 m anyway
+  for (const c of [...mapGroup.children]) { mapGroup.remove(c); if (c.isInstancedMesh) c.dispose(); if (c.geometry) c.geometry.dispose(); }
   boxes.length = 0; solids.length = 0; waypoints.length = 0; if (window.__bodiesReady) { clearBodies(); clearMines(); clearScars(); clearHoles(); }
   scene.fog.color.setHex(mp.fog); scene.background.setHex(mp.fog); ground.material = M[mp.ground];
+  if (!mp.wild) {
   addBox(0, -H - .5, H * 2 + 2, 1, 5, 'wall'); addBox(0, H + .5, H * 2 + 2, 1, 5, 'wall');
   addBox(-H - .5, 0, 1, H * 2 + 2, 5, 'wall'); addBox(H + .5, 0, 1, H * 2 + 2, 5, 'wall');
   [[0, -H + .02, H * 2, .1, 'neonO'], [0, H - .02, H * 2, .1, 'neonB'], [-H + .02, 0, .1, H * 2, 'neonB'], [H - .02, 0, .1, H * 2, 'neonO']].forEach(([x, z, w, d, k]) => {
     const s = new THREE.Mesh(new THREE.BoxGeometry(w, .08, d), M[k]); s.position.set(x, 3.6, z); mapGroup.add(s);
   });
+  }
   mp.build();
   skyMat.map = skyCache[id] || (skyCache[id] = skyTex(SKY[id])); skyMat.needsUpdate = true; moonM.visible = id !== 'zavod'; setWeather(id);
   try { if (AC && state === 'play') startAmbient(id); } catch (e) {}
-  for (let x = -32; x <= 32; x += 4) for (let z = -32; z <= 32; z += 4) if (freeAt(x, z, 1.3)) waypoints.push(new THREE.Vector2(x, z));
-  playerSpawns = waypoints.filter(w => Math.max(Math.abs(w.x), Math.abs(w.y)) >= 28).map(w => [w.x, w.y]);
+  for (let x = 4 - H; x <= H - 4; x += 4) for (let z = 4 - H; z <= H - 4; z += 4) if (freeAt(x, z, 1.3)) waypoints.push(new THREE.Vector2(x, z));
+  playerSpawns = waypoints.filter(w => Math.max(Math.abs(w.x), Math.abs(w.y)) >= H - 8).map(w => [w.x, w.y]);
   if (playerSpawns.length < 4) playerSpawns = waypoints.map(w => [w.x, w.y]);
   placePacks(mp.packs);
   if (bots.length) activateBots();
@@ -1055,10 +1075,10 @@ const STAGES = [
 const BOSS_MULT = { easy: .7, normal: 1, hard: 1.35 }, BOSS_COINS = { easy: 100, normal: 150, hard: 250 };
 const BOSS_ROCKET = { proj: { speed: 15, grav: 0, radius: 3.5, dmg: 32 } };
 let mode = 'campaign', stage = 0, unlocked = 0, stageKills = 0, bossPhase = false, stageT = 0, lastKill = null;
-try { mode = localStorage.getItem('sd_mode'); if (!['skirmish', 'online'].includes(mode)) mode = 'campaign'; unlocked = Math.min(2, +localStorage.getItem('sd_stage') || 0); stage = Math.min(unlocked, +localStorage.getItem('sd_sel') || 0); } catch (e) {}
+try { mode = localStorage.getItem('sd_mode'); if (!['skirmish', 'online', 'trek'].includes(mode)) mode = 'campaign'; unlocked = Math.min(2, +localStorage.getItem('sd_stage') || 0); stage = Math.min(unlocked, +localStorage.getItem('sd_sel') || 0); } catch (e) {}
 const HPMAX = () => mode === 'online' ? 100 : D.hp;
 const stageOpen = i => admin || i <= unlocked;
-const ENEMY_NAME = { drone: 'Ржавого', soldier: 'штурмовика', boss: 'босса' };
+const ENEMY_NAME = { drone: 'Ржавого', soldier: 'штурмовика', boss: 'босса', deer: 'оленя', boar: 'кабана' };
 
 // ---------- figures: rounded 3D bodies (head, helmet, arms, legs, gun) ----------
 const FG = {};
@@ -1143,11 +1163,11 @@ class Bot {
     scene.add(g);
   }
   spawn() {
-    let wp;
-    if (this.type === 'boss') { let bd = -1; for (const w of waypoints) { const d = Math.hypot(w.x - P.pos.x, w.y - P.pos.z) + Math.random() * 4; if (d > bd) { bd = d; wp = w; } } }
+    let wp = this.zone && mode === 'trek' ? zonePick(this.zone, this.type === 'boss') : null;
+    if (wp) {} else if (this.type === 'boss') { let bd = -1; for (const w of waypoints) { const d = Math.hypot(w.x - P.pos.x, w.y - P.pos.z) + Math.random() * 4; if (d > bd) { bd = d; wp = w; } } }
     else for (let k = 0; k < 40; k++) { wp = waypoints[Math.random() * waypoints.length | 0]; if (Math.hypot(wp.x - P.pos.x, wp.y - P.pos.z) > 24) break; }
     this.p = new THREE.Vector3(wp.x, 0, wp.y); this.alive = true; this.deadT = 0;
-    this.maxHp = this.type === 'boss' ? Math.round(STAGES[stage].boss.hp * BOSS_MULT[diff]) : this.type === 'soldier' ? 140 : 100; this.hp = this.maxHp;
+    this.maxHp = this.type === 'boss' ? Math.round((mode === 'trek' ? TREK_BOSS.hp : STAGES[stage].boss.hp) * BOSS_MULT[diff]) : this.type === 'soldier' ? 140 : 100; this.hp = this.maxHp;
     this.g.rotation.set(0, rand(0, 6.28), 0); this.g.position.copy(this.p); this.g.visible = true;
     clearMarks(this); if (this.lost) { this.lost.forEach(o => o.visible = true); this.lost = null; }
     this.target = null; this.seeT = 0; this.alertT = 0; this.fireCD = rand(.5, 1.2); this.strafe = 1; this.strafeT = 0;
@@ -1168,7 +1188,7 @@ class Bot {
     const s = Math.min(d, speed * dt); this.p.x += dx / d * s; this.p.z += dz / d * s; return d;
   }
   patrol(dt) {
-    if (!this.target || Math.random() < .002) this.target = waypoints[Math.random() * waypoints.length | 0];
+    if (!this.target || Math.random() < .002) this.target = this.zone && mode === 'trek' ? zonePick(this.zone) : waypoints[Math.random() * waypoints.length | 0];
     const d = this.moveTo(this.target.x, this.target.y, dt, this.speed);
     if (d < .6) this.target = null;
     return { face: this.target ? { x: this.target.x, z: this.target.y } : null, moving: true };
@@ -1266,7 +1286,7 @@ class Bot {
     if (!this.alive) {
       this.shadow.visible = false; // the round shadow would tip up with the falling body and look like a toy soldier's stand
       this.deadT += dt; this.g.rotation.x = -Math.min(this.deadT * 4, Math.PI / 2); this.g.position.y = Math.min(this.deadT, .3) * this.scale;
-      if (this.deadT > 3.5) { leaveBody(this); if (this.type === 'boss') { this.active = false; this.g.visible = false; } else this.spawn(); }
+      if (this.deadT > 3.5) { leaveBody(this); if (this.type === 'boss' || (this.noResp && mode === 'trek')) { this.active = false; this.g.visible = false; } else this.spawn(); }
       return;
     }
     const eye = this.eye(_v2.clone()), pe = new THREE.Vector3(P.pos.x, P.eyeH, P.pos.z);
@@ -1278,7 +1298,7 @@ class Bot {
     for (const o of bots) if (o !== this && o.active && o.alive) { const dx = this.p.x - o.p.x, dz = this.p.z - o.p.z, d = Math.hypot(dx, dz), m = this.rad + o.rad; if (d < m && d > 0) { this.p.x += dx / d * (m - d) * .5; this.p.z += dz / d * (m - d) * .5; } }
     collide(this.p, this.rad);
     this.stuckT += dt;
-    if (this.stuckT > 1.2) { if (this.p.distanceTo(this.last) < .5 && !sees) { this.target = waypoints[Math.random() * waypoints.length | 0]; this.alertT = 0; this.mode = 'fight'; } this.last.copy(this.p); this.stuckT = 0; }
+    if (this.stuckT > 1.2) { if (this.p.distanceTo(this.last) < .5 && !sees) { this.target = this.zone && mode === 'trek' ? zonePick(this.zone) : waypoints[Math.random() * waypoints.length | 0]; this.alertT = 0; this.mode = 'fight'; } this.last.copy(this.p); this.stuckT = 0; }
     if (face) { const want = Math.atan2(face.x - this.p.x, face.z - this.p.z); let df = want - this.g.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df)); this.g.rotation.y += df * Math.min(1, dt * 8); }
     this.walk += moving ? dt * (this.type === 'boss' ? 4 : 9) : 0;
     this.legs[0].rotation.x = Math.sin(this.walk) * .5; this.legs[1].rotation.x = -Math.sin(this.walk) * .5;
@@ -1309,7 +1329,8 @@ for (let i = 0; i < BOTS + 2; i++) { const d = new Bot(i, 'drone'), s = new Bot(
 const boss = new Bot(0, 'boss'); bots.push(boss);
 function activateBots() {
   const st = STAGES[stage], n = D.bots + (mode === 'campaign' ? stage : 0), ns = Math.round(n * st.soldiers), nd = n - ns;
-  for (const b of bots) { b.active = false; b.alive = false; b.g.visible = false; }
+  for (const b of bots) { b.active = false; b.alive = false; b.g.visible = false; b.zone = null; b.noResp = false; }
+  if (mode === 'trek' && curMap === 'les') return; // the trek puts its enemies itself, zone by zone
   drones.forEach((b, i) => { if (i < nd) { b.active = true; b.spawn(); } });
   soldiers.forEach((b, i) => { if (i < ns) { b.active = true; b.spawn(); } });
 }
@@ -1327,13 +1348,13 @@ function hurt(d, bot) {
   if (mode === 'online') { netHit(myId, d); if (bot && bot.p) showDir(bot.p); return; }
   P.hp -= d; sfx('hurt', .5); vibrate(35); shake(.12); if (bot && bot.p) showDir(bot.p);
   $('dmg').style.transition = 'none'; $('dmg').style.opacity = .85; requestAnimationFrame(() => { $('dmg').style.transition = 'opacity .5s'; $('dmg').style.opacity = 0; });
-  if (P.hp <= 0) { P.hp = 0; P.alive = false; P.deaths++; P.respT = 2.5; center('Вас подбили!', 2.5); feed(bot === 'self' ? 'Вы попали под свой взрыв' : bot && bot.type === 'boss' ? '<span class="rust">Босс</span> подбил вас' : bot && bot.type === 'soldier' ? '<span class="rust">Штурмовик</span> подбил вас' : '<span class="rust">Ржавый</span> подбил вас'); }
+  if (P.hp <= 0) { P.hp = 0; P.alive = false; P.deaths++; P.respT = 2.5; center('Вас подбили!', 2.5); feed(bot === 'self' ? 'Вы попали под свой взрыв' : bot && bot.animal ? 'Вас сбил <span class="rust">кабан</span>' : bot && bot.type === 'boss' ? '<span class="rust">Босс</span> подбил вас' : bot && bot.type === 'soldier' ? '<span class="rust">Штурмовик</span> подбил вас' : '<span class="rust">Ржавый</span> подбил вас'); }
   hud();
 }
 function spawnPlayer() {
   let bestS = playerSpawns[0], bd = -1;
   for (const s of playerSpawns) { let md = 1e9; for (const b of bots) if (b.alive) md = Math.min(md, Math.hypot(b.p.x - s[0], b.p.z - s[1])); for (const r of remotes.values()) if (r.alive) md = Math.min(md, Math.hypot(r.p.x - s[0], r.p.z - s[1])); md += Math.random() * 6; if (md > bd) { bd = md; bestS = s; } }
-  P.pos.set(bestS[0], 0, bestS[1]); P.yaw = Math.atan2(bestS[0], bestS[1]); P.pitch = 0;
+  P.pos.set(bestS[0], 0, bestS[1]); P.yaw = mode === 'trek' ? 0 : Math.atan2(bestS[0], bestS[1]); P.pitch = 0;
   P.hp = HPMAX(); P.alive = true; setStance(0); P.eyeH = 1.6; minesLeft = MINES_PER_LIFE; W.forEach((w, i) => ammo[i] = w.mag); reloadT = 0;
 }
 function startRound() {
@@ -1342,15 +1363,16 @@ function startRound() {
   P.kills = P.deaths = P.shots = P.hits = 0; timeLeft = ROUND; roundCoins = 0; clearBodies(); clearMines();
   setZoom(false); guns.forEach(g => g.visible = false); wi = 0; guns[0].visible = true; zoomBtn();
   stageKills = 0; bossPhase = false; stageT = 0; $('bossbar').classList.add('hidden');
-  if (curMap !== STAGES[stage].map) buildMap(STAGES[stage].map);
-  spawnPlayer(); activateBots();
+  if (mode === 'trek') trekBegin();
+  else { if (curMap !== STAGES[stage].map) buildMap(STAGES[stage].map); spawnPlayer(); activateBots(); }
   packs.forEach(p => { p.t = 0; p.g.visible = true; });
   state = 'play'; paused = false;
-  startAmbient(STAGES[stage].map); startMusic(); musicStep = 0;
+  startAmbient(curMap); startMusic(); musicStep = 0;
   $('menu').classList.add('hidden'); $('over').classList.add('hidden'); $('pause').classList.add('hidden');
   if (isTouch) { $('touch').classList.remove('hidden'); try { document.documentElement.requestFullscreen?.().catch(() => {}); screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }
   else lockPointer();
-  if (mode === 'campaign') center('Этап ' + (stage + 1) + '. ' + STAGES[stage].name + ': сбейте ' + STAGES[stage].goal + ' врагов', 3);
+  if (mode === 'trek') center('Зачистите двор цеха — тогда откроются ворота', 3.5);
+  else if (mode === 'campaign') center('Этап ' + (stage + 1) + '. ' + STAGES[stage].name + ': сбейте ' + STAGES[stage].goal + ' врагов', 3);
   else center('Уничтожьте ржавых!', 2);
   hud();
 }
@@ -1362,6 +1384,7 @@ function startBoss() {
 }
 function bossDown() {
   const c = BOSS_COINS[diff]; roundCoins += c; bank += c;
+  if (mode === 'trek') { saveWallet(); $('bossbar').classList.add('hidden'); feed('Босс повержен! <span class="gold">+' + c + ' 🪙</span>'); center('Склад зачищен!', 3); setTimeout(() => { if (state === 'play') trekWin(); }, 3000); return; }
   if (stage + 1 > unlocked) unlocked = Math.min(2, stage + 1);
   try { localStorage.setItem('sd_stage', unlocked); } catch (e) {}
   saveWallet(); $('bossbar').classList.add('hidden');
@@ -1404,10 +1427,223 @@ function hud() {
   $('ammo').innerHTML = ammo[wi] + '<small> / ∞</small>'; $('wname').textContent = W[wi].name;
   $('dLabel').textContent = mode === 'online' ? 'Гибели' : 'Ржавые';
   $('kills').textContent = P.kills; $('rcoins').textContent = roundCoins; $('deaths').textContent = P.deaths;
-  if (mode === 'campaign') { $('timer').textContent = bossPhase ? 'БОСС' : 'Цель ' + stageKills + '/' + STAGES[stage].goal; $('timer').classList.toggle('low', bossPhase); if (bossPhase) $('bossFill').style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%'; }
+  if (mode === 'trek') { $('timer').textContent = trekLabel(); $('timer').classList.toggle('low', bossPhase); if (bossPhase) $('bossFill').style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%'; }
+  else if (mode === 'campaign') { $('timer').textContent = bossPhase ? 'БОСС' : 'Цель ' + stageKills + '/' + STAGES[stage].goal; $('timer').classList.toggle('low', bossPhase); if (bossPhase) $('bossFill').style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%'; }
   else if (mode === 'online') { const s = Math.max(0, Math.ceil(netLeft / 1000)); $('timer').textContent = netBrk ? 'ПЕРЕРЫВ' : (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('timer').classList.toggle('low', !netBrk && s <= 20); }
   else { const s = Math.max(0, Math.ceil(timeLeft)); $('timer').textContent = (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('timer').classList.toggle('low', s <= 20); }
   $('reloadMsg').style.opacity = reloadT > 0 ? 1 : 0;
+}
+
+// ---------- «Вылазка»: двор цеха → поле и лес (звери, редкие дроны) → склад с боссом ----------
+const TZ = { yard: { x0: -17, x1: 17, z0: 61, z1: 85 }, forest: { x0: -32, x1: 32, z0: -48, z1: 22 }, base: { x0: -21, x1: 21, z0: -85, z1: -58 } };
+const TN = { easy: [3, 2, 4], normal: [4, 3, 6], hard: [5, 4, 7] }; // enemies: yard, forest, warehouse
+const TREK_BOSS = { name: 'Ржавый лесник', hp: 1300 }, TREK_BONUS = { easy: 60, normal: 100, hard: 160 };
+const trek = { phase: 'yard', gate: null, gateBox: null, gateT: -1 };
+const inZ = (z, w) => w.x > z.x0 && w.x < z.x1 && w.y > z.z0 && w.y < z.z1;
+function zonePick(z, far) {
+  const c = waypoints.filter(w => inZ(z, w)); if (!c.length) return null;
+  if (far) { let b = c[0], bd = -1; for (const w of c) { const d = Math.hypot(w.x - P.pos.x, w.y - P.pos.z) + Math.random() * 4; if (d > bd) { bd = d; b = w; } } return b; }
+  let w = c[0]; for (let k = 0; k < 20; k++) { w = c[Math.random() * c.length | 0]; if (Math.hypot(w.x - P.pos.x, w.y - P.pos.z) > 10) break; } return w;
+}
+// the forest path from the yard gate to the warehouse gate
+const pathX = z => z > 24 || z < -52 ? 0 : 9 * Math.sin((24 - z) * Math.PI * 2 / 76);
+function buildTrek() {
+  const B = (...a) => addBox(...a);
+  // yard of the workshop (closed gate in the north wall)
+  B(0, 86.5, 38, 1, 4.5, 'wall'); B(-18.5, 73.25, 1, 27.5, 4.5, 'wall'); B(18.5, 73.25, 1, 27.5, 4.5, 'wall');
+  B(-11, 60, 16, 1, 4.5, 'wall'); B(11, 60, 16, 1, 4.5, 'wall'); B(-3.4, 60, .8, .8, 5.2, 'dark'); B(3.4, 60, .8, .8, 5.2, 'dark');
+  trek.gate = B(0, 60, 6, .4, 4.2, 'gate'); trek.gateBox = boxes[boxes.length - 1]; trek.gateT = -1;
+  B(-10, 80, 12, 8, 6, 'wall');
+  { const s = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.4), M.sign); s.position.set(-10, 3.8, 75.98); s.rotation.y = Math.PI; mapGroup.add(s); }
+  [[10, 80, 6.2, 2.5, 2.6, 'c1'], [10, 77.4, 6.2, 2.5, 2.6, 'c2'], [10, 80, 6.2, 2.5, 2.6, 'c3', 2.6], [-12, 66, 2.5, 6.2, 2.6, 'c3'],
+   [-3, 71, 1.4, 1.4, 1.4, 'crate'], [-1.5, 71.3, 1.4, 1.4, 1.4, 'crate'], [-2.2, 71.1, 1.4, 1.4, 1.4, 'crate', 1.4], [5, 67, 1.4, 1.4, 1.4, 'crate'], [13, 68, 1.4, 1.4, 1.4, 'crate'],
+   [7, 72, .6, 5, 1.2, 'barrier'], [-7, 64, 5, .6, 1.2, 'barrier']].forEach(a => B(...a));
+  addLamp(-5, 68); addLamp(9, 70);
+  // warehouse in the north (open gate in the south wall)
+  B(0, -86.5, 46, 1, 5, 'wall'); B(-22.5, -71.25, 1, 31.5, 5, 'wall'); B(22.5, -71.25, 1, 31.5, 5, 'wall');
+  B(-13, -56, 20, 1, 5, 'wall'); B(13, -56, 20, 1, 5, 'wall'); B(-3.4, -56, .8, .8, 5.6, 'dark'); B(3.4, -56, .8, .8, 5.6, 'dark');
+  [[0, -73, 8, 7, 5, 'wall'], [-13, -64, 6.2, 2.5, 2.6, 'c1'], [-13, -64, 6.2, 2.5, 2.6, 'c2', 2.6], [-13, -61.4, 6.2, 2.5, 2.6, 'c3'],
+   [13, -66, 2.5, 6.2, 2.6, 'c2'], [10.4, -66, 2.5, 6.2, 2.6, 'c1'], [-15, -80, 2.5, 6.2, 2.6, 'c3'], [15, -80, 6.2, 2.5, 2.6, 'c1'], [15, -80, 6.2, 2.5, 2.6, 'c3', 2.6],
+   [-6, -64, 1.4, 1.4, 1.4, 'crate'], [6, -62, 1.4, 1.4, 1.4, 'crate'], [7.5, -62, 1.4, 1.4, 1.4, 'crate'], [-7, -82, 1.4, 1.4, 1.4, 'crate'], [8, -82, 1.4, 1.4, 1.4, 'crate'],
+   [-18, -72, .6, 5, 1.2, 'barrier'], [18, -73, .6, 5, 1.2, 'barrier'], [0, -63, 5, .6, 1.2, 'barrier']].forEach(a => B(...a));
+  addLamp(-9, -61); addLamp(10, -78, 0xbfd8ff);
+  // dirt path: one strip mesh
+  { const pts = []; for (let z = 59; z >= -57; z -= 2) pts.push([pathX(z), z]);
+    const pos = [], idx = [];
+    pts.forEach(([x, z], i) => { const w = 1.5 + Math.sin(i * 1.7) * .3; pos.push(x - w, .015, z, x + w, .015, z); if (i) { const a = i * 2; idx.push(a - 2, a - 1, a, a - 1, a + 1, a); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const m = new THREE.Mesh(g, M.dirt); mapGroup.add(m); }
+  // field: haystacks and stones
+  [[-14, 46], [-24, 34], [16, 50], [27, 37], [-34, 52], [38, 28]].forEach(([x, z]) => { const m = addCyl(x, z, 1.25, 1.5, 'hay'); m.rotation.z = Math.PI / 2; m.position.y = 1.25; boxes[boxes.length - 1].h = 2.5; });
+  [[8, 30, 1.6, 1.2, .9], [-6, -10, 1.4, 1.8, 1.1], [18, -36, 2, 1.4, 1.2], [-20, 4, 1.5, 1.5, .8]].forEach(([x, z, w, d, h]) => B(x, z, w, d, h, 'rock'));
+  // forest: instanced trees (3 draw calls for all), each trunk is a small collider
+  const spots = [];
+  for (let x = -86; x <= 86; x += 5) for (let z = -86; z <= 56; z += 5) {
+    const tx = x + rand(-1.8, 1.8), tz = z + rand(-1.8, 1.8);
+    if (Math.abs(tx) < 23 && tz > 56) continue;                        // yard
+    if (Math.abs(tx) < 26 && tz < -53) continue;                       // warehouse
+    if (tz > 22 && Math.abs(tx) < 46) continue;                        // open field
+    if (Math.abs(tx - pathX(tz)) < 4 && tz > -58) continue;            // path
+    if (MAPS.les.packs.some(([px, pz]) => Math.hypot(px - tx, pz - tz) < 2.5)) continue;
+    if (Math.random() < (tz > 22 || tz < -53 ? .72 : .58) * (lowFx() ? .8 : 1)) spots.push([tx, tz, rand(.8, 1.35)]);
+  }
+  const trunkG = new THREE.CylinderGeometry(.16, .26, 3, 6); trunkG.translate(0, 1.5, 0);
+  const crownG = new THREE.ConeGeometry(1.7, 4.2, 7); crownG.translate(0, 4.6, 0);
+  const topG = new THREE.ConeGeometry(1.15, 3, 7); topG.translate(0, 6.7, 0);
+  // trees go in 16 chunks: chunks out of view or past the far plane are not drawn at all
+  const mx = new THREE.Matrix4(), q = new THREE.Quaternion(), sv = new THREE.Vector3(), pv = new THREE.Vector3(), col = new THREE.Color(), chunks = {};
+  spots.forEach(t => { const k = Math.floor((t[0] + 90) / 45) + '_' + Math.floor((t[1] + 90) / 45); (chunks[k] = chunks[k] || []).push(t); });
+  for (const list of Object.values(chunks)) {
+    const tr = new THREE.InstancedMesh(trunkG, M.bark, list.length), cr = new THREE.InstancedMesh(crownG, M.leaf, list.length), tp = new THREE.InstancedMesh(topG, M.leaf, list.length);
+    list.forEach(([x, z, s], i) => {
+      q.setFromAxisAngle(_up, rand(0, 6.28)); pv.set(x, 0, z); sv.set(s, s * rand(.9, 1.2), s); mx.compose(pv, q, sv);
+      tr.setMatrixAt(i, mx); cr.setMatrixAt(i, mx); tp.setMatrixAt(i, mx);
+      col.setHSL(rand(.27, .36), rand(.35, .5), rand(.13, .2)); cr.setColorAt(i, col); col.offsetHSL(0, 0, .03); tp.setColorAt(i, col);
+      const k = .3 * s; boxes.push({ x0: x - k, x1: x + k, z0: z - k, z1: z + k, h: 8 });
+    });
+    [tr, cr, tp].forEach(m => { m.computeBoundingSphere(); mapGroup.add(m); }); solids.push(tr, cr);
+  }
+  // bushes: just for looks and hiding, no collision
+  const bushG = new THREE.IcosahedronGeometry(.75, 0), bn = 110, bu = new THREE.InstancedMesh(bushG, M.bush, bn);
+  for (let i = 0; i < bn; i++) {
+    let x, z; do { x = rand(-80, 80); z = rand(-50, 54); } while (Math.abs(x - pathX(z)) < 2.5);
+    pv.set(x, .35, z); sv.set(rand(.8, 1.6), rand(.6, 1), rand(.8, 1.6)); q.setFromAxisAngle(_up, rand(0, 6.28)); mx.compose(pv, q, sv); bu.setMatrixAt(i, mx);
+  }
+  bu.computeBoundingSphere(); mapGroup.add(bu);
+}
+const _up = new THREE.Vector3(0, 1, 0);
+
+// animals: deer run away, boars charge; good targets for the bow
+const aniMat = { deer: new THREE.MeshLambertMaterial({ color: 0x8a5a34 }), pale: new THREE.MeshLambertMaterial({ color: 0xcaa878 }), antler: new THREE.MeshLambertMaterial({ color: 0xd9ccb0 }),
+  boar: new THREE.MeshLambertMaterial({ color: 0x3b2f27 }), boarD: new THREE.MeshLambertMaterial({ color: 0x241c17 }), tusk: new THREE.MeshLambertMaterial({ color: 0xf0e8d4 }) };
+function buildAnimal(kind) {
+  const g = new THREE.Group(), deer = kind === 'deer', legs = [];
+  const box = (w, h, d, mat, x, y, z, par = g) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); par.add(m); return m; };
+  let head;
+  if (deer) {
+    box(.42, .48, 1.15, aniMat.deer, 0, 1.02, 0); box(.3, .1, .9, aniMat.pale, 0, .8, 0); box(.12, .16, .1, aniMat.pale, 0, 1.15, -.6);
+    const n = box(.2, .6, .22, aniMat.deer, 0, 1.38, .52); n.rotation.x = .45;
+    head = box(.24, .26, .44, aniMat.deer, 0, 1.68, .74);
+    [-1, 1].forEach(sx => { const a = box(.04, .4, .04, aniMat.antler, sx * .08, .32, -.05, head); a.rotation.z = -sx * .45; const b = box(.04, .22, .04, aniMat.antler, sx * .1, .15, 0, a); b.rotation.x = .7; box(.08, .14, .04, aniMat.deer, sx * .15, .14, -.12, head); });
+    [[-.14, .45], [.14, .45], [-.14, -.45], [.14, -.45]].forEach(([x, z]) => { const p = new THREE.Group(); p.position.set(x, .86, z); g.add(p); box(.09, .86, .09, aniMat.deer, 0, -.43, 0, p); legs.push(p); });
+  } else {
+    box(.56, .56, 1.1, aniMat.boar, 0, .66, 0); box(.12, .2, .7, aniMat.boarD, 0, .98, -.05);
+    head = box(.4, .38, .44, aniMat.boarD, 0, .6, .7); box(.22, .18, .14, aniMat.boar, 0, -.06, .26, head);
+    [-1, 1].forEach(sx => { const t = box(.04, .14, .04, aniMat.tusk, sx * .12, .04, .3, head); t.rotation.x = -.5; box(.08, .12, .05, aniMat.boarD, sx * .13, .22, -.1, head); });
+    [[-.17, .38], [.17, .38], [-.17, -.38], [.17, -.38]].forEach(([x, z]) => { const p = new THREE.Group(); p.position.set(x, .42, z); g.add(p); box(.12, .42, .12, aniMat.boarD, 0, -.21, 0, p); legs.push(p); });
+  }
+  return { g, head, legs };
+}
+class Animal {
+  constructor(kind) {
+    this.type = kind; this.animal = true; this.scale = 1; this.rad = kind === 'deer' ? .5 : .55;
+    Object.assign(this, buildAnimal(kind));
+    this.g.traverse(o => { if (o.isMesh) { o.userData.bot = this; botMeshes.push(o); } });
+    this.head.userData.head = true;
+    this.alive = false; this.g.visible = false; this.p = new THREE.Vector3(); this.walk = 0; this.respT = 0; scene.add(this.g);
+  }
+  spawn(x, z) {
+    this.p.set(x, 0, z); this.alive = true; this.hp = this.type === 'deer' ? 60 : 120; this.st = 'graze'; this.t = rand(1, 4); this.tgt = null; this.cd = 0; this.deadT = 0; this.flashT = 0;
+    this.g.rotation.set(0, rand(0, 6.28), 0); this.g.position.copy(this.p); this.g.scale.setScalar(1); this.g.visible = true; clearMarks(this);
+  }
+  damage(d, head) {
+    if (!this.alive) return false;
+    this.hp -= d; this.flashT = .1;
+    if (this.type === 'deer') { this.st = 'flee'; this.t = 6; } else { this.st = 'charge'; this.t = 8; }
+    if (this.hp <= 0) { this.alive = false; this.deadT = 0; lastKill = this; return true; }
+    return false;
+  }
+  update(dt) {
+    if (!this.alive) {
+      if (!this.g.visible) return;
+      this.deadT += dt; this.g.rotation.z = Math.min(this.deadT * 4, Math.PI / 2); this.g.position.y = Math.min(this.deadT, .25) * (this.type === 'deer' ? .9 : .7);
+      if (this.deadT > 25) { this.g.visible = false; this.respT = 30; }
+      return;
+    }
+    const dx = P.pos.x - this.p.x, dz = P.pos.z - this.p.z, dist = Math.hypot(dx, dz);
+    const heard = P.alive && dist < (P.stance ? 8 : P.moving ? 19 : 12);
+    let sp = 0, vx = 0, vz = 0;
+    this.t -= dt; this.cd -= dt;
+    if (this.st === 'graze' || this.st === 'walk') {
+      if (heard) { if (this.type === 'deer') { this.st = 'flee'; this.t = 5; } else if (dist < 11) { this.st = 'charge'; this.t = 7; } }
+      else if (this.t <= 0) {
+        if (this.st === 'graze') { this.st = 'walk'; this.t = rand(3, 6); this.tgt = { x: clamp(this.p.x + rand(-10, 10), -80, 80), z: clamp(this.p.z + rand(-10, 10), -50, 54) }; }
+        else { this.st = 'graze'; this.t = rand(2, 5); }
+      }
+      if (this.st === 'walk' && this.tgt) { vx = this.tgt.x - this.p.x; vz = this.tgt.z - this.p.z; sp = 1.3; if (Math.hypot(vx, vz) < .5) this.t = 0; }
+    } else if (this.st === 'flee') { vx = -dx; vz = -dz; sp = 8; if (this.t <= 0 && dist > 22) { this.st = 'graze'; this.t = rand(2, 4); } }
+    else { // boar charge
+      vx = dx; vz = dz; sp = dist > 1.3 ? 6.3 * D.speed : 0;
+      if (dist < 1.5 && this.cd <= 0 && P.alive) { hurt(rand(D.dmg[0], D.dmg[1]) * 1.5, this); this.cd = 1.3; sfx('thunk', .8); }
+      if (this.t <= 0 || dist > 30 || !P.alive) { this.st = 'graze'; this.t = rand(2, 4); }
+    }
+    if (sp) {
+      const l = Math.hypot(vx, vz) || 1; this.p.x += vx / l * sp * dt; this.p.z += vz / l * sp * dt; collide(this.p, this.rad);
+      let df = Math.atan2(vx, vz) - this.g.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df)); this.g.rotation.y += df * Math.min(1, dt * 7);
+      this.walk += dt * (sp > 3 ? 14 : 6);
+    }
+    const a = Math.sin(this.walk) * (sp > 3 ? .7 : .4) * (sp ? 1 : 0);
+    this.legs[0].rotation.x = this.legs[3].rotation.x = a; this.legs[1].rotation.x = this.legs[2].rotation.x = -a;
+    this.head.rotation.x = this.st === 'graze' ? .6 : 0;
+    this.g.position.set(this.p.x, 0, this.p.z);
+    if (this.flashT > 0) { this.flashT -= dt; this.g.scale.setScalar(1 + Math.max(0, this.flashT) * .6); }
+  }
+}
+const animals = [new Animal('deer'), new Animal('deer'), new Animal('deer'), new Animal('boar'), new Animal('boar')];
+function animalSpot(far) {
+  const c = waypoints.filter(w => w.y > -50 && w.y < 54 && Math.abs(w.x) < 70 && Math.hypot(w.x - P.pos.x, w.y - P.pos.z) > far);
+  return c.length ? c[Math.random() * c.length | 0] : null;
+}
+function trekGroup(list, zone) { list.forEach(b => { b.zone = zone; b.noResp = true; b.active = true; b.spawn(); }); }
+const trekLeft = z => bots.reduce((n, b) => n + (b.active && b.alive && b.type !== 'boss' && b.zone === z ? 1 : 0), 0);
+function trekBegin() {
+  buildMap('les'); // fresh map: gate closed again, bots switched off by activateBots
+  trek.phase = 'yard'; bossPhase = false;
+  playerSpawns = [[1, 84], [3, 84], [1, 82]]; spawnPlayer();
+  trekGroup(drones.slice(0, TN[diff][0]), TZ.yard);
+  animals.forEach(a => { const w = animalSpot(25); if (w) a.spawn(w.x, w.y); });
+}
+function trekTick(dt) {
+  for (const a of animals) { a.update(dt); if (!a.alive && !a.g.visible && trek.phase !== 'yard') { a.respT -= dt; if (a.respT <= 0) { const w = animalSpot(40); if (w) a.spawn(w.x, w.y); } } }
+  if (trek.gateT >= 0 && trek.gateT < 1) { trek.gateT = Math.min(1, trek.gateT + dt / 2); trek.gate.position.x = trek.gateT * 5.6; }
+  if (trek.phase === 'yard' && trekLeft(TZ.yard) === 0) {
+    trek.phase = 'wild'; trek.gateT = 0;
+    const i = boxes.indexOf(trek.gateBox); if (i >= 0) boxes.splice(i, 1);
+    const j = solids.indexOf(trek.gate); if (j >= 0) solids.splice(j, 1);
+    sfx('clang', 3); sfx('reload', .8); playerSpawns = [[0, 56], [-3, 55], [3, 55]];
+    trekGroup(drones.slice(0, TN[diff][1]), TZ.forest);
+    center('Ворота открыты! Идите через поле и лес к складу', 4); feed('🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо');
+  } else if (trek.phase === 'wild' && P.alive && P.pos.z < -57.5 && Math.abs(P.pos.x) < 21.5) {
+    trek.phase = 'base'; playerSpawns = [[0, -59.5], [-2.5, -59.5], [2.5, -59.5]];
+    const n = TN[diff][2], ns = Math.floor(n / 2);
+    trekGroup(soldiers.slice(0, ns), TZ.base); trekGroup(drones.slice(TN[diff][1], TN[diff][1] + n - ns), TZ.base);
+    center('Склад! Зачистите его: ' + n + ' врагов', 3.5); sfx('boom', .3);
+  } else if (trek.phase === 'base' && !bossPhase && trekLeft(TZ.base) === 0) {
+    bossPhase = true; boss.zone = TZ.base; boss.active = true; boss.spawn(); shake(.4);
+    $('bossName').textContent = 'БОСС: ' + TREK_BOSS.name; $('bossbar').classList.remove('hidden');
+    center('Появился босс: ' + TREK_BOSS.name + '!', 3); sfx('boom', .6);
+  }
+}
+function trekLabel() {
+  if (trek.phase === 'yard') return 'Двор: ' + trekLeft(TZ.yard);
+  if (trek.phase === 'wild') return 'До склада ' + Math.round(Math.hypot(P.pos.x, P.pos.z + 56)) + ' м';
+  return bossPhase ? 'БОСС' : 'Склад: ' + trekLeft(TZ.base);
+}
+function trekMap() {
+  mm.fillStyle = 'rgba(200,170,120,.8)'; for (const a of animals) if (a.alive && Math.hypot(a.p.x - P.pos.x, a.p.z - P.pos.z) < 30) mm.fillRect((a.p.x + H) * sc - 2, (a.p.z + H) * sc - 2, 4, 4);
+  const t = trek.phase === 'yard' ? null : trek.phase === 'wild' ? [0, -57] : null;
+  if (t) { const x = (clamp(t[0], mmO[0] - 34, mmO[0] + 34) + H) * sc, y = (clamp(t[1], mmO[1] - 34, mmO[1] + 34) + H) * sc, r = 6 + Math.sin(performance.now() / 200) * 2; mm.strokeStyle = '#ffd54a'; mm.lineWidth = 2; mm.beginPath(); mm.arc(x, y, r, 0, 7); mm.stroke(); }
+}
+function trekWin() {
+  stopMusic(); state = 'over'; $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
+  const bonus = TREK_BONUS[diff]; roundCoins += bonus; bank += bonus; saveWallet();
+  $('oTitle').textContent = 'ВЫЛАЗКА ПРОЙДЕНА';
+  const acc = P.shots ? Math.round(P.hits / P.shots * 100) : 0;
+  $('rK').textContent = P.kills; $('rD').textContent = P.deaths; $('rA').textContent = acc + '%';
+  $('rCoins').textContent = '🪙 +' + roundCoins + ' монет за вылазку (в кошельке ' + bank + ')';
+  const s = Math.round(stageT); $('rBest').textContent = 'Время: ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0');
+  $('rDiff').textContent = 'Уровень: ' + D.name; $('again').textContent = 'ЕЩЁ ВЫЛАЗКА';
+  $('over').classList.remove('hidden');
 }
 
 function reload() { if (reloadT > 0 || ammo[wi] === W[wi].mag || !P.alive) return; reloadT = W[wi].reload; sfx('reload', .8); hud(); }
@@ -1424,8 +1660,8 @@ function zoomBtn() { $('bZoom').classList.toggle('hidden', !(W[wi].zoom || canAd
 function onKill(head, how) {
   if (mode === 'online') { sfx('kill', 1); feed('Учебный дрон сбит' + (head ? ' 🎯' : '')); return; }
   vibrate([15, 30, 15]);
-  P.kills++; const c = COIN[diff] + (head ? 5 : 0) + (lastKill && lastKill.type === 'soldier' ? 5 : 0); roundCoins += c; bank += c; saveWallet(); sfx('kill', 1);
-  feed('Вы уничтожили <span class="rust">' + ENEMY_NAME[lastKill ? lastKill.type : 'drone'] + '</span>' + (head ? ' 🎯' : '') + (how || '') + ' <span class="gold">+' + c + ' 🪙</span>');
+  P.kills++; const c = COIN[diff] + (head ? 5 : 0) + (lastKill && lastKill.type === 'soldier' ? 5 : 0) + (lastKill && lastKill.animal && how === ' 🏹' ? 10 : 0); roundCoins += c; bank += c; saveWallet(); sfx('kill', 1);
+  feed((lastKill && lastKill.animal ? 'Добыча: <span class="rust">' : 'Вы уничтожили <span class="rust">') + ENEMY_NAME[lastKill ? lastKill.type : 'drone'] + '</span>' + (head ? ' 🎯' : '') + (how || '') + ' <span class="gold">+' + c + ' 🪙</span>');
   if (mode === 'campaign' && !bossPhase && lastKill && lastKill.type !== 'boss') { stageKills++; if (stageKills >= STAGES[stage].goal) startBoss(); }
   hud();
 }
@@ -1499,6 +1735,11 @@ function explode(p, w, enemy, ghost) {
     if (!b.active || !b.alive) continue;
     const d = Math.hypot(p.x - b.p.x, (p.y - 1) * .7, p.z - b.p.z);
     if (d < r) { any = true; b.boomHit = true; blastMark(b, p); if (b.damage(w.proj.dmg * (1 - d / r * .6))) onKill(false, ' 💥'); b.boomHit = false; }
+  }
+  for (const a of animals) {
+    if (!a.alive) continue;
+    const d = Math.hypot(p.x - a.p.x, (p.y - .8) * .7, p.z - a.p.z);
+    if (d < r) { any = true; if (a.damage(w.proj.dmg * (1 - d / r * .6))) onKill(false, ' 💥'); }
   }
   if (any) { P.hits++; $('cross').className = 'hud hit'; clearTimeout(hitTO); hitTO = setTimeout(() => $('cross').className = 'hud', 150); }
   const dp = Math.hypot(p.x - P.pos.x, (p.y - 1) * .7, p.z - P.pos.z);
@@ -1596,7 +1837,7 @@ function wallHits(p, r, lo) {
   let done = 0;
   for (const s of solids) {
     if (done >= 3) break;
-    const gp = s.geometry && s.geometry.parameters; if (!gp) continue;
+    const gp = s.geometry && s.geometry.parameters; if (!gp || s.isInstancedMesh) continue;
     s.updateMatrixWorld(); _bl.copy(p); s.worldToLocal(_bl);
     let nx = 0, nz = 0;
     if (gp.width !== undefined) { // box: closest point on surface
@@ -1685,7 +1926,7 @@ const flies = [], puffs = [];
 const METAL = ['c1', 'c2', 'c3', 'tank', 'barrel', 'pipe', 'car1', 'car2', 'car3', 'machine', 'plate', 'dark', 'glass'];
 function surfOf(o) {
   if (o === ground) return 'stone';
-  for (const k in M) if (M[k] === o.material) return k === 'crate' ? 'wood' : METAL.includes(k) ? 'metal' : 'stone';
+  for (const k in M) if (M[k] === o.material) return k === 'crate' || k === 'bark' || k === 'leaf' || k === 'hay' ? 'wood' : METAL.includes(k) ? 'metal' : 'stone';
   return 'stone';
 }
 function fly(p, v, mat, t) { const m = new THREE.Mesh(streakGeo, mat); m.position.copy(p); m.lookAt(p.clone().add(v)); scene.add(m); flies.push({ m, v, t, t0: t }); }
@@ -1728,7 +1969,7 @@ function bulletImpact(h, dir) {
 }
 // bullet hits an enemy: bright burst of sparks + metal bits fly out, enemy flinches back
 function enemyHitFx(b, p, dir, head) {
-  const lo = lowFx(), robot = b && b.type !== 'soldier';
+  const lo = lowFx(), robot = b && b.type !== 'soldier' && !b.animal;
   const back = dir ? dir.clone().negate() : new THREE.Vector3(0, 0, 1);
   const n = lo ? 4 : head ? 10 : 7;
   for (let k = 0; k < n; k++) fly(p, back.clone().multiplyScalar(rand(2, 6)).add(new THREE.Vector3(rand(-3, 3), rand(-1, 4), rand(-3, 3))), robot ? streakMat.hot : streakMat.blue, rand(.1, .22));
@@ -2177,7 +2418,7 @@ function onNet(m) {
       startAmbient(m.map); center('Новый матч: ' + (MAPNAME[m.map] || m.map), 3); netScore(m.sc); hud(); break;
   }
 }
-const MAPNAME = { sklad: 'Склад', gorod: 'Город', zavod: 'Завод' };
+const MAPNAME = { sklad: 'Склад', gorod: 'Город', zavod: 'Завод', les: 'Лес' };
 function netTick(dt) {
   for (const r of remotes.values()) r.update(dt);
   if (!ws || ws.readyState !== 1 || !myId) return;
@@ -2238,8 +2479,9 @@ applySettings();
 function renderModes() {
   document.querySelectorAll('#modeSel button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   const on = mode === 'online';
-  $('stageSel').classList.toggle('hidden', on); $('diff').classList.toggle('hidden', on); $('netBox').classList.toggle('hidden', !on); $('nick').value = myNick;
-  if (!on && /живыми|сервер/i.test($('dnote').textContent)) $('dnote').textContent = D.note;
+  $('stageSel').classList.toggle('hidden', on || mode === 'trek'); $('diff').classList.toggle('hidden', on); $('netBox').classList.toggle('hidden', !on); $('nick').value = myNick;
+  if (!on && /живыми|сервер|звери/i.test($('dnote').textContent)) $('dnote').textContent = D.note;
+  if (mode === 'trek') $('dnote').textContent = 'Зачистите двор цеха, выйдите за ворота, пройдите поле и лес (там звери, удобно охотиться с луком «Сокол») и отбейте склад за лесом.';
   if (on) $('dnote').textContent = 'Бой с живыми игроками, до 8 человек. Матч 5 минут, потом следующая карта. За каждого подбитого игрока +20 🪙.';
   $('stageSel').innerHTML = '';
   STAGES.forEach((st, i) => {
@@ -2438,7 +2680,7 @@ function recCompose() {
   // top: logo + mode
   c.textAlign = 'center'; c.fillStyle = '#ff8a3d'; c.font = '900 76px system-ui,sans-serif'; c.fillText('СТАЛЬНОЙ ДВОР', RW / 2, 130);
   c.fillStyle = '#c9d3dd'; c.font = '600 32px system-ui,sans-serif';
-  const sub = mode === 'online' ? '🌐 Онлайн-бой · ' + (MAPNAME[curMap] || '') : mode === 'skirmish' ? 'Схватка · ' + D.name : 'Кампания · ' + (MAPNAME[curMap] || '');
+  const sub = mode === 'online' ? '🌐 Онлайн-бой · ' + (MAPNAME[curMap] || '') : mode === 'trek' ? '🌲 Вылазка · ' + D.name : mode === 'skirmish' ? 'Схватка · ' + D.name : 'Кампания · ' + (MAPNAME[curMap] || '');
   c.fillText(sub, RW / 2, 190);
   // stats under the picture
   const y2 = gy + RW + 30;
@@ -2464,17 +2706,22 @@ function recTick(dt) {
 }
 
 // ---------- minimap ----------
-const mm = $('mm').getContext('2d'), MS = 236, sc = MS / (H * 2);
+const mm = $('mm').getContext('2d'), MS = 236, mmO = [0, 0]; let sc = MS / (H * 2);
 function drawMap() {
-  mm.clearRect(0, 0, MS, MS);
+  mm.clearRect(0, 0, MS, MS); sc = MS / (Math.min(H, 36) * 2); mm.save();
+  // big map (forest): the minimap shows a 72 m window around the player
+  mmO[0] = H > 36 ? clamp(P.pos.x, 36 - H, H - 36) : 0; mmO[1] = H > 36 ? clamp(P.pos.z, 36 - H, H - 36) : 0;
+  if (H > 36) mm.translate(-(mmO[0] + H - 36) * sc, -(mmO[1] + H - 36) * sc);
   mm.fillStyle = 'rgba(160,175,190,.45)';
   for (const b of boxes) mm.fillRect((b.x0 + H) * sc, (b.z0 + H) * sc, (b.x1 - b.x0) * sc, (b.z1 - b.z0) * sc);
   mm.fillStyle = '#3ddc84'; for (const p of packs) if (p.g.visible) mm.fillRect((p.x + H) * sc - 3, (p.z + H) * sc - 3, 6, 6);
   for (const b of bots) if (b.active && b.alive) { mm.fillStyle = b.type === 'boss' ? '#ffcc00' : b.type === 'soldier' ? '#6fe8ff' : b.seeT > 0 ? '#ff3b3b' : '#ff8a3d'; mm.beginPath(); mm.arc((b.p.x + H) * sc, (b.p.z + H) * sc, b.type === 'boss' ? 9 : 5, 0, 7); mm.fill(); }
+  if (mode === 'trek' && curMap === 'les') trekMap();
   if (P.alive) {
     mm.save(); mm.translate((P.pos.x + H) * sc, (P.pos.z + H) * sc); mm.rotate(-P.yaw);
     mm.fillStyle = '#5ec8ff'; mm.beginPath(); mm.moveTo(0, -9); mm.lineTo(6, 7); mm.lineTo(0, 3); mm.lineTo(-6, 7); mm.closePath(); mm.fill(); mm.restore();
   }
+  mm.restore();
 }
 
 // ---------- loop ----------
@@ -2522,6 +2769,7 @@ function frame() {
       if (zoom || ads) setZoom(false);
     }
     for (const b of bots) b.update(dt);
+    if (mode === 'trek') trekTick(dt);
     if (centerT > 0) { centerT -= dt; if (centerT <= 0) $('center').textContent = ''; }
     hudT -= dt; if (hudT <= 0) { hud(); hudT = .25; }
   } else if (state === 'menu') {
@@ -2565,7 +2813,7 @@ function frame() {
   recTick(dt);
 }
 hud(); frame();
-window.__game = { P, bots, remotes, addRemote, arrows, bodies, mines, gunHold, get state() { return state; }, startRound, get myId() { return myId; } }; window.__onKill = onKill; window.__shoot = () => shoot(); window.__assist = () => assistDir();
+window.__game = { P, bots, animals, remotes, addRemote, arrows, bodies, mines, gunHold, get state() { return state; }, startRound, get myId() { return myId; } }; window.__onKill = onKill; window.__shoot = () => shoot(); window.__assist = () => assistDir();
 </script>
 </body>
 </html>
