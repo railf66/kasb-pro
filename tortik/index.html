@@ -33,7 +33,7 @@ body{background:radial-gradient(circle at 20% 10%,#fff 0,transparent 40%),repeat
 #say small{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-bottom:2px}
 #want{width:64px;height:64px;flex:none;background:var(--bg2);border-radius:12px}
 #patience{height:6px;border-radius:3px;background:#f6d5e1;margin-top:6px;overflow:hidden}
-#patience i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--mint),#b9e769);transition:width .2s linear}
+#patience i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--mint),#b9e769);transform-origin:0 50%;will-change:transform}
 #patience i.low{background:linear-gradient(90deg,#ff6f6f,var(--gold))}
 /* stage */
 #stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;border-radius:22px;overflow:hidden;
@@ -68,12 +68,12 @@ body{background:radial-gradient(circle at 20% 10%,#fff 0,transparent 40%),repeat
 #controls{background:var(--card);border-radius:20px;padding:10px;box-shadow:0 3px 0 var(--line);display:flex;flex-direction:column;gap:8px}
 .row{display:flex;align-items:center;gap:6px}
 .row b{width:56px;font-size:12px;color:var(--muted);font-weight:800;flex:none;line-height:1.1}
-.opts{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.opts{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;will-change:scroll-position;contain:layout paint}
 .opts::-webkit-scrollbar{display:none}
-.opt{flex:none;border:2px solid var(--line);background:linear-gradient(180deg,#fff,#ffeef4);box-shadow:0 2px 0 var(--line);border-radius:14px;width:47px;height:50px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .1s}
+.opt{flex:none;border:2px solid var(--line);background:linear-gradient(180deg,#fff,#ffeef4);box-shadow:0 2px 0 var(--line);border-radius:14px;width:47px;height:50px;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .opt:active{transform:scale(.92)}
 .opt.on{border-color:var(--pink);background:linear-gradient(180deg,#fff0f6,#ffd3e4);box-shadow:0 0 0 3px #ffc2da,0 2px 0 #f08cb2}
-.opt svg{width:40px;height:40px;filter:drop-shadow(0 1px 1px rgba(90,30,50,.25))}
+.opt svg{width:40px;height:40px;pointer-events:none}
 .acts{display:flex;gap:8px}
 .btn{border:0;border-radius:16px;font:900 18px Nunito,sans-serif;padding:13px;cursor:pointer}
 #serve{flex:1;background:linear-gradient(180deg,#ff8db2,var(--pink));color:#fff;box-shadow:0 4px 0 #d94f7f}
@@ -491,17 +491,23 @@ function render() {
   buildOpts();
   hud();
 }
+// the option rows are rebuilt only when their set of items changes (purchase, admin mode);
+// a tap just moves the highlight, so the row keeps its scroll and the phone does not redraw dozens of icons
+const optKey = {};
 function buildOpts() {
   const groups = { shape: shapesOpen(), tiers: [1, 2], cream: creamsOpen(), top: topsOpen() };
   for (const g in groups) {
-    const box = $('o-' + g); box.innerHTML = '';
-    groups[g].forEach(v => {
-      const b = document.createElement('div'); b.className = 'opt'; b.appendChild(icon(g, v));
-      const on = g === 'top' ? cur.tops.includes(v) : cur[g] === v;
-      if (on) b.classList.add('on');
-      b.onclick = () => choose(g, v);
-      box.appendChild(b);
-    });
+    const box = $('o-' + g), key = groups[g].join();
+    if (optKey[g] !== key) {
+      optKey[g] = key; const sl = box.scrollLeft; box.textContent = '';
+      groups[g].forEach(v => {
+        const b = document.createElement('div'); b.className = 'opt'; b.dataset.v = v; b.appendChild(icon(g, v));
+        b.onclick = () => choose(g, g === 'tiers' ? +v : v);
+        box.appendChild(b);
+      });
+      box.scrollLeft = sl;
+    }
+    for (const b of box.children) { const v = g === 'tiers' ? +b.dataset.v : b.dataset.v; b.classList.toggle('on', g === 'top' ? cur.tops.includes(v) : cur[g] === v); }
   }
 }
 function choose(g, v) {
@@ -512,12 +518,18 @@ function choose(g, v) {
   if (!cur.shape && g !== 'shape') cur.shape = 'round';
   drawCake($('cake'), cur, { stand: standNow() }); buildOpts();
 }
+// hud() runs every frame: write to the page only when a value really changed,
+// otherwise the phone re-lays out the whole screen 60 times a second and touch scrolling stalls
+const hudLast = {};
+function hudSet(id, v, fn) { if (hudLast[id] !== v) { hudLast[id] = v; fn(v); } }
 function hud() {
   const s = Math.max(0, Math.ceil(time));
-  $('timer').textContent = '⏱ ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('timer').classList.toggle('low', s <= 15);
-  $('coins').textContent = '🪙 ' + coins + (state === 'play' ? ' / ' + DAYS[day].goal : '');
-  $('hearts').textContent = '♥'.repeat(hearts) + '♡'.repeat(3 - hearts);
-  const p = patience / patienceMax; const bar = $('patience').firstElementChild; bar.style.width = (p * 100) + '%'; bar.classList.toggle('low', p < .35);
+  hudSet('timer', '⏱ ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'), v => { $('timer').textContent = v; $('timer').classList.toggle('low', s <= 15); });
+  hudSet('coins', '🪙 ' + coins + (state === 'play' ? ' / ' + DAYS[day].goal : ''), v => $('coins').textContent = v);
+  hudSet('hearts', '♥'.repeat(hearts) + '♡'.repeat(3 - hearts), v => $('hearts').textContent = v);
+  const p = Math.max(0, Math.min(1, patience / patienceMax)), bar = $('patience').firstElementChild;
+  hudSet('pat', Math.round(p * 200), v => bar.style.transform = 'scaleX(' + (v / 200) + ')');
+  hudSet('patLow', p < .35, v => bar.classList.toggle('low', v));
 }
 function floatText(txt, color, extra) { recFx.float = { txt, color, extra: extra || '', t0: performance.now() }; const f = $('float'); f.textContent = txt; if (extra) { const sm = document.createElement('small'); sm.textContent = extra; f.appendChild(sm); } f.style.color = color; f.classList.remove('show'); void f.offsetWidth; f.classList.add('show'); }
 function serve(timeout) {
