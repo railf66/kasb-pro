@@ -191,7 +191,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="screen">
   <div class="card">
     <div class="logo">СТАЛЬНОЙ<br>ДВОР<span>3 ЭТАПА · БОССЫ · МАГАЗИН</span></div>
-    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 02.12 · r13</div>
+    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 02.12 · r14</div>
     <p class="sub">Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.<br>Или выберите «Схватку»: 3 минуты боя на счёт.</p>
     <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="trek">🌲 Вылазка</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
     <div id="netBox" class="hidden"><label class="help" style="display:block;margin:4px 0">Ваше имя в игре</label><input id="nick" maxlength="16" autocomplete="off"></div>
@@ -286,7 +286,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-12-02-r13';
+window.GAME_BUILD = '2026-12-02-r14';
 // visit counter: where the player came from (?from=yt on the Shorts link, else by referrer); "u=1" = first open today on this device
 (function () {
   try {
@@ -1515,24 +1515,68 @@ const _up = new THREE.Vector3(0, 1, 0);
 
 // animals: deer run away, boars charge; good targets for the bow
 const aniMat = { deer: new THREE.MeshLambertMaterial({ color: 0x8a5a34 }), pale: new THREE.MeshLambertMaterial({ color: 0xcaa878 }), antler: new THREE.MeshLambertMaterial({ color: 0xd9ccb0 }),
-  boar: new THREE.MeshLambertMaterial({ color: 0x3b2f27 }), boarD: new THREE.MeshLambertMaterial({ color: 0x241c17 }), tusk: new THREE.MeshLambertMaterial({ color: 0xf0e8d4 }) };
+  boar: new THREE.MeshLambertMaterial({ color: 0x54423a }), boarD: new THREE.MeshLambertMaterial({ color: 0x33281f }), tusk: new THREE.MeshLambertMaterial({ color: 0xf0e8d4 }) };
+// rounded low-poly parts (shared geometries, few triangles: fine for weak phones)
+const AG = {
+  ball: new THREE.SphereGeometry(1, 10, 8),
+  cap: new THREE.CapsuleGeometry(1, 1, 4, 10),
+  leg: (() => { const g = new THREE.CylinderGeometry(1, .6, 1, 7); g.translate(0, -.5, 0); return g; })(),
+  cone: new THREE.ConeGeometry(1, 1, 8),
+  stick: (() => { const g = new THREE.CylinderGeometry(.5, 1, 1, 5); g.translate(0, .5, 0); return g; })(),
+};
 function buildAnimal(kind) {
   const g = new THREE.Group(), deer = kind === 'deer', legs = [];
-  const box = (w, h, d, mat, x, y, z, par = g) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); par.add(m); return m; };
+  // geometry, material, position, scale, rotation, parent
+  const P_ = (geo, mat, x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0, par = g) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); par.add(m); return m; };
+  const nod = new THREE.Group(); g.add(nod); // neck + head, bends down when grazing
   let head;
   if (deer) {
-    box(.42, .48, 1.15, aniMat.deer, 0, 1.02, 0); box(.3, .1, .9, aniMat.pale, 0, .8, 0); box(.12, .16, .1, aniMat.pale, 0, 1.15, -.6);
-    const n = box(.2, .6, .22, aniMat.deer, 0, 1.38, .52); n.rotation.x = .45;
-    head = box(.24, .26, .44, aniMat.deer, 0, 1.68, .74);
-    [-1, 1].forEach(sx => { const a = box(.04, .4, .04, aniMat.antler, sx * .08, .32, -.05, head); a.rotation.z = -sx * .45; const b = box(.04, .22, .04, aniMat.antler, sx * .1, .15, 0, a); b.rotation.x = .7; box(.08, .14, .04, aniMat.deer, sx * .15, .14, -.12, head); });
-    [[-.14, .45], [.14, .45], [-.14, -.45], [.14, -.45]].forEach(([x, z]) => { const p = new THREE.Group(); p.position.set(x, .86, z); g.add(p); box(.09, .86, .09, aniMat.deer, 0, -.43, 0, p); legs.push(p); });
+    const B = aniMat.deer, L = aniMat.pale;
+    P_(AG.cap, B, 0, 1.02, -.02, .23, .36, .24, Math.PI / 2);          // body
+    P_(AG.ball, B, 0, 1.06, .32, .27, .3, .3);                          // chest
+    P_(AG.ball, B, 0, 1.04, -.36, .25, .27, .27);                       // rump
+    P_(AG.ball, L, 0, .88, .02, .17, .1, .4);                           // pale belly
+    P_(AG.ball, L, 0, 1.12, -.6, .07, .1, .05);                         // tail
+    nod.position.set(0, 1.18, .42);
+    P_(AG.leg, B, 0, .48, .1, .1, .55, .12, .5, 0, 0, nod);            // neck (goes up and forward)
+    head = P_(AG.ball, B, 0, .55, .32, .11, .12, .2, .25, 0, 0, nod);  // head
+    P_(AG.ball, aniMat.boarD, 0, .5, .5, .05, .05, .05, 0, 0, 0, nod); // nose
+    [-1, 1].forEach(sx => {
+      P_(AG.cone, B, sx * .1, .66, .26, .04, .13, .02, 0, 0, -sx * .9, nod);                 // ear
+      const a = P_(AG.stick, aniMat.antler, sx * .05, .65, .3, .025, .34, .025, -.25, 0, -sx * .45, nod);
+      P_(AG.stick, aniMat.antler, 0, .55, 0, .8, .55, .8, .9, 0, 0, a);                       // antler tines
+      P_(AG.stick, aniMat.antler, 0, .95, 0, .8, .4, .8, -.8, 0, sx * .3, a);
+    });
+    [[-.13, .34, .9], [.13, .34, .9], [-.13, -.38, .92], [.13, -.38, .92]].forEach(([x, z, y]) => {
+      const p = new THREE.Group(); p.position.set(x, y, z); g.add(p);
+      P_(AG.ball, B, 0, -.06, 0, .09, .16, .11, 0, 0, 0, p);           // thigh
+      P_(AG.leg, B, 0, -.1, 0, .045, .82, .05, 0, 0, 0, p);            // thin leg
+      P_(AG.ball, aniMat.boarD, 0, -.9, .01, .045, .03, .055, 0, 0, 0, p); // hoof
+      legs.push(p);
+    });
   } else {
-    box(.56, .56, 1.1, aniMat.boar, 0, .66, 0); box(.12, .2, .7, aniMat.boarD, 0, .98, -.05);
-    head = box(.4, .38, .44, aniMat.boarD, 0, .6, .7); box(.22, .18, .14, aniMat.boar, 0, -.06, .26, head);
-    [-1, 1].forEach(sx => { const t = box(.04, .14, .04, aniMat.tusk, sx * .12, .04, .3, head); t.rotation.x = -.5; box(.08, .12, .05, aniMat.boarD, sx * .13, .22, -.1, head); });
-    [[-.17, .38], [.17, .38], [-.17, -.38], [.17, -.38]].forEach(([x, z]) => { const p = new THREE.Group(); p.position.set(x, .42, z); g.add(p); box(.12, .42, .12, aniMat.boarD, 0, -.21, 0, p); legs.push(p); });
+    const B = aniMat.boar, D_ = aniMat.boarD;
+    P_(AG.cap, B, 0, .66, -.05, .3, .45, .3, Math.PI / 2);              // body
+    P_(AG.ball, B, 0, .76, .25, .33, .36, .34);                         // big shoulders
+    P_(AG.ball, D_, 0, .98, .12, .12, .14, .4);                          // bristly ridge
+    P_(AG.ball, B, 0, .62, -.42, .28, .28, .25);                        // rump
+    P_(AG.stick, D_, 0, .74, -.62, .03, .2, .03, -2.2);                 // tail
+    nod.position.set(0, .68, .5);
+    head = P_(AG.cone, D_, 0, -.04, .2, .21, .5, .23, Math.PI / 2 + .25, 0, 0, nod); // wedge head, snout forward
+    P_(AG.cap, aniMat.pale, 0, -.11, .46, .065, .02, .065, Math.PI / 2, 0, 0, nod);    // snout disc
+    [-1, 1].forEach(sx => {
+      P_(AG.cone, D_, sx * .12, .13, .05, .05, .13, .03, -.3, 0, -sx * .5, nod);     // ear
+      P_(AG.cone, aniMat.tusk, sx * .08, -.12, .38, .018, .1, .018, -.6, 0, -sx * .3, nod); // tusk
+      P_(AG.ball, aniMat.boarD, sx * .1, .04, .2, .025, .025, .025, 0, 0, 0, nod);
+    });
+    [[-.17, .3], [.17, .3], [-.17, -.38], [.17, -.38]].forEach(([x, z]) => {
+      const p = new THREE.Group(); p.position.set(x, .48, z); g.add(p);
+      P_(AG.ball, B, 0, -.04, 0, .11, .14, .13, 0, 0, 0, p);
+      P_(AG.leg, D_, 0, -.08, 0, .06, .4, .065, 0, 0, 0, p);
+      legs.push(p);
+    });
   }
-  return { g, head, legs };
+  return { g, head, legs, nod };
 }
 class Animal {
   constructor(kind) {
@@ -1544,7 +1588,7 @@ class Animal {
   }
   spawn(x, z) {
     this.p.set(x, 0, z); this.alive = true; this.hp = this.type === 'deer' ? 60 : 120; this.st = 'graze'; this.t = rand(1, 4); this.tgt = null; this.cd = 0; this.deadT = 0; this.flashT = 0;
-    this.g.rotation.set(0, rand(0, 6.28), 0); this.g.position.copy(this.p); this.g.scale.setScalar(1); this.g.visible = true; clearMarks(this);
+    this.g.rotation.set(0, rand(0, 6.28), 0); this.g.position.copy(this.p); this.g.scale.setScalar(1); this.nod.rotation.x = 0; this.g.visible = true; clearMarks(this);
   }
   damage(d, head) {
     if (!this.alive) return false;
@@ -1584,7 +1628,7 @@ class Animal {
     }
     const a = Math.sin(this.walk) * (sp > 3 ? .7 : .4) * (sp ? 1 : 0);
     this.legs[0].rotation.x = this.legs[3].rotation.x = a; this.legs[1].rotation.x = this.legs[2].rotation.x = -a;
-    this.head.rotation.x = this.st === 'graze' ? .6 : 0;
+    this.nod.rotation.x += ((this.st === 'graze' ? (this.type === 'deer' ? 1.9 : .35) : 0) - this.nod.rotation.x) * Math.min(1, dt * 4);
     this.g.position.set(this.p.x, 0, this.p.z);
     if (this.flashT > 0) { this.flashT -= dt; this.g.scale.setScalar(1 + Math.max(0, this.flashT) * .6); }
   }
