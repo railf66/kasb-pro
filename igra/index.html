@@ -132,6 +132,9 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 #bMine{left:calc(14px + env(safe-area-inset-left))}
 #bBoom{left:calc(74px + env(safe-area-inset-left));font-size:10px;background:rgba(255,80,50,.25);border-color:rgba(255,120,80,.6)}
 #bRec.on{background:rgba(255,40,40,.5);color:#fff}
+#bNV{width:40px;height:40px;left:calc(158px + env(safe-area-inset-left));top:calc(136px + env(safe-area-inset-top));font-size:18px}
+#bNV.on{background:rgba(60,255,110,.45);border-color:rgba(140,255,170,.9)}
+#nvOv{inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,rgba(60,255,100,.10) 0,rgba(60,255,100,.08) 55%,rgba(0,20,0,.75) 100%);mix-blend-mode:normal}
 #recInd{left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 82px);transform:translateX(-50%);font:700 13px ui-monospace,monospace;background:rgba(200,20,20,.75);padding:3px 10px;border-radius:8px}
 #recInd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fff;margin-right:6px;animation:recb 1s infinite}
 @keyframes recb{50%{opacity:.2}}
@@ -160,6 +163,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="adsDot" class="hud"></div>
 <div id="drawBar" class="hud hidden"><i id="drawFill"></i></div>
 <div id="vig" class="hud"></div>
+<div id="nvOv" class="hud hidden"></div>
 <div id="dmg" class="hud"></div>
 <div id="dirInd" class="hud"><i></i></div>
 <div id="bossbar" class="hud hidden"><span id="bossName"></span><div><i id="bossFill"></i></div></div>
@@ -181,6 +185,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
   <div id="bSnd" class="tbtn">🔊</div>
   <div id="bPause" class="tbtn">II</div>
   <div id="bRec" class="tbtn">⏺</div>
+  <div id="bNV" class="tbtn hidden">🥽</div>
   <div id="bMine" class="tbtn hidden">💣</div>
   <div id="bBoom" class="tbtn hidden">ВЗРЫВ</div>
   <div id="bZoom" class="tbtn hidden">ПРИЦЕЛ</div>
@@ -191,7 +196,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="screen">
   <div class="card">
     <div class="logo">СТАЛЬНОЙ<br>ДВОР<span>3 ЭТАПА · БОССЫ · МАГАЗИН</span></div>
-    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 02.12 · r14</div>
+    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 04.12 · r15</div>
     <p class="sub">Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.<br>Или выберите «Схватку»: 3 минуты боя на счёт.</p>
     <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="trek">🌲 Вылазка</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
     <div id="netBox" class="hidden"><label class="help" style="display:block;margin:4px 0">Ваше имя в игре</label><input id="nick" maxlength="16" autocomplete="off"></div>
@@ -286,7 +291,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-12-02-r14';
+window.GAME_BUILD = '2026-12-04-r15';
 // visit counter: where the player came from (?from=yt on the Shorts link, else by referrer); "u=1" = first open today on this device
 (function () {
   try {
@@ -348,7 +353,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 $('helpText').innerHTML = isTouch
   ? 'Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>⏺ — записать видео до 1 минуты для YouTube.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.'
-  : 'WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 1 минуты (для YouTube Shorts)<br>G — поставить мину, F — взорвать мины (если купили)';
+  : 'WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 1 минуты (для YouTube Shorts), N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)';
 
 let best = 0;
 function loadBest() {
@@ -376,7 +381,8 @@ const camera = new THREE.PerspectiveCamera(75, innerWidth / innerHeight, 0.05, 2
 camera.rotation.order = 'YXZ';
 scene.add(camera);
 
-scene.add(new THREE.HemisphereLight(0x9db4d6, 0x2a2018, 1.6));
+const hemi = new THREE.HemisphereLight(0x9db4d6, 0x2a2018, 1.6);
+scene.add(hemi);
 const moon = new THREE.DirectionalLight(0xb0c4ff, 1.2);
 moon.position.set(-20, 40, 10);
 scene.add(moon);
@@ -637,7 +643,7 @@ function buildMap(id) {
   });
   }
   mp.build();
-  skyMat.map = skyCache[id] || (skyCache[id] = skyTex(SKY[id])); skyMat.needsUpdate = true; moonM.visible = id !== 'zavod'; setWeather(id);
+  skyMat.map = skyCache[id] || (skyCache[id] = skyTex(SKY[id])); skyMat.needsUpdate = true; moonM.visible = id !== 'zavod'; setWeather(id); if (window.__nvReady) applyNV();
   try { if (AC && state === 'play') startAmbient(id); } catch (e) {}
   for (let x = 4 - H; x <= H - 4; x += 4) for (let z = 4 - H; z <= H - 4; z += 4) if (freeAt(x, z, 1.3)) waypoints.push(new THREE.Vector2(x, z));
   playerSpawns = waypoints.filter(w => Math.max(Math.abs(w.x), Math.abs(w.y)) >= H - 8).map(w => [w.x, w.y]);
@@ -834,6 +840,7 @@ const has = id => admin || owned.includes(id);
 const GEAR = [
   { id: 'helmet', name: 'Каска «Купол»', price: 250, desc: 'Защищает голову: выстрел в голову наносит в 2 раза меньше урона. От ботов: −15% урона.' },
   { id: 'vest', name: 'Бронежилет «Щит»', price: 400, desc: 'Защищает тело: −40% урона от пуль и стрел, −25% от взрывов.' },
+  { id: 'nv', name: 'Очки ночного видения «Сова»', price: 300, desc: 'Ночью всё видно как днём, в зелёном цвете. Включаются кнопкой 🥽 (на ПК — клавиша N). Удобно, если яркость телефона низкая.' },
   { id: 'mines', name: 'Мины «Капкан» с пультом', price: 350, desc: '3 мины на каждую жизнь. Ставите на землю, отходите и взрываете все разом с пульта. Сами не стойте рядом!' },
 ];
 const gearBits = () => (has('vest') ? 1 : 0) + (has('helmet') ? 2 : 0);
@@ -846,6 +853,20 @@ function gearMul(g, head, boom, bot) {
   if (bot && (g & 2)) k *= .85;
   return k;
 }
+// night vision: brighter green-tinted lights, thinner fog, green overlay with scan lines
+let nvOn = false; try { nvOn = localStorage.getItem('sd_nv') === '1'; } catch (e) {}
+const NV0 = { hs: 0x9db4d6, hg: 0x2a2018, hi: 1.6, mi: 1.2, mc: 0xb0c4ff };
+function applyNV() {
+  const on = nvOn && has('nv') && state === 'play';
+  hemi.color.setHex(on ? 0xb8ffc4 : NV0.hs); hemi.groundColor.setHex(on ? 0x4a7a50 : NV0.hg); hemi.intensity = on ? 4.2 : NV0.hi;
+  moon.intensity = on ? 2.6 : NV0.mi; moon.color.setHex(on ? 0xc8ffd0 : NV0.mc);
+  const mp = MAPS[curMap]; if (mp) { const fc = on ? 0x16351c : mp.fog; scene.fog.color.setHex(fc); scene.background.setHex(fc); }
+  scene.fog.density = on ? 0.011 : 0.026;
+  document.getElementById('nvOv').classList.toggle('hidden', !on);
+  const b = document.getElementById('bNV'); if (b) { b.classList.toggle('hidden', !has('nv')); b.classList.toggle('on', on); }
+}
+function toggleNV() { if (!has('nv')) return; nvOn = !nvOn; try { localStorage.setItem('sd_nv', nvOn ? '1' : '0'); } catch (e) {} applyNV(); try { sfx('tick', .8); } catch (e) {} }
+window.applyNV = applyNV;
 function saveWallet() { try { localStorage.setItem('sd_coins', bank); localStorage.setItem('sd_owned', JSON.stringify(owned)); } catch (e) {} }
 const COIN = { easy: 10, normal: 15, hard: 25 }, ROUND_BONUS = { easy: 20, normal: 40, hard: 70 };
 const P = { pos: new THREE.Vector3(0, 0, 31), yaw: 0, pitch: 0, hp: 100, alive: true, kills: 0, deaths: 0, shots: 0, hits: 0, respT: 0, moving: false, bob: 0, stance: 0, eyeH: 1.6 };
@@ -1339,6 +1360,7 @@ if (STAGES[stage].map !== curMap) buildMap(STAGES[stage].map);
 
 // ---------- game flow ----------
 let state = 'menu', timeLeft = ROUND, paused = false;
+window.__nvReady = true;
 function feed(html) { const d = document.createElement('div'); d.innerHTML = html; $('feed').prepend(d); setTimeout(() => d.remove(), 3000); while ($('feed').children.length > 4) $('feed').lastChild.remove(); }
 let centerT = 0;
 function center(t, dur = 1.5) { $('center').textContent = t; centerT = dur; }
@@ -1366,7 +1388,7 @@ function startRound() {
   if (mode === 'trek') trekBegin();
   else { if (curMap !== STAGES[stage].map) buildMap(STAGES[stage].map); spawnPlayer(); activateBots(); }
   packs.forEach(p => { p.t = 0; p.g.visible = true; });
-  state = 'play'; paused = false;
+  state = 'play'; paused = false; applyNV();
   startAmbient(curMap); startMusic(); musicStep = 0;
   $('menu').classList.add('hidden'); $('over').classList.add('hidden'); $('pause').classList.add('hidden');
   if (isTouch) { $('touch').classList.remove('hidden'); try { document.documentElement.requestFullscreen?.().catch(() => {}); screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }
@@ -1393,7 +1415,7 @@ function bossDown() {
 }
 function endStage() {
   stopMusic();
-  state = 'over'; $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
+  state = 'over'; applyNV(); $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
   const last = stage === STAGES.length - 1;
   $('oTitle').textContent = last ? 'ПОБЕДА! ЗАВОД ВАШ' : 'ЭТАП ' + (stage + 1) + ' ПРОЙДЕН';
   const acc = P.shots ? Math.round(P.hits / P.shots * 100) : 0;
@@ -1409,7 +1431,7 @@ function endStage() {
 function endRound() {
   stopMusic();
   $('oTitle').textContent = 'РАУНД ОКОНЧЕН'; $('again').textContent = 'ЕЩЁ РАУНД';
-  state = 'over'; $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock();
+  state = 'over'; applyNV(); $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock();
   setZoom(false);
   const bonus = ROUND_BONUS[diff]; roundCoins += bonus; bank += bonus; saveWallet();
   $('rCoins').textContent = '🪙 +' + roundCoins + ' монет за раунд (в кошельке ' + bank + ')';
@@ -1679,7 +1701,7 @@ function trekMap() {
   if (t) { const x = (clamp(t[0], mmO[0] - 34, mmO[0] + 34) + H) * sc, y = (clamp(t[1], mmO[1] - 34, mmO[1] + 34) + H) * sc, r = 6 + Math.sin(performance.now() / 200) * 2; mm.strokeStyle = '#ffd54a'; mm.lineWidth = 2; mm.beginPath(); mm.arc(x, y, r, 0, 7); mm.stroke(); }
 }
 function trekWin() {
-  stopMusic(); state = 'over'; $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
+  stopMusic(); state = 'over'; applyNV(); $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
   const bonus = TREK_BONUS[diff]; roundCoins += bonus; bank += bonus; saveWallet();
   $('oTitle').textContent = 'ВЫЛАЗКА ПРОЙДЕНА';
   const acc = P.shots ? Math.round(P.hits / P.shots * 100) : 0;
@@ -2368,7 +2390,7 @@ function netBegin(m) {
   for (const b of bots) { b.active = false; b.alive = false; b.g.visible = false; }
   spawnPlayer(); netPractice();
   packs.forEach(p => { p.t = 0; p.g.visible = true; });
-  state = 'play'; paused = false;
+  state = 'play'; paused = false; applyNV();
   startAmbient(m.map); startMusic(); musicStep = 0;
   $('menu').classList.add('hidden'); $('over').classList.add('hidden'); $('pause').classList.add('hidden'); $('board').classList.remove('hidden');
   if (isTouch) { $('touch').classList.remove('hidden'); try { document.documentElement.requestFullscreen?.().catch(() => {}); screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }
@@ -2473,7 +2495,7 @@ function netTick(dt) {
 function toMenu(note) {
   if (ws) { const s = ws; ws = null; try { s.close(); } catch (e) {} }
   myId = 0; clearRemotes(); $('board').classList.add('hidden');
-  stopMusic(); stopAmbient(); state = 'menu'; paused = false; setZoom(false);
+  stopMusic(); stopAmbient(); state = 'menu'; paused = false; applyNV(); setZoom(false);
   $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock();
   $('pause').classList.add('hidden'); $('over').classList.add('hidden'); $('rotate').classList.add('hidden');
   D = DIFF[diff]; activateBots(); if (curMap !== STAGES[stage].map) buildMap(STAGES[stage].map);
@@ -2706,7 +2728,8 @@ $('recShare').onclick = async () => { const f = recFile(); if (!f) return; try {
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('pause').classList.add('hidden'); $('recVid').pause(); if (state === 'play') { paused = false; if (!isTouch) lockPointer(); clock.getDelta(); } };
 $('recBtn').onclick = () => { if (rec.on) { recStop(); return; } $('pause').classList.add('hidden'); paused = false; if (!isTouch) lockPointer(); clock.getDelta(); recStart(); };
 btn('bRec', () => recToggle());
-addEventListener('keydown', e => { if (e.code === 'KeyV' && state === 'play' && !paused) recToggle(); });
+btn('bNV', () => toggleNV());
+addEventListener('keydown', e => { if (e.code === 'KeyV' && state === 'play' && !paused) recToggle(); if (e.code === 'KeyN' && state === 'play') toggleNV(); });
 function rr(x, y, w, h, r) { const c = rec.cx; c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
 function recCompose() {
   const c = rec.cx, src = renderer.domElement, sw = src.width, sh = src.height;
