@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="../feedback.js" defer></script>
-<title>Hunar — самоучитель хобби: ноты, пианино, гитара</title>
-<meta name="description" content="Hunar — бесплатный самоучитель хобби на русском и узбекском. Музыка с нуля: ноты, клавиатура пианино, нотный стан, ритм, тренировка слуха, первая мелодия и гитара. Скоро: рисование и языки.">
+<title>Hunar — самоучитель хобби: музыка, рисование, английский</title>
+<meta name="description" content="Hunar — бесплатный самоучитель хобби на русском и узбекском. Музыка с нуля (ноты, пианино, гитара, слух), рисование (линии, формы, тон, свет и тень, перспектива, цвет, портрет) и английский язык (алфавит, слова, фразы с озвучкой).">
 <link rel="canonical" href="https://kasbpro.uz/hunar/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b2a6b'/%3E%3Cpath d='M12 23V9l11-3v14' fill='none' stroke='%23ff7a59' stroke-width='3'/%3E%3Ccircle cx='9.5' cy='23' r='3.5' fill='%23ff7a59'/%3E%3Ccircle cx='20.5' cy='20' r='3.5' fill='%23ff7a59'/%3E%3C/svg%3E">
 <meta property="og:title" content="Hunar — самоучитель хобби">
-<meta property="og:description" content="Музыка с нуля: ноты, пианино, гитара, слух. Бесплатно, RU/UZ.">
+<meta property="og:description" content="Музыка, рисование и английский с нуля. Бесплатно, RU/UZ.">
 <meta property="og:url" content="https://kasbpro.uz/hunar/">
 <meta name="theme-color" content="#3b2a6b">
 <style>
@@ -72,6 +72,30 @@ h2{font-size:19px;margin:22px 0 10px}
 .dur{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}
 .dur span{background:var(--soft);border-radius:12px;padding:8px 10px;text-align:center;font-size:13px;min-width:70px}
 .dur svg{display:block;margin:0 auto 4px}
+.pad{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none;margin:6px 0}
+.pad canvas{position:absolute;left:0;top:0;touch-action:none}
+.padcover{position:absolute;inset:0;display:none;background:rgba(255,255,255,.01)}
+.tonebars{display:flex;gap:6px;height:40px;margin:6px 0}
+.tonebars span{flex:1;background:var(--line);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden}
+.tonebars i{display:block;width:100%;background:var(--fg)}
+.sw{display:inline-block;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);vertical-align:-7px}
+.ch .sw{width:18px;height:18px;vertical-align:-3px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dotc{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line);cursor:pointer}
+.dotc.on{box-shadow:0 0 0 3px var(--accent)}
+.tools .ch{flex:0 0 auto;min-width:56px}
+.ch.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.vlist{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.vw{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:8px 12px;font:inherit;text-align:left;cursor:pointer}
+.vw .vt{flex:1;line-height:1.35}
+.say{border:0;background:var(--soft);border-radius:10px;padding:2px 8px;font-size:16px;cursor:pointer;vertical-align:2px}
+.lnk{border:0;background:none;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:6px;margin:8px 0}
+.abc button{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:8px 2px;font:inherit;cursor:pointer;line-height:1.2}
+.abc b{display:block;font-size:20px}.abc span{font-size:12px;color:var(--muted)}
+.ans{min-height:52px;border:2px dashed var(--line);border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.tile{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:10px;padding:8px 12px;font:600 16px system-ui;cursor:pointer}
+.row .tile{flex:0 0 auto}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin:28px 0 10px}
 </style>
 </head>
@@ -116,9 +140,21 @@ var T={
  music:{ru:'Музыка',uz:'Musiqa'},
  musicd:{ru:'Ноты, пианино, гитара, ритм и слух. 8 уроков с упражнениями и звуком.',uz:'Notalar, pianino, gitara, ritm va eshitish. Mashq va ovozli 8 ta dars.'},
  draw:{ru:'Рисование',uz:'Rasm chizish'},
- drawd:{ru:'Карандаш, формы, свет и тень, перспектива, портрет.',uz:'Qalam, shakllar, yorug\'lik va soya, perspektiva, portret.'},
- langs:{ru:'Иностранные языки',uz:'Chet tillari'},
- langsd:{ru:'Английский с нуля: слова, фразы, разговор.',uz:'Ingliz tili noldan: so\'zlar, iboralar, suhbat.'},
+ drawd:{ru:'Линии, формы, тон, свет и тень, перспектива, цвет, лицо. 8 уроков, рисуете пальцем на экране.',uz:'Chiziqlar, shakllar, ton, yorug\'lik va soya, perspektiva, rang, yuz. 8 ta dars, ekranda barmoq bilan chizasiz.'},
+ langs:{ru:'Английский язык',uz:'Ingliz tili'},
+ langsd:{ru:'С нуля: алфавит, слова, числа, фразы, грамматика. 8 уроков с озвучкой.',uz:'Noldan: alifbo, so\'zlar, sonlar, iboralar, grammatika. Ovozli 8 ta dars.'},
+ langintro:{ru:'Английский для начинающих: в каждом уроке слова с произношением и проверка. Русские буквы в скобках подсказывают, как читать.',uz:'Boshlovchilar uchun ingliz tili: har darsda talaffuzli so\'zlar va tekshiruv. Qavs ichidagi yozuv qanday o\'qishni ko\'rsatadi.'},
+ dtr1:{ru:'Свободный холст',uz:'Erkin kanvas'},dtr1d:{ru:'Рисуйте что угодно: цвета, кисти, ластик, сохранение.',uz:'Xohlagan narsani chizing: ranglar, mo\'yqalam, o\'chirg\'ich, saqlash.'},
+ dtr2:{ru:'Набросок за минуту',uz:'Bir daqiqada eskiz'},dtr2d:{ru:'Случайный предмет и 60 секунд. Учит видеть главное.',uz:'Tasodifiy buyum va 60 soniya. Asosiysini ko\'rishga o\'rgatadi.'},
+ dtr3:{ru:'Откуда свет',uz:'Yorug\'lik qayerdan'},dtr3d:{ru:'Определите направление света по тени.',uz:'Soyaga qarab yorug\'lik yo\'nalishini aniqlang.'},
+ etr1:{ru:'Все слова',uz:'Barcha so\'zlar'},etr1d:{ru:'Английское слово → перевод. 50 слов из уроков.',uz:'Inglizcha so\'z → tarjima. Darslardagi 50 ta so\'z.'},
+ etr2:{ru:'Аудирование',uz:'Tinglab tushunish'},etr2d:{ru:'Слушайте слово и выберите перевод.',uz:'So\'zni tinglang va tarjimasini tanlang.'},
+ etr3:{ru:'Составь фразу',uz:'Gap tuz'},etr3d:{ru:'Соберите английское предложение из слов.',uz:'So\'zlardan inglizcha gap yig\'ing.'},
+ botT:{ru:'Говорить с ИИ-учителем',uz:'Sun\'iy intellekt o\'qituvchi bilan gaplashish'},botD:{ru:'Telegram-бот: уроки, диалоги, голосовые сообщения.',uz:'Telegram-bot: darslar, dialoglar, ovozli xabarlar.'},
+ ttsnote:{ru:'Нажмите на слово, чтобы послушать. Нет звука? Читайте по подсказке в скобках.',uz:'Tinglash uchun so\'zni bosing. Ovoz yo\'qmi? Qavs ichidagi yozuv bo\'yicha o\'qing.'},
+ nottsnote:{ru:'На этом устройстве нет озвучки. Читайте по подсказке в скобках.',uz:'Bu qurilmada ovoz yo\'q. Qavs ichidagi yozuv bo\'yicha o\'qing.'},
+ checkself:{ru:'Проверьте себя',uz:'O\'zingizni tekshiring'},whatheard:{ru:'Что вы услышали?',uz:'Nimani eshitdingiz?'},hint:{ru:'Подсказка',uz:'Yordam'},readtr:{ru:'Прочитайте и выберите перевод',uz:'O\'qing va tarjimasini tanlang'},
+ checkbtn:{ru:'Проверить',uz:'Tekshirish'},erase:{ru:'Стереть',uz:'O\'chirish'},skip:{ru:'Пропустить',uz:'O\'tkazish'},
  soon:{ru:'скоро',uz:'tez orada'},
  lessons:{ru:'Уроки',uz:'Darslar'},
  trainers:{ru:'Тренажёры',uz:'Trenajyorlar'},
@@ -178,7 +214,7 @@ function quiz(box,total,makeQ,onEnd){var n=0,score=0;
   n++;var q=makeQ(n);var wrap=document.createElement('div');box.innerHTML='<div class="small" style="text-align:center">'+n+' / '+total+'</div>';box.appendChild(wrap);
   var answered=false;q(wrap,function(ok,label){if(answered)return;answered=true;if(ok)score++;var f=document.createElement('div');f.className='fb '+(ok?'ok':'bad');f.textContent=ok?L(T.right):L(T.wrong)+': '+label;wrap.appendChild(f);setTimeout(next,ok?700:1500)})}
  next()}
-function choices(wrap,opts,correct,cb,extra){var r=document.createElement('div');r.className='row';opts.forEach(function(o){var b=document.createElement('button');b.className='ch';b.textContent=o.label;b.onclick=function(){if(extra)extra(o);var ok=o.v===correct.v;b.classList.add(ok?'ok':'bad');if(!ok){[].forEach.call(r.children,function(x,i){if(opts[i].v===correct.v)x.classList.add('ok')})}cb(ok,correct.label)};r.appendChild(b)});wrap.appendChild(r)}
+function choices(wrap,opts,correct,cb,extra){var r=document.createElement('div');r.className='row';opts.forEach(function(o){var b=document.createElement('button');b.className='ch';if(o.html)b.innerHTML=o.html;else b.textContent=o.label;b.onclick=function(){if(extra)extra(o);var ok=o.v===correct.v;b.classList.add(ok?'ok':'bad');if(!ok){[].forEach.call(r.children,function(x,i){if(opts[i].v===correct.v)x.classList.add('ok')})}cb(ok,correct.label)};r.appendChild(b)});wrap.appendChild(r)}
 function allNames(){return [0,1,2,3,4,5,6].map(function(i){return{v:i,label:NAMES[lang][i]}})}
 
 var EX={
@@ -234,27 +270,259 @@ var LESSONS=[
 ];
 var TRAINERS=[{k:'readStaff',ic:'🎼',t:'tr1',d:'tr1d',arg:{pool:[-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,12],n:12}},{k:'hiLo',ic:'👂',t:'tr2',d:'tr2d',arg:{n:12}},{k:'earFind',ic:'🎯',t:'tr3',d:'tr3d',arg:{n:8}}];
 
+/* ================= DRAWING ================= */
+var INK='#2a2633';
+// drawing pad: white paper, guide layer under ink layer
+function pad(el,opt){opt=opt||{};el.innerHTML='<div class="pad"><canvas></canvas><canvas></canvas><div class="padcover"></div></div>';
+ var wrap=el.firstChild,g=wrap.children[0],k=wrap.children[1],cover=wrap.children[2];
+ var W=Math.max(240,Math.min(528,wrap.clientWidth||320)),H=Math.round(W*(opt.ratio||0.75)),dpr=Math.min(2,window.devicePixelRatio||1);
+ wrap.style.height=H+'px';
+ [g,k].forEach(function(c){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+'px';c.style.height=H+'px';c.getContext('2d').setTransform(dpr,0,0,dpr,0,0)});
+ var gx=g.getContext('2d'),kx=k.getContext('2d'),st={color:opt.color||INK,size:opt.size||3,erase:false},len=0,last=null,locked=false;
+ gx.fillStyle='#fff';gx.fillRect(0,0,W,H);if(opt.guide)opt.guide(gx,W,H);
+ function pos(e){var r=k.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
+ function stroke(a,b){kx.globalCompositeOperation=st.erase?'destination-out':'source-over';kx.strokeStyle=st.color;kx.fillStyle=st.color;kx.lineWidth=st.size;kx.lineCap='round';kx.lineJoin='round';
+  if(a[0]===b[0]&&a[1]===b[1]){kx.beginPath();kx.arc(a[0],a[1],st.size/2,0,Math.PI*2);kx.fill()}else{kx.beginPath();kx.moveTo(a[0],a[1]);kx.lineTo(b[0],b[1]);kx.stroke()}}
+ k.addEventListener('pointerdown',function(e){if(locked)return;e.preventDefault();try{k.setPointerCapture(e.pointerId)}catch(x){}last=pos(e);stroke(last,last)});
+ k.addEventListener('pointermove',function(e){if(!last||locked)return;e.preventDefault();var p=pos(e);stroke(last,p);if(!st.erase)len+=Math.hypot(p[0]-last[0],p[1]-last[1]);last=p});
+ ['pointerup','pointercancel','pointerleave'].forEach(function(n){k.addEventListener(n,function(){last=null})});
+ return{W:W,H:H,dpr:dpr,len:function(){return len},
+  clear:function(){kx.globalCompositeOperation='source-over';kx.clearRect(0,0,W,H);len=0},
+  set:function(o){for(var x in o)st[x]=o[x]},
+  lock:function(v){locked=v;cover.style.display=v?'block':'none'},
+  img:function(){return kx.getImageData(0,0,k.width,k.height)},
+  png:function(){var c=document.createElement('canvas');c.width=k.width;c.height=k.height;var x=c.getContext('2d');x.drawImage(g,0,0);x.drawImage(k,0,0);return c.toDataURL('image/png')}}}
+// sample polylines every ~5px
+function sample(segs){var pts=[],L=0;segs.forEach(function(s){for(var i=1;i<s.length;i++){var a=s[i-1],b=s[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/5));L+=d;for(var j=0;j<n;j++)pts.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}pts.push(s[s.length-1])});return{pts:pts,len:L}}
+function drawGuide(x,segs){x.save();x.strokeStyle='#b8aed3';x.lineWidth=3;x.setLineDash([7,7]);x.lineCap='round';segs.forEach(function(s){x.beginPath();x.moveTo(s[0][0],s[0][1]);for(var i=1;i<s.length;i++)x.lineTo(s[i][0],s[i][1]);x.stroke()});x.restore();
+ x.fillStyle='#ff7a59';segs.forEach(function(s){x.beginPath();x.arc(s[0][0],s[0][1],5,0,7);x.fill()})}
+function curve(f,n){var a=[];for(var i=0;i<=n;i++)a.push(f(i/n));return a}
+var FIGS={
+ hline:{ru:'Горизонтальная линия',uz:'Gorizontal chiziq',f:function(W,H){return[[[W*.1,H*.5],[W*.9,H*.5]]]}},
+ vline:{ru:'Вертикальная линия',uz:'Vertikal chiziq',f:function(W,H){return[[[W*.5,H*.1],[W*.5,H*.9]]]}},
+ diag:{ru:'Наклонная линия',uz:'Qiya chiziq',f:function(W,H){return[[[W*.12,H*.88],[W*.88,H*.12]]]}},
+ wave:{ru:'Волна',uz:'To\'lqin',f:function(W,H){return[curve(function(t){return[W*.08+t*W*.84,H*.5-Math.sin(t*Math.PI*4)*H*.2]},80)]}},
+ zigzag:{ru:'Зигзаг',uz:'Zigzag',f:function(W,H){var a=[];for(var i=0;i<=8;i++)a.push([W*.08+i*W*.105,i%2?H*.3:H*.7]);return[a]}},
+ circle:{ru:'Круг',uz:'Doira',f:function(W,H){var r=Math.min(W,H)*.36;return[curve(function(t){return[W/2+r*Math.cos(t*Math.PI*2-Math.PI/2),H/2+r*Math.sin(t*Math.PI*2-Math.PI/2)]},72)]}},
+ square:{ru:'Квадрат',uz:'Kvadrat',f:function(W,H){var s=Math.min(W,H)*.66,x=(W-s)/2,y=(H-s)/2;return[[[x,y],[x+s,y],[x+s,y+s],[x,y+s],[x,y]]]}},
+ triangle:{ru:'Треугольник',uz:'Uchburchak',f:function(W,H){var s=Math.min(W,H)*.8;return[[[W/2,H*.1],[W/2+s*.5,H*.1+s*.86],[W/2-s*.5,H*.1+s*.86],[W/2,H*.1]]]}},
+ ellipse:{ru:'Овал (эллипс)',uz:'Oval (ellips)',f:function(W,H){return[curve(function(t){return[W/2+W*.38*Math.cos(t*Math.PI*2),H/2+H*.24*Math.sin(t*Math.PI*2)]},72)]}},
+ cube:{ru:'Куб',uz:'Kub',f:function(W,H){var s=Math.min(W,H)*.5,x=W*.5-s*.7,y=H*.5-s*.35,o=s*.4;
+  return[[[x,y],[x+s,y],[x+s,y+s],[x,y+s],[x,y]],[[x,y],[x+o,y-o],[x+s+o,y-o],[x+s,y]],[[x+s+o,y-o],[x+s+o,y+s-o],[x+s,y+s]]]}}
+};
+EX.trace=function(box,arg,end){var list=arg.figs,i=0;
+ function show(){if(i>=list.length){box.innerHTML='<div class="stars">★★★</div><p class="q">'+(lang==='uz'?'Barakalla! Hammasi chizildi.':'Отлично! Все фигуры обведены.')+'</p><button class="btn sec" data-a>'+L(T.again)+'</button>';$('[data-a]',box).onclick=function(){i=0;show()};if(end)end(1,1);return}
+  var F=FIGS[list[i]];box.innerHTML='<p class="q">'+L(F)+' <span class="small">('+(i+1)+' / '+list.length+')</span></p><div data-p></div><div class="fb" data-f></div><div class="row"><button class="ch" data-c>'+L(T.checkbtn)+'</button><button class="ch" data-e>'+L(T.erase)+'</button><button class="ch" data-s>'+L(T.skip)+' ›</button></div>';
+  var segs,smp,P=pad($('[data-p]',box),{size:4,guide:function(x,W,H){segs=F.f(W,H);smp=sample(segs);drawGuide(x,segs)}}),fb=$('[data-f]',box);
+  $('[data-e]',box).onclick=function(){P.clear();fb.textContent=''};
+  $('[data-s]',box).onclick=function(){i++;show()};
+  $('[data-c]',box).onclick=function(){var im=P.img(),d=im.data,w=im.width,h=im.height,r=Math.round(12*P.dpr),st=Math.max(1,Math.round(2*P.dpr)),hit=0;
+   smp.pts.forEach(function(p){var cx=Math.round(p[0]*P.dpr),cy=Math.round(p[1]*P.dpr),f=false;for(var yy=Math.max(0,cy-r);yy<=Math.min(h-1,cy+r)&&!f;yy+=st)for(var xx=Math.max(0,cx-r);xx<=Math.min(w-1,cx+r);xx+=st){if(d[(yy*w+xx)*4+3]>40){f=true;break}}if(f)hit++});
+   var cov=Math.round(hit/smp.pts.length*100),ratio=P.len()/smp.len;
+   if(P.len()<5){fb.className='fb bad';fb.textContent=lang==='uz'?'Avval punktir bo\'ylab chizing':'Сначала обведите пунктир пальцем';return}
+   if(ratio>2.6){fb.className='fb bad';fb.textContent=lang==='uz'?'Ortiqcha chiziqlar ko\'p. Bir tekis, bir marta chizing.':'Слишком много лишних линий. Ведите одной ровной линией.';setTimeout(function(){P.clear()},900);return}
+   if(cov>=75){fb.className='fb ok';fb.textContent=(lang==='uz'?'Aniqlik ':'Точность ')+cov+'% — '+L(T.right);setTimeout(function(){i++;show()},1100)}
+   else{fb.className='fb bad';fb.textContent=(lang==='uz'?'Aniqlik ':'Точность ')+cov+'%. '+(lang==='uz'?'Punktirga yaqinroq chizing.':'Ведите ближе к пунктиру.');setTimeout(function(){P.clear()},1200)}}}
+ show()};
+EX.tone=function(box,arg,end){box.innerHTML='<p class="small">'+(lang==='uz'?'5 ta katakni chapdan o\'ngga tobora to\'qroq shtrixlang: 1 — juda och, 5 — eng to\'q.':'Заштрихуйте 5 клеток слева направо всё темнее: 1 — едва заметно, 5 — темнее всего.')+'</p><div data-p></div><div class="tonebars" data-b></div><div class="fb" data-f></div><div class="row"><button class="ch" data-c>'+L(T.checkbtn)+'</button><button class="ch" data-e>'+L(T.erase)+'</button></div>';
+ var R=[],P=pad($('[data-p]',box),{ratio:.42,size:2,guide:function(x,W,H){var bw=(W-36)/5;for(var i=0;i<5;i++){var r=[12+i*(bw+3),H*.12,bw,H*.76];R.push(r);x.strokeStyle='#b8aed3';x.lineWidth=1.5;x.strokeRect(r[0],r[1],r[2],r[3]);x.fillStyle='#9a92b0';x.font='600 12px system-ui';x.fillText(i+1,r[0]+4,r[1]-3)}}}),fb=$('[data-f]',box);
+ $('[data-e]',box).onclick=function(){P.clear();fb.textContent='';$('[data-b]',box).innerHTML=''};
+ $('[data-c]',box).onclick=function(){var im=P.img(),d=im.data,w=im.width,c=[];
+  R.forEach(function(r){var n=0,t=0,s=P.dpr;for(var y=Math.round(r[1]*s);y<(r[1]+r[3])*s;y+=2)for(var x=Math.round(r[0]*s);x<(r[0]+r[2])*s;x+=2){t++;if(d[(y*w+x)*4+3]>40)n++}c.push(n/t)});
+  $('[data-b]',box).innerHTML=c.map(function(v){return '<span><i style="height:'+Math.round(Math.min(1,v)*100)+'%"></i></span>'}).join('');
+  var ok=c[0]>0.01&&c[4]>=0.3,k;for(k=1;k<5;k++)if(c[k]<c[k-1]+0.02)ok=false;
+  if(ok){fb.className='fb ok';fb.textContent=L(T.right)+' '+(lang==='uz'?'Tonlar shkalasi tayyor.':'Тональная шкала готова.');if(end)end(1,1)}
+  else{fb.className='fb bad';fb.textContent=c[4]<0.3?(lang==='uz'?'5-katakni ancha to\'qroq qiling.':'Клетку 5 сделайте гораздо темнее.'):(lang==='uz'?'Har bir keyingi katak oldingisidan to\'qroq bo\'lsin.':'Каждая следующая клетка должна быть темнее предыдущей.')}}};
+EX.pencils=function(box,arg,end){var G=['4H','2H','H','HB','B','2B','4B','6B'];
+ quiz(box,arg&&arg.n||8,function(){var a=rnd(8),b=rnd(7);if(b>=a)b++;var soft=Math.random()<.5,c=soft?Math.max(a,b):Math.min(a,b);
+  return function(w,cb){w.innerHTML='<p class="q">'+(soft?(lang==='uz'?'Qaysi qalam yumshoqroq (to\'qroq)?':'Какой карандаш мягче (темнее)?'):(lang==='uz'?'Qaysi qalam qattiqroq (ochroq)?':'Какой карандаш твёрже (светлее)?'))+'</p>';
+   choices(w,[{v:a,label:G[a]},{v:b,label:G[b]}],{v:c,label:G[c]},cb)}},end)};
+var DIRS=[[-1,-1,'Слева сверху','Chap yuqoridan'],[0,-1,'Сверху','Yuqoridan'],[1,-1,'Справа сверху','O\'ng yuqoridan'],[-1,0,'Слева','Chapdan'],[1,0,'Справа','O\'ngdan']];
+var gid=0;
+function sphere(dx,dy){var id='sg'+(++gid),fx=50+dx*28,fy=50+dy*28,sh=dy<=0?'<ellipse cx="'+(100-dx*34)+'" cy="132" rx="'+(46+Math.abs(dx)*10)+'" ry="9" fill="#000" opacity=".28"/>':'';
+ return '<svg viewBox="0 0 200 150" class="staff"><defs><radialGradient id="'+id+'" cx="'+fx+'%" cy="'+fy+'%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#d9d3e6"/><stop offset=".8" stop-color="#6d6680"/><stop offset="1" stop-color="#3b3548"/></radialGradient></defs><rect x="0" y="0" width="200" height="150" rx="12" fill="#f3efe8"/>'+sh+'<circle cx="100" cy="78" r="46" fill="url(#'+id+')"/></svg>'}
+EX.light=function(box,arg,end){quiz(box,arg&&arg.n||6,function(){var D=DIRS[rnd(DIRS.length)];var opts=shuffle(DIRS.filter(function(x){return x!==D})).slice(0,3).concat([D]);
+ return function(w,cb){w.innerHTML='<p class="q">'+(lang==='uz'?'Yorug\'lik qayerdan tushyapti?':'Откуда падает свет?')+'</p>'+sphere(D[0],D[1]);
+  choices(w,shuffle(opts).map(function(o){return{v:o[2],label:lang==='uz'?o[3]:o[2]}}),{v:D[2],label:lang==='uz'?D[3]:D[2]},cb)}},end)};
+EX.persp=function(box,arg,end){quiz(box,arg&&arg.n||6,function(){var px=60+rnd(180),hy=62,cand=[px],t=0;
+ while(cand.length<3&&t++<200){var c=30+rnd(240);if(cand.every(function(x){return Math.abs(x-c)>45}))cand.push(c)}cand.sort(function(a,b){return a-b});
+ var L3=['A','B','C'],ci=cand.indexOf(px);
+ return function(w,cb){var s='<svg viewBox="0 0 300 180" class="staff"><rect width="300" height="180" rx="12" fill="#f3efe8"/><line x1="0" x2="300" y1="'+hy+'" y2="'+hy+'" stroke="#9a92b0" stroke-width="1.5"/><text x="6" y="'+(hy-5)+'" font-size="10" fill="#9a92b0">'+(lang==='uz'?'ufq':'горизонт')+'</text>';
+  [[0,180],[70,180],[230,180],[300,180],[0,120],[300,130]].forEach(function(p,j){var k=j<4?.5:.6;s+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+(p[0]+(px-p[0])*k)+'" y2="'+(p[1]+(hy-p[1])*k)+'" stroke="#2a2633" stroke-width="2.4" stroke-linecap="round"/>'});
+  cand.forEach(function(c,j){s+='<circle cx="'+c+'" cy="'+hy+'" r="6" fill="#ff7a59"/><text x="'+c+'" y="'+(hy-11)+'" font-size="14" font-weight="700" text-anchor="middle" fill="#3b2a6b">'+L3[j]+'</text>'});
+  w.innerHTML='<p class="q">'+(lang==='uz'?'Chiziqlar qaysi nuqtada uchrashadi?':'В какой точке сходятся линии?')+'</p>'+s+'</svg>';
+  choices(w,L3.map(function(x,j){return{v:j,label:x}}),{v:ci,label:L3[ci]},cb)}},end)};
+var COL={red:['#e53935','Красный','Qizil'],yellow:['#fdd835','Жёлтый','Sariq'],blue:['#1e63d6','Синий','Ko\'k'],orange:['#fb8c00','Оранжевый','To\'q sariq'],green:['#43a047','Зелёный','Yashil'],violet:['#8e24aa','Фиолетовый','Binafsha'],pink:['#f48fb1','Розовый','Pushti'],sky:['#81c7f5','Голубой','Havorang'],white:['#ffffff','Белый','Oq'],teal:['#00897b','Бирюзовый','Feruza']};
+function sw(k){return '<span class="sw" style="background:'+COL[k][0]+'"></span>'}
+function cname(k){return lang==='uz'?COL[k][2]:COL[k][1]}
+EX.colors=function(box,arg,end){var MIX=[['red','yellow','orange'],['yellow','blue','green'],['red','blue','violet'],['red','white','pink'],['blue','white','sky']],OPP=[['red','green'],['blue','orange'],['yellow','violet']],WARM=['red','orange','yellow','pink'],COLD=['blue','sky','teal','green'];
+ quiz(box,arg&&arg.n||8,function(n){var ty=n%3;
+  return function(w,cb){var opts,c;
+   if(ty===1){var m=MIX[rnd(MIX.length)];c=m[2];w.innerHTML='<p class="q">'+sw(m[0])+' + '+sw(m[1])+' = ?</p><p class="small" style="text-align:center">'+cname(m[0])+' + '+cname(m[1])+'</p>';opts=shuffle(['orange','green','violet','pink','sky'].filter(function(x){return x!==c})).slice(0,2).concat([c])}
+   else if(ty===2){var o=OPP[rnd(3)];if(Math.random()<.5)o=[o[1],o[0]];c=o[1];w.innerHTML='<p class="q">'+(lang==='uz'?'Rang doirasida qaysi rang qarama-qarshi?':'Какой цвет напротив на цветовом круге?')+'</p><p class="q">'+sw(o[0])+' '+cname(o[0])+'</p>';opts=shuffle(['red','green','blue','orange','yellow','violet'].filter(function(x){return x!==c&&x!==o[0]})).slice(0,2).concat([c])}
+   else{var warm=Math.random()<.5,k=warm?WARM[rnd(4)]:COLD[rnd(4)];w.innerHTML='<p class="q">'+(lang==='uz'?'Bu rang iliqmi yoki sovuqmi?':'Этот цвет тёплый или холодный?')+'</p><p class="q">'+sw(k)+'</p>';
+    choices(w,[{v:1,label:lang==='uz'?'🔥 Iliq':'🔥 Тёплый'},{v:0,label:lang==='uz'?'❄️ Sovuq':'❄️ Холодный'}],{v:warm?1:0,label:warm?(lang==='uz'?'iliq':'тёплый'):(lang==='uz'?'sovuq':'холодный')},cb);return}
+   choices(w,shuffle(opts).map(function(x){return{v:x,html:sw(x)+' '+cname(x),label:cname(x)}}),{v:c,label:cname(c)},cb)}},end)};
+EX.face=function(box,arg,end){var Q=[{ru:'На какой линии глаза?',uz:'Ko\'zlar qaysi chiziqda?',y:120,pool:[72,84,95,146,156,166]},{ru:'Где низ носа?',uz:'Burun pasti qayerda?',y:167,pool:[134,142,148,190,198,204],show:['eyes']},{ru:'Где линия рта?',uz:'Og\'iz chizig\'i qayerda?',y:183,pool:[150,158,163,203,207],show:['eyes','nose']}];
+ quiz(box,arg&&arg.n||6,function(){var q=Q[rnd(3)],c=[q.y],t=0;while(c.length<3&&t++<99){var v=q.pool[rnd(q.pool.length)];if(c.every(function(x){return Math.abs(x-v)>16}))c.push(v)}c.sort(function(a,b){return a-b});var ci=c.indexOf(q.y),N=['A','B','C'];
+  return function(w,cb){var s='<svg viewBox="0 0 200 240" class="staff" style="max-width:240px"><rect width="200" height="240" rx="12" fill="#f3efe8"/><ellipse cx="100" cy="120" rx="66" ry="95" fill="#fde7d4" stroke="#2a2633" stroke-width="2"/><line x1="100" x2="100" y1="25" y2="215" stroke="#b8aed3" stroke-dasharray="4 4"/>';
+   if(q.show){s+='<ellipse cx="74" cy="120" rx="12" ry="6" fill="none" stroke="#2a2633" stroke-width="2"/><ellipse cx="126" cy="120" rx="12" ry="6" fill="none" stroke="#2a2633" stroke-width="2"/><circle cx="74" cy="120" r="3.5" fill="#2a2633"/><circle cx="126" cy="120" r="3.5" fill="#2a2633"/>';if(q.show.indexOf('nose')>=0)s+='<path d="M100 128 L92 166 Q100 171 108 166" fill="none" stroke="#2a2633" stroke-width="2"/>'}
+   c.forEach(function(y,j){s+='<line x1="22" x2="178" y1="'+y+'" y2="'+y+'" stroke="#ff7a59" stroke-width="2" stroke-dasharray="6 4"/><text x="188" y="'+(y+5)+'" font-size="14" font-weight="700" fill="#3b2a6b" text-anchor="middle">'+N[j]+'</text>'});
+   w.innerHTML='<p class="q">'+L(q)+'</p>'+s+'</svg>';choices(w,N.map(function(x,j){return{v:j,label:x}}),{v:ci,label:N[ci]},cb)}},end)};
+var SUBJ=[['чашку','piyola'],['яблоко','olma'],['дом','uy'],['дерево','daraxt'],['кота','mushuk'],['машину','mashina'],['цветок','gul'],['ботинок','poyabzal'],['стул','stul'],['лампу','chiroq'],['рыбу','baliq'],['чайник','choynak']];
+function savePng(box,P){var u=P.png(),d=document.createElement('div');d.className='box';d.innerHTML='<p class="small">'+(lang==='uz'?'Rasmni saqlash uchun ustiga bosib turing.':'Чтобы сохранить, нажмите на картинку и удерживайте.')+'</p><img src="'+u+'" style="width:100%;border-radius:12px;border:1px solid var(--line)" alt=""><a class="btn sec" style="text-align:center;text-decoration:none" download="hunar.png" href="'+u+'">⬇ PNG</a>';box.appendChild(d);d.scrollIntoView({behavior:'smooth'})}
+EX.sketch=function(box,arg,end){var s=SUBJ[rnd(SUBJ.length)],sec=arg&&arg.sec||60,tm=null;
+ box.innerHTML='<p class="q">'+(lang==='uz'?'Chizing: ':'Нарисуйте ')+(lang==='uz'?s[1]:s[0])+'</p><p class="q" data-t>'+sec+' '+(lang==='uz'?'son.':'сек')+'</p><div data-p></div><div class="row"><button class="ch" data-go>▶ '+(lang==='uz'?'Boshlash':'Старт')+'</button><button class="ch" data-n>🔄 '+(lang==='uz'?'Boshqa mavzu':'Другое задание')+'</button></div>';
+ var P=pad($('[data-p]',box),{size:3});P.lock(true);
+ $('[data-n]',box).onclick=function(){clearInterval(tm);EX.sketch(box,arg,end)};
+ $('[data-go]',box).onclick=function(){var b=this,left=sec;b.disabled=true;P.clear();P.lock(false);var t=$('[data-t]',box);
+  tm=setInterval(function(){left--;t.textContent=left+' '+(lang==='uz'?'son.':'сек');if(!document.body.contains(t)){clearInterval(tm);return}
+   if(left<=0){clearInterval(tm);P.lock(true);t.textContent='⏰ '+(lang==='uz'?'Vaqt tugadi! Barakalla.':'Время! Молодец.');b.disabled=false;savePng(box,P);if(end)end(1,1)}},1000)}};
+EX.canvas=function(box){var cols=['#2a2633','#e53935','#fb8c00','#fdd835','#43a047','#1e63d6','#8e24aa','#8d6e63'];
+ box.innerHTML='<div data-p></div><div class="tools" data-c>'+cols.map(function(c,i){return '<button class="dotc'+(i?'':' on')+'" data-col="'+c+'" style="background:'+c+'"></button>'}).join('')+'</div><div class="tools"><button class="ch on" data-sz="3">•</button><button class="ch" data-sz="8">●</button><button class="ch" data-sz="18">⬤</button><button class="ch" data-er>🧽</button></div><div class="row"><button class="ch" data-e>'+L(T.erase)+'</button><button class="ch" data-s>💾 '+(lang==='uz'?'Saqlash':'Сохранить')+'</button></div>';
+ var P=pad($('[data-p]',box),{ratio:1.1,size:3});
+ [].forEach.call(box.querySelectorAll('[data-col]'),function(b){b.onclick=function(){[].forEach.call(box.querySelectorAll('[data-col]'),function(x){x.classList.remove('on')});b.classList.add('on');P.set({color:b.dataset.col,erase:false});$('[data-er]',box).classList.remove('on')}});
+ [].forEach.call(box.querySelectorAll('[data-sz]'),function(b){b.onclick=function(){[].forEach.call(box.querySelectorAll('[data-sz]'),function(x){x.classList.remove('on')});b.classList.add('on');P.set({size:+b.dataset.sz})}});
+ $('[data-er]',box).onclick=function(){var on=!this.classList.contains('on');this.classList.toggle('on',on);P.set({erase:on})};
+ $('[data-e]',box).onclick=function(){P.clear()};$('[data-s]',box).onclick=function(){savePng(box,P)}};
+
+var DLESSONS=[
+ {ic:'✏️',ru:{t:'Карандаш и штрих',b:'<p>Для начала хватит <b>простого карандаша</b>, ластика и обычной бумаги. Карандаши отличаются твёрдостью:</p><ul><li><b>H</b> (hard) — твёрдый, линия светлая и тонкая. 2H, 4H — ещё твёрже.</li><li><b>B</b> (black) — мягкий, линия тёмная и жирная. 2B, 4B, 6B — ещё мягче.</li><li><b>HB</b> — середина, обычный школьный карандаш.</li></ul><p>Набросок начинают твёрдым карандашом (H, HB) лёгкими линиями, а тени добавляют мягким (2B–6B).</p><div class="tip">Держите карандаш чуть дальше от кончика, чем при письме. Так рука двигается свободнее, а линии получаются легче.</div>'},
+  uz:{t:'Qalam va shtrix',b:'<p>Boshlash uchun <b>oddiy qalam</b>, o\'chirg\'ich va qog\'oz kifoya. Qalamlar qattiqligi bilan farqlanadi:</p><ul><li><b>H</b> (hard) — qattiq, chizig\'i och va ingichka. 2H, 4H — yanada qattiqroq.</li><li><b>B</b> (black) — yumshoq, chizig\'i to\'q va qalin. 2B, 4B, 6B — yanada yumshoqroq.</li><li><b>HB</b> — o\'rtacha, oddiy maktab qalami.</li></ul><p>Eskizni qattiq qalam (H, HB) bilan yengil chiziqlarda boshlaydilar, soyalarni esa yumshoq qalam (2B–6B) bilan qo\'shadilar.</p><div class="tip">Qalamni yozgandagidan ko\'ra uchidan biroz uzoqroq ushlang. Shunda qo\'l erkin harakatlanadi.</div>'},
+  ex:'pencils'},
+ {ic:'📏',ru:{t:'Линии без линейки',b:'<p>Ровная линия от руки — основа рисунка. Секрет простой: рисуйте <b>от плеча</b>, а не одними пальцами, и смотрите <b>на точку, куда ведёте</b> линию, а не на кончик карандаша.</p><ul><li>Поставьте две точки и соедините их одним уверенным движением.</li><li>Длинные линии ведите быстро — медленная линия дрожит.</li><li>Не обводите одну линию много раз: лучше нарисовать новую рядом.</li></ul><div class="tip">Упражнение: обведите пальцем пунктир на экране одним движением. Начало отмечено оранжевой точкой.</div>'},
+  uz:{t:'Chizg\'ichsiz chiziqlar',b:'<p>Qo\'lda tekis chiziq chizish — rasmning asosi. Siri oddiy: <b>yelkadan</b> chizing, faqat barmoqlar bilan emas, va qalam uchiga emas, <b>chiziq boradigan nuqtaga</b> qarang.</p><ul><li>Ikki nuqta qo\'ying va ularni bitta ishonchli harakat bilan tutashtiring.</li><li>Uzun chiziqlarni tez chizing — sekin chiziq titraydi.</li><li>Bitta chiziqni ko\'p marta ustidan chizmang: yoniga yangisini chizgan yaxshi.</li></ul><div class="tip">Mashq: ekrandagi punktirni barmoq bilan bitta harakatda chizing. Boshlanishi to\'q sariq nuqta bilan belgilangan.</div>'},
+  ex:'trace',arg:{figs:['hline','vline','diag','wave','zigzag']}},
+ {ic:'🔷',ru:{t:'Простые формы',b:'<p>Любой предмет можно разложить на простые формы. Чашка — это цилиндр, яблоко — шар, дом — куб с треугольником. Художник сначала видит формы, а потом детали.</p><ul><li><b>Круг</b> рисуют несколькими лёгкими дугами, а потом выбирают лучшую.</li><li><b>Квадрат</b> — четыре точки по углам, затем линии между ними.</li><li><b>Куб</b> — квадрат спереди, такой же сзади со сдвигом и рёбра между ними.</li></ul><div class="tip">Обведите фигуры по пунктиру. Получилось? Попробуйте нарисовать такие же на бумаге без подсказки.</div>'},
+  uz:{t:'Oddiy shakllar',b:'<p>Har qanday buyumni oddiy shakllarga ajratish mumkin. Piyola — silindr, olma — shar, uy — uchburchakli kub. Rassom avval shakllarni, keyin detallarni ko\'radi.</p><ul><li><b>Doira</b>ni bir nechta yengil yoy bilan chizib, keyin eng yaxshisini tanlaydilar.</li><li><b>Kvadrat</b> — burchaklarda to\'rtta nuqta, keyin ular orasida chiziqlar.</li><li><b>Kub</b> — oldida kvadrat, orqada surilgan xuddi shunday kvadrat va ular orasida qirralar.</li></ul><div class="tip">Shakllarni punktir bo\'ylab chizing. Uddaladingizmi? Endi qog\'ozda yordamsiz chizib ko\'ring.</div>'},
+  ex:'trace',arg:{figs:['circle','square','triangle','ellipse','cube']}},
+ {ic:'▦',ru:{t:'Тон и штриховка',b:'<p><b>Тон</b> — это насколько светлое или тёмное место на рисунке. Тон создают штриховкой — множеством параллельных линий.</p><ul><li>Светлый тон: редкие тонкие штрихи с лёгким нажимом.</li><li>Средний: штрихи гуще.</li><li>Тёмный: штрихи вплотную и второй слой крест-накрест.</li></ul><p>Штрихи кладут в одном направлении, обычно по диагонали. Не растирайте пальцем — рисунок станет грязным.</p><div class="tip">Упражнение «тональная шкала»: 5 клеток от светлой к тёмной. Это любимая разминка художников.</div>'},
+  uz:{t:'Ton va shtrixlash',b:'<p><b>Ton</b> — rasmdagi joy qanchalik och yoki to\'q ekani. Tonni shtrixlash — ko\'plab parallel chiziqlar bilan hosil qiladilar.</p><ul><li>Och ton: siyrak ingichka shtrixlar, yengil bosim.</li><li>O\'rtacha: shtrixlar zichroq.</li><li>To\'q: shtrixlar bir-biriga yaqin va ikkinchi qatlam kesishgan holda.</li></ul><p>Shtrixlarni bir yo\'nalishda, odatda diagonal bo\'yicha qo\'yadilar. Barmoq bilan surtmang — rasm kirlanadi.</p><div class="tip">«Tonlar shkalasi» mashqi: ochdan to\'qqa 5 ta katak. Bu rassomlarning sevimli mashqi.</div>'},
+  ex:'tone'},
+ {ic:'💡',ru:{t:'Свет и тень',b:'<p>Объём на рисунке появляется благодаря свету и тени. На шаре видно 5 зон:</p><ul><li><b>Блик</b> — самое светлое пятнышко, обращено к свету.</li><li><b>Свет</b> — освещённая часть.</li><li><b>Полутень</b> — переход.</li><li><b>Собственная тень</b> — тёмная сторона предмета.</li><li><b>Падающая тень</b> — тень на столе, всегда с противоположной от света стороны.</li></ul><div class="tip">Определяйте, откуда свет: блик смотрит на источник, а падающая тень уходит от него.</div>'},
+  uz:{t:'Yorug\'lik va soya',b:'<p>Rasmda hajm yorug\'lik va soya tufayli paydo bo\'ladi. Sharda 5 ta zona ko\'rinadi:</p><ul><li><b>Blik</b> — eng yorug\' dog\', yorug\'likka qaragan.</li><li><b>Yorug\'</b> — yoritilgan qism.</li><li><b>Yarim soya</b> — o\'tish joyi.</li><li><b>O\'z soyasi</b> — buyumning qorong\'i tomoni.</li><li><b>Tushuvchi soya</b> — stol ustidagi soya, doim yorug\'likka qarama-qarshi tomonda.</li></ul><div class="tip">Yorug\'lik qayerdan kelayotganini aniqlang: blik manbaga qaraydi, tushuvchi soya esa undan uzoqlashadi.</div>'+sphere(-1,-1)},
+  ex:'light'},
+ {ic:'🛤',ru:{t:'Перспектива',b:'<p>Чем дальше предмет, тем он кажется меньше. Рельсы и дорога сходятся вдали в одну точку — <b>точку схода</b>. Она всегда лежит на <b>линии горизонта</b> — на уровне ваших глаз.</p><ul><li>Сначала проведите горизонт и отметьте точку схода.</li><li>Все линии, уходящие вдаль, тяните к этой точке.</li><li>Вертикальные линии остаются вертикальными.</li></ul><div class="tip">Мысленно продолжите чёрные линии и найдите, где они встречаются.</div>'},
+  uz:{t:'Perspektiva',b:'<p>Buyum qancha uzoqda bo\'lsa, shuncha kichik ko\'rinadi. Relslar va yo\'l uzoqda bitta nuqtada uchrashadi — bu <b>uchrashish nuqtasi</b>. U doim <b>ufq chizig\'ida</b> — ko\'zingiz darajasida yotadi.</p><ul><li>Avval ufqni chizing va uchrashish nuqtasini belgilang.</li><li>Uzoqqa ketuvchi barcha chiziqlarni shu nuqtaga torting.</li><li>Vertikal chiziqlar vertikal qoladi.</li></ul><div class="tip">Qora chiziqlarni xayolan davom ettiring va ular qayerda uchrashishini toping.</div>'},
+  ex:'persp'},
+ {ic:'🎨',ru:{t:'Цвет и цветовой круг',b:'<p>Три <b>основных</b> цвета: красный, жёлтый, синий. Смешивая их, получают остальные:</p><ul><li>красный + жёлтый = <b>оранжевый</b></li><li>жёлтый + синий = <b>зелёный</b></li><li>красный + синий = <b>фиолетовый</b></li><li>любой цвет + белый = светлее (красный + белый = розовый)</li></ul><p>Цвета напротив друг друга на круге — <b>дополнительные</b> (красный—зелёный, синий—оранжевый, жёлтый—фиолетовый). Рядом они ярко «спорят». <b>Тёплые</b> цвета (красный, оранжевый, жёлтый) кажутся ближе, <b>холодные</b> (синий, голубой, бирюзовый) — дальше.</p>'},
+  uz:{t:'Rang va rang doirasi',b:'<p>Uchta <b>asosiy</b> rang: qizil, sariq, ko\'k. Ularni aralashtirib qolganlarini olishadi:</p><ul><li>qizil + sariq = <b>to\'q sariq</b></li><li>sariq + ko\'k = <b>yashil</b></li><li>qizil + ko\'k = <b>binafsha</b></li><li>har qanday rang + oq = ochroq (qizil + oq = pushti)</li></ul><p>Doirada bir-biriga qarama-qarshi ranglar — <b>to\'ldiruvchi</b> ranglar (qizil—yashil, ko\'k—to\'q sariq, sariq—binafsha). Yonma-yon ular yorqin ko\'rinadi. <b>Iliq</b> ranglar (qizil, to\'q sariq, sariq) yaqinroq, <b>sovuq</b> ranglar (ko\'k, havorang, feruza) uzoqroq tuyuladi.</p>'},
+  ex:'colors'},
+ {ic:'🙂',ru:{t:'Пропорции лица',b:'<p>Лицо рисуют по простым правилам. Нарисуйте овал и вертикальную линию посередине, затем:</p><ul><li><b>Глаза</b> — ровно на середине высоты головы (многие рисуют их слишком высоко!).</li><li>Между глазами помещается ещё один глаз.</li><li><b>Низ носа</b> — посередине между глазами и подбородком.</li><li><b>Рот</b> — на трети расстояния от носа до подбородка.</li><li><b>Уши</b> — между линией бровей и низом носа.</li></ul><div class="tip">Проверьте себя: выберите правильную линию на схеме головы.</div>'},
+  uz:{t:'Yuz nisbatlari',b:'<p>Yuzni oddiy qoidalar bo\'yicha chizishadi. Oval va o\'rtada vertikal chiziq chizing, keyin:</p><ul><li><b>Ko\'zlar</b> — boshning balandligi o\'rtasida (ko\'pchilik ularni juda baland chizadi!).</li><li>Ko\'zlar orasiga yana bitta ko\'z sig\'adi.</li><li><b>Burun pasti</b> — ko\'zlar va iyak o\'rtasida.</li><li><b>Og\'iz</b> — burundan iyakkacha masofaning uchdan birida.</li><li><b>Quloqlar</b> — qosh chizig\'i va burun pasti orasida.</li></ul><div class="tip">O\'zingizni tekshiring: bosh chizmasida to\'g\'ri chiziqni tanlang.</div>'},
+  ex:'face'}
+];
+var DTRAINERS=[{k:'canvas',ic:'🖌',t:'dtr1',d:'dtr1d'},{k:'sketch',ic:'⏱',t:'dtr2',d:'dtr2d'},{k:'light',ic:'💡',t:'dtr3',d:'dtr3d',arg:{n:12}}];
+
+/* ================= LANGUAGES (English) ================= */
+var TTS=('speechSynthesis' in window)&&typeof SpeechSynthesisUtterance!=='undefined';
+function enVoice(){try{var v=speechSynthesis.getVoices()||[];return v.filter(function(x){return/^en[-_]US/i.test(x.lang)})[0]||v.filter(function(x){return/^en/i.test(x.lang)})[0]||null}catch(e){return null}}
+if(TTS){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}}
+function say(t){if(!TTS)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=0.82;var v=enVoice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+var CY={'а':'a','б':'b','в':'v','г':'g','д':'d','е':'e','ё':'yo','ж':'j','з':'z','и':'i','й':'y','к':'k','л':'l','м':'m','н':'n','о':'o','п':'p','р':'r','с':'s','т':'t','у':'u','ф':'f','х':'x','ц':'ts','ч':'ch','ш':'sh','щ':'sh','ъ':'','ы':'i','ь':'','э':'e','ю':'yu','я':'ya'};
+function trn(s){return lang==='uz'?s.replace(/[а-яё]/g,function(c){return CY[c]}):s}
+function tr(w){return '['+trn(w[3])+']'}
+function nat(w){return lang==='uz'?w[2]:w[1]}
+// [english, russian, uzbek, transcription (cyrillic), colour?]
+var W_HI=[['hello','привет / здравствуйте','salom','хэлоу'],['good morning','доброе утро','xayrli tong','гуд мо:нинг'],['good afternoon','добрый день','xayrli kun','гуд а:фтэну:н'],['good evening','добрый вечер','xayrli kech','гуд и:внинг'],['goodbye','до свидания','xayr','гудбай'],['thank you','спасибо','rahmat','сэнк ю'],['please','пожалуйста','iltimos','пли:з'],['sorry','извините','kechirasiz','сори'],['yes','да','ha','йес'],['no','нет','yo\'q','ноу']];
+var W_NUM=[['one','1','1','уан'],['two','2','2','ту:'],['three','3','3','сри:'],['four','4','4','фо:'],['five','5','5','файв'],['six','6','6','сикс'],['seven','7','7','сэвн'],['eight','8','8','эйт'],['nine','9','9','найн'],['ten','10','10','тэн'],['eleven','11','11','илэвн'],['twelve','12','12','твэлв'],['thirteen','13','13','сё:ти:н'],['fourteen','14','14','фо:ти:н'],['fifteen','15','15','фифти:н'],['sixteen','16','16','сиксти:н'],['seventeen','17','17','сэвнти:н'],['eighteen','18','18','эйти:н'],['nineteen','19','19','найнти:н'],['twenty','20','20','твэнти']];
+var W_COL=[['red','красный','qizil','рэд','#e53935'],['blue','синий','ko\'k','блу:','#1e63d6'],['green','зелёный','yashil','гри:н','#43a047'],['yellow','жёлтый','sariq','йэлоу','#fdd835'],['black','чёрный','qora','блэк','#1d1a2b'],['white','белый','oq','уайт','#ffffff'],['orange','оранжевый','to\'q sariq','оринж','#fb8c00'],['pink','розовый','pushti','пинк','#f48fb1'],['brown','коричневый','jigarrang','браун','#795548'],['grey','серый','kulrang','грэй','#9e9e9e']];
+var W_FAM=[['mother','мама','ona','мазэ'],['father','папа','ota','фа:зэ'],['brother','брат','aka / uka','бразэ'],['sister','сестра','opa / singil','систэ'],['son','сын','o\'g\'il','сан'],['daughter','дочь','qiz','до:тэ'],['grandmother','бабушка','buvi','грэнмазэ'],['grandfather','дедушка','bobo','грэнфа:зэ'],['family','семья','oila','фэмили'],['friend','друг','do\'st','фрэнд']];
+var W_FOOD=[['bread','хлеб','non','брэд'],['water','вода','suv','уо:тэ'],['tea','чай','choy','ти:'],['coffee','кофе','qahva','кофи'],['milk','молоко','sut','милк'],['apple','яблоко','olma','эпл'],['meat','мясо','go\'sht','ми:т'],['rice','рис','guruch','райс'],['egg','яйцо','tuxum','эг'],['sugar','сахар','shakar','шугэ']];
+var W_PHR=[['How are you?','Как дела?','Qalaysiz?','хау а: ю'],['I\'m fine, thanks.','Хорошо, спасибо.','Yaxshi, rahmat.','айм файн, сэнкс'],['What is your name?','Как вас зовут?','Ismingiz nima?','уот из ё: нэйм'],['My name is Aziz.','Меня зовут Азиз.','Mening ismim Aziz.','май нэйм из азиз'],['Nice to meet you.','Приятно познакомиться.','Tanishganimdan xursandman.','найс ту ми:т ю'],['How much is it?','Сколько это стоит?','Bu qancha turadi?','хау мач из ит'],['Where is the bus stop?','Где автобусная остановка?','Avtobus bekati qayerda?','уэа из зэ бас стоп'],['I don\'t understand.','Я не понимаю.','Tushunmayapman.','ай доунт андэстэнд'],['Can you help me?','Вы можете мне помочь?','Menga yordam bera olasizmi?','кэн ю хэлп ми:'],['See you later!','Увидимся!','Ko\'rishguncha!','си: ю лэйтэ']];
+var S_BE=[['I am a student.','Я студент.','Men talabaman.'],['She is my sister.','Она моя сестра.','U mening opam.'],['We are friends.','Мы друзья.','Biz do\'stmiz.'],['He is a doctor.','Он врач.','U shifokor.'],['They are at home.','Они дома.','Ular uyda.'],['You are very kind.','Вы очень добрый.','Siz juda mehribonsiz.'],['It is cold today.','Сегодня холодно.','Bugun sovuq.'],['I am from Tashkent.','Я из Ташкента.','Men Toshkentdanman.'],['My mother is at work.','Моя мама на работе.','Onam ishda.'],['The tea is hot.','Чай горячий.','Choy issiq.']];
+var ABC=[['A','эй'],['B','би:'],['C','си:'],['D','ди:'],['E','и:'],['F','эф'],['G','джи:'],['H','эйч'],['I','ай'],['J','джей'],['K','кей'],['L','эл'],['M','эм'],['N','эн'],['O','оу'],['P','пи:'],['Q','кью:'],['R','а:'],['S','эс'],['T','ти:'],['U','ю:'],['V','ви:'],['W','дабл ю:'],['X','экс'],['Y','уай'],['Z','зэд']];
+var W_ALL=[].concat(W_HI,W_COL,W_FAM,W_FOOD);
+function sayBtn(t){return '<button class="say" data-say="'+esc(t)+'" aria-label="🔊">🔊</button>'}
+function bindSay(r){[].forEach.call(r.querySelectorAll('[data-say]'),function(b){b.onclick=function(e){e.stopPropagation();say(b.dataset.say)}})}
+function ttsNote(){return '<p class="small">'+(TTS?L(T.ttsnote):L(T.nottsnote))+'</p>'}
+EX.vocab=function(box,arg,end){var WS=arg.words;
+ var h=arg.nolist?'':ttsNote()+'<div class="vlist">'+WS.map(function(w,i){return '<button class="vw" data-i="'+i+'">'+(w[4]?'<span class="sw" style="background:'+w[4]+'"></span>':'')+'<span class="vt"><b>'+esc(w[0])+'</b> <span class="small">'+esc(tr(w))+'</span><br><span>'+esc(nat(w))+'</span></span><span>🔊</span></button>'}).join('')+'</div><h3>'+L(T.checkself)+'</h3>';
+ box.innerHTML=h+'<div data-q></div>';
+ [].forEach.call(box.querySelectorAll('.vw'),function(b){b.onclick=function(){say(WS[b.dataset.i][0])}});
+ quiz($('[data-q]',box),arg.n||8,function(n){var w=WS[rnd(WS.length)],listen=arg.listen||(!arg.read&&n%2===0);
+  var opts=shuffle(shuffle(WS.filter(function(x){return x!==w&&nat(x)!==nat(w)})).slice(0,3).concat([w]));
+  return function(wr,cb){
+   if(listen&&TTS){wr.innerHTML='<p class="q">'+L(T.whatheard)+'</p><button class="btn sec" data-l>'+L(T.listen)+'</button><p class="small" style="text-align:center"><button class="lnk" data-h>'+L(T.hint)+'</button></p>';$('[data-l]',wr).onclick=function(){say(w[0])};setTimeout(function(){say(w[0])},250);$('[data-h]',wr).onclick=function(){this.parentNode.textContent=w[0]+' '+tr(w)}}
+   else if(listen){wr.innerHTML='<p class="q">'+esc(tr(w))+'</p><p class="small" style="text-align:center">'+L(T.readtr)+'</p>'}
+   else{wr.innerHTML='<p class="q">'+esc(w[0])+' '+sayBtn(w[0])+'</p>';bindSay(wr)}
+   choices(wr,opts.map(function(o){return{v:o[0],label:nat(o)}}),{v:w[0],label:w[0]+' — '+nat(w)},function(ok,l){say(w[0]);cb(ok,l)})}},end)};
+EX.alphabet=function(box,arg,end){box.innerHTML=ttsNote()+'<div class="abc">'+ABC.map(function(a){return '<button data-a="'+a[0]+'"><b>'+a[0]+a[0].toLowerCase()+'</b><span>'+trn(a[1])+'</span></button>'}).join('')+'</div><h3>'+L(T.checkself)+'</h3><div data-q></div>';
+ [].forEach.call(box.querySelectorAll('[data-a]'),function(b){b.onclick=function(){say(b.dataset.a+'.')}});
+ quiz($('[data-q]',box),arg&&arg.n||8,function(){var a=ABC[rnd(26)],opts=shuffle(shuffle(ABC.filter(function(x){return x!==a})).slice(0,3).concat([a]));
+  return function(w,cb){w.innerHTML='<p class="q">'+(lang==='uz'?'Qaysi harf «':'Какая буква читается «')+trn(a[1])+'»? '+sayBtn(a[0]+'.')+'</p>';bindSay(w);setTimeout(function(){say(a[0]+'.')},250);
+   choices(w,opts.map(function(o){return{v:o[0],label:o[0]+' '+o[0].toLowerCase()}}),{v:a[0],label:a[0]},cb)}},end)};
+EX.build=function(box,arg,end){var S=arg.sents;
+ quiz(box,arg.n||6,function(){var s=S[rnd(S.length)],words=s[0].replace(/[.?!,]/g,'').split(' ');
+  return function(w,cb){var picked=[],pool=shuffle(words.map(function(x,i){return{x:x,i:i}})),done=false;
+   w.innerHTML='<p class="q">'+esc(lang==='uz'?s[2]:s[1])+'</p><p class="small" style="text-align:center">'+(lang==='uz'?'So\'zlarni to\'g\'ri tartibda bosing':'Нажимайте слова в правильном порядке')+'</p><div class="ans" data-a></div><div class="row" data-t></div><button class="btn" data-c>'+L(T.checkbtn)+'</button>';
+   var A=$('[data-a]',w),Tt=$('[data-t]',w);
+   function draw(){A.innerHTML='';Tt.innerHTML='';
+    picked.forEach(function(p,k){var b=document.createElement('button');b.className='tile';b.textContent=p.x;b.onclick=function(){if(done)return;picked.splice(k,1);draw()};A.appendChild(b)});
+    pool.forEach(function(p){if(picked.indexOf(p)>=0)return;var b=document.createElement('button');b.className='tile';b.textContent=p.x;b.onclick=function(){if(done)return;picked.push(p);draw()};Tt.appendChild(b)})}
+   draw();
+   $('[data-c]',w).onclick=function(){if(done||picked.length<words.length)return;done=true;this.disabled=true;var ok=picked.map(function(p){return p.x}).join(' ')===words.join(' ');say(s[0]);cb(ok,s[0])}}},end)};
+
+var ELESSONS=[
+ {ic:'🔤',ru:{t:'Английский алфавит',b:'<p>В английском <b>26 букв</b>. Многие похожи на латинские буквы узбекского алфавита, но называются по-другому. Например, буква <b>A</b> называется «эй», <b>E</b> — «и:», <b>I</b> — «ай».</p><p>Двоеточие в подсказке (<b>и:</b>) значит, что звук тянется долго.</p><div class="tip">Нажимайте буквы по порядку и повторяйте вслух. Песенка «A-B-C» помогает запомнить алфавит за пару дней.</div>'},
+  uz:{t:'Ingliz alifbosi',b:'<p>Ingliz tilida <b>26 ta harf</b> bor. Ko\'plari o\'zbek lotin alifbosidagi harflarga o\'xshaydi, lekin boshqacha ataladi. Masalan, <b>A</b> harfi «ey», <b>E</b> — «i:», <b>I</b> — «ay» deb ataladi.</p><p>Yordamchi yozuvdagi ikki nuqta (<b>i:</b>) tovush cho\'zib aytilishini bildiradi.</p><div class="tip">Harflarni tartib bilan bosing va ovoz chiqarib takrorlang. «A-B-C» qo\'shig\'i alifboni bir-ikki kunda yodlashga yordam beradi.</div>'},
+  ex:'alphabet'},
+ {ic:'👋',ru:{t:'Приветствия и вежливость',b:'<p>Первые слова, которые нужны в любом разговоре. <b>Hello</b> подходит всегда, <b>hi</b> — для друзей.</p><ul><li>Утром до 12:00 — <b>good morning</b>, днём — <b>good afternoon</b>, вечером — <b>good evening</b>.</li><li><b>Please</b> и <b>thank you</b> англичане говорят очень часто — это норма вежливости.</li></ul>'},
+  uz:{t:'Salomlashish va xushmuomalalik',b:'<p>Har qanday suhbatda kerak bo\'ladigan birinchi so\'zlar. <b>Hello</b> doim mos keladi, <b>hi</b> — do\'stlar uchun.</p><ul><li>Ertalab soat 12:00 gacha — <b>good morning</b>, kunduzi — <b>good afternoon</b>, kechqurun — <b>good evening</b>.</li><li><b>Please</b> va <b>thank you</b> so\'zlarini inglizlar juda ko\'p ishlatadi — bu odob me\'yori.</li></ul>'},
+  ex:'vocab',arg:{words:W_HI}},
+ {ic:'🔢',ru:{t:'Числа от 1 до 20',b:'<p>Числа от 13 до 19 заканчиваются на <b>-teen</b> (ти:н): thirteen, fourteen… Запомните отдельно <b>eleven</b> (11) и <b>twelve</b> (12).</p><div class="tip">Тренируйтесь в жизни: называйте по-английски номера автобусов, этажи и цены.</div>'},
+  uz:{t:'1 dan 20 gacha sonlar',b:'<p>13 dan 19 gacha sonlar <b>-teen</b> (ti:n) bilan tugaydi: thirteen, fourteen… <b>eleven</b> (11) va <b>twelve</b> (12) ni alohida yodlang.</p><div class="tip">Hayotda mashq qiling: avtobus raqamlari, qavatlar va narxlarni inglizcha ayting.</div>'},
+  ex:'vocab',arg:{words:W_NUM,n:10}},
+ {ic:'🌈',ru:{t:'Цвета',b:'<p>Цвета в английском стоят <b>перед</b> словом: <b>a red car</b> — красная машина, <b>green tea</b> — зелёный чай. Окончание не меняется.</p>'},
+  uz:{t:'Ranglar',b:'<p>Ingliz tilida rang so\'zdan <b>oldin</b> keladi: <b>a red car</b> — qizil mashina, <b>green tea</b> — ko\'k choy. Qo\'shimcha o\'zgarmaydi.</p>'},
+  ex:'vocab',arg:{words:W_COL}},
+ {ic:'👨‍👩‍👧',ru:{t:'Семья',b:'<p>Чтобы сказать «моя мама», говорят <b>my mother</b>, «твой брат» — <b>your brother</b>. Слова <b>mom</b> и <b>dad</b> — домашние варианты для мамы и папы.</p><div class="tip">В английском нет отдельных слов для старшего и младшего брата: оба — brother. Если нужно, говорят older brother / younger brother.</div>'},
+  uz:{t:'Oila',b:'<p>«Mening onam» deyish uchun <b>my mother</b>, «sening akang» — <b>your brother</b> deyiladi. <b>Mom</b> va <b>dad</b> — ona va ota uchun uydagi so\'zlar.</p><div class="tip">Ingliz tilida aka va uka uchun alohida so\'z yo\'q: ikkalasi ham brother. Kerak bo\'lsa older brother (aka) / younger brother (uka) deyiladi.</div>'},
+  ex:'vocab',arg:{words:W_FAM}},
+ {ic:'🍞',ru:{t:'Еда и напитки',b:'<p>В кафе пригодится фраза <b>I would like…</b> («я бы хотел…»): <b>I would like tea, please.</b></p><p>Перед одним предметом ставят <b>a</b> (a coffee), а перед словом с гласной — <b>an</b> (an apple, an egg).</p>'},
+  uz:{t:'Ovqat va ichimliklar',b:'<p>Kafeda <b>I would like…</b> («men … istardim») iborasi kerak bo\'ladi: <b>I would like tea, please.</b></p><p>Bitta buyumdan oldin <b>a</b> (a coffee), unli harf bilan boshlanadigan so\'zdan oldin <b>an</b> (an apple, an egg) qo\'yiladi.</p>'},
+  ex:'vocab',arg:{words:W_FOOD}},
+ {ic:'🧩',ru:{t:'Я есть: глагол to be',b:'<p>В русском мы говорим «я студент», а в английском обязательно нужен глагол-связка <b>to be</b> («быть»):</p><div class="tip"><b>I am</b> — я<br><b>you are</b> — ты / вы<br><b>he is / she is / it is</b> — он / она / оно<br><b>we are</b> — мы<br><b>they are</b> — они</div><p><b>I am a student.</b> = Я (есть) студент. В разговоре сокращают: I\'m, you\'re, he\'s.</p><p>Порядок слов строгий: <b>кто + am/is/are + что/где</b>.</p>'},
+  uz:{t:'To be fe\'li',b:'<p>O\'zbek tilida «men talabaman» deymiz, ingliz tilida esa <b>to be</b> («bo\'lmoq») bog\'lovchi fe\'li albatta kerak:</p><div class="tip"><b>I am</b> — men<br><b>you are</b> — sen / siz<br><b>he is / she is / it is</b> — u<br><b>we are</b> — biz<br><b>they are</b> — ular</div><p><b>I am a student.</b> = Men talabaman. Suhbatda qisqartiriladi: I\'m, you\'re, he\'s.</p><p>So\'z tartibi qat\'iy: <b>kim + am/is/are + nima/qayerda</b>.</p>'},
+  ex:'build',arg:{sents:S_BE}},
+ {ic:'💬',ru:{t:'Фразы на каждый день',b:'<p>Готовые фразы для знакомства, магазина и улицы. Выучите их целиком, как одно слово, — разбирать грамматику не нужно.</p><div class="tip">Если не поняли собеседника, скажите: <b>Sorry, can you repeat, please?</b> — «Извините, повторите, пожалуйста».</div>'},
+  uz:{t:'Har kungi iboralar',b:'<p>Tanishish, do\'kon va ko\'cha uchun tayyor iboralar. Ularni grammatikasini tahlil qilmasdan, bitta so\'z kabi yodlang.</p><div class="tip">Suhbatdoshni tushunmasangiz, ayting: <b>Sorry, can you repeat, please?</b> — «Kechirasiz, takrorlay olasizmi?»</div>'},
+  ex:'vocab',arg:{words:W_PHR}}
+];
+var ETRAINERS=[{k:'vocab',ic:'🃏',t:'etr1',d:'etr1d',arg:{words:W_ALL,n:15,nolist:true,read:true}},{k:'vocab',ic:'🎧',t:'etr2',d:'etr2d',arg:{words:W_ALL.concat(W_NUM),n:12,nolist:true,listen:true}},{k:'build',ic:'🧩',t:'etr3',d:'etr3d',arg:{sents:S_BE.concat(W_PHR.filter(function(p){return p[0].split(' ').length>2})),n:10}}];
+
 /* ---------- screens ---------- */
 function header(title,sub,back){return '<header class="top"><div class="wrap">'+(back?'<button class="back" data-back aria-label="←">←</button>':'')+'<div class="ttl"><b>'+title+'</b><small>'+sub+'</small></div><div class="lang"><button data-lang="ru" class="'+(lang==='ru'?'on':'')+'">RU</button><button data-lang="uz" class="'+(lang==='uz'?'on':'')+'">UZ</button></div></div></header>'}
 function bind(back){[].forEach.call(app.querySelectorAll('[data-lang]'),function(b){b.onclick=function(){lang=b.dataset.lang;LS.set('lang',lang);document.documentElement.lang=lang;route()}});var bb=$('[data-back]',app);if(bb)bb.onclick=function(){location.hash=back}}
-function hub(){var cnt=Object.keys(done).length;
+var SECT={
+ music:{t:'music',ic:'🎹',d:'musicd',L:LESSONS,TR:TRAINERS,key:'done',pre:''},
+ draw:{t:'draw',ic:'🎨',d:'drawd',L:DLESSONS,TR:DTRAINERS,key:'done_draw',pre:'draw-'},
+ lang:{t:'langs',ic:'🌍',d:'langsd',L:ELESSONS,TR:ETRAINERS,key:'done_lang',pre:'lang-',intro:'langintro',bot:true}
+};
+var DONE={music:done,draw:LS.get('done_draw',{}),lang:LS.get('done_lang',{})};
+function markDone(s,i){DONE[s][i]=1;LS.set(SECT[s].key,DONE[s])}
+function home(s){return '#'+s}
+function lh(s,i){return '#'+SECT[s].pre+'l'+i}
+function th(s,i){return '#'+SECT[s].pre+'t'+i}
+function hub(){
  app.innerHTML=header('Hunar',L(T.tag))+'<div class="wrap"><p style="margin-top:16px">'+L(T.hello)+'</p><h2>'+L(T.choose)+'</h2>'+
- '<a class="card" href="#music"><div class="ic">🎹</div><div style="flex:1"><b>'+L(T.music)+'</b><p>'+L(T.musicd)+'</p>'+(cnt?'<div class="bar"><i style="width:'+(cnt/LESSONS.length*100)+'%"></i></div><span class="small">'+L(T.progress)+': '+cnt+' / '+LESSONS.length+'</span>':'')+'</div></a>'+
- '<div class="card soon"><div class="ic">🎨</div><div><b>'+L(T.draw)+'<span class="pill g">'+L(T.soon)+'</span></b><p>'+L(T.drawd)+'</p></div></div>'+
- '<div class="card soon"><div class="ic">🌍</div><div><b>'+L(T.langs)+'<span class="pill g">'+L(T.soon)+'</span></b><p>'+L(T.langsd)+'</p></div></div>'+
+ ['music','draw','lang'].map(function(s){var S=SECT[s],cnt=Object.keys(DONE[s]).length;return '<a class="card" href="#'+s+'"><div class="ic">'+S.ic+'</div><div style="flex:1"><b>'+L(T[S.t])+'</b><p>'+L(T[S.d])+'</p>'+(cnt?'<div class="bar"><i style="width:'+(cnt/S.L.length*100)+'%"></i></div><span class="small">'+L(T.progress)+': '+cnt+' / '+S.L.length+'</span>':'')+'</div></a>'}).join('')+
  '<p class="foot">'+L(T.foot)+'</p></div>';bind()}
-function music(){var cnt=Object.keys(done).length;
- app.innerHTML=header(L(T.music),L(T.progress)+': '+cnt+' / '+LESSONS.length,'#')+'<div class="wrap"><h2>'+L(T.lessons)+'</h2>'+
- LESSONS.map(function(l,i){return '<a class="card'+(done[i]?' done':'')+'" href="#l'+i+'"><div class="num">'+(done[i]?'✓':i+1)+'</div><div style="flex:1"><b>'+l.ic+' '+esc(L(l).t)+'</b></div></a>'}).join('')+
- '<h2>'+L(T.trainers)+'</h2>'+TRAINERS.map(function(t,i){return '<a class="card" href="#t'+i+'"><div class="ic">'+t.ic+'</div><div><b>'+L(T[t.t])+'</b><p>'+L(T[t.d])+'</p></div></a>'}).join('')+'</div>';bind('#')}
-function lesson(i){var l=LESSONS[i];if(!l)return music();
- app.innerHTML=header(l.ic+' '+L(l).t,(lang==='uz'?'Dars ':'Урок ')+(i+1)+' / '+LESSONS.length,'#music')+'<div class="wrap lesson">'+L(l).b+'<div class="box"><h3>'+L(T.exercise)+'</h3><div data-ex></div></div><button class="btn" data-next>'+(i<LESSONS.length-1?L(T.next)+' ›':L(T.backlist))+'</button></div>';
- bind('#music');EX[l.ex]($('[data-ex]',app),l.arg,function(s,t){if(s>=Math.ceil(t*0.6)){done[i]=1;LS.set('done',done)}});
- $('[data-next]',app).onclick=function(){done[i]=1;LS.set('done',done);location.hash=i<LESSONS.length-1?'#l'+(i+1):'#music'}}
-function trainer(i){var t=TRAINERS[i];if(!t)return music();app.innerHTML=header(t.ic+' '+L(T[t.t]),L(T[t.d]),'#music')+'<div class="wrap"><div class="box" data-ex></div></div>';bind('#music');EX[t.k]($('[data-ex]',app),t.arg)}
+function section(s){var S=SECT[s],D=DONE[s],cnt=Object.keys(D).length;
+ app.innerHTML=header(L(T[S.t]),L(T.progress)+': '+cnt+' / '+S.L.length,'#')+'<div class="wrap">'+(S.intro?'<p class="small" style="margin-top:14px">'+L(T[S.intro])+'</p>':'')+'<h2>'+L(T.lessons)+'</h2>'+
+ S.L.map(function(l,i){return '<a class="card'+(D[i]?' done':'')+'" href="'+lh(s,i)+'"><div class="num">'+(D[i]?'✓':i+1)+'</div><div style="flex:1"><b>'+l.ic+' '+esc(L(l).t)+'</b></div></a>'}).join('')+
+ '<h2>'+L(T.trainers)+'</h2>'+S.TR.map(function(t,i){return '<a class="card" href="'+th(s,i)+'"><div class="ic">'+t.ic+'</div><div><b>'+L(T[t.t])+'</b><p>'+L(T[t.d])+'</p></div></a>'}).join('')+
+ (S.bot?'<a class="card" href="https://t.me/ingliz_yordamchi_bot" data-tg><div class="ic">🤖</div><div><b>'+L(T.botT)+'</b><p>'+L(T.botD)+'</p></div></a>':'')+'</div>';
+ bind('#');var b=$('[data-tg]',app);if(b&&tg&&tg.openTelegramLink)b.onclick=function(e){e.preventDefault();try{tg.openTelegramLink(b.href)}catch(x){location.href=b.href}}}
+function lesson(s,i){var S=SECT[s],l=S.L[i];if(!l)return section(s);
+ app.innerHTML=header(l.ic+' '+L(l).t,(lang==='uz'?'Dars ':'Урок ')+(i+1)+' / '+S.L.length,home(s))+'<div class="wrap lesson">'+L(l).b+'<div class="box"><h3>'+L(T.exercise)+'</h3><div data-ex></div></div><button class="btn" data-next>'+(i<S.L.length-1?L(T.next)+' ›':L(T.backlist))+'</button></div>';
+ bind(home(s));EX[l.ex]($('[data-ex]',app),l.arg,function(sc,t){if(sc>=Math.ceil(t*0.6))markDone(s,i)});
+ $('[data-next]',app).onclick=function(){markDone(s,i);location.hash=i<S.L.length-1?lh(s,i+1):home(s)}}
+function trainer(s,i){var t=SECT[s].TR[i];if(!t)return section(s);app.innerHTML=header(t.ic+' '+L(T[t.t]),L(T[t.d]),home(s))+'<div class="wrap"><div class="box" data-ex></div></div>';bind(home(s));EX[t.k]($('[data-ex]',app),t.arg)}
 EX.findKey=function(box,arg,end){quiz(box,8,function(){var d=rnd(7);return function(w,cb){w.innerHTML='<p class="q">'+L(T.press)+': '+nName(d)+'</p><div></div>';piano(w.lastChild,0,6,{labels:arg&&arg.labels,onKey:function(m,dd){if(dd==null)return;w.querySelectorAll('.w')[d].classList.add('hint');cb(dd===d,nName(d))}})}},end)};
 function route(){var h=location.hash.slice(1);document.documentElement.lang=lang;window.scrollTo(0,0);
- if(h==='music')music();else if(/^l\d+$/.test(h))lesson(+h.slice(1));else if(/^t\d+$/.test(h))trainer(+h.slice(1));else hub();
+ var m=h.match(/^(?:(draw|lang)-)?([lt])(\d+)$/);
+ if(SECT[h])section(h);else if(m)(m[2]==='l'?lesson:trainer)(m[1]||'music',+m[3]);else hub();
  if(tg&&tg.BackButton){try{if(h){tg.BackButton.show()}else tg.BackButton.hide()}catch(e){}}}
 if(tg&&tg.BackButton){try{tg.BackButton.onClick(function(){var b=$('[data-back]',app);if(b)b.click()})}catch(e){}}
 window.addEventListener('hashchange',route);route();
