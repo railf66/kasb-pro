@@ -192,7 +192,11 @@ body{background:radial-gradient(circle at 20% 10%,#fff 0,transparent 40%),repeat
 const $ = id => document.getElementById(id);
 const NS = 'http://www.w3.org/2000/svg';
 let lang = 'ru';
-try { lang = localStorage.getItem('ep_lang') === 'uz' ? 'uz' : 'ru'; } catch (e) {}
+try { const v = localStorage.getItem('ep_lang') || '', g = localStorage.getItem('kp_game_lang');
+  if (g === 'en') lang = 'en'; else if (/uz/.test(v)) lang = 'uz'; else if (!v && g !== 'ru') { const ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ru']).join(',').toLowerCase(); lang = /(^|,)(ru|uz|kk|ky|tg|tk|be|uk|az)/.test(ls) ? 'ru' : 'en'; } } catch (e) {}
+{ const q = (location.search.match(/[?&]lang=(ru|uz|en)/) || [])[1]; if (q) { lang = q; try { if (q === 'en') localStorage.setItem('kp_game_lang', 'en'); else { localStorage.setItem('kp_game_lang', 'ru'); localStorage.setItem('ep_lang', JSON.stringify(q)); } } catch (e) {} } }
+const L3 = (ru, uz, en) => lang === 'en' ? en : lang === 'uz' ? uz : ru;
+function setLang(l) { lang = l; try { if (l === 'en') localStorage.setItem('kp_game_lang', 'en'); else { localStorage.setItem('kp_game_lang', 'ru'); localStorage.setItem('ep_lang', JSON.stringify(l)); } } catch (e) {} }
 
 const T = {
   ru: { shape: 'Форма', tiers: 'Ярусы', cream: 'Крем', top: 'Декор', clear: 'Сброс', serve: 'Подать торт', play: 'Открыть студию', again: 'Ещё раз',
@@ -214,7 +218,17 @@ const T = {
     perfect: 'A’lo!', good: 'Deyarli!', bad: 'Bu emas…', left: 'Ketib qoldi…', order: 'Buyurtma',
     shop: '🛍 Bezaklar do‘koni', shopT: 'Do‘kon', back: 'Orqaga', menuB: 'Menyuga', bank: 'Cho‘chqachada: ', toBank: ' tanga cho‘chqachaga. Jami: ', fast: '⚡ tez', tip: '💝 choychaqa', streak: '🔥 seriya', own: '✓ Bor', newIn: 'Yangi bezaklar mijozlar buyurtmalarida ham chiqadi.', combo: '🔥 Seriya ',
     gShape: 'Yangi shakllar', gCream: 'Kremlar', gTop: 'Bezaklar', gStand: 'Tort taglari (faqat chiroy uchun)', pick: 'Tanlash', picked: '✓ Turibdi', need: '«', needE: '» uchun yana kerak: ',
-    recReady: 'Video tayyor!', recShare: '📤 Ulashish (YouTube, Telegram)', recSave: '💾 Saqlash', recClose: 'Davom etish', recHelp: 'Video vertikal — YouTube Shorts uchun aynan mos. O‘yin havolasi videoda bor: kasbpro.uz/tort', recNo: 'Bu brauzer video yozolmaydi. O‘yinni Chrome’da oching.', recPlay: 'Yozuv o‘yin ichida boshlanadi: studiyani oching va ⏺ ni bosing' }
+    recReady: 'Video tayyor!', recShare: '📤 Ulashish (YouTube, Telegram)', recSave: '💾 Saqlash', recClose: 'Davom etish', recHelp: 'Video vertikal — YouTube Shorts uchun aynan mos. O‘yin havolasi videoda bor: kasbpro.uz/tort', recNo: 'Bu brauzer video yozolmaydi. O‘yinni Chrome’da oching.', recPlay: 'Yozuv o‘yin ichida boshlanadi: studiyani oching va ⏺ ni bosing' },
+  en: { shape: 'Shape', tiers: 'Tiers', cream: 'Cream', top: 'Topping', clear: 'Reset', serve: 'Serve cake', play: 'Open the studio', again: 'Play again',
+    title: 'Cake Studio', sub: '5 days in a bakery',
+    intro: 'Make the same cake as in the customer’s picture and tap “Serve cake”. Earn enough coins in a day to unlock the next day!',
+    day: 'Day ', goal: 'Goal', dayPass: ' complete!', dayFail: 'Not enough coins to reach the goal', reward: '🎁 Day reward: +', lockD: 'First complete day ', nextDay: 'Next: day ', allDone: '🏆 All 5 days complete!',
+    dn: ['Easy orders, patient customers.', 'Two-tier cakes appear.', 'Two toppings at once, all creams.', 'Customers are in a hurry!', 'Head pastry chef: hard and fast.'],
+    coinsL: 'coins', servedL: 'cakes', perfectL: 'perfect', over: 'Studio closed!', timeup: 'Time’s up!', best: 'Best: ', newBest: '🏆 New record!',
+    perfect: 'Perfect!', good: 'Almost!', bad: 'Not quite…', left: 'Left…', order: 'Order',
+    shop: '🛍 Topping shop', shopT: 'Shop', back: 'Back', menuB: 'Menu', bank: 'Piggy bank: ', toBank: ' coins to the piggy bank. Total: ', fast: '⚡ fast', tip: '💝 tip', streak: '🔥 streak', own: '✓ Owned', newIn: 'New toppings will also appear in customer orders.', combo: '🔥 Streak ',
+    gShape: 'New shapes', gCream: 'Creams', gTop: 'Toppings', gStand: 'Cake stands (just for looks)', pick: 'Choose', picked: '✓ In use', need: 'Save up for “', needE: '”: ',
+    recReady: 'Video ready!', recShare: '📤 Share (YouTube, Telegram)', recSave: '💾 Save', recClose: 'Continue', recHelp: 'The video is vertical — perfect for YouTube Shorts. The game link is already on the video: kasbpro.uz/tort', recNo: 'This browser can’t record video. Open the game in Chrome.', recPlay: 'Recording starts in the game: open the studio and tap ⏺' }
 };
 const SHAPES = ['round', 'square', 'heart', 'starsh', 'bloom'];
 const CREAMS = { pink: '#ff8dbb', choco: '#7d4428', vanilla: '#ffe29a', mint: '#6fdcb2', berry: '#a978ea', caramel: '#f29b45', lemon: '#ffe84f', sky: '#82c6ff' };
@@ -226,7 +240,8 @@ const SHOP = [
   { g: 'top', v: 'macaron', price: 200 }, { g: 'top', v: 'blueb', price: 220 }, { g: 'top', v: 'hearts', price: 250 }, { g: 'top', v: 'star', price: 300 }, { g: 'top', v: 'flower', price: 350 }, { g: 'top', v: 'butterfly', price: 400 }, { g: 'top', v: 'chocobar', price: 450 }, { g: 'top', v: 'crown', price: 600 },
   { g: 'stand', v: 'mintstand', price: 250 }, { g: 'stand', v: 'goldstand', price: 400 }];
 const ITEMN = { ru: { caramel: 'Карамельный крем', macaron: 'Макаруны', star: 'Золотые звёздочки', chocobar: 'Шоколадные плитки', lemon: 'Лимонный крем', sky: 'Голубой крем', blueb: 'Голубика', hearts: 'Сахарные сердечки', flower: 'Сахарные цветы', butterfly: 'Бабочки', crown: 'Золотая корона', starsh: 'Торт-звезда', bloom: 'Торт-цветок', mintstand: 'Мятная подставка', goldstand: 'Золотая подставка' },
-  uz: { caramel: 'Karamelli krem', macaron: 'Makarunlar', star: 'Oltin yulduzchalar', chocobar: 'Shokolad bo‘laklari', lemon: 'Limonli krem', sky: 'Havorang krem', blueb: 'Ko‘k mevalar', hearts: 'Shakar yurakchalar', flower: 'Shakar gullar', butterfly: 'Kapalaklar', crown: 'Oltin toj', starsh: 'Yulduz tort', bloom: 'Gul tort', mintstand: 'Yalpiz tag', goldstand: 'Oltin tag' } };
+  uz: { caramel: 'Karamelli krem', macaron: 'Makarunlar', star: 'Oltin yulduzchalar', chocobar: 'Shokolad bo‘laklari', lemon: 'Limonli krem', sky: 'Havorang krem', blueb: 'Ko‘k mevalar', hearts: 'Shakar yurakchalar', flower: 'Shakar gullar', butterfly: 'Kapalaklar', crown: 'Oltin toj', starsh: 'Yulduz tort', bloom: 'Gul tort', mintstand: 'Yalpiz tag', goldstand: 'Oltin tag' },
+  en: { caramel: 'Caramel cream', macaron: 'Macarons', star: 'Gold stars', chocobar: 'Chocolate bars', lemon: 'Lemon cream', sky: 'Sky-blue cream', blueb: 'Blueberries', hearts: 'Sugar hearts', flower: 'Sugar flowers', butterfly: 'Butterflies', crown: 'Gold crown', starsh: 'Star cake', bloom: 'Flower cake', mintstand: 'Mint stand', goldstand: 'Gold stand' } };
 const SHOPG = ['shape', 'cream', 'top', 'stand'];
 let bank = 0, owned = [];
 try { bank = +localStorage.getItem('kp_tortik_bank') || 0; owned = JSON.parse(localStorage.getItem('kp_tortik_owned') || '[]'); } catch (e) {}
@@ -246,7 +261,10 @@ const W = {
         top: { straw: 'клубникой', candle: 'свечками', sprinkle: 'посыпкой', cherry: 'вишней', macaron: 'макарунами', star: 'звёздочками', chocobar: 'шоколадом', blueb: 'голубикой', hearts: 'сердечками', flower: 'цветами', butterfly: 'бабочками', crown: 'короной' } },
   uz: { shape: { round: 'dumaloq tort', square: 'kvadrat tort', heart: 'yurak shaklidagi tort', starsh: 'yulduz shaklidagi tort', bloom: 'gul shaklidagi tort' }, two: 'ikki qavatli ',
         cream: { pink: 'pushti', choco: 'shokoladli', vanilla: 'vanilli', mint: 'yalpizli', berry: 'qorag‘atli', caramel: 'karamelli', lemon: 'limonli', sky: 'havorang' },
-        top: { straw: 'qulupnay', candle: 'shamlar', sprinkle: 'rangli sepma', cherry: 'olcha', macaron: 'makarunlar', star: 'yulduzchalar', chocobar: 'shokolad', blueb: 'ko‘k mevalar', hearts: 'yurakchalar', flower: 'gullar', butterfly: 'kapalaklar', crown: 'toj' } }
+        top: { straw: 'qulupnay', candle: 'shamlar', sprinkle: 'rangli sepma', cherry: 'olcha', macaron: 'makarunlar', star: 'yulduzchalar', chocobar: 'shokolad', blueb: 'ko‘k mevalar', hearts: 'yurakchalar', flower: 'gullar', butterfly: 'kapalaklar', crown: 'toj' } },
+  en: { shape: { round: 'round cake', square: 'square cake', heart: 'heart cake', starsh: 'star cake', bloom: 'flower cake' }, two: 'two-tier ',
+        cream: { pink: 'pink', choco: 'chocolate', vanilla: 'vanilla', mint: 'mint', berry: 'blueberry', caramel: 'caramel', lemon: 'lemon', sky: 'sky-blue' },
+        top: { straw: 'strawberries', candle: 'candles', sprinkle: 'sprinkles', cherry: 'cherries', macaron: 'macarons', star: 'stars', chocobar: 'chocolate', blueb: 'blueberries', hearts: 'hearts', flower: 'flowers', butterfly: 'butterflies', crown: 'a crown' } }
 };
 const NAMES = ['Малика', 'Дилноза', 'Сабина', 'Камила', 'Нигора', 'Лола', 'Мадина', 'Шахзода', 'Зарина', 'Севара', 'Амир', 'Тимур'];
 const NAMES_UZ = ['Malika', 'Dilnoza', 'Sabina', 'Kamila', 'Nigora', 'Lola', 'Madina', 'Shahzoda', 'Zarina', 'Sevara', 'Amir', 'Temur'];
@@ -515,12 +533,13 @@ function phrase(o) {
     const shape = o.shape === 'heart' ? (o.tiers === 2 ? 'двухъярусный торт-сердечко' : 'торт-сердечко') : o.shape === 'starsh' ? (o.tiers === 2 ? 'двухъярусный торт-звезду' : 'торт-звезду') : (o.tiers === 2 ? w.two : '') + w.shape[o.shape];
     return `Хочу ${shape} с ${w.cream[o.cream]} кремом и ${tops.join(' и ')}!`;
   }
+  if (lang === 'en') return `I’d like a ${o.tiers === 2 ? w.two : ''}${w.shape[o.shape]} with ${w.cream[o.cream]} cream and ${tops.join(' and ')}, please!`;
   return `Menga ${o.tiers === 2 ? w.two : ''}${w.shape[o.shape]}, ${w.cream[o.cream]} krem va ${tops.join(', ')} bilan, iltimos!`;
 }
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  $('langBtn').textContent = lang === 'ru' ? 'UZ' : 'RU';
+  $('langBtn').textContent = L3('UZ', 'EN', 'RU');
   $('mTitle').innerHTML = t('title') + '<span>' + t('sub') + '</span>';
   $('mText').textContent = t('intro');
   $('mBest').textContent = best ? t('best') + best + ' 🪙' : '';
@@ -528,15 +547,15 @@ function render() {
   DAYS.forEach((d, i) => { const b = document.createElement('button'); b.textContent = (canDay(i) ? '' : '🔒 ') + (i + 1); b.classList.toggle('on', i === day); b.classList.toggle('lock', !canDay(i));
     b.onclick = () => { if (!canDay(i)) { $('dayNote').textContent = t('lockD') + i; return; } day = i; try { localStorage.setItem('kp_tortik_sel', i); } catch (e) {} render(); }; dz.appendChild(b); });
   $('dayNote').textContent = t('day') + (day + 1) + ': ' + t('dn')[day] + ' ' + t('goal') + ': ' + DAYS[day].goal + ' 🪙';
-  $('bank').innerHTML = (admin ? (lang === 'ru' ? '👑 Режим владельца: всё бесплатно<br>' : '👑 Egasi rejimi: hammasi bepul<br>') : '') + t('bank') + bank + ' 🪙';
+  $('bank').innerHTML = (admin ? L3('👑 Режим владельца: всё бесплатно<br>', '👑 Egasi rejimi: hammasi bepul<br>', '👑 Owner mode: everything free<br>') : '') + t('bank') + bank + ' 🪙';
   if (order) {
-    const nm = (lang === 'uz' ? NAMES_UZ : NAMES)[who.i];
-    $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + ' №' + (served + 1) + '</small>' + phrase(order);
+    const nm = (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
+    $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + phrase(order);
     drawCake($('want'), order);
   }
-  drawCake($('cake'), cur, { hint: lang === 'ru' ? 'Выберите форму ↓' : 'Shaklni tanlang ↓', stand: standNow() });
+  drawCake($('cake'), cur, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow() });
   const nx = SHOP.filter(it => !has(it.v)).sort((a, b) => a.price - b.price)[0];
-  $('nextBuy').textContent = nx ? (bank >= nx.price ? '🛍 ' + ITEMN[lang][nx.v] + ' — ' + (lang === 'ru' ? 'уже можно купить!' : 'sotib olsa bo‘ladi!') : t('need') + ITEMN[lang][nx.v] + t('needE') + (nx.price - bank) + ' 🪙') : '';
+  $('nextBuy').textContent = nx ? (bank >= nx.price ? '🛍 ' + ITEMN[lang][nx.v] + ' — ' + L3('уже можно купить!', 'sotib olsa bo‘ladi!', 'you can buy it now!') : t('need') + ITEMN[lang][nx.v] + t('needE') + (nx.price - bank) + ' 🪙') : '';
   buildOpts();
   hud();
 }
@@ -697,7 +716,7 @@ $('shopBack').onclick = () => { $('shop').classList.add('hidden'); $(shopFrom).c
 $('overShop').onclick = () => { audio(); shopFrom = 'over'; renderShop(); $('over').classList.add('hidden'); $('shop').classList.remove('hidden'); };
 $('toMenu').onclick = () => { $('over').classList.add('hidden'); $('menu').classList.remove('hidden'); state = 'menu'; render(); };
 drawBunting();
-$('langBtn').onclick = () => { lang = lang === 'ru' ? 'uz' : 'ru'; try { localStorage.setItem('ep_lang', lang); } catch (e) {} render(); };
+$('langBtn').onclick = () => { setLang(L3('uz', 'en', 'ru')); render(); };
 
 drawCake($('hero'), { shape: 'heart', tiers: 2, cream: 'pink', tops: ['straw', 'candle'] });
 render();
@@ -760,7 +779,7 @@ function recCompose() {
   c.fillStyle = '#fde7ef'; c.fillRect(0, 0, RW, RH);
   c.save(); c.globalAlpha = .35; c.fillStyle = '#fff'; c.translate(RW / 2, RH / 2); c.rotate(Math.PI / 4); for (let x = -1100; x < 1100; x += 62) c.fillRect(x, -1100, 31, 2200); c.restore();
   // title
-  c.textAlign = 'center'; c.fillStyle = '#ff6f9f'; c.font = '900 74px ' + FONT; c.fillText(lang === 'uz' ? 'Tortik studiyasi' : 'Тортик-студия', RW / 2, 104);
+  c.textAlign = 'center'; c.fillStyle = '#ff6f9f'; c.font = '900 74px ' + FONT; c.fillText(L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), RW / 2, 104);
   // status row
   const sec = Math.max(0, Math.ceil(time));
   const pills = [['⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), sec <= 15 ? '#e2365b' : '#4a2a3a'], ['🪙 ' + coins + ' / ' + DAYS[day].goal, '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
@@ -804,8 +823,8 @@ function recCompose() {
   }
   // link plate
   c.fillStyle = '#ff6f9f'; rr(c, 60, RH - 170, RW - 120, 104, 52); c.fill();
-  c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '900 44px ' + FONT; c.fillText('▶ ' + (lang === 'uz' ? 'O‘yna: ' : 'Играй: ') + REC_LINK, RW / 2, RH - 103);
-  c.fillStyle = '#9a7486'; c.font = '800 26px ' + FONT; c.fillText(lang === 'uz' ? 'Bepul · telefonda · Kasb Pro' : 'Бесплатно · на телефоне · Kasb Pro', RW / 2, RH - 30);
+  c.fillStyle = '#fff'; c.textAlign = 'center'; c.font = '900 44px ' + FONT; c.fillText('▶ ' + L3('Играй: ', 'O‘yna: ', 'Play: ') + REC_LINK, RW / 2, RH - 103);
+  c.fillStyle = '#9a7486'; c.font = '800 26px ' + FONT; c.fillText(L3('Бесплатно · на телефоне · Kasb Pro', 'Bepul · telefonda · Kasb Pro', 'Free · on your phone · Kasb Pro'), RW / 2, RH - 30);
   if ((now / 500 | 0) % 2) { c.fillStyle = '#e2365b'; c.beginPath(); c.arc(36, 36, 11, 0, 7); c.fill(); }
 }
 function recStart() {
@@ -849,7 +868,7 @@ function recDone() {
   rec.url = URL.createObjectURL(rec.blob);
   if (state === 'play') { recPaused = true; }
   const v = $('recVid'); v.src = rec.url;
-  $('recInfo').textContent = Math.round((performance.now() - rec.t0) / 1000) + (lang === 'uz' ? ' soniya · ' : ' сек · ') + (rec.blob.size / 1048576).toFixed(1) + (lang === 'uz' ? ' MB' : ' МБ');
+  $('recInfo').textContent = Math.round((performance.now() - rec.t0) / 1000) + L3(' сек · ', ' soniya · ', ' s · ') + (rec.blob.size / 1048576).toFixed(1) + L3(' МБ', ' MB', ' MB');
   const f = recFile(); $('recShare').style.display = f && navigator.canShare && navigator.canShare({ files: [f] }) ? '' : 'none';
   $('recBox').classList.remove('hidden');
 }
@@ -861,7 +880,7 @@ function recFile() {
 }
 $('recBtn').onclick = () => { audio(); rec.on ? recStop() : recStart(); };
 $('recSave').onclick = () => { const a = document.createElement('a'); a.href = rec.url; a.download = (recFile() || {}).name || 'tortik-studiya.' + rec.ext; document.body.appendChild(a); a.click(); a.remove(); };
-$('recShare').onclick = async () => { const f = recFile(); if (!f) return; try { await navigator.share({ files: [f], title: lang === 'uz' ? 'Tortik studiyasi' : 'Тортик-студия', text: (lang === 'uz' ? 'Bepul o‘yna: ' : 'Играй бесплатно: ') + 'https://' + REC_LINK }); } catch (e) {} };
+$('recShare').onclick = async () => { const f = recFile(); if (!f) return; try { await navigator.share({ files: [f], title: L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), text: L3('Играй бесплатно: ', 'Bepul o‘yna: ', 'Play free: ') + 'https://' + REC_LINK }); } catch (e) {} };
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid').pause(); recPaused = false; last = performance.now(); };
 
 window.__bank = v => { bank = v; saveBank(); render(); };

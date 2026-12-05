@@ -196,7 +196,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="screen">
   <div class="card">
     <div class="logo">СТАЛЬНОЙ<br>ДВОР<span>3 ЭТАПА · БОССЫ · МАГАЗИН</span></div>
-    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 04.12 · r15</div>
+    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 05.12 · r16</div>
     <p class="sub">Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.<br>Или выберите «Схватку»: 3 минуты боя на счёт.</p>
     <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="trek">🌲 Вылазка</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
     <div id="netBox" class="hidden"><label class="help" style="display:block;margin:4px 0">Ваше имя в игре</label><input id="nick" maxlength="16" autocomplete="off"></div>
@@ -204,7 +204,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
     <div class="diff" id="diff"><button data-d="easy">Лёгкий</button><button data-d="normal">Средний</button><button data-d="hard">Сложный</button></div>
     <p class="dnote" id="dnote"></p>
     <button class="btn" id="play">ИГРАТЬ</button>
-    <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn2" id="shopBtn">🛒 МАГАЗИН: ОРУЖИЕ И БРОНЯ</button><button class="btn2" id="setBtn">⚙️ НАСТРОЙКИ</button></div>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn2" id="shopBtn">🛒 МАГАЗИН: ОРУЖИЕ И БРОНЯ</button><button class="btn2" id="setBtn">⚙️ НАСТРОЙКИ</button><button class="btn2" id="langBtn">🌐 English</button></div>
     <p class="help" id="bank"></p>
     <button class="btn2 snd" style="margin-top:8px">🔊 Звук вкл</button>
     <p class="help" id="helpText"></p>
@@ -291,7 +291,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-12-04-r15';
+window.GAME_BUILD = '2026-12-05-r16';
 // visit counter: where the player came from (?from=yt on the Shorts link, else by referrer); "u=1" = first open today on this device
 (function () {
   try {
@@ -331,6 +331,22 @@ window.GAME_BUILD = '2026-12-04-r15';
 </script>
 <script type="module">
 import * as THREE from './three.module.min.js';
+// ---------- language: RU / EN (EN: kp_game_lang='en', ?lang=en, or a non-Russian/Uzbek phone) ----------
+const LANG = (() => { let l = null;
+  try { const q = (location.search.match(/[?&]lang=(ru|en|uz)/) || [])[1]; if (q) { l = q === 'en' ? 'en' : 'ru'; localStorage.setItem('kp_game_lang', l); } else l = localStorage.getItem('kp_game_lang'); } catch (e) {}
+  if (l !== 'en' && l !== 'ru') { const ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ru']).join(',').toLowerCase(); l = /(^|,)(ru|uz|kk|ky|tg|tk|be|uk|az)/.test(ls) ? 'ru' : 'en'; }
+  return l; })();
+const EN = LANG === 'en';
+const EN_DICT = {" (стоит ": " (placed ", " МБ · ": " MB · ", " ПРОЙДЕН": " COMPLETE", " в кампании": " in the campaign", " вошёл в игру": " joined", " врагов": " enemies", " вышел": " left", " м": " m", " монет за вылазку (в кошельке ": " coins for the raid (wallet: ", " монет за раунд (в кошельке ": " coins for the round (wallet: ", " монет за этап (в кошельке ": " coins for the stage (wallet: ", " осталось)": " left)", " подбил": " hit", " сек · ": " s · ", " 🪙</span> · за дрона ": " 🪙</span> · per drone ", " 🪙</span><br><small>Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.</small>": " 🪙</span><br><small>You get coins for every drone you shoot down and at the end of a round. More on Hard.</small>", "+40 здоровья": "+40 health", ". Ваше место: ": ". Your place: ", "3 ЭТАПА · БОССЫ · МАГАЗИН": "3 STAGES · BOSSES · SHOP", "3 мины на каждую жизнь. Ставите на землю, отходите и взрываете все разом с пульта. Сами не стойте рядом!": "3 mines per life. Place them on the ground, step back and blow them all up with the remote. Don’t stand close yourself!", "4 дрона, медленные и мажут. У вас 150 здоровья.": "4 drones, slow and they miss. You have 150 health.", "6 дронов. Обычная перестрелка.": "6 drones. A normal firefight.", "9 быстрых дронов, стреляют часто и метко.": "9 fast drones that shoot often and accurately.", ": сбейте ": ": shoot down ", "</span> погиб": "</span> died", "<b>Защита и снаряжение</b> — работает во всех режимах и онлайн": "<b>Protection & gear</b> — works in all modes and online", "<span class=\"blue\">Вы</span>": "<span class=\"blue\">You</span>", "<span class=\"rust\">Босс</span> подбил вас": "The <span class=\"rust\">boss</span> got you", "<span class=\"rust\">Ржавый</span> подбил вас": "A <span class=\"rust\">Rusty drone</span> got you", "<span class=\"rust\">Штурмовик</span> подбил вас": "A <span class=\"rust\">stormtrooper</span> got you", "<span class=\"rust\">вас</span>": "<span class=\"rust\">you</span>", "<span style=\"color:#3ddc84\">+40 здоровья</span>": "<span style=\"color:#3ddc84\">+40 health</span>", "<span style=\"color:#ff6b6b\">⏺ Запись пошла</span>": "<span style=\"color:#ff6b6b\">⏺ Recording</span>", "WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 1 минуты (для YouTube Shorts), N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)": "WASD — move, mouse — look, left click — shoot<br>R — reload, 1/2 or wheel — weapon, Shift — run, Esc — pause<br>C — crouch, Z — prone, Space — stand up, 6 — bow (hold left click and release)<br>V — record a video up to 1 minute (for YouTube Shorts), N — night vision (if bought)<br>G — place a mine, F — detonate mines (if bought)", "Авто": "Auto", "Автомат «Шквал»": "Rifle “Squall”", "БОСС": "BOSS", "БОСС: ": "BOSS: ", "Базука «Таран»": "Bazooka “Ram”", "Бой с живыми игроками, до 8 человек. Матч 5 минут, потом следующая карта. За каждого подбитого игрока +20 🪙.": "Battle real players, up to 8 people. 5-minute matches, then the next map. +20 🪙 for every player you hit.", "Босс повержен! <span class=\"gold\">+": "Boss defeated! <span class=\"gold\">+", "Бронежилет «Щит»": "Vest “Shield”", "В МЕНЮ": "TO MENU", "В кошельке: <span class=\"gold\">": "Wallet: <span class=\"gold\">", "ВЗРЫВ": "BLAST", "ВИДЕО ГОТОВО": "VIDEO READY", "ВСТАТЬ": "STAND", "ВЫЛАЗКА ПРОЙДЕНА": "RAID COMPLETE", "Вас подбил ": "You were hit by ", "Вас подбили!": "You were hit!", "Вас сбил <span class=\"rust\">кабан</span>": "A <span class=\"rust\">boar</span> knocked you down", "Ваше имя в игре": "Your name in the game", "Видео вертикальное, как раз для YouTube Shorts. В описании оставьте ссылку: kasbpro.uz/play": "The video is vertical, just right for YouTube Shorts. Put this link in the description: kasbpro.uz/play", "Вкл": "On", "Ворота открыты! Идите через поле и лес к складу": "The gate is open! Go through the field and forest to the depot", "Время этапа: ": "Stage time: ", "Время: ": "Time: ", "Вы": "You", "Вы погибли": "You died", "Вы попали под свой взрыв": "You were caught in your own blast", "Вы уничтожили <span class=\"rust\">": "You destroyed <span class=\"rust\">", "Выкл": "Off", "Высокая": "High", "Гибели": "Deaths", "Город": "City", "Гранатомёт «Гром»": "Grenade launcher “Thunder”", "Гранаты летят дугой и взрываются. Достаёт за укрытием.": "Grenades fly in an arc and explode. Reaches enemies behind cover.", "Графика": "Graphics", "ДАЛЬШЕ: ": "NEXT: ", "ДВОР": "YARD", "Да": "Yes", "Двор: ": "Yard: ", "До склада ": "To the depot ", "Добыча: <span class=\"rust\">": "Hunted <span class=\"rust\">", "ЕЩЁ ВЫЛАЗКА": "ANOTHER RAID", "ЕЩЁ РАУНД": "ONE MORE ROUND", "ЗАПИСЬ": "REC", "Завод": "Factory", "Зачистите двор цеха — тогда откроются ворота": "Clear the workshop yard and the gate will open", "Зачистите двор цеха, выйдите за ворота, пройдите поле и лес (там звери, удобно охотиться с луком «Сокол») и отбейте склад за лесом.": "Clear the workshop yard, go out the gate, cross the field and forest (there are animals, good for hunting with the “Falcon” bow) and take back the depot behind the forest.", "Защита и снаряжение": "Protection & gear", "Защищает голову: выстрел в голову наносит в 2 раза меньше урона. От ботов: −15% урона.": "Protects your head: headshots do half the damage. Against bots: −15% damage.", "Защищает тело: −40% урона от пуль и стрел, −25% от взрывов.": "Protects your body: −40% damage from bullets and arrows, −25% from blasts.", "ИГРАТЬ": "PLAY", "ИГРАТЬ ТАК": "PLAY ANYWAY", "Играй бесплатно: https://kasbpro.uz/play": "Play free: https://kasbpro.uz/play", "Игрок": "Player", "Или выберите «Схватку»: 3 минуты боя на счёт.": "Or pick “Skirmish”: a 3-minute fight for score.", "Кампания": "Campaign", "Кампания · ": "Campaign · ", "Каска «Купол»": "Helmet “Dome”", "Кнопки на экране": "On-screen buttons", "Крупные": "Large", "ЛЕЧЬ": "PRONE", "Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>⏺ — записать видео до 1 минуты для YouTube.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.": "Left thumb — move, right thumb — look.<br>FIRE — shoot (you can drag to aim), R — reload, ⇄ — switch weapon.<br>CROUCH / PRONE — duck behind cover (tap again to stand up).<br>Bow: hold FIRE to draw, release to shoot.<br>⏺ — record a video up to 1 minute for YouTube.<br>💣 — place a mine, BLAST — detonate (if you bought mines).<br>Best played with the phone sideways.", "Лес": "Forest", "Лёгкий": "Easy", "Лёжа": "Prone", "МАГАЗИН": "SHOP", "Матч окончен! Лучший: ": "Match over! Top player: ", "Мины «Капкан» с пультом": "Remote mines “Trap”", "Мины кончились. Новые будут после возрождения.": "Out of mines. You get new ones after respawn.", "Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.": "You get coins for every drone you shoot down and at the end of a round. More on Hard.", "НАЗАД": "BACK", "НАСТРОЙКИ": "SETTINGS", "Нажмите, чтобы продолжить": "Tap to continue", "Не получилось начать запись": "Could not start recording", "Не удалось подключиться к серверу игры.": "Could not connect to the game server.", "Нет": "No", "Низкая": "Low", "Новый матч: ": "New match: ", "Ночью всё видно как днём, в зелёном цвете. Включаются кнопкой 🥽 (на ПК — клавиша N). Удобно, если яркость телефона низкая.": "See at night like in daytime, in green. Turn on with the 🥽 button (N key on PC). Handy if your phone brightness is low.", "ОГОНЬ": "FIRE", "Обычные": "Normal", "Онлайн-бой! Игроков в комнате: ": "Online battle! Players in the room: ", "Охотничий лук «Сокол»": "Hunting bow “Falcon”", "Очки ночного видения «Сова»": "Night-vision goggles “Owl”", "ПАУЗА": "PAUSE", "ПЕРЕРЫВ": "BREAK", "ПОБЕДА! ЗАВОД ВАШ": "VICTORY! THE FACTORY IS YOURS", "ПРИЦЕЛ": "SCOPE", "ПРОДОЛЖИТЬ": "CONTINUE", "ПРОДОЛЖИТЬ ИГРУ": "BACK TO GAME", "ПРОЙТИ ЕЩЁ РАЗ": "PLAY AGAIN", "Перезарядка…": "Reloading…", "Пистолет «Искра»": "Pistol “Spark”", "Поверните телефон горизонтально, так удобнее играть.": "Turn your phone sideways, it’s easier to play.", "Подключаюсь к серверу…": "Connecting to the server…", "Пока никого нет: тренируйтесь на дронах": "Nobody here yet: practice on drones", "Показывать скорость (FPS)": "Show speed (FPS)", "Помощь в прицеливании": "Aim assist", "Появился босс: ": "The boss is here: ", "Присел": "Crouching", "РАУНД ОКОНЧЕН": "ROUND OVER", "Разрушитель": "Destroyer", "Ракета летит прямо. Самый мощный взрыв.": "The rocket flies straight. The biggest blast.", "Рекорд (": "Best (", "Рекорд: ": "Best: ", "Ржавого": "a Rusty drone", "Ржавые": "Rusties", "Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.": "Rusty robots have taken over the depot, the city and the factory. Clear three stages and beat the boss at the end of each.", "Ржавый лесник": "Rusty Ranger", "Ржавый страж": "Rusty Guard", "Робот «Молот»": "Robot “Hammer”", "СЕСТЬ": "CROUCH", "СКЛАД": "DEPOT", "СТАЛЬНОЙ": "STEEL", "СТАЛЬНОЙ ДВОР": "STEEL YARD", "Сбивает дрона одним выстрелом. Есть оптический прицел.": "Takes down a drone in one shot. Has a scope.", "Сбито: ": "Kills: ", "Связь с сервером потеряна": "Lost connection to the server", "Связь с сервером потеряна. Нажмите «ИГРАТЬ», чтобы зайти снова.": "Lost connection to the server. Tap “PLAY” to join again.", "Сервер игры сейчас не отвечает. Попробуйте позже или сыграйте в «Кампанию».": "The game server is not responding. Try later or play the “Campaign”.", "Склад": "Depot", "Склад зачищен!": "Depot cleared!", "Склад! Зачистите его: ": "The depot! Clear it: ", "Склад: ": "Depot: ", "Следующая карта: ": "Next map: ", "Сложный": "Hard", "Снайперка «Игла»": "Sniper rifle “Needle”", "Сначала пройдите этап ": "First complete stage ", "Средний": "Normal", "Средняя": "Medium", "Стальной двор": "Steel Yard", "Стальной двор — бесплатная 3D-стрелялка в браузере · Kasb Pro": "Steel Yard — free 3D shooter in your browser · Kasb Pro", "Схватка": "Skirmish", "Схватка · ": "Skirmish · ", "Тихий выстрел. Держите кнопку — тетива натягивается сильнее, стрела летит дальше и бьёт больнее. Стрела летит дугой — цельтесь чуть выше.": "Silent shot. Hold the button to draw harder: the arrow flies farther and hits harder. Arrows fly in an arc, so aim a little higher.", "Уничтожьте ржавых!": "Destroy the Rusties!", "Уровень: ": "Level: ", "Учебный дрон сбит": "Training drone down", "Цель ": "Goal ", "Чувствительность обзора": "Look sensitivity", "ЭТАП ": "STAGE ", "Этап ": "Stage ", "Этап пройден!": "Stage complete!", "Этот браузер не умеет записывать видео. Откройте игру в Chrome.": "This browser can’t record video. Open the game in Chrome.", "босса": "the boss", "гибелей": "deaths", "кабана": "a boar", "оленя": "a deer", "точность": "accuracy", "уничтожено": "destroyed", "штурмовика": "a stormtrooper", "← двигаться": "← move", "⏹ ОСТАНОВИТЬ ЗАПИСЬ": "⏹ STOP RECORDING", "⏺ ЗАПИСАТЬ ВИДЕО": "⏺ RECORD VIDEO", "⏺ Запись пошла": "⏺ Recording", "▶ Играй: kasbpro.uz/play": "▶ Play: kasbpro.uz/play", "⚙️ НАСТРОЙКИ": "⚙️ SETTINGS", "✓ Есть": "✓ Owned", "🌐 Онлайн": "🌐 Online", "🌐 Онлайн-бой · ": "🌐 Online battle · ", "🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо": "🌲 Animals in the forest: deer run away, boars attack. The “Falcon” bow is silent", "🌲 Вылазка": "🌲 Raid", "🌲 Вылазка · ": "🌲 Raid · ", "🏆 Новый рекорд!": "🏆 New record!", "👑 Режим владельца: всё оружие бесплатно<br>": "👑 Owner mode: all weapons free<br>", "👑 Режим владельца: всё оружие уже ваше": "👑 Owner mode: all weapons are yours", "💣 Мина установлена (": "💣 Mine placed (", "💾 СОХРАНИТЬ": "💾 SAVE", "📤 ПОДЕЛИТЬСЯ (YouTube, Telegram)": "📤 SHARE (YouTube, Telegram)", "🔇 Звук выкл": "🔇 Sound off", "🔊 Звук вкл": "🔊 Sound on", "🛒 МАГАЗИН: ОРУЖИЕ И БРОНЯ": "🛒 SHOP: WEAPONS & ARMOR", "🛒 МЕНЮ И МАГАЗИН": "🛒 MENU & SHOP"};
+const _ = t => EN && EN_DICT[t] !== undefined ? EN_DICT[t] : t;
+function trDom(root) {
+  if (!EN) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const ns = []; while (w.nextNode()) ns.push(w.currentNode);
+  for (const n of ns) { const v = n.nodeValue, k = v.trim(); if (!k || !/[А-Яа-яЁё]/.test(k)) continue; let e = EN_DICT[k]; if (e === undefined && /^версия /.test(k)) e = k.replace('версия', 'version'); if (e !== undefined) n.nodeValue = v.replace(k, e); }
+  root.querySelectorAll && root.querySelectorAll('[placeholder]').forEach(x => { const e = EN_DICT[x.placeholder]; if (e) x.placeholder = e; });
+}
+{ const lb = document.getElementById('langBtn'); if (lb) { lb.textContent = EN ? '🌐 Русский' : '🌐 English'; lb.onclick = () => { try { localStorage.setItem('kp_game_lang', EN ? 'ru' : 'en'); } catch (e) {} location.replace(location.pathname + location.hash); }; } }
+if (EN) { document.documentElement.lang = 'en'; document.title = EN_DICT[document.title] || 'Steel Yard — free 3D shooter · Kasb Pro'; trDom(document.body); }
 
 const $ = id => document.getElementById(id);
 const isTouch = ('ontouchstart' in window) || matchMedia('(pointer: coarse)').matches;
@@ -341,9 +357,9 @@ function saveSet() { try { localStorage.setItem('sd_set', JSON.stringify(SET)); 
 const QPR = { low: .6, mid: .85, high: Math.min(devicePixelRatio, 1.6) };
 let autoPR = Math.min(devicePixelRatio, isTouch ? 1.1 : 1.5);
 const DIFF = {
-  easy:   { name: 'Лёгкий',  note: '4 дрона, медленные и мажут. У вас 150 здоровья.', bots: 4, speed: .75, fire: [1.1, 1.9], react: 1.2, dmg: [4, 7],  acc: .7,  hp: 150 },
-  normal: { name: 'Средний', note: '6 дронов. Обычная перестрелка.',                    bots: 6, speed: 1,   fire: [.55, 1.1], react: .7, dmg: [7, 11], acc: 1,   hp: 100 },
-  hard:   { name: 'Сложный', note: '9 быстрых дронов, стреляют часто и метко.',          bots: 9, speed: 1.25, fire: [.4, .8],  react: .45, dmg: [9, 13], acc: 1.15, hp: 100 },
+  easy:   { name: _('Лёгкий'),  note: _('4 дрона, медленные и мажут. У вас 150 здоровья.'), bots: 4, speed: .75, fire: [1.1, 1.9], react: 1.2, dmg: [4, 7],  acc: .7,  hp: 150 },
+  normal: { name: _('Средний'), note: _('6 дронов. Обычная перестрелка.'),                    bots: 6, speed: 1,   fire: [.55, 1.1], react: .7, dmg: [7, 11], acc: 1,   hp: 100 },
+  hard:   { name: _('Сложный'), note: _('9 быстрых дронов, стреляют часто и метко.'),          bots: 9, speed: 1.25, fire: [.4, .8],  react: .45, dmg: [9, 13], acc: 1.15, hp: 100 },
 };
 let diff = 'normal';
 try { const d = localStorage.getItem('sd_diff'); if (DIFF[d]) diff = d; } catch (e) {}
@@ -352,13 +368,13 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 $('helpText').innerHTML = isTouch
-  ? 'Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>⏺ — записать видео до 1 минуты для YouTube.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.'
-  : 'WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 1 минуты (для YouTube Shorts), N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)';
+  ? _('Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>⏺ — записать видео до 1 минуты для YouTube.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.')
+  : _('WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 1 минуты (для YouTube Shorts), N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)');
 
 let best = 0;
 function loadBest() {
   best = 0; try { best = +localStorage.getItem('sd_best_' + diff) || (diff === 'normal' ? +localStorage.getItem('sd_best') || 0 : 0); } catch (e) {}
-  $('best').textContent = best ? 'Рекорд (' + D.name.toLowerCase() + '): ' + best : '';
+  $('best').textContent = best ? _('Рекорд (') + D.name.toLowerCase() + '): ' + best : '';
 }
 function setDiff(d) {
   diff = d; D = DIFF[d]; try { localStorage.setItem('sd_diff', d); } catch (e) {}
@@ -433,7 +449,7 @@ const stripeTex = tex((g, s) => {
 }, 256, 2, 1);
 const signTex = tex((g, s) => {
   g.fillStyle = '#121820'; g.fillRect(0, 0, s, s);
-  g.fillStyle = '#ff8a3d'; g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText('СКЛАД', s / 2, 110); g.font = 'bold 90px sans-serif'; g.fillText('7', s / 2, 200);
+  g.fillStyle = '#ff8a3d'; g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.fillText(_('СКЛАД'), s / 2, 110); g.font = 'bold 90px sans-serif'; g.fillText('7', s / 2, 200);
 });
 
 const M = {
@@ -567,7 +583,7 @@ function addCar(x, z, rot, kind) {
 }
 const MAPS = {
   sklad: {
-    name: 'Склад', fog: 0x0d131b, ground: 'ground', packs: [[0, -12], [-26, 12], [26, -12], [12, 26]],
+    name: _('Склад'), fog: 0x0d131b, ground: 'ground', packs: [[0, -12], [-26, 12], [26, -12], [12, 26]],
     build() {
       [
         [0, 0, 8, 8, 5, 'wall'],
@@ -591,7 +607,7 @@ const MAPS = {
     }
   },
   gorod: {
-    name: 'Город', fog: 0x111827, ground: 'asphalt', packs: [[0, -8], [-31, -31], [31, 31], [31, -31]],
+    name: _('Город'), fog: 0x111827, ground: 'asphalt', packs: [[0, -8], [-31, -31], [31, 31], [31, -31]],
     build() {
       [[-20, -20, 12, 10, 12, 'bldg'], [20, -20, 10, 12, 9, 'bldg2'], [-20, 20, 10, 12, 10, 'bldg2'], [20, 20, 12, 10, 14, 'bldg'],
        [0, -29, 10, 5, 7, 'bldg2'], [0, 29, 10, 5, 8, 'bldg'], [-30, 0, 5, 10, 9, 'bldg'], [30, 0, 5, 10, 7, 'bldg2']].forEach(a => addBox(...a));
@@ -604,7 +620,7 @@ const MAPS = {
     }
   },
   zavod: {
-    name: 'Завод', fog: 0x10140e, ground: 'plate', packs: [[-31, 0], [31, 0], [0, -31], [0, 31]],
+    name: _('Завод'), fog: 0x10140e, ground: 'plate', packs: [[-31, 0], [31, 0], [0, -31], [0, 31]],
     build() {
       addCyl(-21, -21, 3.2, 7, 'tank'); addCyl(-12, -26, 2.2, 6, 'tank'); addCyl(21, 22, 3.2, 7, 'tank'); addCyl(27, 13, 2, 5, 'tank');
       [[0, 0, 6, 4, 3, 'machine'], [-18, 8, 5, 3, 2.5, 'machine'], [18, -8, 5, 3, 2.5, 'machine'], [8, 18, 4, 4, 3, 'machine'], [-8, -16, 4, 4, 3, 'machine'],
@@ -618,7 +634,7 @@ const MAPS = {
     }
   },
   // «Вылазка»: walled workshop yard in the south, field and forest in the middle, walled warehouse in the north
-  les: { name: 'Лес', fog: 0x0c1411, ground: 'grass', size: 90, wild: true, packs: [[13, 82], [-9, 42], [15, -18], [-16, -64], [17, -82]], build() { buildTrek(); } },
+  les: { name: _('Лес'), fog: 0x0c1411, ground: 'grass', size: 90, wild: true, packs: [[13, 82], [-9, 42], [15, -18], [-16, -64], [17, -82]], build() { buildTrek(); } },
 };
 function placePacks(list) {
   packs = list.map(([x, z]) => {
@@ -688,7 +704,7 @@ function audioInit() {
 function setMute(m) {
   muted = m; try { localStorage.setItem('sd_mute', m ? '1' : '0'); } catch (e) {}
   if (master) master.gain.setTargetAtTime(m ? 0 : 1, AC.currentTime, .05);
-  document.querySelectorAll('.snd').forEach(b => b.textContent = m ? '🔇 Звук выкл' : '🔊 Звук вкл');
+  document.querySelectorAll('.snd').forEach(b => b.textContent = m ? _('🔇 Звук выкл') : _('🔊 Звук вкл'));
 }
 // stereo side of a point in the world relative to where the player looks
 function panTo(p) { const a = Math.atan2(p.x - P.pos.x, p.z - P.pos.z) - Math.atan2(-Math.sin(P.yaw), -Math.cos(P.yaw)); return clamp(Math.sin(a), -1, 1) * .85; }
@@ -826,22 +842,22 @@ function updateFx(dt) {
 // ---------- player & weapons ----------
 let hitTO;
 const W = [
-  { id: 'rifle', name: 'Автомат «Шквал»', dmg: 24, rate: .1, mag: 30, reload: 1.6, spread: .014, snd: 'rifle', kick: .012, price: 0 },
-  { id: 'pistol', name: 'Пистолет «Искра»', dmg: 50, rate: .3, mag: 12, reload: 1.0, spread: .004, snd: 'pistol', kick: .03, price: 0 },
-  { id: 'sniper', name: 'Снайперка «Игла»', dmg: 160, rate: 1.1, mag: 5, reload: 2.2, spread: .0004, hip: .03, snd: 'sniper', kick: .06, price: 300, zoom: true, desc: 'Сбивает дрона одним выстрелом. Есть оптический прицел.' },
-  { id: 'gl', name: 'Гранатомёт «Гром»', rate: .8, mag: 6, reload: 2.4, snd: 'gl', kick: .05, price: 500, proj: { speed: 22, grav: 12, radius: 5.2, dmg: 130 }, desc: 'Гранаты летят дугой и взрываются. Достаёт за укрытием.' },
-  { id: 'rpg', name: 'Базука «Таран»', rate: 1.2, mag: 1, reload: 2.0, snd: 'rpg', kick: .08, price: 800, proj: { speed: 34, grav: 0, radius: 6.5, dmg: 240 }, desc: 'Ракета летит прямо. Самый мощный взрыв.' },
-  { id: 'bow', name: 'Охотничий лук «Сокол»', dmg: 35, dmgMax: 120, rate: .45, mag: 12, reload: 1.6, spread: .002, snd: 'bow', kick: .01, price: 400, bow: true, desc: 'Тихий выстрел. Держите кнопку — тетива натягивается сильнее, стрела летит дальше и бьёт больнее. Стрела летит дугой — цельтесь чуть выше.' },
+  { id: 'rifle', name: _('Автомат «Шквал»'), dmg: 24, rate: .1, mag: 30, reload: 1.6, spread: .014, snd: 'rifle', kick: .012, price: 0 },
+  { id: 'pistol', name: _('Пистолет «Искра»'), dmg: 50, rate: .3, mag: 12, reload: 1.0, spread: .004, snd: 'pistol', kick: .03, price: 0 },
+  { id: 'sniper', name: _('Снайперка «Игла»'), dmg: 160, rate: 1.1, mag: 5, reload: 2.2, spread: .0004, hip: .03, snd: 'sniper', kick: .06, price: 300, zoom: true, desc: _('Сбивает дрона одним выстрелом. Есть оптический прицел.') },
+  { id: 'gl', name: _('Гранатомёт «Гром»'), rate: .8, mag: 6, reload: 2.4, snd: 'gl', kick: .05, price: 500, proj: { speed: 22, grav: 12, radius: 5.2, dmg: 130 }, desc: _('Гранаты летят дугой и взрываются. Достаёт за укрытием.') },
+  { id: 'rpg', name: _('Базука «Таран»'), rate: 1.2, mag: 1, reload: 2.0, snd: 'rpg', kick: .08, price: 800, proj: { speed: 34, grav: 0, radius: 6.5, dmg: 240 }, desc: _('Ракета летит прямо. Самый мощный взрыв.') },
+  { id: 'bow', name: _('Охотничий лук «Сокол»'), dmg: 35, dmgMax: 120, rate: .45, mag: 12, reload: 1.6, spread: .002, snd: 'bow', kick: .01, price: 400, bow: true, desc: _('Тихий выстрел. Держите кнопку — тетива натягивается сильнее, стрела летит дальше и бьёт больнее. Стрела летит дугой — цельтесь чуть выше.') },
 ];
 const ADMIN_HASH = 'bc6889014237efa1930dd7840a58fe12f13f81ba217dc77fa0dee0bf8ee466a7';
 let bank = 0, owned = ['rifle', 'pistol'], admin = false, roundCoins = 0;
 try { bank = +localStorage.getItem('sd_coins') || 0; const o = JSON.parse(localStorage.getItem('sd_owned') || 'null'); if (Array.isArray(o)) owned = [...new Set(['rifle', 'pistol', ...o])]; admin = localStorage.getItem('sd_admin') === '1'; } catch (e) {}
 const has = id => admin || owned.includes(id);
 const GEAR = [
-  { id: 'helmet', name: 'Каска «Купол»', price: 250, desc: 'Защищает голову: выстрел в голову наносит в 2 раза меньше урона. От ботов: −15% урона.' },
-  { id: 'vest', name: 'Бронежилет «Щит»', price: 400, desc: 'Защищает тело: −40% урона от пуль и стрел, −25% от взрывов.' },
-  { id: 'nv', name: 'Очки ночного видения «Сова»', price: 300, desc: 'Ночью всё видно как днём, в зелёном цвете. Включаются кнопкой 🥽 (на ПК — клавиша N). Удобно, если яркость телефона низкая.' },
-  { id: 'mines', name: 'Мины «Капкан» с пультом', price: 350, desc: '3 мины на каждую жизнь. Ставите на землю, отходите и взрываете все разом с пульта. Сами не стойте рядом!' },
+  { id: 'helmet', name: _('Каска «Купол»'), price: 250, desc: _('Защищает голову: выстрел в голову наносит в 2 раза меньше урона. От ботов: −15% урона.') },
+  { id: 'vest', name: _('Бронежилет «Щит»'), price: 400, desc: _('Защищает тело: −40% урона от пуль и стрел, −25% от взрывов.') },
+  { id: 'nv', name: _('Очки ночного видения «Сова»'), price: 300, desc: _('Ночью всё видно как днём, в зелёном цвете. Включаются кнопкой 🥽 (на ПК — клавиша N). Удобно, если яркость телефона низкая.') },
+  { id: 'mines', name: _('Мины «Капкан» с пультом'), price: 350, desc: _('3 мины на каждую жизнь. Ставите на землю, отходите и взрываете все разом с пульта. Сами не стойте рядом!') },
 ];
 const gearBits = () => (has('vest') ? 1 : 0) + (has('helmet') ? 2 : 0);
 // damage multiplier for someone with gear bits g: head shot or body; boom = explosion; bot = bots (no aimed head shots)
@@ -871,13 +887,13 @@ function saveWallet() { try { localStorage.setItem('sd_coins', bank); localStora
 const COIN = { easy: 10, normal: 15, hard: 25 }, ROUND_BONUS = { easy: 20, normal: 40, hard: 70 };
 const P = { pos: new THREE.Vector3(0, 0, 31), yaw: 0, pitch: 0, hp: 100, alive: true, kills: 0, deaths: 0, shots: 0, hits: 0, respT: 0, moving: false, bob: 0, stance: 0, eyeH: 1.6 };
 const STANCE = [{ h: 1.6, sp: 1, hit: 1, spr: 1, aim: 1.2 }, { h: 1.0, sp: .55, hit: .8, spr: .7, aim: .8 }, { h: .42, sp: .3, hit: .6, spr: .5, aim: .3 }];
-const STANCE_NAME = ['', 'Присел', 'Лёжа'];
+const STANCE_NAME = ['', _('Присел'), _('Лёжа')];
 function setStance(n) {
   if (n === P.stance) n = 0;
   P.stance = n;
   const c = document.getElementById('bCrouch'), p = document.getElementById('bProne');
-  if (c) { c.classList.toggle('act', n === 1); c.textContent = n === 1 ? 'ВСТАТЬ' : 'СЕСТЬ'; }
-  if (p) { p.classList.toggle('act', n === 2); p.textContent = n === 2 ? 'ВСТАТЬ' : 'ЛЕЧЬ'; }
+  if (c) { c.classList.toggle('act', n === 1); c.textContent = n === 1 ? _('ВСТАТЬ') : _('СЕСТЬ'); }
+  if (p) { p.classList.toggle('act', n === 2); p.textContent = n === 2 ? _('ВСТАТЬ') : _('ЛЕЧЬ'); }
   const t = document.getElementById('stance'); if (t) { t.textContent = STANCE_NAME[n]; t.classList.toggle('on', n > 0); }
 }
 let wi = 0, zoom = false, ads = false, adsT = 0, aimD = 20, aimT = 0; const ammo = W.map(w => w.mag); let cd = 0, reloadT = 0, recoil = 0, flashT = 0, swapT = 0;
@@ -1089,9 +1105,9 @@ const botMat = {
   bBody: new THREE.MeshLambertMaterial({ color: 0x6e2418 }), skin: new THREE.MeshLambertMaterial({ color: 0x3a3330 }), bVisor: new THREE.MeshBasicMaterial({ color: 0xffcc00 }),
 };
 const STAGES = [
-  { map: 'sklad', name: 'Склад', goal: 10, soldiers: 0, boss: { name: 'Ржавый страж', hp: 1100 } },
-  { map: 'gorod', name: 'Город', goal: 14, soldiers: .5, boss: { name: 'Разрушитель', hp: 1600 } },
-  { map: 'zavod', name: 'Завод', goal: 18, soldiers: .75, boss: { name: 'Робот «Молот»', hp: 2300 } },
+  { map: 'sklad', name: _('Склад'), goal: 10, soldiers: 0, boss: { name: _('Ржавый страж'), hp: 1100 } },
+  { map: 'gorod', name: _('Город'), goal: 14, soldiers: .5, boss: { name: _('Разрушитель'), hp: 1600 } },
+  { map: 'zavod', name: _('Завод'), goal: 18, soldiers: .75, boss: { name: _('Робот «Молот»'), hp: 2300 } },
 ];
 const BOSS_MULT = { easy: .7, normal: 1, hard: 1.35 }, BOSS_COINS = { easy: 100, normal: 150, hard: 250 };
 const BOSS_ROCKET = { proj: { speed: 15, grav: 0, radius: 3.5, dmg: 32 } };
@@ -1099,7 +1115,7 @@ let mode = 'campaign', stage = 0, unlocked = 0, stageKills = 0, bossPhase = fals
 try { mode = localStorage.getItem('sd_mode'); if (!['skirmish', 'online', 'trek'].includes(mode)) mode = 'campaign'; unlocked = Math.min(2, +localStorage.getItem('sd_stage') || 0); stage = Math.min(unlocked, +localStorage.getItem('sd_sel') || 0); } catch (e) {}
 const HPMAX = () => mode === 'online' ? 100 : D.hp;
 const stageOpen = i => admin || i <= unlocked;
-const ENEMY_NAME = { drone: 'Ржавого', soldier: 'штурмовика', boss: 'босса', deer: 'оленя', boar: 'кабана' };
+const ENEMY_NAME = { drone: _('Ржавого'), soldier: _('штурмовика'), boss: _('босса'), deer: _('оленя'), boar: _('кабана') };
 
 // ---------- figures: rounded 3D bodies (head, helmet, arms, legs, gun) ----------
 const FG = {};
@@ -1370,7 +1386,7 @@ function hurt(d, bot) {
   if (mode === 'online') { netHit(myId, d); if (bot && bot.p) showDir(bot.p); return; }
   P.hp -= d; sfx('hurt', .5); vibrate(35); shake(.12); if (bot && bot.p) showDir(bot.p);
   $('dmg').style.transition = 'none'; $('dmg').style.opacity = .85; requestAnimationFrame(() => { $('dmg').style.transition = 'opacity .5s'; $('dmg').style.opacity = 0; });
-  if (P.hp <= 0) { P.hp = 0; P.alive = false; P.deaths++; P.respT = 2.5; center('Вас подбили!', 2.5); feed(bot === 'self' ? 'Вы попали под свой взрыв' : bot && bot.animal ? 'Вас сбил <span class="rust">кабан</span>' : bot && bot.type === 'boss' ? '<span class="rust">Босс</span> подбил вас' : bot && bot.type === 'soldier' ? '<span class="rust">Штурмовик</span> подбил вас' : '<span class="rust">Ржавый</span> подбил вас'); }
+  if (P.hp <= 0) { P.hp = 0; P.alive = false; P.deaths++; P.respT = 2.5; center(_('Вас подбили!'), 2.5); feed(bot === 'self' ? _('Вы попали под свой взрыв') : bot && bot.animal ? _('Вас сбил <span class="rust">кабан</span>') : bot && bot.type === 'boss' ? _('<span class="rust">Босс</span> подбил вас') : bot && bot.type === 'soldier' ? _('<span class="rust">Штурмовик</span> подбил вас') : _('<span class="rust">Ржавый</span> подбил вас')); }
   hud();
 }
 function spawnPlayer() {
@@ -1393,65 +1409,65 @@ function startRound() {
   $('menu').classList.add('hidden'); $('over').classList.add('hidden'); $('pause').classList.add('hidden');
   if (isTouch) { $('touch').classList.remove('hidden'); try { document.documentElement.requestFullscreen?.().catch(() => {}); screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }
   else lockPointer();
-  if (mode === 'trek') center('Зачистите двор цеха — тогда откроются ворота', 3.5);
-  else if (mode === 'campaign') center('Этап ' + (stage + 1) + '. ' + STAGES[stage].name + ': сбейте ' + STAGES[stage].goal + ' врагов', 3);
-  else center('Уничтожьте ржавых!', 2);
+  if (mode === 'trek') center(_('Зачистите двор цеха — тогда откроются ворота'), 3.5);
+  else if (mode === 'campaign') center(_('Этап ') + (stage + 1) + '. ' + STAGES[stage].name + _(': сбейте ') + STAGES[stage].goal + _(' врагов'), 3);
+  else center(_('Уничтожьте ржавых!'), 2);
   hud();
 }
 function startBoss() {
   shake(.4);
   bossPhase = true; boss.active = true; boss.spawn();
-  $('bossName').textContent = 'БОСС: ' + STAGES[stage].boss.name; $('bossbar').classList.remove('hidden');
-  center('Появился босс: ' + STAGES[stage].boss.name + '!', 3); sfx('boom', .6);
+  $('bossName').textContent = _('БОСС: ') + STAGES[stage].boss.name; $('bossbar').classList.remove('hidden');
+  center(_('Появился босс: ') + STAGES[stage].boss.name + '!', 3); sfx('boom', .6);
 }
 function bossDown() {
   const c = BOSS_COINS[diff]; roundCoins += c; bank += c;
-  if (mode === 'trek') { saveWallet(); $('bossbar').classList.add('hidden'); feed('Босс повержен! <span class="gold">+' + c + ' 🪙</span>'); center('Склад зачищен!', 3); setTimeout(() => { if (state === 'play') trekWin(); }, 3000); return; }
+  if (mode === 'trek') { saveWallet(); $('bossbar').classList.add('hidden'); feed(_('Босс повержен! <span class="gold">+') + c + ' 🪙</span>'); center(_('Склад зачищен!'), 3); setTimeout(() => { if (state === 'play') trekWin(); }, 3000); return; }
   if (stage + 1 > unlocked) unlocked = Math.min(2, stage + 1);
   try { localStorage.setItem('sd_stage', unlocked); } catch (e) {}
   saveWallet(); $('bossbar').classList.add('hidden');
-  feed('Босс повержен! <span class="gold">+' + c + ' 🪙</span>'); center('Этап пройден!', 3);
+  feed(_('Босс повержен! <span class="gold">+') + c + ' 🪙</span>'); center(_('Этап пройден!'), 3);
   setTimeout(() => { if (state === 'play') endStage(); }, 3000);
 }
 function endStage() {
   stopMusic();
   state = 'over'; applyNV(); $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
   const last = stage === STAGES.length - 1;
-  $('oTitle').textContent = last ? 'ПОБЕДА! ЗАВОД ВАШ' : 'ЭТАП ' + (stage + 1) + ' ПРОЙДЕН';
+  $('oTitle').textContent = last ? _('ПОБЕДА! ЗАВОД ВАШ') : _('ЭТАП ') + (stage + 1) + _(' ПРОЙДЕН');
   const acc = P.shots ? Math.round(P.hits / P.shots * 100) : 0;
   $('rK').textContent = P.kills; $('rD').textContent = P.deaths; $('rA').textContent = acc + '%';
-  $('rCoins').textContent = '🪙 +' + roundCoins + ' монет за этап (в кошельке ' + bank + ')';
-  const s = Math.round(stageT); $('rBest').textContent = 'Время этапа: ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0');
-  $('rDiff').textContent = 'Уровень: ' + D.name;
+  $('rCoins').textContent = '🪙 +' + roundCoins + _(' монет за этап (в кошельке ') + bank + ')';
+  const s = Math.round(stageT); $('rBest').textContent = _('Время этапа: ') + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0');
+  $('rDiff').textContent = _('Уровень: ') + D.name;
   if (!last) { stage++; try { localStorage.setItem('sd_sel', stage); } catch (e) {} }
-  $('again').textContent = last ? 'ПРОЙТИ ЕЩЁ РАЗ' : 'ДАЛЬШЕ: ' + STAGES[stage].name.toUpperCase();
+  $('again').textContent = last ? _('ПРОЙТИ ЕЩЁ РАЗ') : _('ДАЛЬШЕ: ') + STAGES[stage].name.toUpperCase();
   if (last) stage = 0;
   $('over').classList.remove('hidden');
 }
 function endRound() {
   stopMusic();
-  $('oTitle').textContent = 'РАУНД ОКОНЧЕН'; $('again').textContent = 'ЕЩЁ РАУНД';
+  $('oTitle').textContent = _('РАУНД ОКОНЧЕН'); $('again').textContent = _('ЕЩЁ РАУНД');
   state = 'over'; applyNV(); $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock();
   setZoom(false);
   const bonus = ROUND_BONUS[diff]; roundCoins += bonus; bank += bonus; saveWallet();
-  $('rCoins').textContent = '🪙 +' + roundCoins + ' монет за раунд (в кошельке ' + bank + ')';
+  $('rCoins').textContent = '🪙 +' + roundCoins + _(' монет за раунд (в кошельке ') + bank + ')';
   const acc = P.shots ? Math.round(P.hits / P.shots * 100) : 0;
   $('rK').textContent = P.kills; $('rD').textContent = P.deaths; $('rA').textContent = acc + '%';
-  if (P.kills > best) { best = P.kills; try { localStorage.setItem('sd_best_' + diff, best); } catch (e) {} $('rBest').textContent = '🏆 Новый рекорд!'; }
-  else $('rBest').textContent = 'Рекорд: ' + best;
-  $('rDiff').textContent = 'Уровень: ' + D.name; loadBest();
+  if (P.kills > best) { best = P.kills; try { localStorage.setItem('sd_best_' + diff, best); } catch (e) {} $('rBest').textContent = _('🏆 Новый рекорд!'); }
+  else $('rBest').textContent = _('Рекорд: ') + best;
+  $('rDiff').textContent = _('Уровень: ') + D.name; loadBest();
   $('over').classList.remove('hidden');
 }
 function hud() {
   $('hpnum').textContent = Math.ceil(P.hp); $('hpfill').style.width = (P.hp / HPMAX() * 100) + '%'; $('hpfill').classList.toggle('low', P.hp < HPMAX() * .35);
-  $('gearHud').textContent = (has('vest') ? '🦺 ' : '') + (has('helmet') ? '⛑️ ' : '') + (has('mines') ? '💣×' + minesLeft + (mines.length ? ' (стоит ' + mines.length + ')' : '') : '');
+  $('gearHud').textContent = (has('vest') ? '🦺 ' : '') + (has('helmet') ? '⛑️ ' : '') + (has('mines') ? '💣×' + minesLeft + (mines.length ? _(' (стоит ') + mines.length + ')' : '') : '');
   $('bMine').classList.toggle('hidden', !has('mines')); $('bBoom').classList.toggle('hidden', !has('mines'));
   $('ammo').innerHTML = ammo[wi] + '<small> / ∞</small>'; $('wname').textContent = W[wi].name;
-  $('dLabel').textContent = mode === 'online' ? 'Гибели' : 'Ржавые';
+  $('dLabel').textContent = mode === 'online' ? _('Гибели') : _('Ржавые');
   $('kills').textContent = P.kills; $('rcoins').textContent = roundCoins; $('deaths').textContent = P.deaths;
   if (mode === 'trek') { $('timer').textContent = trekLabel(); $('timer').classList.toggle('low', bossPhase); if (bossPhase) $('bossFill').style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%'; }
-  else if (mode === 'campaign') { $('timer').textContent = bossPhase ? 'БОСС' : 'Цель ' + stageKills + '/' + STAGES[stage].goal; $('timer').classList.toggle('low', bossPhase); if (bossPhase) $('bossFill').style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%'; }
-  else if (mode === 'online') { const s = Math.max(0, Math.ceil(netLeft / 1000)); $('timer').textContent = netBrk ? 'ПЕРЕРЫВ' : (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('timer').classList.toggle('low', !netBrk && s <= 20); }
+  else if (mode === 'campaign') { $('timer').textContent = bossPhase ? _('БОСС') : _('Цель ') + stageKills + '/' + STAGES[stage].goal; $('timer').classList.toggle('low', bossPhase); if (bossPhase) $('bossFill').style.width = Math.max(0, boss.hp / boss.maxHp * 100) + '%'; }
+  else if (mode === 'online') { const s = Math.max(0, Math.ceil(netLeft / 1000)); $('timer').textContent = netBrk ? _('ПЕРЕРЫВ') : (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('timer').classList.toggle('low', !netBrk && s <= 20); }
   else { const s = Math.max(0, Math.ceil(timeLeft)); $('timer').textContent = (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'); $('timer').classList.toggle('low', s <= 20); }
   $('reloadMsg').style.opacity = reloadT > 0 ? 1 : 0;
 }
@@ -1459,7 +1475,7 @@ function hud() {
 // ---------- «Вылазка»: двор цеха → поле и лес (звери, редкие дроны) → склад с боссом ----------
 const TZ = { yard: { x0: -17, x1: 17, z0: 61, z1: 85 }, forest: { x0: -32, x1: 32, z0: -48, z1: 22 }, base: { x0: -21, x1: 21, z0: -85, z1: -58 } };
 const TN = { easy: [3, 2, 4], normal: [4, 3, 6], hard: [5, 4, 7] }; // enemies: yard, forest, warehouse
-const TREK_BOSS = { name: 'Ржавый лесник', hp: 1300 }, TREK_BONUS = { easy: 60, normal: 100, hard: 160 };
+const TREK_BOSS = { name: _('Ржавый лесник'), hp: 1300 }, TREK_BONUS = { easy: 60, normal: 100, hard: 160 };
 const trek = { phase: 'yard', gate: null, gateBox: null, gateT: -1 };
 const inZ = (z, w) => w.x > z.x0 && w.x < z.x1 && w.y > z.z0 && w.y < z.z1;
 function zonePick(z, far) {
@@ -1678,22 +1694,22 @@ function trekTick(dt) {
     const j = solids.indexOf(trek.gate); if (j >= 0) solids.splice(j, 1);
     sfx('clang', 3); sfx('reload', .8); playerSpawns = [[0, 56], [-3, 55], [3, 55]];
     trekGroup(drones.slice(0, TN[diff][1]), TZ.forest);
-    center('Ворота открыты! Идите через поле и лес к складу', 4); feed('🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо');
+    center(_('Ворота открыты! Идите через поле и лес к складу'), 4); feed(_('🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо'));
   } else if (trek.phase === 'wild' && P.alive && P.pos.z < -57.5 && Math.abs(P.pos.x) < 21.5) {
     trek.phase = 'base'; playerSpawns = [[0, -59.5], [-2.5, -59.5], [2.5, -59.5]];
     const n = TN[diff][2], ns = Math.floor(n / 2);
     trekGroup(soldiers.slice(0, ns), TZ.base); trekGroup(drones.slice(TN[diff][1], TN[diff][1] + n - ns), TZ.base);
-    center('Склад! Зачистите его: ' + n + ' врагов', 3.5); sfx('boom', .3);
+    center(_('Склад! Зачистите его: ') + n + _(' врагов'), 3.5); sfx('boom', .3);
   } else if (trek.phase === 'base' && !bossPhase && trekLeft(TZ.base) === 0) {
     bossPhase = true; boss.zone = TZ.base; boss.active = true; boss.spawn(); shake(.4);
-    $('bossName').textContent = 'БОСС: ' + TREK_BOSS.name; $('bossbar').classList.remove('hidden');
-    center('Появился босс: ' + TREK_BOSS.name + '!', 3); sfx('boom', .6);
+    $('bossName').textContent = _('БОСС: ') + TREK_BOSS.name; $('bossbar').classList.remove('hidden');
+    center(_('Появился босс: ') + TREK_BOSS.name + '!', 3); sfx('boom', .6);
   }
 }
 function trekLabel() {
-  if (trek.phase === 'yard') return 'Двор: ' + trekLeft(TZ.yard);
-  if (trek.phase === 'wild') return 'До склада ' + Math.round(Math.hypot(P.pos.x, P.pos.z + 56)) + ' м';
-  return bossPhase ? 'БОСС' : 'Склад: ' + trekLeft(TZ.base);
+  if (trek.phase === 'yard') return _('Двор: ') + trekLeft(TZ.yard);
+  if (trek.phase === 'wild') return _('До склада ') + Math.round(Math.hypot(P.pos.x, P.pos.z + 56)) + _(' м');
+  return bossPhase ? _('БОСС') : _('Склад: ') + trekLeft(TZ.base);
 }
 function trekMap() {
   mm.fillStyle = 'rgba(200,170,120,.8)'; for (const a of animals) if (a.alive && Math.hypot(a.p.x - P.pos.x, a.p.z - P.pos.z) < 30) mm.fillRect((a.p.x + H) * sc - 2, (a.p.z + H) * sc - 2, 4, 4);
@@ -1703,12 +1719,12 @@ function trekMap() {
 function trekWin() {
   stopMusic(); state = 'over'; applyNV(); $('touch').classList.add('hidden'); if (document.pointerLockElement) document.exitPointerLock(); setZoom(false);
   const bonus = TREK_BONUS[diff]; roundCoins += bonus; bank += bonus; saveWallet();
-  $('oTitle').textContent = 'ВЫЛАЗКА ПРОЙДЕНА';
+  $('oTitle').textContent = _('ВЫЛАЗКА ПРОЙДЕНА');
   const acc = P.shots ? Math.round(P.hits / P.shots * 100) : 0;
   $('rK').textContent = P.kills; $('rD').textContent = P.deaths; $('rA').textContent = acc + '%';
-  $('rCoins').textContent = '🪙 +' + roundCoins + ' монет за вылазку (в кошельке ' + bank + ')';
-  const s = Math.round(stageT); $('rBest').textContent = 'Время: ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0');
-  $('rDiff').textContent = 'Уровень: ' + D.name; $('again').textContent = 'ЕЩЁ ВЫЛАЗКА';
+  $('rCoins').textContent = '🪙 +' + roundCoins + _(' монет за вылазку (в кошельке ') + bank + ')';
+  const s = Math.round(stageT); $('rBest').textContent = _('Время: ') + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0');
+  $('rDiff').textContent = _('Уровень: ') + D.name; $('again').textContent = _('ЕЩЁ ВЫЛАЗКА');
   $('over').classList.remove('hidden');
 }
 
@@ -1724,10 +1740,10 @@ const canAds = i => !W[i].zoom && !!guns[i].userData.sight;
 function setZoom(z) { z = !!z && P.alive; zoom = z && !!W[wi].zoom; ads = z && canAds(wi); $('scope').classList.toggle('hidden', !zoom); $('bZoom').classList.toggle('on', zoom || ads); }
 function zoomBtn() { $('bZoom').classList.toggle('hidden', !(W[wi].zoom || canAds(wi))); }
 function onKill(head, how) {
-  if (mode === 'online') { sfx('kill', 1); feed('Учебный дрон сбит' + (head ? ' 🎯' : '')); return; }
+  if (mode === 'online') { sfx('kill', 1); feed(_('Учебный дрон сбит') + (head ? ' 🎯' : '')); return; }
   vibrate([15, 30, 15]);
   P.kills++; const c = COIN[diff] + (head ? 5 : 0) + (lastKill && lastKill.type === 'soldier' ? 5 : 0) + (lastKill && lastKill.animal && how === ' 🏹' ? 10 : 0); roundCoins += c; bank += c; saveWallet(); sfx('kill', 1);
-  feed((lastKill && lastKill.animal ? 'Добыча: <span class="rust">' : 'Вы уничтожили <span class="rust">') + ENEMY_NAME[lastKill ? lastKill.type : 'drone'] + '</span>' + (head ? ' 🎯' : '') + (how || '') + ' <span class="gold">+' + c + ' 🪙</span>');
+  feed((lastKill && lastKill.animal ? _('Добыча: <span class="rust">') : _('Вы уничтожили <span class="rust">')) + ENEMY_NAME[lastKill ? lastKill.type : 'drone'] + '</span>' + (head ? ' 🎯' : '') + (how || '') + ' <span class="gold">+' + c + ' 🪙</span>');
   if (mode === 'campaign' && !bossPhase && lastKill && lastKill.type !== 'boss') { stageKills++; if (stageKills >= STAGES[stage].goal) startBoss(); }
   hud();
 }
@@ -2140,11 +2156,11 @@ function mineMesh(x, z) {
 }
 function placeMine() {
   if (state !== 'play' || !P.alive || !has('mines')) return;
-  if (minesLeft <= 0) { center('Мины кончились. Новые будут после возрождения.', 1.5); return; }
+  if (minesLeft <= 0) { center(_('Мины кончились. Новые будут после возрождения.'), 1.5); return; }
   const x = P.pos.x - Math.sin(P.yaw) * 1.1, z = P.pos.z - Math.cos(P.yaw) * 1.1;
   const p = new THREE.Vector3(x, 0, z); collide(p, .2);
   mines.push({ g: mineMesh(p.x, p.z), p }); minesLeft--;
-  sfx('reload', .5); feed('💣 Мина установлена (' + minesLeft + ' осталось)');
+  sfx('reload', .5); feed(_('💣 Мина установлена (') + minesLeft + _(' осталось)'));
   if (mode === 'online') net({ t: 'proj', a: [Math.round(p.x * 100) / 100, 0, Math.round(p.z * 100) / 100, 0, 1, 0], k: 7 });
   hud();
 }
@@ -2311,7 +2327,7 @@ const remotes = new Map(), remoteMeshes = [];
 const remMat = { body: new THREE.MeshLambertMaterial({ color: 0x4a6fa5 }), dark: new THREE.MeshLambertMaterial({ color: 0x23272e }), visor: new THREE.MeshBasicMaterial({ color: 0xff3b6b }), skin: new THREE.MeshLambertMaterial({ color: 0x8a6a55 }), armor: new THREE.MeshLambertMaterial({ color: 0x4f5a3a }), helm: new THREE.MeshLambertMaterial({ color: 0x5a6446 }) };
 let ws = null, myId = 0, netLeft = 0, netEnd = 0, netBrk = false, netSendT = 0, netScores = [], myNick = '';
 try { myNick = localStorage.getItem('sd_nick') || ''; } catch (e) {}
-if (!myNick) myNick = 'Игрок' + (100 + Math.random() * 900 | 0);
+if (!myNick) myNick = _('Игрок') + (100 + Math.random() * 900 | 0);
 function nameTag(n) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64; const x = c.getContext('2d');
   x.font = 'bold 34px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
@@ -2321,7 +2337,7 @@ function nameTag(n) {
 }
 class Remote {
   constructor(id, name) {
-    this.id = id; this.name = name || 'Игрок'; this.alive = true; this.mv = 0; this.walk = 0; this.yaw = 0; this.ty = 0;
+    this.id = id; this.name = name || _('Игрок'); this.alive = true; this.mv = 0; this.walk = 0; this.yaw = 0; this.ty = 0;
     this.p = new THREE.Vector3(0, 0, 0); this.t = new THREE.Vector3(0, 0, 0); this.fresh = true; this.scale = 1;
     const g = this.g = new THREE.Group(); this.st = 0; this.sa = 0;
     const body = this.body = new THREE.Group(); g.add(body);
@@ -2357,7 +2373,7 @@ class Remote {
   }
   remove() { scene.remove(this.g); for (let i = remoteMeshes.length - 1; i >= 0; i--) if (remoteMeshes[i].userData.remote === this) remoteMeshes.splice(i, 1); remotes.delete(this.id); }
 }
-const netName = id => id === myId ? myNick : (remotes.get(id) || {}).name || 'Игрок';
+const netName = id => id === myId ? myNick : (remotes.get(id) || {}).name || _('Игрок');
 const esc = s => String(s).replace(/[<>&"']/g, '');
 function addRemote(id, n) { if (id === myId) return null; let r = remotes.get(id); if (!r) { r = new Remote(id, n); remotes.set(id, r); } else if (n) r.rename(n); return r; }
 function clearRemotes() { [...remotes.values()].forEach(r => r.remove()); }
@@ -2370,7 +2386,7 @@ function netPractice() {
   if (want === now) return;
   for (const b of bots) { b.active = false; b.alive = false; b.g.visible = false; }
   drones.forEach((b, i) => { if (i < want) { b.active = true; b.spawn(); } });
-  if (want && state === 'play') feed('Пока никого нет: тренируйтесь на дронах');
+  if (want && state === 'play') feed(_('Пока никого нет: тренируйтесь на дронах'));
 }
 function netScore(sc) {
   if (!sc) return; netScores = sc;
@@ -2395,7 +2411,7 @@ function netBegin(m) {
   $('menu').classList.add('hidden'); $('over').classList.add('hidden'); $('pause').classList.add('hidden'); $('board').classList.remove('hidden');
   if (isTouch) { $('touch').classList.remove('hidden'); try { document.documentElement.requestFullscreen?.().catch(() => {}); screen.orientation?.lock?.('landscape').catch(() => {}); } catch (e) {} }
   else lockPointer();
-  center('Онлайн-бой! Игроков в комнате: ' + (remotes.size + 1), 3);
+  center(_('Онлайн-бой! Игроков в комнате: ') + (remotes.size + 1), 3);
   netScore(m.sc); hud();
 }
 function netStart() {
@@ -2404,9 +2420,9 @@ function netStart() {
   if (n) { myNick = n; try { localStorage.setItem('sd_nick', n); } catch (e) {} }
   $('nick').value = myNick;
   if (ws) { try { ws.close(); } catch (e) {} ws = null; }
-  $('dnote').textContent = 'Подключаюсь к серверу…'; $('play').disabled = true;
+  $('dnote').textContent = _('Подключаюсь к серверу…'); $('play').disabled = true;
   let ok = false, sock;
-  try { sock = new WebSocket(NET_URL); } catch (e) { $('dnote').textContent = 'Не удалось подключиться к серверу игры.'; $('play').disabled = false; return; }
+  try { sock = new WebSocket(NET_URL); } catch (e) { $('dnote').textContent = _('Не удалось подключиться к серверу игры.'); $('play').disabled = false; return; }
   ws = sock;
   const to = setTimeout(() => { if (!ok) { try { sock.close(); } catch (e) {} } }, 7000);
   sock.onopen = () => net({ t: 'join', n: myNick });
@@ -2414,15 +2430,15 @@ function netStart() {
   sock.onclose = () => {
     clearTimeout(to); $('play').disabled = false;
     if (ws !== sock) return; ws = null;
-    if (!ok) { $('dnote').textContent = 'Сервер игры сейчас не отвечает. Попробуйте позже или сыграйте в «Кампанию».'; return; }
-    if (state === 'play' && mode === 'online') { center('Связь с сервером потеряна', 3); setTimeout(() => { if (mode === 'online' && !ws) toMenu('Связь с сервером потеряна. Нажмите «ИГРАТЬ», чтобы зайти снова.'); }, 2500); }
+    if (!ok) { $('dnote').textContent = _('Сервер игры сейчас не отвечает. Попробуйте позже или сыграйте в «Кампанию».'); return; }
+    if (state === 'play' && mode === 'online') { center(_('Связь с сервером потеряна'), 3); setTimeout(() => { if (mode === 'online' && !ws) toMenu(_('Связь с сервером потеряна. Нажмите «ИГРАТЬ», чтобы зайти снова.')); }, 2500); }
   };
 }
 function onNet(m) {
   switch (m.t) {
     case 'welcome': netBegin(m); break;
-    case 'pj': addRemote(m.id, esc(m.n)); netScore([...netScores, { id: m.id, n: esc(m.n), k: 0, d: 0 }]); feed(esc(m.n) + ' вошёл в игру'); netPractice(); break;
-    case 'pl': { const r = remotes.get(m.id); if (r) { feed(esc(r.name) + ' вышел'); r.remove(); } netScore(m.sc); netPractice(); break; }
+    case 'pj': addRemote(m.id, esc(m.n)); netScore([...netScores, { id: m.id, n: esc(m.n), k: 0, d: 0 }]); feed(esc(m.n) + _(' вошёл в игру')); netPractice(); break;
+    case 'pl': { const r = remotes.get(m.id); if (r) { feed(esc(r.name) + _(' вышел')); r.remove(); } netScore(m.sc); netPractice(); break; }
     case 'st':
       for (const a of m.p) {
         if (a[0] === myId) continue;
@@ -2462,9 +2478,9 @@ function onNet(m) {
     }
     case 'kill': {
       const kn = esc(netName(m.k)), vn = esc(netName(m.v));
-      if (m.k === m.v) feed('<span class="rust">' + vn + '</span> погиб');
-      else feed((m.k === myId ? '<span class="blue">Вы</span>' : kn) + ' подбил' + (m.h ? ' 🎯 ' : ' ') + (m.v === myId ? '<span class="rust">вас</span>' : '<span class="rust">' + vn + '</span>'));
-      if (m.v === myId) { P.hp = 0; P.alive = false; P.respT = 1e9; setZoom(false); center(m.k === myId ? 'Вы погибли' : 'Вас подбил ' + kn, 3); }
+      if (m.k === m.v) feed('<span class="rust">' + vn + _('</span> погиб'));
+      else feed((m.k === myId ? _('<span class="blue">Вы</span>') : kn) + _(' подбил') + (m.h ? ' 🎯 ' : ' ') + (m.v === myId ? _('<span class="rust">вас</span>') : '<span class="rust">' + vn + '</span>'));
+      if (m.v === myId) { P.hp = 0; P.alive = false; P.respT = 1e9; setZoom(false); center(m.k === myId ? _('Вы погибли') : _('Вас подбил ') + kn, 3); }
       if (m.k === myId && m.v !== myId) { const c = 20 + (m.h ? 5 : 0); roundCoins += c; bank += c; saveWallet(); sfx('kill', 1); vibrate([15, 30, 15]); feed('<span class="gold">+' + c + ' 🪙</span>'); }
       netScore(m.sc); hud(); break;
     }
@@ -2474,17 +2490,17 @@ function onNet(m) {
       const place = m.sc.findIndex(s => s.id === myId) + 1;
       const bonus = place === 1 && m.sc.length > 1 ? 50 : place === 2 ? 30 : place === 3 ? 20 : 10;
       roundCoins += bonus; bank += bonus; saveWallet();
-      center('Матч окончен! Лучший: ' + (top ? top.n + ' (' + top.k + ')' : '—') + '. Ваше место: ' + place + ' (+' + bonus + ' 🪙)', 7.5);
-      feed('Следующая карта: ' + (MAPNAME[m.next] || m.next)); break;
+      center(_('Матч окончен! Лучший: ') + (top ? top.n + ' (' + top.k + ')' : '—') + _('. Ваше место: ') + place + ' (+' + bonus + ' 🪙)', 7.5);
+      feed(_('Следующая карта: ') + (MAPNAME[m.next] || m.next)); break;
     }
     case 'map':
       netBrk = false; netLeft = m.left; netEnd = Date.now() + m.left; buildMap(m.map); spawnPlayer(); packs.forEach(p => { p.t = 0; p.g.visible = true; });
       for (const r of remotes.values()) r.fresh = true;
       for (const b of bots) { b.active = false; b.alive = false; b.g.visible = false; } netPractice();
-      startAmbient(m.map); center('Новый матч: ' + (MAPNAME[m.map] || m.map), 3); netScore(m.sc); hud(); break;
+      startAmbient(m.map); center(_('Новый матч: ') + (MAPNAME[m.map] || m.map), 3); netScore(m.sc); hud(); break;
   }
 }
-const MAPNAME = { sklad: 'Склад', gorod: 'Город', zavod: 'Завод', les: 'Лес' };
+const MAPNAME = { sklad: _('Склад'), gorod: _('Город'), zavod: _('Завод'), les: _('Лес') };
 function netTick(dt) {
   for (const r of remotes.values()) r.update(dt);
   if (!ws || ws.readyState !== 1 || !myId) return;
@@ -2546,37 +2562,37 @@ function renderModes() {
   document.querySelectorAll('#modeSel button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   const on = mode === 'online';
   $('stageSel').classList.toggle('hidden', on || mode === 'trek'); $('diff').classList.toggle('hidden', on); $('netBox').classList.toggle('hidden', !on); $('nick').value = myNick;
-  if (!on && /живыми|сервер|звери/i.test($('dnote').textContent)) $('dnote').textContent = D.note;
-  if (mode === 'trek') $('dnote').textContent = 'Зачистите двор цеха, выйдите за ворота, пройдите поле и лес (там звери, удобно охотиться с луком «Сокол») и отбейте склад за лесом.';
-  if (on) $('dnote').textContent = 'Бой с живыми игроками, до 8 человек. Матч 5 минут, потом следующая карта. За каждого подбитого игрока +20 🪙.';
+  if (!on && /живыми|сервер|звери|real players|server|animals/i.test($('dnote').textContent)) $('dnote').textContent = D.note;
+  if (mode === 'trek') $('dnote').textContent = _('Зачистите двор цеха, выйдите за ворота, пройдите поле и лес (там звери, удобно охотиться с луком «Сокол») и отбейте склад за лесом.');
+  if (on) $('dnote').textContent = _('Бой с живыми игроками, до 8 человек. Матч 5 минут, потом следующая карта. За каждого подбитого игрока +20 🪙.');
   $('stageSel').innerHTML = '';
   STAGES.forEach((st, i) => {
     const b = document.createElement('button'); const open = stageOpen(i);
     b.textContent = (open ? '' : '🔒 ') + (i + 1) + '. ' + st.name; b.classList.toggle('on', i === stage); b.classList.toggle('lock', !open);
-    b.onclick = () => { if (!stageOpen(i)) { $('dnote').textContent = 'Сначала пройдите этап ' + i + ' в кампании'; return; } stage = i; try { localStorage.setItem('sd_sel', i); } catch (e) {} buildMap(st.map); renderModes(); };
+    b.onclick = () => { if (!stageOpen(i)) { $('dnote').textContent = _('Сначала пройдите этап ') + i + _(' в кампании'); return; } stage = i; try { localStorage.setItem('sd_sel', i); } catch (e) {} buildMap(st.map); renderModes(); };
     $('stageSel').appendChild(b);
   });
 }
 document.querySelectorAll('#modeSel button').forEach(b => b.onclick = () => { mode = b.dataset.m; try { localStorage.setItem('sd_mode', mode); } catch (e) {} renderModes(); });
 function updateMenu() {
   renderModes();
-  $('bank').innerHTML = (admin ? '👑 Режим владельца: всё оружие бесплатно<br>' : '') + 'В кошельке: <span class="gold">' + bank + ' 🪙</span> · за дрона ' + COIN[diff] + ' 🪙';
+  $('bank').innerHTML = (admin ? _('👑 Режим владельца: всё оружие бесплатно<br>') : '') + _('В кошельке: <span class="gold">') + bank + _(' 🪙</span> · за дрона ') + COIN[diff] + ' 🪙';
 }
 function renderShop() {
-  $('shopCoins').innerHTML = admin ? '👑 Режим владельца: всё оружие уже ваше' : 'В кошельке: <span class="gold">' + bank + ' 🪙</span><br><small>Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.</small>';
+  $('shopCoins').innerHTML = admin ? _('👑 Режим владельца: всё оружие уже ваше') : _('В кошельке: <span class="gold">') + bank + _(' 🪙</span><br><small>Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.</small>');
   $('shopList').innerHTML = '';
   W.filter(w => w.price).forEach(w => {
     const it = document.createElement('div'); it.className = 'item';
     it.innerHTML = '<div><b>' + w.name + '</b><small>' + w.desc + '</small></div>';
-    if (has(w.id)) { const s = document.createElement('span'); s.className = 'own'; s.textContent = '✓ Есть'; it.appendChild(s); }
+    if (has(w.id)) { const s = document.createElement('span'); s.className = 'own'; s.textContent = _('✓ Есть'); it.appendChild(s); }
     else { const b = document.createElement('button'); b.textContent = w.price + ' 🪙'; b.disabled = bank < w.price; b.onclick = () => { if (bank < w.price) return; bank -= w.price; owned.push(w.id); saveWallet(); audioInit(); sfx('kill', 1); renderShop(); updateMenu(); }; it.appendChild(b); }
     $('shopList').appendChild(it);
   });
-  const h = document.createElement('p'); h.className = 'sub'; h.style.margin = '14px 0 6px'; h.innerHTML = '<b>Защита и снаряжение</b> — работает во всех режимах и онлайн'; $('shopList').appendChild(h);
+  const h = document.createElement('p'); h.className = 'sub'; h.style.margin = '14px 0 6px'; h.innerHTML = _('<b>Защита и снаряжение</b> — работает во всех режимах и онлайн'); $('shopList').appendChild(h);
   GEAR.forEach(w => {
     const it = document.createElement('div'); it.className = 'item';
     it.innerHTML = '<div><b>' + w.name + '</b><small>' + w.desc + '</small></div>';
-    if (has(w.id)) { const s = document.createElement('span'); s.className = 'own'; s.textContent = '✓ Есть'; it.appendChild(s); }
+    if (has(w.id)) { const s = document.createElement('span'); s.className = 'own'; s.textContent = _('✓ Есть'); it.appendChild(s); }
     else { const b = document.createElement('button'); b.textContent = w.price + ' 🪙'; b.disabled = bank < w.price; b.onclick = () => { if (bank < w.price) return; bank -= w.price; owned.push(w.id); saveWallet(); audioInit(); sfx('kill', 1); renderShop(); updateMenu(); }; it.appendChild(b); }
     $('shopList').appendChild(it);
   });
@@ -2682,7 +2698,7 @@ function recMime() {
 }
 function recStart() {
   if (rec.on || state !== 'play') return;
-  if (!recSupported()) { center('Этот браузер не умеет записывать видео. Откройте игру в Chrome.', 3); return; }
+  if (!recSupported()) { center(_('Этот браузер не умеет записывать видео. Откройте игру в Chrome.'), 3); return; }
   audioInit();
   if (!rec.cv) { rec.cv = document.createElement('canvas'); rec.cv.width = RW; rec.cv.height = RH; rec.cx = rec.cv.getContext('2d'); }
   recCompose();
@@ -2690,17 +2706,17 @@ function recStart() {
   try { if (AC && master) { if (!rec.dest) { rec.dest = AC.createMediaStreamDestination(); master.connect(rec.dest); } rec.dest.stream.getAudioTracks().forEach(t => stream.addTrack(t)); } } catch (e) {}
   const mime = recMime(); rec.ext = mime.includes('mp4') ? 'mp4' : 'webm';
   try { rec.mr = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2.2e6 } : { videoBitsPerSecond: 2.2e6 }); }
-  catch (e) { try { rec.mr = new MediaRecorder(stream); rec.ext = 'webm'; } catch (e2) { center('Не получилось начать запись', 2); return; } }
+  catch (e) { try { rec.mr = new MediaRecorder(stream); rec.ext = 'webm'; } catch (e2) { center(_('Не получилось начать запись'), 2); return; } }
   rec.chunks = []; rec.t = 0; rec.on = true; rec.kills0 = P.kills;
   rec.mr.ondataavailable = e => { if (e.data && e.data.size) rec.chunks.push(e.data); };
   rec.mr.onstop = recDone;
   rec.mr.start(1000);
-  $('recInd').classList.remove('hidden'); $('bRec').classList.add('on'); $('recBtn').textContent = '⏹ ОСТАНОВИТЬ ЗАПИСЬ';
-  feed('<span style="color:#ff6b6b">⏺ Запись пошла</span>');
+  $('recInd').classList.remove('hidden'); $('bRec').classList.add('on'); $('recBtn').textContent = _('⏹ ОСТАНОВИТЬ ЗАПИСЬ');
+  feed(_('<span style="color:#ff6b6b">⏺ Запись пошла</span>'));
 }
 function recStop() {
   if (!rec.on) return; rec.on = false;
-  $('recInd').classList.add('hidden'); $('bRec').classList.remove('on'); $('recBtn').textContent = '⏺ ЗАПИСАТЬ ВИДЕО';
+  $('recInd').classList.add('hidden'); $('bRec').classList.remove('on'); $('recBtn').textContent = _('⏺ ЗАПИСАТЬ ВИДЕО');
   try { rec.mr.stop(); } catch (e) { recDone(); }
 }
 function recToggle() { rec.on ? recStop() : recStart(); }
@@ -2713,7 +2729,7 @@ function recDone() {
   if (state === 'play' && !paused) { paused = true; mouseDown = false; firing = false; if (document.pointerLockElement) document.exitPointerLock(); }
   $('pause').classList.add('hidden');
   const v = $('recVid'); v.src = rec.url; v.muted = false;
-  $('recInfo').textContent = Math.round(rec.t) + ' сек · ' + (rec.blob.size / 1048576).toFixed(1) + ' МБ · ' + rec.ext.toUpperCase();
+  $('recInfo').textContent = Math.round(rec.t) + _(' сек · ') + (rec.blob.size / 1048576).toFixed(1) + _(' МБ · ') + rec.ext.toUpperCase();
   $('recShare').style.display = recFile() && navigator.canShare && navigator.canShare({ files: [recFile()] }) ? '' : 'none';
   $('recBox').classList.remove('hidden');
 }
@@ -2724,7 +2740,7 @@ function recFile() {
   return recF;
 }
 $('recSave').onclick = () => { const a = document.createElement('a'); a.href = rec.url; a.download = (recFile() || {}).name || 'stalnoy-dvor.' + rec.ext; document.body.appendChild(a); a.click(); a.remove(); };
-$('recShare').onclick = async () => { const f = recFile(); if (!f) return; try { await navigator.share({ files: [f], title: 'Стальной двор', text: 'Играй бесплатно: https://kasbpro.uz/play' }); } catch (e) {} };
+$('recShare').onclick = async () => { const f = recFile(); if (!f) return; try { await navigator.share({ files: [f], title: _('Стальной двор'), text: _('Играй бесплатно: https://kasbpro.uz/play') }); } catch (e) {} };
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('pause').classList.add('hidden'); $('recVid').pause(); if (state === 'play') { paused = false; if (!isTouch) lockPointer(); clock.getDelta(); } };
 $('recBtn').onclick = () => { if (rec.on) { recStop(); return; } $('pause').classList.add('hidden'); paused = false; if (!isTouch) lockPointer(); clock.getDelta(); recStart(); };
 btn('bRec', () => recToggle());
@@ -2745,9 +2761,9 @@ function recCompose() {
   // watermark on the picture
   c.font = 'bold 26px system-ui,sans-serif'; c.textAlign = 'right'; c.fillStyle = 'rgba(255,255,255,.55)'; c.fillText('kasbpro.uz/play', RW - 18, gy + RW - 18);
   // top: logo + mode
-  c.textAlign = 'center'; c.fillStyle = '#ff8a3d'; c.font = '900 76px system-ui,sans-serif'; c.fillText('СТАЛЬНОЙ ДВОР', RW / 2, 130);
+  c.textAlign = 'center'; c.fillStyle = '#ff8a3d'; c.font = '900 76px system-ui,sans-serif'; c.fillText(_('СТАЛЬНОЙ ДВОР'), RW / 2, 130);
   c.fillStyle = '#c9d3dd'; c.font = '600 32px system-ui,sans-serif';
-  const sub = mode === 'online' ? '🌐 Онлайн-бой · ' + (MAPNAME[curMap] || '') : mode === 'trek' ? '🌲 Вылазка · ' + D.name : mode === 'skirmish' ? 'Схватка · ' + D.name : 'Кампания · ' + (MAPNAME[curMap] || '');
+  const sub = mode === 'online' ? _('🌐 Онлайн-бой · ') + (MAPNAME[curMap] || '') : mode === 'trek' ? _('🌲 Вылазка · ') + D.name : mode === 'skirmish' ? _('Схватка · ') + D.name : _('Кампания · ') + (MAPNAME[curMap] || '');
   c.fillText(sub, RW / 2, 190);
   // stats under the picture
   const y2 = gy + RW + 30;
@@ -2755,11 +2771,11 @@ function recCompose() {
   c.textAlign = 'left'; c.font = '700 34px system-ui,sans-serif'; c.fillStyle = '#fff'; c.fillText('❤ ' + Math.round(hp), 40, y2 + 34);
   c.fillStyle = 'rgba(255,255,255,.15)'; rr(170, y2 + 10, 200, 22, 11); c.fill();
   c.fillStyle = hp / hpMax > .3 ? '#3ddc84' : '#ff3b3b'; rr(170, y2 + 10, Math.max(22, 200 * hp / hpMax), 22, 11); c.fill();
-  c.textAlign = 'right'; c.fillStyle = '#5ec8ff'; c.font = '800 38px system-ui,sans-serif'; c.fillText('Сбито: ' + P.kills, RW - 40, y2 + 36);
+  c.textAlign = 'right'; c.fillStyle = '#5ec8ff'; c.font = '800 38px system-ui,sans-serif'; c.fillText(_('Сбито: ') + P.kills, RW - 40, y2 + 36);
   c.fillStyle = '#c9d3dd'; c.font = '600 28px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(W[wi].name + (P.stance ? ' · ' + STANCE_NAME[P.stance] : ''), RW / 2, y2 + 82);
   // call to action
   c.fillStyle = '#ff8a3d'; rr(70, RH - 128, RW - 140, 86, 43); c.fill();
-  c.fillStyle = '#111'; c.font = '900 40px system-ui,sans-serif'; c.fillText('▶ Играй: kasbpro.uz/play', RW / 2, RH - 71);
+  c.fillStyle = '#111'; c.font = '900 40px system-ui,sans-serif'; c.fillText(_('▶ Играй: kasbpro.uz/play'), RW / 2, RH - 71);
   // red dot
   if (rec.on && (performance.now() / 500 | 0) % 2) { c.fillStyle = '#ff3b3b'; c.beginPath(); c.arc(40, 40, 12, 0, 7); c.fill(); }
 }
@@ -2828,7 +2844,7 @@ function frame() {
       for (const p of packs) {
         if (!p.g.visible) { p.t -= dt; if (p.t <= 0) p.g.visible = true; continue; }
         p.g.rotation.y += dt * 2; p.g.position.y = .7 + Math.sin(performance.now() / 300) * .08;
-        if (P.hp < HPMAX() && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < 1.1) { if (mode === 'online') net({ t: 'heal' }); else P.hp = Math.min(HPMAX(), P.hp + 40); p.g.visible = false; p.t = 20; sfx('hit', 1); feed('<span style="color:#3ddc84">+40 здоровья</span>'); hud(); }
+        if (P.hp < HPMAX() && Math.hypot(P.pos.x - p.x, P.pos.z - p.z) < 1.1) { if (mode === 'online') net({ t: 'heal' }); else P.hp = Math.min(HPMAX(), P.hp + 40); p.g.visible = false; p.t = 20; sfx('hit', 1); feed(_('<span style="color:#3ddc84">+40 здоровья</span>')); hud(); }
       }
     } else {
       P.respT -= dt; bowCancel();
