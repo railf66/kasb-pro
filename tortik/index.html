@@ -188,8 +188,38 @@ body{background:radial-gradient(circle at 20% 10%,#fff 0,transparent 40%),repeat
 </div>
 
 <script>
+// auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
+window.TORT_BUILD = '2026-12-06-r1';
+(function () {
+  try {
+    fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
+      const m = t.match(/TORT_BUILD = '([^']+)'/); if (!m || m[1] === window.TORT_BUILD) return;
+      const k = 'tort_upd_' + m[1]; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
+      const q = new URLSearchParams(location.search); q.set('v', m[1]);
+      location.replace(location.pathname + '?' + q.toString() + location.hash);
+    }).catch(() => {});
+  } catch (e) {}
+})();
+// if the game breaks on a phone, send Rail one short note per session (same channel as the «Пожелания» form)
+(function () {
+  let sent = false;
+  function report(msg) {
+    if (sent) return; sent = true;
+    try {
+      const body = new URLSearchParams({ text: '⚠️ Ошибка в Тортик-студии (авто): ' + String(msg).slice(0, 300) + ' | ' + window.TORT_BUILD + ' | ' + navigator.userAgent.slice(0, 160), contact: '', who: '', lang: 'ru', page: location.pathname + location.search });
+      fetch('https://hook.eu1.make.com/3wlehy4owvje6954yuua2k3vo9yegks4', { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
+    } catch (e) {}
+  }
+  window.tortReport = report;
+  addEventListener('error', e => report((e.message || 'error') + ' @' + (e.lineno || '?')));
+  addEventListener('unhandledrejection', e => report('promise: ' + (e.reason && e.reason.message || e.reason)));
+})();
+</script>
+<script>
 (() => {
 const $ = id => document.getElementById(id);
+// weak phones (≤4 GB or ≤4 cores): fewer cake slices and confetti pieces, so taps stay instant
+const LITE = (navigator.deviceMemory || 8) <= 4 || (navigator.hardwareConcurrency || 8) <= 4;
 const NS = 'http://www.w3.org/2000/svg';
 let lang = 'ru';
 try { const v = localStorage.getItem('ep_lang') || '', g = localStorage.getItem('kp_game_lang');
@@ -404,7 +434,7 @@ function drawCake(svg, c, opts = {}) {
     // soft shadow of the tier on what is below it
     el('path', { d: shapePath(c.shape, 101, cy + side + 4, s * 1.04), fill: 'rgba(90,30,50,.22)' }, g);
     // side wall: stacked slices, with a light cream filling band in the middle
-    for (let k = side; k > 0; k -= 1) el('path', { d: shapePath(c.shape, 100, cy + k, s), fill: k > side * .44 && k < side * .58 ? fillBand : sideFill }, g);
+    for (let k = side; k > 0; k -= 2) el('path', { d: shapePath(c.shape, 100, cy + k, s), fill: k > side * .44 && k < side * .58 ? fillBand : sideFill }, g);
     // piped cream beads along the bottom edge (front half)
     const beadFill = ball(g, mix(col, .15));
     ringPts(c.shape, 100, cy + side, s * 1.42, 22).forEach(([x, y]) => { if (y > cy + side - 2) { el('circle', { cx: x, cy: y + 1, r: 4, fill: beadFill }, g); } });
@@ -551,7 +581,7 @@ function render() {
   if (order) {
     const nm = (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
     $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + phrase(order);
-    drawCake($('want'), order);
+    if (wantFor !== order) { wantFor = order; drawCake($('want'), order); }
   }
   drawCake($('cake'), cur, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow() });
   const nx = SHOP.filter(it => !has(it.v)).sort((a, b) => a.price - b.price)[0];
@@ -562,6 +592,7 @@ function render() {
 // the option rows are rebuilt only when their set of items changes (purchase, admin mode);
 // a tap just moves the highlight, so the row keeps its scroll and the phone does not redraw dozens of icons
 const optKey = {};
+let wantFor = null;
 function buildOpts() {
   const groups = { shape: shapesOpen(), tiers: [1, 2], cream: creamsOpen(), top: topsOpen() };
   for (const g in groups) {
@@ -602,7 +633,9 @@ function hud() {
 function floatText(txt, color, extra) { recFx.float = { txt, color, extra: extra || '', t0: performance.now() }; const f = $('float'); f.textContent = txt; if (extra) { const sm = document.createElement('small'); sm.textContent = extra; f.appendChild(sm); } f.style.color = color; f.classList.remove('show'); void f.offsetWidth; f.classList.add('show'); }
 function serve(timeout) {
   if (state !== 'play' || busy) return;
-  busy = true;
+  busy = true; busySince = performance.now();
+  const myRound = round;
+  setTimeout(() => { if (round === myRound) nextCustomer(); }, 1100);
   let score = 0, total = 4;
   if (!timeout) {
     if (cur.shape === order.shape) score++;
@@ -612,6 +645,7 @@ function serve(timeout) {
     if (want === got) score++;
   }
   let mood, gain = 0;
+  try {
   if (timeout) { mood = 'sad'; hearts--; streak = 0; floatText(t('left'), '#e2365b'); tone([300, 220], .15); }
   else if (score === total) {
     mood = 'happy'; perfect++; served++; streak++;
@@ -622,13 +656,21 @@ function serve(timeout) {
   }
   else if (score >= 3) { mood = 'ok'; streak = 0; const fast = Math.round(patience / patienceMax * 10); gain = 10 + fast; served++; floatText(t('good') + ' +' + gain, '#f39c12', fast ? t('fast') + ' +' + fast : ''); tone([520, 660], .1); }
   else { mood = 'sad'; streak = 0; hearts--; floatText(t('bad'), '#e2365b'); tone([300, 220], .15); }
-  $('combo').textContent = t('combo') + 'x' + streak; $('combo').classList.toggle('on', streak >= 2);
+  } catch (e) { mood = mood || 'ok'; window.tortReport && tortReport('serve: ' + e.message); }
   coins += gain;
-  drawFace($('face'), who, mood); hud();
-  setTimeout(() => { busy = false; if (hearts <= 0) end(false); else if (state === 'play') newOrder(), drawFace($('face'), who, 'wait'); }, 1100);
+  try { $('combo').textContent = t('combo') + 'x' + streak; $('combo').classList.toggle('on', streak >= 2); drawFace($('face'), who, mood); hud(); } catch (e) { window.tortReport && tortReport('serve fx: ' + e.message); }
 }
+// next customer after a short pause; busySince lets the loop un-stick the game if this ever fails
+let busySince = 0;
+function nextCustomer() {
+  busy = false; busySince = 0;
+  if (hearts <= 0) { end(false); return; }
+  if (state !== 'play') return;
+  try { newOrder(); drawFace($('face'), who, 'wait'); } catch (e) { window.tortReport && tortReport('newOrder: ' + e.message); }
+}
+let round = 0;
 function start() {
-  audio();
+  audio(); round++; busySince = 0;
   state = 'play'; time = DAYS[day].time; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
   $('menu').classList.add('hidden'); $('over').classList.add('hidden');
   newOrder(); drawFace($('face'), who, 'wait');
@@ -658,7 +700,7 @@ function click(f) { tone([f], .04); }
 function coinSound(n) { if (!AC) return; for (let i = 0; i < n; i++) { const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime + .25 + i * .07; o.type = 'square'; o.frequency.setValueAtTime(1320, t0); o.frequency.setValueAtTime(1760, t0 + .03); g.gain.setValueAtTime(.04, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .12); o.connect(g).connect(OUT); o.start(t0); o.stop(t0 + .13); } }
 function confetti() { recConfetti();
   const r = $('cake').getBoundingClientRect(), cols = ['#ff6f9f', '#ffd25e', '#7cc7ff', '#9be38c', '#b9a2ff'];
-  for (let i = 0; i < 26; i++) { const d = document.createElement('div'); d.className = 'conf'; d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height * .4) + 'px'; d.style.background = cols[i % 5];
+  for (let i = 0, n = LITE ? 12 : 26; i < n; i++) { const d = document.createElement('div'); d.className = 'conf'; d.style.left = (r.left + r.width / 2) + 'px'; d.style.top = (r.top + r.height * .4) + 'px'; d.style.background = cols[i % 5];
     d.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px'); d.style.setProperty('--dy', (Math.random() * 200 - 40) + 'px'); d.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); d.style.animationDelay = (Math.random() * .1) + 's';
     document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
 }
@@ -692,6 +734,7 @@ function loop(now) {
   if (state === 'play' && !recPaused) {
     time -= dt;
     if (!busy) { patience -= dt; if (patience <= 0) { patience = 0; serve(true); } }
+    else if (busySince && now - busySince > 3000) nextCustomer(); // safety net: never stay frozen after serving
     if (time <= 0) { time = 0; hud(); end(true); }
     else hud();
   }
