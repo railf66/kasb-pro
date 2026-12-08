@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>window.KASB_HUB="../"</script>
+<script src="../tg.js" defer></script>
+<script src="../feedback.js" defer></script>
+<script src="../certificate.js" defer></script>
+<title>Уроки прививки плодовых деревьев: окулировка, копулировка, питомник — Садовник-прививщик Pro</title>
+<meta name="description" content="Бесплатный курс садовника-прививщика для Узбекистана по разрядам (3–6, по образцу ЕТКС): инструмент, как срастается прививка, заготовка черенков, подвои для абрикоса, яблони, черешни, персика, хурмы и ореха, окулировка, копулировка, прививка в расщеп и за кору, уход, ошибки, питомник, интенсивный сад на M9, работа на заказ. Экзамены, значки и свидетельство Kasb Pro. Калькуляторы сроков прививки, питомника, дохода и посадки сада. На русском и узбекском.">
+<link rel="canonical" href="https://kasbpro.uz/sadovnik/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kasb Pro">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Уроки прививки плодовых деревьев: окулировка, копулировка, питомник — Садовник-прививщик Pro">
+<meta property="og:description" content="Бесплатный курс садовника-прививщика для Узбекистана по разрядам (3–6): подвои, окулировка, копулировка, прививка в расщеп и за кору, питомник, интенсивный сад. Экзамены и свидетельство Kasb Pro. Калькуляторы сроков прививки, питомника и дохода. На русском и узбекском.">
+<meta property="og:url" content="https://kasbpro.uz/sadovnik/">
+<meta property="og:image" content="https://kasbpro.uz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Садовник-прививщик Pro", "description": "Бесплатный курс садовника-прививщика для Узбекистана по разрядам (3–6, по образцу ЕТКС): подвои, окулировка, копулировка, прививка в расщеп и за кору, уход, питомник, интенсивный сад, работа на заказ. Экзамены, значки и свидетельство Kasb Pro. Калькуляторы сроков прививки, питомника, дохода и посадки сада. На русском и узбекском.", "url": "https://kasbpro.uz/sadovnik/", "inLanguage": ["ru", "uz"], "isAccessibleForFree": true, "provider": {"@type": "EducationalOrganization", "name": "Kasb Pro", "url": "https://kasbpro.uz/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT4H"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UZS", "category": "Free"}}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+body{margin:0}
+
+/* Layout: one-column phone app, screens swapped in place; panel-blueprint feel with a leaf-green accent */
+:root{
+  --bg:#f1f5ec; --surface:#ffffff; --fg:#14202b; --muted:#5b6876; --line:#d5dbe2;
+  --accent:#3f9d4a; --accent-ink:#06210b; --navy:#1b3320; --navy-fg:#f4f7fa;
+  --ok:#1f8a4c; --bad:#c4392f; --lock:#9aa5b1;
+  --wH:#d23b2f; --wC:#1e6fd0; --wS:#7d8790; --wF:#e07a1f; --wW:#9ed6f0;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f140f; --surface:#182019; --fg:#e7edf3; --muted:#9aa8b6; --line:#2c3a2d;
+  --accent:#5cc06a; --accent-ink:#06210b; --navy:#122016; --navy-fg:#e7edf3;
+  --ok:#3dbb72; --bad:#ef6a5f; --lock:#5f6d7a; --wH:#ef5a4e; --wC:#4a90e8; --wS:#8f99a3; --wF:#f0913a; --wW:#2c6f8f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f140f; --surface:#182019; --fg:#e7edf3; --muted:#9aa8b6; --line:#2c3a2d;
+  --accent:#5cc06a; --accent-ink:#06210b; --navy:#122016; --navy-fg:#e7edf3;
+  --ok:#3dbb72; --bad:#ef6a5f; --lock:#5f6d7a; --wH:#ef5a4e; --wC:#4a90e8; --wS:#8f99a3; --wF:#f0913a; --wW:#2c6f8f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.app{max-width:480px;margin:0 auto;min-height:100%}
+.bar{background:var(--navy);color:var(--navy-fg);padding-block:18px 22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .row{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
+.bar h1{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.01em}
+.bar p{margin:2px 0 0;font-size:13px;opacity:.75}
+.back{background:none;border:0;color:var(--navy-fg);font:inherit;font-size:15px;padding:6px 0;cursor:pointer;display:flex;gap:6px;align-items:center}
+.wrap{padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress .t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.progress b{color:var(--fg);font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.level h2{font-family:var(--display);font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em}
+.chip{font-family:var(--body);font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;letter-spacing:.02em;text-transform:none}
+.chip.free{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.chip.pro{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--fg)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;font:inherit;text-align:left}
+.item:first-child{border-top:0}
+.item .n{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;background:var(--bg);color:var(--muted);font-variant-numeric:tabular-nums}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-weight:600;font-size:15px}
+.item .tx span{font-size:13px;color:var(--muted)}
+.item.open{cursor:pointer}
+.item.open .n{background:var(--accent);color:var(--accent-ink)}
+.item.done .n{background:var(--ok);color:#fff}
+.item.locked{color:var(--muted)}
+.item.locked b{color:var(--muted)}
+.item:focus-visible,.btn:focus-visible,.opt:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{flex:none;color:var(--lock)}
+.go{flex:none;color:var(--accent);font-weight:700}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.diagram{padding:10px 6px 6px}
+.diagram svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 10px 4px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:22px;height:6px;border-radius:3px;display:inline-block}
+.warn{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px}
+.warn b{color:var(--bad)}
+h3{font-family:var(--display);font-size:16px;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.tip{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin:0}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:16px;padding:15px;width:100%;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.q-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{font-size:18px;font-weight:600;margin:6px 0 0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;text-align:left;font:inherit;font-size:15px;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.expl{font-size:14px;color:var(--muted);margin:0}
+.result{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding-block:10px}
+.score{font-family:var(--display);font-size:44px;font-variant-numeric:tabular-nums}
+.badge{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+
+<style>
+.bar .row{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.ttl{margin-top:6px!important;text-wrap:balance}
+.lang{display:flex;border:1.5px solid color-mix(in srgb,var(--navy-fg) 35%,transparent);border-radius:10px;overflow:hidden;flex:none}
+.lang button{appearance:none;border:0;background:none;color:var(--navy-fg);font:inherit;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:4px;background:var(--navy);padding-block:0 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs button{flex:1;appearance:none;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:600;font-size:14px;background:color-mix(in srgb,var(--navy-fg) 10%,transparent);color:var(--navy-fg);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--fg)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sv{overflow-x:auto}
+.tbl{padding:0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+td:first-child{font-weight:600;white-space:nowrap}
+.okc{color:var(--ok)}.badc{color:var(--bad)}
+.link{appearance:none;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;align-self:center;padding:8px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.fld input{font:inherit;font-size:18px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.fld select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.fld select:focus,.fld input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;appearance:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface));font-weight:700}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.out div{background:var(--navy);color:var(--navy-fg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.out span{font-size:12px;opacity:.75}
+.out b{font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
+.out.two{grid-template-columns:repeat(2,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out .wide{grid-column:1/-1;background:var(--surface);border:1px solid var(--line)}
+.tip b{color:var(--fg)}
+.hub{display:inline-block;color:var(--navy-fg);opacity:.8;font-size:13px;text-decoration:none;margin-bottom:10px}
+.hub:hover{opacity:1}
+.game{display:flex;align-items:center;gap:12px;background:var(--navy);color:var(--navy-fg);border-radius:14px;padding:14px 16px;text-decoration:none}.game .gi{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:22px;flex:none}.game .tx{flex:1;min-width:0}.game b{display:block;font-size:15px}.game span.s{font-size:13px;opacity:.75}.game .go{color:var(--accent);font-weight:700;font-size:20px}
+</style>
+<style>
+.lvlcard{display:flex;flex-direction:column;gap:10px}
+.lvlcard b{display:block;font-family:var(--display);font-size:16px}
+.medals{display:flex;gap:8px}
+.gdesc{margin:-4px 0 8px;font-size:13px;color:var(--muted)}
+.item.exam .n{background:color-mix(in srgb,var(--accent) 25%,var(--surface));color:var(--fg)}
+.item.exam.open .n{background:var(--accent);color:var(--accent-ink)}
+.item.exam.done .n{background:var(--ok);color:#fff}
+.phead,.prow{display:grid;grid-template-columns:1fr 1fr .6fr 1.3fr 32px;gap:6px;align-items:center}
+.phead span{font-size:12px;color:var(--muted)}
+.prow{margin-bottom:6px}
+.prow input,.prow select{font:inherit;font-size:15px;padding:9px 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.prow select{font-size:13px;padding:9px 2px}
+.pdel{appearance:none;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0}
+.sheets{display:flex;flex-direction:column;gap:10px}
+.sheet{margin:0}.sheet figcaption{font-size:12px;color:var(--muted);margin-bottom:4px}.sheet svg{width:100%;height:auto;display:block}
+.out .wide.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--fg)}
+</style>
+<style>
+.out span{overflow-wrap:anywhere}
+.out.money{grid-template-columns:1fr}
+.out.money div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px}
+.out.money span{font-size:14px}
+</style>
+<style>
+.out.cal b{font-size:15px;white-space:nowrap;text-align:right}
+.out.cal span{flex:1}
+.nowst{margin:0;font-size:14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.nowst:empty{display:none}
+.out .neg b{color:var(--bad)}
+.out.money div.neg{background:color-mix(in srgb,var(--bad) 18%,var(--navy))}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// Lesson content for Садовник-прививщик Pro (Bog'bon Pro): fruit tree grafting for Uzbekistan climate and varieties.
+// Each text is {ru, uz}. lv = grade index: 0 = 3rd grade, 1 = 4th, 2 = 5th, 3 = 6th (ETKS вып. 69, рабочий зелёного хозяйства). Quiz: a = index of the right option.
+const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--muted)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>';
+const svg=(body,aria,h=250)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${aria}">${DEFS}${body}</svg>`;
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||11}" font-weight="${o.w||400}" fill="${o.c||'var(--fg)'}">${s}</text>`;
+const line=(d,c,w=3,dash)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const box=(x,y,w,h,f='var(--surface)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="var(--fg)" stroke-width="1.5"/>`;
+const circ=(x,y,r,f,st='var(--fg)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${st}" stroke-width="1.5"/>`;
+const R=(l,ru,uz)=>l=='ru'?ru:uz;
+const AC='var(--accent)',FG='var(--fg)',MU='var(--muted)',BLUE='var(--wC)',RED='var(--wH)',GR='var(--ok)';
+const arr=(d,c=AC,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" marker-start="url(#ar2)" marker-end="url(#ar2)"/>`;
+const ar1=(d,c='var(--muted)',w=1.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" marker-end="url(#ar)"/>`;
+const tile6=(items)=>items.map(([x,y,ic,a,b])=>box(x,y,100,104)+tx(x+50,y+48,ic,{s:30,c:AC,w:700})+tx(x+50,y+74,a,{w:700,s:11})+tx(x+50,y+90,b,{s:9,c:MU})).join('');
+const BARK='color-mix(in srgb,#8a5a2b 55%,var(--surface))',WOODC='color-mix(in srgb,#e8c98a 60%,var(--surface))',CAMB='var(--ok)',LEAF='color-mix(in srgb,var(--accent) 45%,var(--surface))';
+const rect=(x,y,w,h,f=WOODC,st='var(--fg)',sw=1.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const poly=(pts,f,st='var(--fg)',sw=1.2)=>`<polygon points="${pts}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const bud=(x,y,s=1)=>`<path d="M${x} ${y} q${5*s} ${-6*s} 0 ${-14*s} q${-5*s} ${8*s} 0 ${14*s}z" fill="${LEAF}" stroke="var(--fg)" stroke-width="1.2"/>`;
+
+const LESSONS=[
+/* ---------- 3rd GRADE: helper, tools, how a graft heals, scions ---------- */
+{id:'a1',lv:0,min:5,
+ t:{ru:"Инструмент прививщика и безопасность",uz:"Payvandchi asboblari va xavfsizlik"},s:{ru:"Нож, секатор, лента, заточка, чистота",uz:"Pichoq, sekator, lenta, charxlash, tozalik"},
+ svg:l=>svg(tile6([[10,10,'🔪',R(l,'Окулировочный нож','Okulirovka pichog\'i'),R(l,'с косточкой','suyakchali')],[130,10,'🗡',R(l,'Копулировочный нож','Kopulirovka pichog\'i'),R(l,'прямое лезвие','to\'g\'ri tig\'')],[250,10,'✂',R(l,'Секатор','Sekator'),R(l,'обходной','aylanma tig\'li')],
+   [10,128,'🪚',R(l,'Садовая пила','Bog\' arrasi'),R(l,'для толстых веток','yo\'g\'on shoxlar uchun')],[130,128,'🎗',R(l,'Лента, плёнка','Lenta, plyonka'),R(l,'1–2 см шириной','eni 1–2 sm')],[250,128,'🧴',R(l,'Спирт 70 %','Spirt 70 %'),R(l,'чистить нож','pichoqni tozalash')]]),
+  R(l,"Инструмент прививщика: окулировочный и копулировочный нож, секатор, садовая пила, лента для обвязки и спирт для чистки ножа","Payvandchi asboblari: okulirovka va kopulirovka pichog'i, sekator, bog' arrasi, bog'lash lentasi va pichoqni tozalash uchun spirt"),245),
+ table:{head:{ru:["Инструмент","Зачем и совет"],uz:["Asbob","Nima uchun va maslahat"]},rows:{
+  ru:[["Окулировочный нож","Летняя прививка почкой. Косточка на обухе отгибает кору подвоя"],["Копулировочный нож","Весенние прививки черенком. Заточен с одной стороны — срез получается ровный"],["Секатор обходной","Нарезать черенки и срезать подвой. Плоскостной не мнёт ветку, как «наковальня»"],["Садовая пила","Перепрививка взрослых деревьев, спил толстых веток"],["Лента или плёнка","Обвязка прививки. Полоски 25–30 см, ширина 1–2 см"],["Садовый вар или паста","Замазать крупные срезы и верх черенка"],["Брусок 1000/3000","Заточка ножа каждый день перед работой"]],
+  uz:[["Okulirovka pichog'i","Yozgi kurtak payvandi. Orqasidagi suyakcha payvandtag po'stlog'ini ochadi"],["Kopulirovka pichog'i","Bahorgi qalamcha payvandlari. Bir tomoni charxlangan — kesik tekis chiqadi"],["Aylanma sekator","Qalamcha kesish va payvandtagni kesish. Shoxni «sandon»li kabi ezmaydi"],["Bog' arrasi","Katta daraxtlarni qayta payvandlash, yo'g'on shoxlarni kesish"],["Lenta yoki plyonka","Payvandni bog'lash. 25–30 sm bo'laklar, eni 1–2 sm"],["Bog' surtmasi yoki pasta","Katta kesiklarni va qalamcha uchini surtish"],["Charx toshi 1000/3000","Har kuni ishdan oldin pichoqni charxlash"]]}},
+ warnB:{ru:"Прививочный нож острее бритвы.",uz:"Payvand pichog'i ustaradan o'tkir."},warn:{ru:"Режьте только от себя, пальцы держите ниже линии реза. Порез сразу промойте, обработайте и заклейте.",uz:"Faqat o'zingizdan nariga kesing, barmoqlarni kesish chizig'idan pastda tuting. Kesilsa, darhol yuving, ishlov bering va yopishtiring."},
+ steps:{ru:["Утром заточите нож на мелком бруске: короткими движениями под одним углом, потом снимите заусенец на коже или картоне.","Проверьте: острый нож режет лист бумаги на весу без рывков. Тупой нож мнёт кору — такая прививка не срастается.","Нарежьте ленту полосками 25–30 см и положите в карман фартука, чтобы не искать её с открытым срезом в руке.","Протирайте лезвие спиртом между деревьями, особенно если на дереве есть трещины, камедь или язвы.","Подписывайте каждую партию: этикетка с сортом, подвоем и датой. Через месяц без этикетки сорт уже не вспомнить.","После работы вытрите нож, смажьте каплей масла и уберите в чехол."],
+       uz:["Ertalab pichoqni mayda toshda charxlang: bir xil burchakda qisqa harakatlar bilan, keyin tig' qirrasini teri yoki kartonda tozalang.","Tekshiring: o'tkir pichoq havoda turgan qog'ozni silliq kesadi. O'tmas pichoq po'stloqni ezadi — bunday payvand tutmaydi.","Lentani 25–30 sm bo'laklarga kesib, fartuk cho'ntagiga soling, ochiq kesik qo'lda turganida uni qidirmaslik uchun.","Daraxtlar orasida tig'ni spirt bilan arting, ayniqsa daraxtda yoriq, yelim yoki yara bo'lsa.","Har bir partiyani yozib qo'ying: nav, payvandtag va sana yozilgan yorliq. Bir oydan keyin yorliqsiz navni eslab bo'lmaydi.","Ishdan keyin pichoqni arting, bir tomchi moy surting va g'ilofga soling."]},
+ tip:{ru:"Один ровный срез одним движением лучше трёх «подравниваний». И не трогайте срез пальцами: грязь и жир с кожи мешают срастанию.",uz:"Bitta harakatda qilingan bitta tekis kesik uchta «tekislash»dan yaxshi. Kesikka barmoq tekkizmang: teridagi kir va yog' tutishga xalaqit beradi."},
+ quiz:[
+  {a:1,ru:{q:"Зачем у окулировочного ножа косточка на обухе?",o:["Для красоты","Отгибать кору подвоя","Резать проволоку"],e:"Косточкой раздвигают края Т-образного надреза, не повреждая камбий."},uz:{q:"Okulirovka pichog'ining orqasidagi suyakcha nima uchun?",o:["Chiroy uchun","Payvandtag po'stlog'ini ochish uchun","Sim kesish uchun"],e:"Suyakcha bilan T-kesik chetlari kambiyga zarar bermasdan ochiladi."}},
+  {a:2,ru:{q:"Почему тупым ножом прививать нельзя?",o:["Медленно","Нож быстро ломается","Он мнёт кору и камбий, прививка не срастается"],e:"Нужен ровный гладкий срез одним движением."},uz:{q:"Nega o'tmas pichoq bilan payvand qilib bo'lmaydi?",o:["Sekin","Pichoq tez sinadi","U po'stloq va kambiyni ezadi, payvand tutmaydi"],e:"Bitta harakatda tekis silliq kesik kerak."}},
+  {a:0,ru:{q:"Чем протирают нож между деревьями?",o:["Спиртом 70 %","Водой из арыка","Ничем"],e:"Так болезни не переносятся с дерева на дерево."},uz:{q:"Daraxtlar orasida pichoq nima bilan artiladi?",o:["70 % spirt bilan","Ariq suvi bilan","Hech narsa bilan"],e:"Shunda kasallik daraxtdan daraxtga o'tmaydi."}},
+  {a:1,ru:{q:"Как правильно держать нож при срезе?",o:["Резать к себе","Резать от себя, пальцы ниже линии реза","Как удобно"],e:"Так при соскальзывании нож уходит мимо руки."},uz:{q:"Kesishda pichoqni qanday to'g'ri ushlash kerak?",o:["O'zingizga qarab kesish","O'zingizdan nariga, barmoqlar kesish chizig'idan pastda","Qanday qulay bo'lsa"],e:"Shunda pichoq sirg'algan taqdirda qo'ldan o'tib ketadi."}}]},
+
+{id:'a2',lv:0,min:6,nowarn:true,
+ t:{ru:"Как срастается прививка",uz:"Payvand qanday tutadi"},s:{ru:"Подвой, привой, камбий и совместимость",uz:"Payvandtag, payvandust, kambiy va moslik"},
+ svg:l=>svg(
+  circ(90,110,70,BARK)+circ(90,110,58,'none',CAMB).replace('stroke-width="1.5"','stroke-width="5"')+circ(90,110,55,WOODC)+
+  tx(90,114,R(l,'древесина','yog\'och'),{s:11,w:700})+ar1('M175 50 150 62')+tx(178,48,R(l,'кора','po\'stloq'),{a:'start',s:11})+ar1('M175 80 146 92',CAMB)+tx(178,82,R(l,'камбий — растёт здесь','kambiy — shu yerda o\'sadi'),{a:'start',s:11,c:CAMB,w:700})+
+  rect(250,120,26,90,BARK)+rect(256,120,14,90,WOODC,'none')+line('M253 120 253 210',CAMB,2)+line('M273 120 273 210',CAMB,2)+
+  poly('250,120 276,120 276,96 250,70',BARK)+rect(250,30,26,40,BARK)+line('M253 30 253 70',CAMB,2)+line('M273 30 273 70',CAMB,2)+
+  tx(300,50,R(l,'привой','payvandust'),{a:'start',s:11,w:700})+tx(300,170,R(l,'подвой','payvandtag'),{a:'start',s:11,w:700})+
+  tx(180,240,R(l,'Зелёный слой к зелёному слою — тогда срастётся','Yashil qatlam yashil qatlamga — shunda tutadi'),{s:12,w:700,c:AC}),
+  R(l,"Срез ветки: кора, тонкий зелёный слой камбия и древесина. Прививка срастается там, где камбий подвоя касается камбия привоя","Shox kesigi: po'stloq, yupqa yashil kambiy qatlami va yog'och. Payvand payvandtag kambiyi payvandust kambiyiga tekkan joyda tutadi"),250),
+ table:{head:{ru:["Термин","Что это"],uz:["Atama","Bu nima"]},rows:{
+  ru:[["Подвой","Растение с корнями, на которое прививают. Определяет силу роста, засухо- и солеустойчивость"],["Привой","Черенок или почка нужного сорта. Даёт плоды этого сорта"],["Камбий","Тонкий зелёный слой между корой и древесиной. Только он и срастается"],["Совместимость","Срастаются родственные: яблоня с яблоней, груша с айвой, абрикос с алычой. Яблоня на абрикосе не приживётся"],["Полярность","Черенок ставят верхом вверх: почки смотрят вверх, к кончику"]],
+  uz:[["Payvandtag","Ildizli o'simlik, unga payvand qilinadi. O'sish kuchini, qurg'oqchilik va sho'rga chidamlilikni belgilaydi"],["Payvandust","Kerakli navning qalamchasi yoki kurtagi. Shu nav mevasini beradi"],["Kambiy","Po'stloq va yog'och orasidagi yupqa yashil qatlam. Faqat u tutashadi"],["Moslik","Qarindoshlar tutashadi: olma olmaga, nok behiga, o'rik tog'olchaga. Olma o'rikka tutmaydi"],["Qutblilik","Qalamcha uchi yuqoriga qo'yiladi: kurtaklar yuqoriga, uchiga qaraydi"]]}},
+ steps:{ru:["Срежьте тонкую ветку и посмотрите на срез: снаружи кора, под ней тонкое зелёное кольцо, внутри светлая древесина.","Зелёное кольцо — камбий. Его клетки делятся и образуют новую ткань, которая «склеивает» подвой с привоем.","При любой прививке задача одна: плотно прижать камбий привоя к камбию подвоя и не дать срезу засохнуть.","Через 2–3 недели на стыке образуется наплыв (каллюс), потом по нему начинают идти сок и питание.","Подвой выбирают под условия: засуха, засолённая почва, тяжёлая глина. Привой — под рынок: какой сорт хорошо продаётся.","Прививают только родственные культуры. Сомневаетесь — смотрите таблицу подвоев в уроке 4-го разряда."],
+       uz:["Ingichka shoxni kesib, kesikka qarang: tashqarida po'stloq, ostida yupqa yashil halqa, ichida och rangli yog'och.","Yashil halqa — kambiy. Uning hujayralari bo'linib, payvandtag bilan payvandustni «yopishtiruvchi» yangi to'qima hosil qiladi.","Har qanday payvandda vazifa bitta: payvandust kambiyini payvandtag kambiyiga zich bosish va kesikni qurib qolishiga yo'l qo'ymaslik.","2–3 haftadan keyin tutashgan joyda qavariq (kallyus) hosil bo'ladi, keyin u orqali shira va oziq o'ta boshlaydi.","Payvandtag sharoitga qarab tanlanadi: qurg'oqchilik, sho'r tuproq, og'ir loy. Payvandust — bozorga qarab: qaysi nav yaxshi sotiladi.","Faqat qarindosh ekinlar payvand qilinadi. Shubha bo'lsa — 4-razryad darsidagi payvandtaglar jadvaliga qarang."]},
+ tip:{ru:"Если подвой толще привоя, совмещайте камбий хотя бы с одной стороны. Срастание идёт только там, где зелёный слой касается зелёного слоя.",uz:"Agar payvandtag payvandustdan yo'g'on bo'lsa, kambiyni hech bo'lmaganda bir tomondan moslang. Tutashish faqat yashil qatlam yashil qatlamga tekkan joyda bo'ladi."},
+ quiz:[
+  {a:2,ru:{q:"Какой слой ветки срастается при прививке?",o:["Кора","Сердцевина","Камбий"],e:"Тонкий зелёный слой между корой и древесиной."},uz:{q:"Payvandda shoxning qaysi qatlami tutashadi?",o:["Po'stloq","O'zak","Kambiy"],e:"Po'stloq va yog'och orasidagi yupqa yashil qatlam."}},
+  {a:0,ru:{q:"Что определяет подвой?",o:["Силу роста и устойчивость к засухе и засолению","Вкус плодов","Цвет листьев"],e:"Вкус и сорт плодов даёт привой."},uz:{q:"Payvandtag nimani belgilaydi?",o:["O'sish kuchi va qurg'oqchilik, sho'rga chidamlilik","Meva ta'mi","Barg rangi"],e:"Meva ta'mi va navini payvandust beradi."}},
+  {a:1,ru:{q:"Что приживётся?",o:["Яблоня на абрикосе","Абрикос на алыче","Груша на персике"],e:"Абрикос и алыча — родственные косточковые."},uz:{q:"Qaysi biri tutadi?",o:["Olma o'rikka","O'rik tog'olchaga","Nok shaftoliga"],e:"O'rik va tog'olcha — qarindosh danakli mevalar."}},
+  {a:1,ru:{q:"Подвой толще привоя. Как ставить черенок?",o:["Строго по центру","Совместить камбий хотя бы с одной стороны","Как получится"],e:"По центру камбий не встретится вовсе."},uz:{q:"Payvandtag payvandustdan yo'g'on. Qalamchani qanday qo'yish kerak?",o:["Qat'iy markazga","Kambiyni hech bo'lmaganda bir tomondan moslash","Qanday chiqsa"],e:"Markazga qo'yilsa, kambiylar umuman uchrashmaydi."}}]},
+
+{id:'a3',lv:0,min:6,nowarn:true,
+ t:{ru:"Заготовка и хранение черенков",uz:"Qalamcha tayyorlash va saqlash"},s:{ru:"Когда резать, какие побеги, как сохранить до весны",uz:"Qachon kesish, qaysi novdalar, bahorgacha qanday saqlash"},
+ svg:l=>svg(
+  line('M30 150 200 150',BARK,9)+bud(70,146)+bud(115,146)+bud(160,146)+line('M30 150 200 150','var(--fg)',1,'0')+
+  arr('M30 175 200 175')+tx(115,192,R(l,'30–40 см · толщина карандаша 6–8 мм','30–40 sm · qalam yo\'g\'onligi 6–8 mm'),{s:11,w:700})+
+  tx(115,120,R(l,'однолетний прирост, 3+ почки','bir yillik o\'sish, 3+ kurtak'),{s:11,c:MU})+
+  box(240,40,100,150)+line('M240 80 340 80',MU,1)+tx(290,64,'0…+2 °C',{s:16,w:700,c:BLUE})+rect(258,100,64,70,'color-mix(in srgb,var(--wC) 18%,var(--surface))')+line('M266 115 314 115',BARK,5)+line('M266 130 314 130',BARK,5)+line('M266 145 314 145',BARK,5)+tx(290,182,R(l,'пакет + влажная ткань','paket + nam mato'),{s:9,c:MU})+
+  tx(180,230,R(l,'Резать: декабрь – начало февраля, до набухания почек','Kesish: dekabr – fevral boshi, kurtaklar bo\'rtguncha'),{s:12,w:700,c:AC}),
+  R(l,"Черенок длиной 30–40 см толщиной с карандаш с тремя и более почками. Хранить при 0…+2 градуса в пакете с влажной тканью","Uzunligi 30–40 sm, qalamdek yo'g'on, uch va undan ko'p kurtakli qalamcha. 0…+2 darajada nam matoli paketda saqlanadi"),245),
+ table:{head:{ru:["Вопрос","Ответ"],uz:["Savol","Javob"]},rows:{
+  ru:[["Когда резать (весенняя прививка)","После листопада и первых морозов: в Узбекистане обычно декабрь – начало февраля. У абрикоса и черешни — до конца января"],["С какого дерева","Здоровое, плодоносящее, сорт точно известен. Без язв, камеди и вирусной мозаики"],["Какие побеги","Однолетний прирост с южной стороны кроны, 30–40 см, 6–8 мм толщиной. Волчки не брать — почки слабые"],["Как хранить","Холодильник 0…+2 °C в пакете с влажной (не мокрой) тканью или подвал во влажном песке"],["Летняя окулировка","Побег режут в день прививки рано утром, листья срезают, оставляя черешок 1 см"]],
+  uz:[["Qachon kesish (bahorgi payvand)","Barg to'kilgandan va birinchi sovuqlardan keyin: O'zbekistonda odatda dekabr – fevral boshi. O'rik va gilosda — yanvar oxirigacha"],["Qaysi daraxtdan","Sog'lom, hosil beradigan, navi aniq ma'lum. Yarasiz, yelimsiz, virusli mozaikasiz"],["Qaysi novdalar","Tojning janub tomonidagi bir yillik o'sish, 30–40 sm, 6–8 mm yo'g'on. Bachkilarni olmang — kurtaklari kuchsiz"],["Qanday saqlash","Muzlatgichda 0…+2 °C nam (ho'l emas) matoli paketda yoki yerto'lada nam qumda"],["Yozgi okulirovka","Novda payvand kuni erta tongda kesiladi, barglari 1 sm bandini qoldirib kesiladi"]]}},
+ steps:{ru:["Выберите дерево-маточник нужного сорта. Сфотографируйте его с плодами летом, чтобы потом не ошибиться.","Срежьте однолетние побеги секатором, свяжите пучками по 10–20 штук.","Сразу привяжите этикетку: сорт, дата, с какого дерева. Карандашом — ручка смывается.","Заверните пучок во влажную ткань или мох, положите в пакет, оставьте маленькое отверстие для воздуха.","Храните в холодильнике 0…+2 °C. Раз в 2–3 недели проверяйте: нет плесени, ткань не пересохла.","Перед прививкой сделайте свежий срез: древесина светлая, кора зелёная и упругая — черенок живой. Бурая древесина — подмёрз или засох."],
+       uz:["Kerakli navdagi ona daraxtni tanlang. Yozda uni mevasi bilan suratga oling, keyin adashmaslik uchun.","Bir yillik novdalarni sekator bilan kesing, 10–20 tadan dasta qilib bog'lang.","Darhol yorliq bog'lang: nav, sana, qaysi daraxtdan. Qalam bilan — ruchka yuvilib ketadi.","Dastani nam mato yoki moxga o'rang, paketga soling, havo uchun kichik teshik qoldiring.","Muzlatgichda 0…+2 °C da saqlang. Har 2–3 haftada tekshiring: mog'or yo'q, mato qurimagan.","Payvanddan oldin yangi kesik qiling: yog'och och rangli, po'stloq yashil va elastik — qalamcha tirik. Jigarrang yog'och — sovuq urgan yoki qurigan."]},
+ tip:{ru:"Летом побег для окулировки режут рано утром и сразу кладут в мокрую ткань в тень. Час на солнце в Узбекистане — и почки уже не приживутся.",uz:"Yozda okulirovka uchun novda erta tongda kesiladi va darhol soyada ho'l matoga solinadi. O'zbekistonda quyoshda bir soat — va kurtaklar endi tutmaydi."},
+ quiz:[
+  {a:1,ru:{q:"Когда в Узбекистане режут черенки для весенней прививки?",o:["В мае","В декабре – начале февраля","В августе"],e:"После листопада и морозов, пока почки спят."},uz:{q:"O'zbekistonda bahorgi payvand uchun qalamchalar qachon kesiladi?",o:["May oyida","Dekabr – fevral boshida","Avgustda"],e:"Barg to'kilib, sovuq tushgandan keyin, kurtaklar uxlab turganida."}},
+  {a:2,ru:{q:"При какой температуре хранить черенки?",o:["+15…+20 °C","−10 °C","0…+2 °C"],e:"В тепле почки проснутся, в сильном морозе вымерзнут."},uz:{q:"Qalamchalar qanday haroratda saqlanadi?",o:["+15…+20 °C","−10 °C","0…+2 °C"],e:"Issiqda kurtaklar uyg'onadi, qattiq sovuqda muzlaydi."}},
+  {a:0,ru:{q:"Почему волчки не берут на черенки?",o:["У них слабые почки","Они слишком толстые","Они колючие"],e:"Берут однолетний прирост с развитыми почками."},uz:{q:"Nega bachkilar qalamchaga olinmaydi?",o:["Ularning kurtaklari kuchsiz","Ular juda yo'g'on","Ular tikanli"],e:"Rivojlangan kurtakli bir yillik o'sish olinadi."}},
+  {a:1,ru:{q:"На срезе черенка древесина бурая. Что это значит?",o:["Так и должно быть","Черенок подмёрз или засох","Это другой сорт"],e:"Живой черенок светлый внутри, кора зелёная."},uz:{q:"Qalamcha kesigida yog'och jigarrang. Bu nimani bildiradi?",o:["Shunday bo'lishi kerak","Qalamchani sovuq urgan yoki qurigan","Bu boshqa nav"],e:"Tirik qalamcha ichi och rangli, po'stlog'i yashil."}}]},
+
+/* ---------- 4th GRADE: rootstocks, budding, whip-and-tongue, aftercare ---------- */
+{id:'b1',lv:1,min:7,nowarn:true,
+ t:{ru:"Подвои для Узбекистана",uz:"O'zbekiston uchun payvandtaglar"},s:{ru:"Что на что прививать и как вырастить подвой",uz:"Nimani nimaga payvand qilish va payvandtagni qanday o'stirish"},
+ svg:l=>svg(
+  [[20,R(l,'Сильнорослый','Kuchli o\'suvchi'),R(l,'сеянец','urug\'ko\'chat'),'6–8 м',170],[135,R(l,'Полукарлик','Yarim pakana'),'MM106',' 4–5 м',120],[250,R(l,'Карлик','Pakana'),'M9','2,5–3 м',80]]
+  .map(([x,a,b,h,H])=>line(`M${x+45} 210 ${x+45} ${210-H*0.55}`,BARK,6)+`<ellipse cx="${x+45}" cy="${210-H*0.55-H*0.25}" rx="${H*0.28}" ry="${H*0.3}" fill="${LEAF}" stroke="var(--fg)" stroke-width="1.2"/>`+tx(x+45,228,a,{s:11,w:700})+tx(x+45,242,b+' · '+h,{s:10,c:MU})).join('')+
+  line('M10 210 350 210',MU,1.5),
+  R(l,"Подвой определяет высоту дерева: на сеянце 6–8 метров, на полукарликовом MM106 4–5 метров, на карликовом M9 2,5–3 метра","Payvandtag daraxt balandligini belgilaydi: urug'ko'chatda 6–8 metr, yarim pakana MM106 da 4–5 metr, pakana M9 da 2,5–3 metr"),250),
+ table:{head:{ru:["Культура","Подвой","Особенности"],uz:["Ekin","Payvandtag","Xususiyatlari"]},rows:{
+  ru:[["Яблоня","Сеянцы местных яблонь; клоновые M9, MM106, M26","Сеянцы — засухоустойчивы, долговечны. M9 — интенсивный сад, нужна опора и полив"],["Груша","Айва; сеянцы груши","На айве дерево ниже и плодоносит раньше, но не все сорта совместимы — нужна вставка"],["Абрикос","Сеянцы абрикоса (урюк); алыча","Сеянцы урюка — самый надёжный подвой для Узбекистана. Алыча — для тяжёлых сырых почв"],["Персик","Сеянцы персика; миндаль","Миндаль — для сухих каменистых склонов"],["Черешня, вишня","Антипка (магалебская вишня)","Засухоустойчива, мирится с известковой почвой"],["Слива","Алыча","Неприхотлива, но даёт поросль — удалять"],["Хурма","Хурма кавказская","Морозостойкий подвой с мелкими плодами"],["Грецкий орех","Сеянцы грецкого ореха","Прививать сложнее, нужна жара +25…30 °C"]],
+  uz:[["Olma","Mahalliy olma urug'ko'chatlari; klon M9, MM106, M26","Urug'ko'chat — qurg'oqchilikka chidamli, uzoq yashaydi. M9 — intensiv bog', tayanch va sug'orish kerak"],["Nok","Behi; nok urug'ko'chatlari","Behida daraxt pastroq va ertaroq hosilga kiradi, lekin hamma nav mos emas — oraliq qo'shimcha kerak"],["O'rik","O'rik urug'ko'chatlari; tog'olcha","O'rik urug'ko'chati — O'zbekiston uchun eng ishonchli payvandtag. Tog'olcha — og'ir nam tuproq uchun"],["Shaftoli","Shaftoli urug'ko'chatlari; bodom","Bodom — quruq toshloq qiyaliklar uchun"],["Gilos, olcha","Antipka (magaleb olchasi)","Qurg'oqchilikka chidamli, ohakli tuproqqa moslashadi"],["Olxo'ri","Tog'olcha","Talabchan emas, lekin bachki chiqaradi — olib tashlash kerak"],["Xurmo","Kavkaz xurmosi","Mayda mevali sovuqqa chidamli payvandtag"],["Yong'oq","Yong'oq urug'ko'chatlari","Payvand qilish qiyinroq, +25…30 °C issiq kerak"]]}},
+ steps:{ru:["Соберите семена с местных выносливых деревьев: косточки урюка, алычи, персика, семечки яблони и груши.","Стратифицируйте: держите во влажном песке при +2…+5 °C. Семечковые 60–90 дней, косточковые 90–120 дней. Или посейте осенью прямо в грунт.","Весной посейте рядами через 70–90 см, потом прорежьте до 15–20 см между растениями.","Поливайте по бороздам или капельно, полите сорняки. К июлю – августу подвой должен стать толщиной с карандаш (7–10 мм у корневой шейки).","За 1–2 недели до окулировки уберите боковые веточки на нижних 15–20 см стволика.","За 5–7 дней до прививки обильно полейте: при хорошей влаге кора легко отделяется."],
+       uz:["Mahalliy chidamli daraxtlardan urug' yig'ing: o'rik, tog'olcha, shaftoli danaklari, olma va nok urug'lari.","Stratifikatsiya qiling: nam qumda +2…+5 °C da saqlang. Urug'li mevalar 60–90 kun, danaklilar 90–120 kun. Yoki kuzda to'g'ridan-to'g'ri yerga eking.","Bahorda 70–90 sm qator oralig'ida eking, keyin o'simliklar orasini 15–20 sm qilib siyraklang.","Egat yoki tomchilatib sug'oring, begona o'tlarni o'toq qiling. Iyul – avgustga payvandtag qalamdek yo'g'on bo'lishi kerak (ildiz bo'ynida 7–10 mm).","Okulirovkadan 1–2 hafta oldin poyachaning pastki 15–20 sm qismidagi yon novdalarni olib tashlang.","Payvanddan 5–7 kun oldin mo'l sug'oring: nam yetarli bo'lsa, po'stloq oson ajraladi."]},
+ tip:{ru:"В Узбекистане с жарким летом и засолёнными почвами подвой важнее сорта. На неподходящем подвое даже лучший сорт будет болеть и засыхать.",uz:"Yozi issiq va tuprog'i sho'r O'zbekistonda payvandtag navdan muhimroq. Mos kelmaydigan payvandtagda eng yaxshi nav ham kasallanadi va quriydi."},
+ quiz:[
+  {a:0,ru:{q:"Какой подвой самый надёжный для абрикоса в Узбекистане?",o:["Сеянцы абрикоса (урюк)","Яблоня","Айва"],e:"Урюк засухоустойчив и хорошо совместим."},uz:{q:"O'zbekistonda o'rik uchun eng ishonchli payvandtag qaysi?",o:["O'rik urug'ko'chatlari","Olma","Behi"],e:"O'rik urug'ko'chati qurg'oqchilikka chidamli va yaxshi mos keladi."}},
+  {a:2,ru:{q:"На каком подвое яблоня будет самой низкой?",o:["Сеянец","MM106","M9"],e:"M9 — карлик, дерево 2,5–3 м, нужна опора."},uz:{q:"Qaysi payvandtagda olma eng past bo'ladi?",o:["Urug'ko'chat","MM106","M9"],e:"M9 — pakana, daraxt 2,5–3 m, tayanch kerak."}},
+  {a:1,ru:{q:"Сколько дней стратифицируют косточки абрикоса и персика?",o:["5–10","90–120","365"],e:"Семечковым хватает 60–90 дней."},uz:{q:"O'rik va shaftoli danaklari necha kun stratifikatsiya qilinadi?",o:["5–10","90–120","365"],e:"Urug'li mevalarga 60–90 kun yetadi."}},
+  {a:1,ru:{q:"Зачем поливать подвой за 5–7 дней до окулировки?",o:["Чтобы смыть пыль","Чтобы кора легко отделялась","Не нужно"],e:"На сухом подвое кора прилипает к древесине."},uz:{q:"Nega okulirovkadan 5–7 kun oldin payvandtag sug'oriladi?",o:["Changni yuvish uchun","Po'stloq oson ajralishi uchun","Kerak emas"],e:"Quruq payvandtagda po'stloq yog'ochga yopishib qoladi."}}]},
+
+{id:'b2',lv:1,min:8,calc:true,
+ t:{ru:"Окулировка: летняя прививка почкой",uz:"Okulirovka: yozgi kurtak payvandi"},s:{ru:"Т-образный надрез, щиток, обвязка, проверка",uz:"T-kesik, qalqoncha, bog'lash, tekshirish"},
+ svg:l=>svg(
+  rect(40,30,30,200,BARK)+line('M40 90 70 90','var(--fg)',2)+line('M55 90 55 130','var(--fg)',2)+tx(55,22,'1',{s:13,w:700,c:AC})+tx(90,95,R(l,'1–1,5 см','1–1,5 sm'),{a:'start',s:10,c:MU})+tx(90,120,R(l,'2,5–3 см','2,5–3 sm'),{a:'start',s:10,c:MU})+
+  `<path d="M170 60 q-14 40 0 90 q14 -50 0 -90z" fill="${BARK}" stroke="var(--fg)" stroke-width="1.2"/>`+bud(170,110)+line('M170 104 186 96',LEAF,2)+tx(170,22,'2',{s:13,w:700,c:AC})+tx(170,172,R(l,'щиток с почкой','kurtakli qalqoncha'),{s:10,c:MU})+
+  rect(255,30,30,200,BARK)+`<path d="M270 92 q-9 25 0 55 q9 -30 0 -55z" fill="${BARK}" stroke="var(--fg)" stroke-width="1"/>`+bud(270,120)+
+  [96,104,130,138,146].map(y=>line(`M253 ${y} 287 ${y-4}`,BLUE,4)).join('')+tx(270,22,'3',{s:13,w:700,c:AC})+tx(270,246,R(l,'почка открыта','kurtak ochiq'),{s:10,c:MU}),
+  R(l,"Окулировка в три шага: Т-образный надрез на подвое, щиток с почкой со штамбика сорта, вставка и плотная обвязка с открытой почкой","Okulirovka uch qadamda: payvandtagda T-kesik, nav novdasidan kurtakli qalqoncha, qo'yish va kurtakni ochiq qoldirib zich bog'lash"),250),
+ table:{head:{ru:["Культура","Сроки окулировки (равнина)"],uz:["Ekin","Okulirovka muddati (tekislik)"]},rows:{
+  ru:[["Черешня, вишня","Первая половина июля — раньше всех"],["Абрикос, слива, алыча","Конец июля – август"],["Персик","Август – начало сентября"],["Яблоня, груша, айва","Конец июля – начало сентября"],["Главное условие","Кора подвоя отделяется легко. Нет — полить и подождать неделю"]],
+  uz:[["Gilos, olcha","Iyulning birinchi yarmi — hammadan oldin"],["O'rik, olxo'ri, tog'olcha","Iyul oxiri – avgust"],["Shaftoli","Avgust – sentyabr boshi"],["Olma, nok, behi","Iyul oxiri – sentyabr boshi"],["Asosiy shart","Payvandtag po'stlog'i oson ajraladi. Ajralmasa — sug'oring va bir hafta kuting"]]}},
+ warnB:{ru:"Жара и пыль — враги прививки.",uz:"Issiq va chang — payvand dushmanlari."},warn:{ru:"В жару выше +35 °C прививайте утром до 11:00 и после 17:00. Пьёте воду, работаете в головном уборе.",uz:"+35 °C dan issiqda ertalab 11:00 gacha va 17:00 dan keyin payvand qiling. Suv iching, bosh kiyimda ishlang."},
+ steps:{ru:["Протрите стволик подвоя тряпкой от пыли на высоте 5–10 см от земли.","На северной стороне (там меньше солнца) сделайте Т-образный надрез: поперёк 1–1,5 см и вниз 2,5–3 см, только кору до древесины.","Со штамбика сорта срежьте щиток: почка с полоской коры 2,5–3 см и тонким слоем древесины, одним движением.","Косточкой ножа отогните края коры и вставьте щиток сверху вниз, держа за черешок. Лишнее над поперечным надрезом срежьте.","Плотно обвяжите лентой снизу вверх внахлёст, почку и черешок оставьте открытыми.","Через 10–15 дней троньте черешок: легко отпал — прижилась. Засох и держится — повторите на другой стороне стволика."],
+       uz:["Payvandtag poyachasini yerdan 5–10 sm balandlikda changdan latta bilan arting.","Shimoliy tomonda (u yerda quyosh kamroq) T-kesik qiling: ko'ndalang 1–1,5 sm va pastga 2,5–3 sm, faqat po'stloqni yog'ochgacha.","Nav novdasidan qalqoncha kesing: 2,5–3 sm po'stloq bo'lagi va yupqa yog'och qatlami bilan kurtak, bitta harakatda.","Pichoq suyakchasi bilan po'stloq chetlarini oching va qalqonchani bandidan ushlab yuqoridan pastga kiriting. Ko'ndalang kesikdan ortiqchasini kesing.","Pastdan yuqoriga ustma-ust zich bog'lang, kurtak va bandini ochiq qoldiring.","10–15 kundan keyin bandiga teging: oson tushsa — tutgan. Qurib, ushlanib tursa — poyachaning boshqa tomonida qaytaring."]},
+ tip:{ru:"Одну окулировку — от надреза до обвязки — делайте за 30–40 секунд. Подсохший срез уже не прирастёт. Сроки по вашей культуре — во вкладке «Калькулятор».",uz:"Bitta okulirovkani — kesikdan bog'lashgacha — 30–40 soniyada qiling. Qurigan kesik endi tutmaydi. Ekiningiz bo'yicha muddatlar «Kalkulyator» bo'limida."},
+ quiz:[
+  {a:1,ru:{q:"Какую культуру окулируют раньше всех?",o:["Яблоню","Черешню и вишню","Персик"],e:"Черешню — в первой половине июля."},uz:{q:"Qaysi ekin hammadan oldin okulirovka qilinadi?",o:["Olma","Gilos va olcha","Shaftoli"],e:"Gilos — iyulning birinchi yarmida."}},
+  {a:2,ru:{q:"На какой стороне подвоя делать надрез в жарком климате?",o:["На южной","Не важно","На северной"],e:"Там меньше солнца, почка не перегреется."},uz:{q:"Issiq iqlimda payvandtagning qaysi tomonida kesik qilinadi?",o:["Janubiy","Farqi yo'q","Shimoliy"],e:"U yerda quyosh kamroq, kurtak qizib ketmaydi."}},
+  {a:0,ru:{q:"Через 12 дней черешок легко отпал. Что это значит?",o:["Почка прижилась","Почка погибла","Надо срочно снять ленту"],e:"Засохший прилипший черешок — признак неудачи."},uz:{q:"12 kundan keyin band oson tushdi. Bu nimani bildiradi?",o:["Kurtak tutgan","Kurtak nobud bo'lgan","Lentani zudlik bilan olish kerak"],e:"Qurib yopishib qolgan band — muvaffaqiyatsizlik belgisi."}},
+  {a:1,ru:{q:"Кора подвоя не отделяется. Что делать?",o:["Отдирать силой","Полить и подождать неделю","Прививать за кору"],e:"Без сокодвижения щиток не прирастёт."},uz:{q:"Payvandtag po'stlog'i ajralmayapti. Nima qilish kerak?",o:["Kuch bilan ko'chirish","Sug'orib, bir hafta kutish","Po'stloq ostiga payvand qilish"],e:"Shira harakati bo'lmasa, qalqoncha tutmaydi."}}]},
+
+{id:'b3',lv:1,min:7,nowarn:true,
+ t:{ru:"Копулировка: весенняя прививка черенком",uz:"Kopulirovka: bahorgi qalamcha payvandi"},s:{ru:"Косой срез с язычком, равная толщина",uz:"Tilchali qiya kesik, bir xil yo'g'onlik"},
+ svg:l=>svg(
+  rect(60,140,26,90,BARK)+poly('60,140 86,140 86,85',BARK)+line('M73 112 79 104',FG,2)+tx(73,248,R(l,'подвой','payvandtag'),{s:10,c:MU})+
+  rect(130,20,26,90,BARK)+poly('130,110 156,110 130,165',BARK)+line('M137 138 143 130',FG,2)+bud(143,60)+bud(143,95)+tx(143,14,R(l,'черенок 2–3 почки','qalamcha 2–3 kurtak'),{s:10,c:MU})+
+  rect(250,140,26,90,BARK)+poly('250,140 276,140 276,85 250,85',BARK)+rect(250,20,26,65,BARK)+bud(263,55)+
+  [92,100,108,116,124,132].map(y=>line(`M248 ${y} 278 ${y-4}`,BLUE,4)).join('')+
+  arr('M100 85 100 140')+tx(104,116,R(l,'≈3 диаметра','≈3 diametr'),{a:'start',s:10,w:700}),
+  R(l,"Копулировка: на подвое и черенке одинаковые косые срезы длиной около трёх диаметров с язычком, их совмещают и плотно обвязывают","Kopulirovka: payvandtag va qalamchada uzunligi taxminan uch diametr bo'lgan tilchali bir xil qiya kesiklar, ular moslanib zich bog'lanadi"),255),
+ steps:{ru:["Срок: март – начало апреля, когда у подвоя набухают почки (у абрикоса и черешни — с конца февраля). Черенки — из холодильника.","Подберите черенок той же толщины, что и подвой (6–12 мм). Оставьте на нём 2–3 почки, верхний срез — над почкой.","Сделайте косой срез на подвое одним движением, длиной примерно в 3 диаметра (для 8 мм — около 2,5 см).","Такой же срез сделайте на черенке, напротив почки. Срезы должны совпасть, как две половинки.","На обоих срезах сделайте язычок: надрез на 1/3 от верхушки среза глубиной около 1 см. Вставьте язычок в язычок — соединение не будет сдвигаться.","Плотно обвяжите лентой снизу вверх, верхний срез черенка замажьте садовым варом. Через 3–4 недели, когда почки тронутся, обвязку ослабьте."],
+       uz:["Muddat: mart – aprel boshi, payvandtag kurtaklari bo'rtganda (o'rik va giloslarda — fevral oxiridan). Qalamchalar — muzlatgichdan.","Payvandtag bilan bir xil yo'g'onlikdagi (6–12 mm) qalamchani tanlang. Unda 2–3 kurtak qoldiring, yuqori kesik — kurtak ustidan.","Payvandtagda bitta harakatda uzunligi taxminan 3 diametr bo'lgan qiya kesik qiling (8 mm uchun — taxminan 2,5 sm).","Xuddi shunday kesikni qalamchada, kurtak qarshisida qiling. Kesiklar ikki yarim kabi mos tushishi kerak.","Ikkala kesikda tilcha qiling: kesik uchidan 1/3 joyda taxminan 1 sm chuqurlikda kesik. Tilchani tilchaga kiriting — birikma siljimaydi.","Pastdan yuqoriga zich bog'lang, qalamchaning yuqori kesigiga bog' surtmasi surting. 3–4 haftadan keyin kurtaklar uyg'onganda bog'ichni bo'shating."]},
+ tip:{ru:"Копулировку можно делать и зимой «за столом»: в январе – феврале прививают выкопанные сеянцы, хранят в прохладном подвале во влажных опилках, а весной высаживают. Так один мастер успевает тысячи прививок до сезона.",uz:"Kopulirovkani qishda «stol ustida» ham qilish mumkin: yanvar – fevralda kovlab olingan urug'ko'chatlar payvand qilinadi, salqin yerto'lada nam qipiqda saqlanadi va bahorda ekiladi. Shunday qilib bitta usta mavsumgacha minglab payvand qiladi."},
+ quiz:[
+  {a:0,ru:{q:"Главное условие для копулировки?",o:["Подвой и черенок одинаковой толщины","Подвой в 3 раза толще","Только летом"],e:"Тогда камбий совпадает с обеих сторон."},uz:{q:"Kopulirovka uchun asosiy shart?",o:["Payvandtag va qalamcha bir xil yo'g'on","Payvandtag 3 marta yo'g'on","Faqat yozda"],e:"Shunda kambiy ikki tomondan mos tushadi."}},
+  {a:1,ru:{q:"Какой длины делают косой срез?",o:["Полдиаметра","Около трёх диаметров","10 см всегда"],e:"Для ветки 8 мм — около 2,5 см."},uz:{q:"Qiya kesik qanday uzunlikda qilinadi?",o:["Yarim diametr","Taxminan uch diametr","Har doim 10 sm"],e:"8 mm shox uchun — taxminan 2,5 sm."}},
+  {a:2,ru:{q:"Зачем делают язычок?",o:["Для красоты","Чтобы быстрее резать","Чтобы соединение не сдвигалось и камбий совпадал больше"],e:"Язычки сцепляются как замок."},uz:{q:"Tilcha nima uchun qilinadi?",o:["Chiroy uchun","Tezroq kesish uchun","Birikma siljimasligi va kambiy ko'proq mos tushishi uchun"],e:"Tilchalar qulfdek ilashadi."}},
+  {a:1,ru:{q:"Когда копулируют абрикос в Узбекистане?",o:["В июле","С конца февраля, при набухании почек","В ноябре"],e:"Абрикос просыпается раньше яблони."},uz:{q:"O'zbekistonda o'rik qachon kopulirovka qilinadi?",o:["Iyulda","Fevral oxiridan, kurtaklar bo'rtganda","Noyabrda"],e:"O'rik olmadan oldin uyg'onadi."}}]},
+
+{id:'b4',lv:1,min:6,nowarn:true,
+ t:{ru:"Уход после прививки",uz:"Payvanddan keyingi parvarish"},s:{ru:"Обвязка, срез на шип, поросль, полив",uz:"Bog'ich, shipga kesish, bachki, sug'orish"},
+ svg:l=>svg(
+  [[30,R(l,'Июль–авг','Iyul–avg'),R(l,'окулировка','okulirovka')],[115,R(l,'+3–4 нед','+3–4 hafta'),R(l,'ослабить ленту','lentani bo\'shatish')],[200,R(l,'Март','Mart'),R(l,'срез над почкой','kurtak ustidan kesish')],[285,R(l,'Май–сент','May–sent'),R(l,'побег 1–1,5 м','novda 1–1,5 m')]]
+  .map(([x,a,b],i)=>box(x,30,70,190)+tx(x+35,52,a,{s:11,w:700})+tx(x+35,205,b,{s:9,c:MU})+line(`M${x+35} 185 ${x+35} ${i<2?110:120}`,BARK,6)+(i<2?bud(x+38,150):'')+(i==1?line(`M${x+28} 156 ${x+44} 152`,BLUE,3):'')+(i==2?line(`M${x+38} 120 ${x+38} 105`,LEAF,4):'')+(i==3?line(`M${x+38} 125 ${x+38} 70`,LEAF,5)+`<ellipse cx="${x+42}" cy="75" rx="14" ry="10" fill="${LEAF}" stroke="var(--fg)"/>`:'')).join('')+
+  line('M20 185 360 185',MU,1.5),
+  R(l,"Порядок ухода: окулировка летом, через 3–4 недели ослабить ленту, в марте срезать подвой над почкой, к осени вырастает побег 1–1,5 метра","Parvarish tartibi: yozda okulirovka, 3–4 haftadan keyin lentani bo'shatish, martda payvandtagni kurtak ustidan kesish, kuzga 1–1,5 metrli novda o'sadi"),245),
+ steps:{ru:["Через 3–4 недели после окулировки ослабьте или разрежьте ленту с обратной стороны от почки. Иначе она врежется в кору — перетяжка.","Почка зимует спящей. В начале марта, до распускания почек, срежьте подвой косым срезом на 0,5 см выше прижившегося глазка.","Каждые 1–2 недели удаляйте дикую поросль ниже прививки: она забирает силы у сорта.","Когда побег вырастет на 15–20 см, подвяжите его к колышку: ветер в Узбекистане легко отламывает молодой побег.","Поливайте летом каждые 7–10 дней по бороздам или капельно. Первые 2 месяца после прививки засуха особенно опасна.","Весенние прививки черенком: когда почки тронулись и прирост достиг 10–15 см — ослабьте обвязку и оставьте один самый сильный побег."],
+       uz:["Okulirovkadan 3–4 hafta keyin lentani bo'shating yoki kurtakning teskari tomonidan kesing. Aks holda u po'stloqqa botib kiradi — siqilish.","Kurtak uxlab qishlaydi. Mart boshida, kurtaklar ochilguncha, payvandtagni tutgan ko'zdan 0,5 sm yuqorida qiya kesing.","Har 1–2 haftada payvanddan pastdagi yovvoyi bachkilarni olib tashlang: ular navning kuchini oladi.","Novda 15–20 sm o'sganda, uni qoziqqa bog'lang: O'zbekistonda shamol yosh novdani oson sindiradi.","Yozda har 7–10 kunda egat yoki tomchilatib sug'oring. Payvanddan keyingi dastlabki 2 oy qurg'oqchilik ayniqsa xavfli.","Bahorgi qalamcha payvandlari: kurtaklar uyg'onib, o'sish 10–15 sm ga yetganda — bog'ichni bo'shating va eng kuchli bitta novdani qoldiring."]},
+ tip:{ru:"Чаще всего прививки в Узбекистане гибнут не от плохого среза, а от перетяжки лентой и летней засухи. Запишите в телефон напоминание: «ослабить ленту» через 3 недели.",uz:"O'zbekistonda payvandlar ko'pincha yomon kesikdan emas, lenta siqishi va yozgi qurg'oqchilikdan nobud bo'ladi. Telefoningizga 3 haftadan keyin «lentani bo'shatish» eslatmasini yozing."},
+ quiz:[
+  {a:1,ru:{q:"Когда ослабляют ленту после окулировки?",o:["Через 2 дня","Через 3–4 недели","Весной следующего года"],e:"Позже лента врезается в кору."},uz:{q:"Okulirovkadan keyin lenta qachon bo'shatiladi?",o:["2 kundan keyin","3–4 haftadan keyin","Keyingi yil bahorida"],e:"Kechroq bo'lsa, lenta po'stloqqa botadi."}},
+  {a:0,ru:{q:"Когда срезают подвой над прижившейся почкой?",o:["В начале марта, до распускания","Сразу после прививки","В июле"],e:"Летом почка должна уйти в зиму спящей."},uz:{q:"Payvandtag tutgan kurtak ustidan qachon kesiladi?",o:["Mart boshida, ochilguncha","Payvanddan darhol keyin","Iyulda"],e:"Yozda kurtak qishga uxlab kirishi kerak."}},
+  {a:2,ru:{q:"Что делать с порослью ниже прививки?",o:["Оставить, пусть растёт","Удобрить","Удалять каждые 1–2 недели"],e:"Поросль — это дикий подвой, она забирает силы."},uz:{q:"Payvanddan pastdagi bachkilar bilan nima qilish kerak?",o:["Qoldirish, o'saversin","O'g'itlash","Har 1–2 haftada olib tashlash"],e:"Bachki — yovvoyi payvandtag, u kuchni oladi."}},
+  {a:1,ru:{q:"Зачем подвязывать молодой побег к колышку?",o:["Чтобы рос быстрее","Чтобы ветер не отломил","Чтобы не было поросли"],e:"Место прививки в первый год ещё хрупкое."},uz:{q:"Nega yosh novda qoziqqa bog'lanadi?",o:["Tezroq o'sishi uchun","Shamol sindirmasligi uchun","Bachki chiqmasligi uchun"],e:"Payvand joyi birinchi yili hali mo'rt."}}]},
+
+/* ---------- 5th GRADE: cleft and bark grafting, stone fruit / persimmon / walnut, mistakes ---------- */
+{id:'c1',lv:2,min:8,
+ t:{ru:"В расщеп и за кору: перепрививка взрослых деревьев",uz:"Yoriqqa va po'stloq ostiga: katta daraxtlarni qayta payvandlash"},s:{ru:"Смена сорта на старом дереве за 2–3 года",uz:"Eski daraxtda navni 2–3 yilda almashtirish"},
+ svg:l=>svg(
+  rect(40,120,80,110,BARK)+rect(52,120,56,110,WOODC,'none')+line('M80 120 80 175',FG,2)+
+  poly('46,60 58,60 58,100 52,135 46,100',BARK)+poly('102,60 114,60 114,100 108,135 102,100',BARK)+bud(52,80)+bud(108,80)+
+  tx(80,30,R(l,'В расщеп','Yoriqqa'),{s:13,w:700})+tx(80,46,R(l,'март, до сокодвижения','mart, shira harakatigacha'),{s:10,c:MU})+
+  rect(220,120,90,110,BARK)+rect(230,120,70,110,WOODC,'none')+
+  [222,252,282].map(x=>poly(`${x},60 ${x+12},60 ${x+12},128 ${x+6},150 ${x},128`,BARK)+bud(x+6,85)).join('')+
+  tx(265,30,R(l,'За кору','Po\'stloq ostiga'),{s:13,w:700})+tx(265,46,R(l,'апрель–май, кора отходит','aprel–may, po\'stloq ajraladi'),{s:10,c:MU}),
+  R(l,"Прививка в расщеп: два черенка с клиновидным срезом по краям расщепа. Прививка за кору: два-четыре черенка под кору по кругу среза","Yoriqqa payvand: yoriq chetlarida pona kesikli ikki qalamcha. Po'stloq ostiga payvand: kesik atrofida po'stloq ostiga ikki-to'rt qalamcha"),250),
+ table:{head:{ru:["","В расщеп","За кору"],uz:["","Yoriqqa","Po'stloq ostiga"]},rows:{
+  ru:[["Когда","Март, до начала сокодвижения","Апрель – май, когда кора легко отделяется"],["Толщина ветки","2–8 см","3–10 см и толще"],["Черенков","2 по краям расщепа","2–4 по кругу"],["Срез черенка","Клин с двух сторон, 3–4 см","Косой срез «с плечиком», 3–4 см"],["Плюс","Можно до сокодвижения, черенки держатся крепко","Не нужно колоть ветку, приживаемость высокая"]],
+  uz:[["Qachon","Mart, shira harakati boshlanguncha","Aprel – may, po'stloq oson ajralganda"],["Shox yo'g'onligi","2–8 sm","3–10 sm va undan yo'g'on"],["Qalamchalar","Yoriq chetida 2 ta","Atrofida 2–4 ta"],["Qalamcha kesigi","Ikki tomondan pona, 3–4 sm","«Yelkali» qiya kesik, 3–4 sm"],["Afzalligi","Shira harakatigacha mumkin, qalamchalar mahkam turadi","Shoxni yorish shart emas, tutish yuqori"]]}},
+ warnB:{ru:"Работа на высоте и с пилой.",uz:"Balandlikda va arra bilan ishlash."},warn:{ru:"Только устойчивая стремянка, на верхнюю ступень не вставать. Пилу держите двумя руками, под деревом никого.",uz:"Faqat barqaror narvon, yuqori pog'onaga chiqmang. Arrani ikki qo'llab ushlang, daraxt ostida hech kim bo'lmasin."},
+ steps:{ru:["Выберите 3–5 скелетных веток, расположенных по кругу. Спилите их на высоте 60–100 см от ствола ровно, без задиров, зачистите срез ножом.","В расщеп: расколите пень ветки ножом или топориком на глубину 5–6 см, вставьте клин. Черенкам сделайте клиновидный срез 3–4 см.","Вставьте 2 черенка по краям расщепа так, чтобы кора черенка совпала с корой ветки — камбий к камбию. Выньте клин, ветка зажмёт черенки.","За кору: сделайте продольный надрез коры 3–4 см, отогните края. Черенок с косым срезом «с плечиком» вставьте сверху вниз под кору.","Плотно обвяжите, весь срез ветки и верх черенков замажьте садовым варом, чтобы не пересохли.","Не прививайте всю крону за один год: оставьте около трети веток для питания дерева и перепривейте их на следующий год."],
+       uz:["Atrofida joylashgan 3–5 ta skelet shoxni tanlang. Ularni tanadan 60–100 sm balandlikda tekis, tirnalishsiz arralang, kesikni pichoq bilan tozalang.","Yoriqqa: shox to'nkasini pichoq yoki bolta bilan 5–6 sm chuqurlikda yoring, pona qo'ying. Qalamchalarga 3–4 sm pona kesik qiling.","Yoriq chetlariga 2 ta qalamchani qalamcha po'stlog'i shox po'stlog'iga mos keladigan qilib qo'ying — kambiy kambiyga. Ponani oling, shox qalamchalarni qisadi.","Po'stloq ostiga: po'stloqda 3–4 sm uzunasiga kesik qiling, chetlarini oching. «Yelkali» qiya kesikli qalamchani yuqoridan pastga po'stloq ostiga kiriting.","Zich bog'lang, shoxning butun kesigi va qalamchalar uchini qurib qolmasligi uchun bog' surtmasi bilan surting.","Butun tojni bir yilda payvand qilmang: daraxtni oziqlantirish uchun shoxlarning uchdan birini qoldiring va keyingi yili payvandlang."]},
+ tip:{ru:"Перепрививка меняет сорт на взрослом дереве за 2–3 года, а новый сад начнёт плодоносить только через 4–6 лет. Это хорошая услуга для владельцев старых садов и дач.",uz:"Qayta payvandlash katta daraxtda navni 2–3 yilda almashtiradi, yangi bog' esa faqat 4–6 yildan keyin hosilga kiradi. Bu eski bog' va dala hovli egalari uchun yaxshi xizmat."},
+ quiz:[
+  {a:0,ru:{q:"Когда прививают в расщеп?",o:["В марте, до сокодвижения","В июле","Зимой в мороз"],e:"За кору — позже, когда кора отделяется."},uz:{q:"Yoriqqa payvand qachon qilinadi?",o:["Martda, shira harakatigacha","Iyulda","Qishda sovuqda"],e:"Po'stloq ostiga — keyinroq, po'stloq ajralganda."}},
+  {a:2,ru:{q:"Как ставят черенок в расщеп?",o:["По центру ветки","Почкой вниз","Кора черенка совпадает с корой ветки"],e:"Так совпадает камбий."},uz:{q:"Qalamcha yoriqqa qanday qo'yiladi?",o:["Shox markaziga","Kurtagi pastga","Qalamcha po'stlog'i shox po'stlog'iga mos tushadi"],e:"Shunda kambiy mos keladi."}},
+  {a:1,ru:{q:"Сколько веток перепрививать за один год?",o:["Все сразу","Около двух третей, треть оставить для питания","Одну"],e:"Без листьев дерево ослабнет."},uz:{q:"Bir yilda nechta shox qayta payvandlanadi?",o:["Hammasi birdaniga","Taxminan uchdan ikkisi, uchdan biri oziq uchun qoldiriladi","Bittasi"],e:"Bargsiz daraxt zaiflashadi."}},
+  {a:1,ru:{q:"Чем замазывают срез ветки после прививки?",o:["Цементом","Садовым варом или пастой","Ничем"],e:"Чтобы срез и черенки не пересохли."},uz:{q:"Payvanddan keyin shox kesigi nima bilan surtiladi?",o:["Sement bilan","Bog' surtmasi yoki pasta bilan","Hech narsa bilan"],e:"Kesik va qalamchalar qurib qolmasligi uchun."}}]},
+
+{id:'c2',lv:2,min:7,nowarn:true,calc:true,
+ t:{ru:"Абрикос, персик, черешня, хурма, орех",uz:"O'rik, shaftoli, gilos, xurmo, yong'oq"},s:{ru:"Особенности популярных культур Узбекистана",uz:"O'zbekistonning mashhur ekinlari xususiyatlari"},
+ svg:l=>svg(
+  line('M60 40 60 220',BARK,8)+[[60,80,-1],[60,130,1],[60,180,-1]].map(([x,y,s])=>bud(x+s*2,y)).join('')+
+  line('M180 60 180 200',BARK,8)+`<circle cx="166" cy="120" r="6" fill="var(--wH)" stroke="var(--fg)"/><circle cx="194" cy="120" r="6" fill="var(--wH)" stroke="var(--fg)"/>`+bud(180,126)+
+  tx(180,40,R(l,'Персик: тройная почка','Shaftoli: uchtalik kurtak'),{s:11,w:700})+tx(180,222,R(l,'по бокам цветковые','yonlari gul kurtak'),{s:10,c:'var(--wH)'})+tx(180,238,R(l,'в центре ростовая','o\'rtasi o\'suv kurtak'),{s:10,c:CAMB,w:700})+
+  tx(60,30,R(l,'Ростовые почки','O\'suv kurtaklari'),{s:11,w:700})+tx(60,238,R(l,'узкие, острые','ingichka, o\'tkir'),{s:10,c:MU})+
+  box(250,60,100,140)+tx(300,88,R(l,'Камедь','Yelim'),{s:13,w:700,c:'var(--wF)'})+`<circle cx="300" cy="125" r="14" fill="color-mix(in srgb,var(--wF) 55%,var(--surface))" stroke="var(--fg)"/>`+tx(300,165,R(l,'косточковые:','danaklilar:'),{s:10,c:MU})+tx(300,180,R(l,'быстро и чисто','tez va toza'),{s:10,c:MU,w:700}),
+  R(l,"У персика тройная почка: по бокам цветковые, в центре ростовая. Косточковые при травмах выделяют камедь, поэтому прививать их нужно быстро и чистым ножом","Shaftolida uchtalik kurtak: yonlarida gul kurtaklari, o'rtasida o'suv kurtagi. Danakli mevalar jarohatda yelim chiqaradi, shuning uchun ularni tez va toza pichoq bilan payvand qilish kerak"),250),
+ table:{head:{ru:["Культура","Способ и срок","Важно"],uz:["Ekin","Usul va muddat","Muhim"]},rows:{
+  ru:[["Абрикос","Окулировка конец июля – август; весной копулировка с конца февраля","Сорта Узбекистана: Субхони, Мирсанджали, Хурмаи, Исфарак, Ахрори. Склонен к камедетечению"],["Персик","Окулировка август – начало сентября","Берите только ростовые почки — из тройной почки средняя. Цветковая почка не даст побега"],["Черешня, вишня","Окулировка в первой половине июля","На антипке. Прививать быстро, не в дождь и росу"],["Хурма","Копулировка или за кору в апреле – мае при +15…20 °C","Подвой — хурма кавказская. В холод не приживается"],["Грецкий орех","Окулировка щитком или кольцом в июне – июле","Нужна жара +25…30 °C. Приживаемость ниже, черенки свежие"],["Яблоня, груша","Окулировка конец июля – начало сентября","Ренет Симиренко, Голден Делишес, Старкримсон, Фуджи, Гала — популярны в садах Узбекистана"]],
+  uz:[["O'rik","Okulirovka iyul oxiri – avgust; bahorda fevral oxiridan kopulirovka","O'zbekiston navlari: Subhoniy, Mirsanjaliy, Xurmoyi, Isfarak, Ahroriy. Yelim oqishiga moyil"],["Shaftoli","Okulirovka avgust – sentyabr boshi","Faqat o'suv kurtaklarini oling — uchtalik kurtakdan o'rtadagisi. Gul kurtagi novda bermaydi"],["Gilos, olcha","Okulirovka iyulning birinchi yarmida","Antipkada. Tez payvand qiling, yomg'ir va shudringda emas"],["Xurmo","Aprel – mayda +15…20 °C da kopulirovka yoki po'stloq ostiga","Payvandtag — kavkaz xurmosi. Sovuqda tutmaydi"],["Yong'oq","Iyun – iyulda qalqoncha yoki halqa okulirovka","+25…30 °C issiq kerak. Tutish pastroq, qalamchalar yangi"],["Olma, nok","Okulirovka iyul oxiri – sentyabr boshi","Renet Simirenko, Golden Delishes, Starkrimson, Fuji, Gala — O'zbekiston bog'larida mashhur"]]}},
+ steps:{ru:["Перед сезоном выясните, какие сорта хорошо продаются в вашем районе: спросите на базаре и в питомниках.","Для косточковых (абрикос, черешня, персик, слива) нож особенно острый и чистый, движения быстрые: каждая лишняя секунда — риск камеди.","Не прививайте косточковые в дождь, росу и сильный ветер с пылью. Лучшее время — утро после того, как высохла роса.","У персика на побеге выбирайте почки внимательно: круглые толстые — цветковые, узкие острые — ростовые. Нужна ростовая.","Хурму и орех прививайте только в тепло: при +15 °C и ниже они не срастаются.","Сроки для вашей культуры и района смотрите во вкладке «Калькулятор»."],
+       uz:["Mavsumdan oldin tumaningizda qaysi navlar yaxshi sotilishini aniqlang: bozor va ko'chatxonalarda so'rang.","Danaklilar (o'rik, gilos, shaftoli, olxo'ri) uchun pichoq ayniqsa o'tkir va toza, harakatlar tez bo'lsin: har ortiqcha soniya — yelim xavfi.","Danaklilarni yomg'irda, shudringda va changli kuchli shamolda payvand qilmang. Eng yaxshi vaqt — shudring quriganidan keyingi ertalab.","Shaftolida kurtaklarni diqqat bilan tanlang: dumaloq yo'g'on — gul kurtaklari, ingichka o'tkir — o'suv kurtaklari. O'suv kurtagi kerak.","Xurmo va yong'oqni faqat issiqda payvand qiling: +15 °C va undan pastda ular tutashmaydi.","Ekiningiz va tumaningiz uchun muddatlarni «Kalkulyator» bo'limida ko'ring."]},
+ tip:{ru:"Абрикос — главная культура Узбекистана для прививщика: спрос на саженцы местных сортов (Субхони, Хурмаи, Исфарак) есть каждый год, а хороших прививщиков мало.",uz:"O'rik — O'zbekistonda payvandchi uchun asosiy ekin: mahalliy navlar (Subhoniy, Xurmoyi, Isfarak) ko'chatlariga har yili talab bor, yaxshi payvandchilar esa kam."},
+ quiz:[
+  {a:1,ru:{q:"Какую почку персика брать для окулировки?",o:["Круглую толстую","Среднюю ростовую из тройной","Любую"],e:"Боковые круглые — цветковые, побега не дадут."},uz:{q:"Okulirovka uchun shaftolining qaysi kurtagi olinadi?",o:["Dumaloq yo'g'on","Uchtalikdan o'rtadagi o'suv kurtagi","Istalgan"],e:"Yon dumaloqlari — gul kurtaklari, novda bermaydi."}},
+  {a:0,ru:{q:"Почему косточковые прививают особенно быстро?",o:["Иначе выделяется камедь","Они быстро растут","Так принято"],e:"Камедь закрывает срез, камбий не срастается."},uz:{q:"Nega danaklilar ayniqsa tez payvand qilinadi?",o:["Aks holda yelim chiqadi","Ular tez o'sadi","Shunday odat"],e:"Yelim kesikni yopadi, kambiy tutashmaydi."}},
+  {a:2,ru:{q:"При какой температуре прививают грецкий орех?",o:["+5 °C","+12 °C","+25…30 °C"],e:"В холод орех не срастается."},uz:{q:"Yong'oq qanday haroratda payvand qilinadi?",o:["+5 °C","+12 °C","+25…30 °C"],e:"Sovuqda yong'oq tutashmaydi."}},
+  {a:1,ru:{q:"Какой это сорт абрикоса?",o:["Ренет Симиренко","Субхони","Наполеон"],e:"Субхони, Хурмаи, Исфарак, Мирсанджали — узбекские абрикосы."},uz:{q:"Bu qaysi o'rik navi?",o:["Renet Simirenko","Subhoniy","Napoleon"],e:"Subhoniy, Xurmoyi, Isfarak, Mirsanjaliy — o'zbek o'riklari."}}]},
+
+{id:'c3',lv:2,min:6,nowarn:true,
+ t:{ru:"Ошибки, болезни и чистота в саду",uz:"Xatolar, kasalliklar va bog'da tozalik"},s:{ru:"Почему прививка не прижилась и как не заразить сад",uz:"Nega payvand tutmadi va bog'ni qanday yuqtirmaslik"},
+ svg:l=>svg(
+  [[10,'✗',R(l,'Грязный нож','Iflos pichoq'),R(l,'гниль, болезни','chirish, kasallik')],[130,'✗',R(l,'Медленно','Sekin'),R(l,'срез засох','kesik qurigan')],[250,'✗',R(l,'Перетяжка','Siqilish'),R(l,'лента врезалась','lenta botgan')]].map(([x,ic,a,b])=>box(x,10,100,104)+tx(x+50,48,ic,{s:30,c:'var(--bad)',w:700})+tx(x+50,74,a,{w:700,s:11})+tx(x+50,90,b,{s:9,c:MU})).join('')+
+  [[10,'✓',R(l,'Нож в спирте','Pichoq spirtda'),R(l,'между деревьями','daraxtlar orasida')],[130,'✓',R(l,'30–40 секунд','30–40 soniya'),R(l,'на прививку','bitta payvandga')],[250,'✓',R(l,'Ослабить','Bo\'shatish'),R(l,'через 3–4 недели','3–4 haftadan keyin')]].map(([x,ic,a,b])=>box(x,128,100,104)+tx(x+50,166,ic,{s:30,c:'var(--ok)',w:700})+tx(x+50,192,a,{w:700,s:11})+tx(x+50,208,b,{s:9,c:MU})).join(''),
+  R(l,"Три частые ошибки — грязный нож, медленная работа, перетяжка лентой — и как их избежать","Uchta tez-tez uchraydigan xato — iflos pichoq, sekin ishlash, lenta siqishi — va ulardan qanday qochish"),245),
+ table:{head:{ru:["Что видим","Причина","Что делать"],uz:["Nima ko'rinadi","Sabab","Nima qilish kerak"]},rows:{
+  ru:[["Кора не отходит","Подвой сухой, сокодвижение остановилось","Полить, через 5–7 дней повторить"],["Почка почернела","Перегрев, пересохла, грязный нож, долго делали","Перепривить на другой стороне, работать в прохладные часы"],["Лента врезалась","Поздно ослабили","Разрезать сразу, рану замазать"],["Камедь на прививке","Косточковые: травма, сырость, тупой нож","Острый нож, не в дождь, замазать срез"],["Черенок не тронулся весной","Перевёрнут, подмёрз при хранении, камбий не совпал","Проверить черенки, перепривить за кору в апреле"],["Перелом в месте прививки через 1–2 года","Несовместимость (например, груша на айве без вставки)","Совместимые пары или вставка"]],
+  uz:[["Po'stloq ajralmaydi","Payvandtag quruq, shira harakati to'xtagan","Sug'oring, 5–7 kundan keyin qaytaring"],["Kurtak qoraygan","Qizib ketgan, qurigan, iflos pichoq, uzoq qilingan","Boshqa tomonda qayta payvandlang, salqin soatlarda ishlang"],["Lenta botib kirgan","Kech bo'shatilgan","Darhol kesing, yarani surting"],["Payvandda yelim","Danaklilar: jarohat, namlik, o'tmas pichoq","O'tkir pichoq, yomg'irda emas, kesikni surting"],["Qalamcha bahorda uyg'onmadi","Teskari qo'yilgan, saqlashda sovuq urgan, kambiy mos kelmagan","Qalamchalarni tekshiring, aprelda po'stloq ostiga qayta payvandlang"],["1–2 yildan keyin payvand joyi sinishi","Moslik yo'q (masalan, behida nok oraliqsiz)","Mos juftlar yoki oraliq qo'shimcha"]]}},
+ steps:{ru:["Берите черенки только со здоровых деревьев: без язв, трещин с камедью, пятнистых (мозаичных) листьев. Вирус переходит с черенком.","Протирайте нож спиртом 70 % после каждого дерева, на котором заметили болезнь, и в начале каждого ряда.","Больные ветки и обрезки не оставляйте в саду — уберите и уничтожьте.","Ведите журнал: дата, ряд, сорт, подвой, сколько привили, сколько прижилось. По нему видно свои ошибки.","Считайте приживаемость: хороший результат на окулировке — 80–90 %, на копулировке — 70–85 %.","Если приживаемость ниже 60 % — ищите причину по таблице выше, а не вините «плохой год»."],
+       uz:["Qalamchalarni faqat sog'lom daraxtlardan oling: yarasiz, yelimli yoriqlarsiz, dog'li (mozaikali) barglarsiz. Virus qalamcha bilan o'tadi.","Kasallik sezilgan har bir daraxtdan keyin va har qator boshida pichoqni 70 % spirt bilan arting.","Kasal shox va qirqindilarni bog'da qoldirmang — oling va yo'q qiling.","Jurnal yuriting: sana, qator, nav, payvandtag, nechta payvand qilindi, nechtasi tutdi. Unda o'z xatolaringiz ko'rinadi.","Tutishni hisoblang: okulirovkada yaxshi natija — 80–90 %, kopulirovkada — 70–85 %.","Tutish 60 % dan past bo'lsa — sababini yuqoridagi jadvaldan qidiring, «yomon yil»ni ayblamang."]},
+ tip:{ru:"Журнал прививок — ваша главная реклама: «В прошлом сезоне привил 3 000 абрикосов, прижилось 87 %» убеждает заказчика лучше любых слов.",uz:"Payvand jurnali — sizning asosiy reklamangiz: «O'tgan mavsumda 3 000 ta o'rik payvand qildim, 87 % tutdi» degan gap buyurtmachini har qanday so'zdan yaxshi ishontiradi."},
+ quiz:[
+  {a:2,ru:{q:"Хорошая приживаемость на окулировке?",o:["20–30 %","50 %","80–90 %"],e:"Ниже 60 % — ищите ошибку."},uz:{q:"Okulirovkada yaxshi tutish?",o:["20–30 %","50 %","80–90 %"],e:"60 % dan past — xatoni qidiring."}},
+  {a:0,ru:{q:"Как вирус попадает в новый саженец?",o:["С черенком больного дерева","Из воды","Из воздуха зимой"],e:"Поэтому маточник должен быть здоровым."},uz:{q:"Virus yangi ko'chatga qanday o'tadi?",o:["Kasal daraxt qalamchasi bilan","Suvdan","Qishda havodan"],e:"Shuning uchun ona daraxt sog'lom bo'lishi kerak."}},
+  {a:1,ru:{q:"Почка после окулировки почернела. Вероятная причина?",o:["Слишком много солнца в марте","Перегрев, пересыхание или грязный нож","Хорошая погода"],e:"Работайте быстро, чисто, в прохладные часы."},uz:{q:"Okulirovkadan keyin kurtak qoraydi. Ehtimoliy sabab?",o:["Martda quyosh juda ko'p","Qizib ketish, qurish yoki iflos pichoq","Yaxshi ob-havo"],e:"Tez, toza, salqin soatlarda ishlang."}},
+  {a:1,ru:{q:"Что делать с больными обрезками?",o:["Оставить под деревом","Убрать из сада и уничтожить","Положить в компост рядом"],e:"Иначе болезнь останется в саду."},uz:{q:"Kasal qirqindilar bilan nima qilish kerak?",o:["Daraxt tagida qoldirish","Bog'dan olib chiqib yo'q qilish","Yonidagi kompostga solish"],e:"Aks holda kasallik bog'da qoladi."}}]},
+
+/* ---------- 6th GRADE: nursery, intensive orchard, own business ---------- */
+{id:'d1',lv:3,min:7,nowarn:true,calc:true,
+ t:{ru:"Питомник: от подвоя до саженца",uz:"Ko'chatxona: payvandtagdan ko'chatgacha"},s:{ru:"Схема рядов, план по годам, качество саженца",uz:"Qatorlar sxemasi, yillar bo'yicha reja, ko'chat sifati"},
+ svg:l=>svg(
+  [[20,R(l,'Год 0','0-yil'),R(l,'посев подвоя','payvandtag ekish')],[105,R(l,'Лето','Yoz'),R(l,'окулировка','okulirovka')],[190,R(l,'Весна 1','1-bahor'),R(l,'срез над почкой','kurtak ustidan kesish')],[275,R(l,'Осень 1','1-kuz'),R(l,'саженец 1–1,5 м','ko\'chat 1–1,5 m')]]
+  .map(([x,a,b],i)=>box(x,20,72,120)+tx(x+36,40,a,{s:11,w:700})+tx(x+36,130,b,{s:9,c:MU})+line(`M${x+36} 115 ${x+36} ${[95,85,85,55][i]}`,i<2?BARK:LEAF,i<3?4:5)+(i==1?bud(x+38,100):'')).join('')+
+  [0,1,2,3].map(r=>[0,1,2,3,4,5,6,7,8,9,10,11].map(c=>circ(40+c*25,170+r*18,4,LEAF,'var(--fg)')).join('')).join('')+
+  arr('M330 170 330 188')+tx(338,183,'70–90',{a:'start',s:9,w:700})+arr('M40 236 65 236')+tx(75,240,R(l,'15–20 см','15–20 sm'),{a:'start',s:9,w:700}),
+  R(l,"Цикл питомника: посев подвоя, летом окулировка, весной срез над почкой, осенью саженец 1–1,5 метра. Ряды через 70–90 сантиметров, в ряду через 15–20","Ko'chatxona sikli: payvandtag ekish, yozda okulirovka, bahorda kurtak ustidan kesish, kuzda 1–1,5 metrli ko'chat. Qatorlar orasi 70–90 santimetr, qatorda 15–20"),250),
+ table:{head:{ru:["Однолетний саженец","Хороший"],uz:["Bir yillik ko'chat","Yaxshi"]},rows:{
+  ru:[["Высота","1,0–1,5 м, у косточковых часто выше"],["Толщина штамба над прививкой","10–15 мм и больше"],["Корни","3 и больше основных корня длиной 20–25 см, мочка живая, влажная"],["Место прививки","Срослось ровно, без трещин, шипа и наплывов с камедью"],["Этикетка","Сорт и подвой — покупатель спросит обязательно"]],
+  uz:[["Balandligi","1,0–1,5 m, danaklilarda ko'pincha balandroq"],["Payvanddan yuqori tana yo'g'onligi","10–15 mm va undan ko'p"],["Ildizlar","20–25 sm uzunlikdagi 3 va undan ko'p asosiy ildiz, mayda ildizlar tirik, nam"],["Payvand joyi","Tekis tutashgan, yoriqsiz, shipsiz va yelimli qavariqlarsiz"],["Yorliq","Nav va payvandtag — xaridor albatta so'raydi"]]}},
+ steps:{ru:["Подберите участок с поливом (лучше капельным), без застоя воды и сильного засоления. Сделайте анализ почвы, если участок новый.","Разметьте ряды через 70–90 см, подвой в ряду через 15–20 см. Это примерно 55–70 тысяч подвоев на гектар.","Планируйте по годам: год 0 — подвой и окулировка, весна — срез над почкой, осень того же года — готовый однолетний саженец.","Каждый ряд подпишите: сорт, подвой, дата окулировки. Ведите журнал приживаемости.","Выкапывайте саженцы осенью после листопада (ноябрь) или ранней весной. Корни сразу в болтушку из глины и воды, потом в мешковину.","Сортируйте: первый сорт по высоте и толщине — дороже, слабые — дешевле или доращивайте второй год."],
+       uz:["Sug'oriladigan (yaxshisi tomchilatib), suv to'planmaydigan va kuchli sho'rlanmagan yer tanlang. Yer yangi bo'lsa, tuproq tahlilini qiling.","Qatorlarni 70–90 sm oraliqda, qatorda payvandtagni 15–20 sm oraliqda belgilang. Bu gektariga taxminan 55–70 ming payvandtag.","Yillar bo'yicha rejalashtiring: 0-yil — payvandtag va okulirovka, bahor — kurtak ustidan kesish, o'sha yil kuzi — tayyor bir yillik ko'chat.","Har bir qatorni yozib qo'ying: nav, payvandtag, okulirovka sanasi. Tutish jurnalini yuriting.","Ko'chatlarni kuzda barg to'kilgandan keyin (noyabr) yoki erta bahorda kovlang. Ildizlarni darhol loy va suv aralashmasiga, keyin qanorga.","Saralang: balandligi va yo'g'onligi bo'yicha birinchi nav — qimmatroq, zaiflari — arzonroq yoki ikkinchi yil o'stiring."]},
+ tip:{ru:"Посчитайте план питомника во вкладке «Калькулятор»: сколько подвоев, черенков и ленты нужно, сколько саженцев выйдет и сколько дней работы.",uz:"Ko'chatxona rejasini «Kalkulyator» bo'limida hisoblang: qancha payvandtag, qalamcha va lenta kerak, qancha ko'chat chiqadi va necha kun ish."},
+ quiz:[
+  {a:1,ru:{q:"Схема посадки подвоев в питомнике?",o:["3 × 3 м","Ряды 70–90 см, в ряду 15–20 см","Как попало"],e:"Это 55–70 тысяч подвоев на гектар."},uz:{q:"Ko'chatxonada payvandtag ekish sxemasi?",o:["3 × 3 m","Qatorlar 70–90 sm, qatorda 15–20 sm","Qanday bo'lsa"],e:"Bu gektariga 55–70 ming payvandtag."}},
+  {a:0,ru:{q:"Когда выкапывают саженцы?",o:["Осенью после листопада или ранней весной","В июле","Когда цветут"],e:"С листьями саженец быстро теряет воду."},uz:{q:"Ko'chatlar qachon kovlanadi?",o:["Kuzda barg to'kilgandan keyin yoki erta bahorda","Iyulda","Gullaganda"],e:"Bargli ko'chat suvni tez yo'qotadi."}},
+  {a:2,ru:{q:"Что сделать с корнями сразу после выкопки?",o:["Помыть и высушить на солнце","Обрезать все","Обмакнуть в глиняную болтушку и укрыть"],e:"Корни не должны пересохнуть ни на час."},uz:{q:"Kovlagandan keyin darhol ildizlar bilan nima qilinadi?",o:["Yuvib, quyoshda quritish","Hammasini kesish","Loy aralashmasiga botirib, yopish"],e:"Ildizlar bir soat ham qurimasligi kerak."}},
+  {a:1,ru:{q:"Что обязательно должно быть на партии саженцев?",o:["Ничего","Этикетка с сортом и подвоем","Цена в долларах"],e:"Покупатель всегда спрашивает сорт и подвой."},uz:{q:"Ko'chatlar partiyasida nima bo'lishi shart?",o:["Hech narsa","Nav va payvandtag yozilgan yorliq","Dollardagi narx"],e:"Xaridor har doim nav va payvandtagni so'raydi."}}]},
+
+{id:'d2',lv:3,min:7,nowarn:true,calc:true,
+ t:{ru:"Интенсивный сад: M9, шпалера, капельный полив",uz:"Intensiv bog': M9, shpalera, tomchilatib sug'orish"},s:{ru:"Сколько деревьев на гектар и почему нужны прививщики",uz:"Gektariga nechta daraxt va nega payvandchilar kerak"},
+ svg:l=>svg(
+  line('M20 60 340 60',MU,1.5)+line('M20 100 340 100',MU,1.5)+line('M20 140 340 140',MU,1.5)+[30,330].map(x=>line(`M${x} 40 ${x} 200`,FG,5)).join('')+
+  [70,110,150,190,230,270,310].map(x=>line(`M${x} 200 ${x} 55`,BARK,4)+`<ellipse cx="${x}" cy="120" rx="15" ry="55" fill="${LEAF}" stroke="var(--fg)" stroke-width="1" opacity=".85"/>`).join('')+
+  line('M20 205 340 205',BLUE,3)+tx(180,222,R(l,'капельная трубка','tomchilatish quvuri'),{s:10,c:BLUE})+
+  arr('M70 238 110 238')+tx(120,242,R(l,'1 м в ряду · 3,5 м между рядами ≈ 2 857 дер./га','qatorda 1 m · qatorlar orasi 3,5 m ≈ 2 857 daraxt/ga'),{a:'start',s:10,w:700}),
+  R(l,"Интенсивный сад: карликовые яблони на шпалере из столбов и проволоки, капельный полив, деревья через 1 метр, ряды через 3,5 метра — около 2857 деревьев на гектар","Intensiv bog': ustun va simdan shpaleradagi pakana olmalar, tomchilatib sug'orish, daraxtlar orasi 1 metr, qatorlar orasi 3,5 metr — gektariga taxminan 2857 daraxt"),250),
+ table:{head:{ru:["Тип сада","Схема","Деревьев на 1 га","Первый урожай"],uz:["Bog' turi","Sxema","1 ga daraxt","Birinchi hosil"]},rows:{
+  ru:[["Традиционный (сеянец)","6 × 4 м","≈ 420","5–7 год"],["Полуинтенсивный (MM106)","4,5 × 2 м","≈ 1 100","3–4 год"],["Интенсивный (M9)","3,5 × 1 м","≈ 2 860","2–3 год"]],
+  uz:[["An'anaviy (urug'ko'chat)","6 × 4 m","≈ 420","5–7-yil"],["Yarim intensiv (MM106)","4,5 × 2 m","≈ 1 100","3–4-yil"],["Intensiv (M9)","3,5 × 1 m","≈ 2 860","2–3-yil"]]}},
+ steps:{ru:["В Узбекистане активно закладывают интенсивные сады: на один гектар нужно почти 3 000 саженцев на клоновых подвоях — отсюда спрос на прививщиков.","Карликовый подвой M9 даёт урожай уже на 2–3 год, но корни у него слабые: без шпалеры и капельного полива дерево не выживет.","Шпалера: столбы через 8–10 м, 3–4 ряда проволоки на высоте до 3 м, каждое дерево подвязывают.","Опылители: большинство сортов яблони не опыляют сами себя — сажайте 2–3 сорта, цветущие одновременно.","Место прививки на M9 оставляют на 10–15 см над землёй: если закопать, сорт пустит свои корни и карликовость пропадёт.","Формировка — «стройное веретено»: центральный проводник и короткие боковые ветки, без толстых скелетных."],
+       uz:["O'zbekistonda intensiv bog'lar faol barpo etilmoqda: bir gektarga klon payvandtagdagi qariyb 3 000 ko'chat kerak — payvandchilarga talab shundan.","Pakana M9 payvandtagi 2–3-yildayoq hosil beradi, lekin ildizi zaif: shpalera va tomchilatib sug'orishsiz daraxt yashamaydi.","Shpalera: ustunlar 8–10 m oraliqda, 3 m balandlikkacha 3–4 qator sim, har bir daraxt bog'lanadi.","Changlatuvchilar: olmaning ko'p navlari o'zini o'zi changlatmaydi — bir vaqtda gullaydigan 2–3 nav eking.","M9 da payvand joyi yerdan 10–15 sm yuqorida qoldiriladi: ko'mib yuborilsa, nav o'z ildizini chiqaradi va pakanalik yo'qoladi.","Shakl berish — «ingichka urchuq»: markaziy o'tkazgich va qisqa yon shoxlar, yo'g'on skelet shoxlarsiz."]},
+ tip:{ru:"Посчитать, сколько деревьев поместится на вашем участке в сотках, можно во вкладке «Калькулятор» — раздел «Посадка сада».",uz:"Sotixdagi yeringizga nechta daraxt sig'ishini «Kalkulyator» bo'limidagi «Bog' ekish» qismida hisoblash mumkin."},
+ quiz:[
+  {a:2,ru:{q:"Сколько деревьев на гектар в интенсивном саду 3,5 × 1 м?",o:["≈ 400","≈ 1 000","≈ 2 860"],e:"10 000 м² ÷ 3,5 м² ≈ 2 857."},uz:{q:"3,5 × 1 m intensiv bog'da gektariga nechta daraxt?",o:["≈ 400","≈ 1 000","≈ 2 860"],e:"10 000 m² ÷ 3,5 m² ≈ 2 857."}},
+  {a:0,ru:{q:"Почему яблоне на M9 нужна шпалера?",o:["Корни слабые, дерево падает под урожаем","Для красоты","От птиц"],e:"Карликовый подвой плохо держит дерево."},uz:{q:"Nega M9 dagi olmaga shpalera kerak?",o:["Ildizi zaif, daraxt hosil ostida yiqiladi","Chiroy uchun","Qushlardan"],e:"Pakana payvandtag daraxtni yomon ushlaydi."}},
+  {a:1,ru:{q:"Место прививки на M9 при посадке…",o:["Закопать на 10 см","Оставить на 10–15 см над землёй","Не важно"],e:"Иначе сорт укоренится и вырастет высоким."},uz:{q:"Ekishda M9 dagi payvand joyi…",o:["10 sm ko'mish","Yerdan 10–15 sm yuqorida qoldirish","Farqi yo'q"],e:"Aks holda nav ildiz otadi va baland o'sadi."}},
+  {a:1,ru:{q:"Зачем сажать 2–3 сорта яблони рядом?",o:["Для разнообразия цвета","Для перекрёстного опыления","Так дешевле"],e:"Большинство сортов не опыляют себя сами."},uz:{q:"Nega yonma-yon 2–3 nav olma ekiladi?",o:["Rang xilma-xilligi uchun","Chetdan changlanish uchun","Arzonroq"],e:"Ko'p navlar o'zini o'zi changlatmaydi."}}]},
+
+{id:'d3',lv:3,min:7,nowarn:true,calc:true,
+ t:{ru:"Работа на заказ и свой питомник",uz:"Buyurtma bo'yicha ish va o'z ko'chatxonangiz"},s:{ru:"Услуги, сезоны, цена, гарантия, клиенты",uz:"Xizmatlar, mavsumlar, narx, kafolat, mijozlar"},
+ svg:l=>svg(
+  [[R(l,'Янв','Yan'),2],[R(l,'Фев','Fev'),2],[R(l,'Мар','Mar'),3],[R(l,'Апр','Apr'),3],[R(l,'Май','May'),1],[R(l,'Июн','Iyun'),1],[R(l,'Июл','Iyul'),3],[R(l,'Авг','Avg'),3],[R(l,'Сен','Sen'),2],[R(l,'Окт','Okt'),1],[R(l,'Ноя','Noy'),2],[R(l,'Дек','Dek'),2]]
+  .map(([m,v],i)=>rect(14+i*28,170-v*40,22,v*40,v==3?'var(--accent)':v==2?LEAF:'color-mix(in srgb,var(--accent) 15%,var(--surface))','var(--fg)',1)+tx(25+i*28,188,m,{s:9})).join('')+
+  tx(180,30,R(l,'Работа почти круглый год','Ish deyarli butun yil'),{s:13,w:700})+
+  tx(180,212,R(l,'март–апрель: весенние прививки · июль–сентябрь: окулировка','mart–aprel: bahorgi payvand · iyul–sentyabr: okulirovka'),{s:10,c:MU})+
+  tx(180,228,R(l,'ноябрь–февраль: выкопка, черенки, зимняя прививка','noyabr–fevral: kovlash, qalamcha, qishki payvand'),{s:10,c:MU}),
+  R(l,"Загрузка прививщика по месяцам: пики в марте–апреле и июле–августе, зимой заготовка черенков, выкопка саженцев и зимняя прививка","Payvandchining oylar bo'yicha bandligi: mart–aprel va iyul–avgustda cho'qqi, qishda qalamcha tayyorlash, ko'chat kovlash va qishki payvand"),245),
+ table:{head:{ru:["Услуга","Как берут оплату"],uz:["Xizmat","To'lov qanday olinadi"]},rows:{
+  ru:[["Окулировка в чужом питомнике","Сдельно — за каждую привитую почку, часто с доплатой за приживаемость"],["Перепрививка деревьев на участке","За дерево или за каждую прививку + выезд"],["Свои саженцы","Продажа осенью и весной: базар, Telegram, OLX, садоводы махалли"],["Консультация и обрезка","За выезд или за дерево — хороший повод познакомиться с клиентом"]],
+  uz:[["Birovning ko'chatxonasida okulirovka","Ishbay — har bir payvand qilingan kurtak uchun, ko'pincha tutish uchun qo'shimcha"],["Hovlida daraxtlarni qayta payvandlash","Daraxt yoki har bir payvand uchun + chiqish"],["O'z ko'chatlaringiz","Kuz va bahorda sotish: bozor, Telegram, OLX, mahalla bog'bonlari"],["Maslahat va butash","Chiqish yoki daraxt uchun — mijoz bilan tanishish uchun yaxshi bahona"]]}},
+ steps:{ru:["Узнайте расценки в своём районе: спросите в 2–3 питомниках, сколько платят прививщику за штуку и сколько стоят саженцы.","Договоритесь заранее, что входит в цену: чей подвой, чьи черенки, кто ослабляет ленту и что будет, если не прижилось.","Давайте гарантию: прививки, которые не прижились, переделываете бесплатно в тот же сезон. Это сильный аргумент для заказчика.","Фотографируйте работу: прививку крупно, через месяц побег, через год дерево с плодами. Показывайте в Telegram и на OLX.","Берите предоплату за выезд и материалы, остаток — после проверки приживаемости через 2–3 недели.","Свой питомник начинайте с малого: 1–3 тысячи подвоев на 5–10 сотках, посчитайте доход во вкладке «Калькулятор»."],
+       uz:["Tumaningizdagi narxlarni bilib oling: 2–3 ko'chatxonada payvandchiga donasiga qancha to'lanishini va ko'chatlar qancha turishini so'rang.","Narxga nima kirishini oldindan kelishib oling: kimning payvandtagi, kimning qalamchalari, lentani kim bo'shatadi va tutmasa nima bo'ladi.","Kafolat bering: tutmagan payvandlarni o'sha mavsumda bepul qayta qilasiz. Bu buyurtmachi uchun kuchli dalil.","Ishingizni suratga oling: payvandni yaqindan, bir oydan keyin novdani, bir yildan keyin mevali daraxtni. Telegram va OLX da ko'rsating.","Chiqish va materiallar uchun avans oling, qolganini — 2–3 haftadan keyin tutishni tekshirgandan so'ng.","O'z ko'chatxonangizni kichikdan boshlang: 5–10 sotixda 1–3 ming payvandtag, daromadni «Kalkulyator» bo'limida hisoblang."]},
+ tip:{ru:"Сезон окулировки короткий — 5–7 недель. Опытный прививщик с помощником-обвязчиком делает 600–1000 почек в день, новичок — 150–250. Скорость приходит с практикой, а качество нужно с первого дня.",uz:"Okulirovka mavsumi qisqa — 5–7 hafta. Bog'lovchi yordamchisi bor tajribali payvandchi kuniga 600–1000 kurtak qiladi, yangi boshlovchi — 150–250. Tezlik amaliyot bilan keladi, sifat esa birinchi kundan kerak."},
+ quiz:[
+  {a:1,ru:{q:"Как обычно платят прививщику в питомнике?",o:["Помесячно, независимо от работы","Сдельно — за каждую привитую почку","Только саженцами"],e:"Часто с доплатой за высокую приживаемость."},uz:{q:"Ko'chatxonada payvandchiga odatda qanday to'lanadi?",o:["Ishdan qat'i nazar oylik","Ishbay — har bir payvand qilingan kurtak uchun","Faqat ko'chat bilan"],e:"Ko'pincha yuqori tutish uchun qo'shimcha bilan."}},
+  {a:0,ru:{q:"Какая гарантия убеждает заказчика?",o:["Бесплатно переделать неприжившиеся в тот же сезон","Никакой","Вернуть деньги через год"],e:"Это честно и понятно клиенту."},uz:{q:"Qanday kafolat buyurtmachini ishontiradi?",o:["Tutmaganlarini o'sha mavsumda bepul qayta qilish","Hech qanday","Bir yildan keyin pulni qaytarish"],e:"Bu halol va mijozga tushunarli."}},
+  {a:2,ru:{q:"Сколько почек в день делает опытный окулировщик с помощником?",o:["20–30","100","600–1000"],e:"Новичок — 150–250."},uz:{q:"Yordamchisi bor tajribali okulirovkachi kuniga nechta kurtak qiladi?",o:["20–30","100","600–1000"],e:"Yangi boshlovchi — 150–250."}},
+  {a:1,ru:{q:"Когда брать остаток оплаты за окулировку?",o:["Через год","После проверки приживаемости через 2–3 недели","Никогда"],e:"Предоплата — за выезд и материалы."},uz:{q:"Okulirovka uchun qolgan to'lov qachon olinadi?",o:["Bir yildan keyin","2–3 haftadan keyin tutish tekshirilgach","Hech qachon"],e:"Avans — chiqish va materiallar uchun."}}]}
+];
+
+// Grade titles, short descriptions and certificate sources (Kasb Pro, unofficial, ETKS-style).
+const GRADES=[
+ {n:'3',d:{ru:"Помощник: инструмент, как срастается прививка, черенки",uz:"Yordamchi: asboblar, payvand qanday tutadi, qalamchalar"}},
+ {n:'4',d:{ru:"Подвои, окулировка, копулировка и уход после прививки",uz:"Payvandtaglar, okulirovka, kopulirovka va payvanddan keyingi parvarish"}},
+ {n:'5',d:{ru:"Перепрививка взрослых деревьев, косточковые, хурма, орех, ошибки",uz:"Katta daraxtlarni qayta payvandlash, danaklilar, xurmo, yong'oq, xatolar"}},
+ {n:'6',d:{ru:"Питомник, интенсивный сад и своё дело",uz:"Ko'chatxona, intensiv bog' va o'z ishingiz"}}];
+const SOURCES={
+ ru:["ЕТКС, вып. 69, раздел «Зелёное хозяйство»: рабочий зелёного хозяйства (3–6 разряд)","ГОСТ Р 53135-2008 «Посадочный материал плодовых, ягодных, субтропических, орехоплодных, цитрусовых культур и чая. Технические условия»","Колесников В. А. «Плодоводство» (учебник)","Мирзаев М. М., Собиров М. К. «Боғдорчилик» (учебник садоводства Узбекистана)","Рекомендации НИИ садоводства, виноградарства и виноделия им. Р. Р. Шредера (Ташкент)"],
+ uz:["YaTMS (ETKS), 69-son, «Yashil xo'jalik» bo'limi: yashil xo'jalik ishchisi (3–6-razryad)","GOST R 53135-2008 «Mevali, rezavor, subtropik, yong'oqli, sitrus ekinlari va choy ko'chatlari. Texnik shartlar»","Kolesnikov V. A. «Mevachilik» (darslik)","Mirzayev M. M., Sobirov M. Q. «Bog'dorchilik» (O'zbekiston bog'dorchilik darsligi)","R. R. Shreder nomidagi Bog'dorchilik, uzumchilik va vinochilik ilmiy-tadqiqot instituti tavsiyalari (Toshkent)"]};
+
+// UI for Садовник-прививщик Pro (Bog'bon Pro). Needs LESSONS, GRADES, SOURCES from lessons.js.
+// Levels are ETKS-style grades (3rd..6th, рабочий зелёного хозяйства). After all lessons of a grade: exam (2 random questions per lesson, pass ceil(n*0.8)) -> medal.
+// Passed grades unlock the unofficial Kasb Pro certificate (shared ../certificate.js, window.KasbCert).
+const PAYWALL=false; // true = grades above the first need payment
+const UI={
+ru:{brand:'Садовник-прививщик Pro',tag:'Прививка плодовых деревьев для Узбекистана · 13 уроков',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
+ gr:n=>`${n}-й разряд`,free:'Бесплатно',pro:'Pro',locked:'Закрыто',done:'Пройдено',
+ tabs:['Уроки','Калькулятор'],all:'‹ Все уроки',lvl:(g,n,m)=>`${g} · урок ${n} · ~${m} мин`,
+ warnB:'Осторожно: острый нож.',warn:'Режьте от себя, держите пальцы ниже линии реза.',
+ stepsT:'Пошагово',tipT:'Важно',start:n=>`Пройти тест · ${n} вопроса`,openCalc:'Открыть калькулятор',toL:'‹ К уроку',qt:'Тест',qsub:(k,n)=>`Ответьте верно на ${k} из ${n}, чтобы открыть следующий урок`,
+ qn:(i,n)=>`Вопрос ${i} из ${n}`,ok:s=>`Верно: ${s}`,right:'Верно.',wrong:'Неверно.',next:'Дальше',res:'Результат',
+ passT:'Урок пройден!',failT:'Почти получилось',passNext:t=>`Открыт следующий урок: «${t}».`,passLast:'Все уроки разряда пройдены — открыт экзамен.',fail:(k,n)=>`Нужно ${k} правильных ответов из ${n}. Перечитайте урок и попробуйте ещё раз.`,retry:'Пройти тест ещё раз',home:'К списку уроков',nextL:'Следующий урок',
+ exT:n=>`Экзамен: подготовка к ${n}-му разряду`,exS:(k,n)=>`${n} вопросов по всем урокам разряда, нужно ${k} верных`,exLock:'Пройдите все уроки разряда',exGo:'Сдать экзамен',exDone:'Сдан',
+ exPass:n=>`Экзамен сдан! Вы подготовлены к ${n}-му разряду.`,exFail:(k,n)=>`Нужно ${k} из ${n}. Повторите уроки разряда и попробуйте снова — вопросы будут другие.`,toExam:'К экзамену',
+ lvlT:'Ваш уровень',lvlNone:'Пройдите уроки и экзамен 3-го разряда',lvlHas:n=>`Подготовка к ${n}-му разряду`,cert:'Получить свидетельство',certSoon:'Свидетельство скоро появится здесь.',
+ certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает квалификационная комиссия предприятия или учебный центр.',
+ sum:'сум',pcs:'шт',m:'м',
+ tT:'Сроки прививки',tSub:'Выберите культуру и район — покажу, когда резать черенки и прививать',tCrop:'Культура',tZone:'Район',tZones:['Равнина','Юг','Предгорья'],
+ tCut:'Заготовка черенков',tSpr:'Весной черенком (копулировка, в расщеп)',tBark:'За кору',tBud:'Окулировка (летом почкой)',tNo:'не применяют',
+ tNow:'Сейчас подходит',tNext:(w,d)=>`Ближайшее: ${w} — через ${d} дн.`,
+ tNote:'Равнина — Ташкент, Фергана, Самарканд, Бухара. Юг (Сурхандарья, Кашкадарья) — примерно на неделю раньше, предгорья — на 1–2 недели позже. Точный момент подскажет дерево: для окулировки кора должна легко отделяться, для весенней прививки — набухают почки подвоя.',
+ nT:'План питомника',nSub:'Сколько выйдет саженцев, сколько нужно черенков, ленты и дней работы',nRs:'Подвоев, шт',nM:'Способ',nMs:['Окулировка','Копулировка'],nE:'Опыт',nEs:['Новичок','Опытный'],
+ rTake:'Прижилось',rSap:'Саженцев',rSc:m=>m?'Черенков-побегов':'Побегов-штамбиков',rTape:'Ленты, м',rDays:'Дней работы',rRate:'Норма в день',
+ nNote:'Приживаемость: окулировка 85 %, копулировка 78 % у опытного; у новичка на 15 % ниже. Из прижившихся до осени доживает около 90 %. Побег-штамбик даёт ~7 глазков, черенок-побег — ~3 прививки; запас 20 %. Лента — 30 см на прививку.',
+ mT:'Доход',mSub:'Подставляется из плана питомника. Цены примерные — впишите свои',mRs:'Цена подвоя',mOth:'Прочие расходы на 1 шт (вода, удобрения, лента)',mSap:'Цена саженца',mGr:'Оплата за 1 прививку на заказ',
+ rCost:'Расходы',rRev:'Выручка за саженцы',rProf:'Прибыль',rDay:'Заработок прививщика в день (по норме)',
+ mNote:'Расценки сильно отличаются по районам и сортам — узнайте их в 2–3 питомниках рядом. Не забудьте аренду земли и воду, если они платные.',
+ pT:'Посадка сада',pSub:'Сколько деревьев поместится на участке',pA:'Площадь, соток',pS:'Схема',pSs:['6 × 4','4,5 × 2','3,5 × 1','Своя'],pR:'Между рядами, м',pW:'В ряду, м',
+ rTrees:'Деревьев',rHa:'На 1 гектар',rBuy:'Купить с запасом 5 %',
+ pNote:'6 × 4 — традиционный сад на сеянцах, 4,5 × 2 — полукарлик MM106, 3,5 × 1 — интенсивный сад на M9 со шпалерой и капельным поливом. 1 сотка = 100 м², 1 гектар = 100 соток.',
+ reset:'Сбросить прогресс',paid:'Доступно в версии Pro'},
+uz:{brand:'Bog\'bon Pro',tag:'O\'zbekiston uchun mevali daraxtlarni payvandlash · 13 ta dars',prog:'Sizning natijangiz',of:(d,t)=>`${t} tadan ${d} ta dars`,
+ gr:n=>`${n}-razryad`,free:'Bepul',pro:'Pro',locked:'Yopiq',done:'O\'tildi',
+ tabs:['Darslar','Kalkulyator'],all:'‹ Barcha darslar',lvl:(g,n,m)=>`${g} · ${n}-dars · ~${m} daq`,
+ warnB:'Ehtiyot bo\'ling: o\'tkir pichoq.',warn:'O\'zingizdan nariga kesing, barmoqlarni kesish chizig\'idan pastda tuting.',
+ stepsT:'Bosqichma-bosqich',tipT:'Muhim',start:n=>`Testdan o\'tish · ${n} ta savol`,openCalc:'Kalkulyatorni ochish',toL:'‹ Darsga qaytish',qt:'Test',qsub:(k,n)=>`Keyingi darsni ochish uchun ${n} tadan ${k} tasiga to\'g\'ri javob bering`,
+ qn:(i,n)=>`Savol ${i} / ${n}`,ok:s=>`To\'g\'ri: ${s}`,right:'To\'g\'ri.',wrong:'Noto\'g\'ri.',next:'Keyingisi',res:'Natija',
+ passT:'Dars o\'tildi!',failT:'Sal qoldi',passNext:t=>`Keyingi dars ochildi: «${t}».`,passLast:'Razryadning barcha darslari o\'tildi — imtihon ochildi.',fail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darsni qayta o\'qing va yana urinib ko\'ring.`,retry:'Testni qayta topshirish',home:'Darslar ro\'yxatiga',nextL:'Keyingi dars',
+ exT:n=>`Imtihon: ${n}-razryadga tayyorgarlik`,exS:(k,n)=>`Razryadning barcha darslari bo\'yicha ${n} ta savol, ${k} ta to\'g\'ri kerak`,exLock:'Razryadning barcha darslarini o\'ting',exGo:'Imtihon topshirish',exDone:'Topshirildi',
+ exPass:n=>`Imtihon topshirildi! Siz ${n}-razryadga tayyorsiz.`,exFail:(k,n)=>`${n} tadan ${k} ta kerak. Razryad darslarini takrorlang va yana urinib ko\'ring — savollar boshqa bo\'ladi.`,toExam:'Imtihonga',
+ lvlT:'Sizning darajangiz',lvlNone:'3-razryad darslari va imtihonidan o\'ting',lvlHas:n=>`${n}-razryadga tayyorgarlik`,cert:'Guvohnoma olish',certSoon:'Guvohnoma tez orada shu yerda paydo bo\'ladi.',
+ certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni korxona malaka komissiyasi yoki o\'quv markazi beradi.',
+ sum:'so\'m',pcs:'dona',m:'m',
+ tT:'Payvand muddatlari',tSub:'Ekin va hududni tanlang — qalamcha qachon kesish va qachon payvand qilishni ko\'rsataman',tCrop:'Ekin',tZone:'Hudud',tZones:['Tekislik','Janub','Tog\'oldi'],
+ tCut:'Qalamcha tayyorlash',tSpr:'Bahorda qalamcha bilan (kopulirovka, yoriqqa)',tBark:'Po\'stloq ostiga',tBud:'Okulirovka (yozda kurtak bilan)',tNo:'qo\'llanilmaydi',
+ tNow:'Hozir mos',tNext:(w,d)=>`Eng yaqini: ${w} — ${d} kundan keyin`,
+ tNote:'Tekislik — Toshkent, Farg\'ona, Samarqand, Buxoro. Janub (Surxondaryo, Qashqadaryo) — taxminan bir hafta oldin, tog\'oldi — 1–2 hafta keyin. Aniq vaqtni daraxt ko\'rsatadi: okulirovka uchun po\'stloq oson ajralishi, bahorgi payvand uchun payvandtag kurtaklari bo\'rtishi kerak.',
+ nT:'Ko\'chatxona rejasi',nSub:'Qancha ko\'chat chiqadi, qancha qalamcha, lenta va ish kuni kerak',nRs:'Payvandtag, dona',nM:'Usul',nMs:['Okulirovka','Kopulirovka'],nE:'Tajriba',nEs:['Yangi boshlovchi','Tajribali'],
+ rTake:'Tutdi',rSap:'Ko\'chat',rSc:m=>m?'Qalamcha-novda':'Kurtak novdasi',rTape:'Lenta, m',rDays:'Ish kuni',rRate:'Kunlik norma',
+ nNote:'Tutish: tajribalida okulirovka 85 %, kopulirovka 78 %; yangi boshlovchida 15 % past. Tutganlarning taxminan 90 % i kuzgacha yetadi. Bitta kurtak novdasi ~7 ko\'z, bitta qalamcha-novda ~3 payvand beradi; zaxira 20 %. Lenta — har payvandga 30 sm.',
+ mT:'Daromad',mSub:'Ko\'chatxona rejasidan olinadi. Narxlar taxminiy — o\'zingiznikini yozing',mRs:'Payvandtag narxi',mOth:'1 donaga boshqa xarajatlar (suv, o\'g\'it, lenta)',mSap:'Ko\'chat narxi',mGr:'Buyurtma bo\'yicha 1 payvand haqi',
+ rCost:'Xarajatlar',rRev:'Ko\'chatlardan tushum',rProf:'Foyda',rDay:'Payvandchining kunlik daromadi (norma bo\'yicha)',
+ mNote:'Narxlar tuman va navga qarab juda farq qiladi — yaqindagi 2–3 ko\'chatxonada bilib oling. Yer ijarasi va suv pullik bo\'lsa, ularni ham unutmang.',
+ pT:'Bog\' ekish',pSub:'Yeringizga nechta daraxt sig\'adi',pA:'Maydon, sotix',pS:'Sxema',pSs:['6 × 4','4,5 × 2','3,5 × 1','O\'zingizniki'],pR:'Qatorlar orasi, m',pW:'Qatorda, m',
+ rTrees:'Daraxt',rHa:'1 gektarga',rBuy:'5 % zaxira bilan sotib olish',
+ pNote:'6 × 4 — urug\'ko\'chatdagi an\'anaviy bog\', 4,5 × 2 — yarim pakana MM106, 3,5 × 1 — shpalera va tomchilatib sug\'orishli M9 dagi intensiv bog\'. 1 sotix = 100 m², 1 gektar = 100 sotix.',
+ reset:'Natijani tozalash',paid:'Pro versiyada mavjud'}};
+
+// language is shared with the Kasb Pro hub (ep_lang); progress is ours (sd_)
+const PFX='sd';
+const pk=k=>(k==='lang'?'ep_':PFX+'_')+k;
+const store={get(k,d){try{const v=localStorage.getItem(pk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(pk(k),JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','ru');
+let done=new Set(store.get('done',[]));
+let grades=new Set(store.get('grades',[]));
+let S={screen:'home',tab:0,id:null,exam:null,qs:[],qi:0,score:0,picked:null,
+ calc:{crop:2,zone:0,rs:2000,meth:0,exp:0,prs:3000,poth:2000,psap:30000,pgr:1500,pa:10,ps:2,pr:3.5,pw:1}};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const U=()=>UI[lang];
+const tr=o=>o&&(o[lang]??o.ru);
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
+
+const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
+const isPaid=x=>PAYWALL&&x.lv>0;
+function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
+const need=n=>Math.ceil(n*0.75);
+const needEx=n=>Math.ceil(n*0.8);
+const lvDone=lv=>byLv(lv).every(x=>done.has(x.id));
+const topGrade=()=>{let g=-1;grades.forEach(v=>{if(v>g)g=v});return g};
+
+const logo='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5.5" fill="none" stroke="var(--accent-ink)" stroke-width="2"/><path d="M12 22V13" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round"/><path d="M9 18.5l6-2" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/></svg>';
+const medal=(n,on,sz=30)=>`<svg class="medal${on?' on':''}" width="${sz}" height="${sz}" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h5l-3 9H7zM17 2h5l3 9h-5z" fill="${on?'var(--wC)':'var(--line)'}"/><circle cx="16" cy="20" r="10" fill="${on?'var(--accent)':'var(--surface)'}" stroke="${on?'var(--accent-ink)':'var(--lock)'}" stroke-width="2"/><text x="16" y="24.5" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'var(--accent-ink)':'var(--lock)'}">${n}</text></svg>`;
+const lockI=()=>`<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-label="${U().locked}"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const langSw=()=>`<div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-l="ru" aria-pressed="${lang==='ru'}">RU</button><button type="button" data-l="uz" aria-pressed="${lang==='uz'}">UZ</button></div>`;
+
+function header(inner){return `<header class="bar">${inner}</header>`}
+function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
+
+function home(){
+  const L=U();const total=LESSONS.length;const d=LESSONS.filter(x=>done.has(x.id)).length;
+  let h=header(`${window.KASB_HUB?`<a class="hub" href="${window.KASB_HUB}">‹ Kasb Pro</a>`:''}<div class="row"><div class="brand"><div class="logo">${logo}</div><div><h1>${L.brand}</h1><p>${L.tag}</p></div></div>${langSw()}</div>`)+tabs();
+  if(S.tab===1){app.innerHTML=h+`<main class="wrap">${calcBlock()}</main>`;bindCalc();return}
+  const tg_=topGrade();
+  h+=`<main class="wrap"><div class="progress"><div class="t"><span>${L.prog}</span><b>${L.of(d,total)}</b></div><div class="meter"><i style="width:${d/total*100}%"></i></div></div>`;
+  h+=`<div class="card lvlcard"><div class="medals">${GRADES.map((g,i)=>medal(g.n,grades.has(i),34)).join('')}</div><div><span class="expl">${L.lvlT}</span><b>${tg_<0?L.lvlNone:L.lvlHas(GRADES[tg_].n)}</b></div>${tg_<0?'':`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg"></p>`}</div>`;
+  GRADES.forEach((g,lv)=>{
+    const chip=lv===0||!PAYWALL?'':`<span class="chip pro">${L.pro}</span>`;
+    h+=`<section class="level"><h2>${medal(g.n,grades.has(lv),24)} ${L.gr(g.n)} ${lv===0&&PAYWALL?`<span class="chip free">${L.free}</span>`:chip}</h2><p class="gdesc">${tr(g.d)}</p><div class="list">`;
+    byLv(lv).forEach((x,i)=>{
+      const open=isOpen(x),isDone=done.has(x.id);
+      const cls=isDone?'done open':open?'open':'locked';
+      const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
+      const sub=!open&&!isDone&&isPaid(x)?L.paid:tr(x.s);
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
+    });
+    const can=lvDone(lv),passed=grades.has(lv),n=byLv(lv).length*2;
+    h+=can?`<button class="item exam ${passed?'done':''} open" type="button" data-ex="${lv}">`:`<div class="item exam locked">`;
+    h+=`<span class="n">★</span><span class="tx"><b>${L.exT(g.n)}</b><span>${passed?L.exDone:can?L.exS(needEx(n),n):L.exLock}</span></span>${passed?'<span class="go">✓</span>':can?'<span class="go">›</span>':lockI()}${can?'</button>':'</div>'}`;
+    h+='</div></section>';
+  });
+  h+=`<button class="link" id="reset" type="button">${L.reset}</button></main>`;
+  app.innerHTML=h;
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>startExam(+b.dataset.ex));
+  const c=$('#cert');if(c)c.onclick=openCert;
+  const r=$('#reset');r.onclick=()=>{if(r.dataset.c){done=new Set();grades=new Set();store.set('done',[]);store.set('grades',[]);render()}else{r.dataset.c=1;r.textContent=lang==='ru'?'Нажмите ещё раз, чтобы сбросить':'Tozalash uchun yana bosing'}};
+}
+
+function openCert(){
+  const g=topGrade();if(g<0)return;
+  const topics={ru:[],uz:[]};
+  LESSONS.filter(x=>x.lv<=g).forEach(x=>{topics.ru.push(`${GRADES[x.lv].n} р. — ${x.t.ru}`);topics.uz.push(`${GRADES[x.lv].n}-r. — ${x.t.uz}`)});
+  if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof:{ru:'Садовник-прививщик (рабочий зелёного хозяйства)',uz:'Bog\'bon-payvandchi (yashil xo\'jalik ishchisi)'},grade:GRADES[g].n,topics,sources:SOURCES,url:'kasbpro.uz/sadovnik/',start:'sadovnik'});return}
+  const m=$('#certmsg');if(m)m.textContent=U().certSoon;
+}
+
+function lesson(){
+  const L=U();const x=LESSONS.find(y=>y.id===S.id);const list=byLv(x.lv);const n=list.indexOf(x)+1;
+  let h=header(`<div class="row"><button class="back" id="back" type="button">${L.all}</button>${langSw()}</div><h1 class="ttl">${tr(x.t)}</h1><p>${L.lvl(L.gr(GRADES[x.lv].n),n,x.min)}</p>`)+'<main class="wrap">';
+  if(x.svg)h+=`<div class="card diagram"><div class="sv">${x.svg(lang)}</div></div>`;
+  if(!x.nowarn)h+=`<div class="warn"><span aria-hidden="true">⚠</span><div><b>${x.warnB?tr(x.warnB):L.warnB}</b> ${x.warn?tr(x.warn):L.warn}</div></div>`;
+  if(x.table){h+=`<div class="card tbl"><table><thead><tr>${tr(x.table.head).map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${tr(x.table.rows).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  h+=`<div class="card stack"><h3>${L.stepsT}</h3><ol class="steps">${tr(x.steps).map(s=>`<li><span>${s}</span></li>`).join('')}</ol><p class="tip"><b>${L.tipT}:</b> ${tr(x.tip)}</p></div>`;
+  if(x.calc)h+=`<button class="btn ghost" id="calc" type="button">${L.openCalc}</button>`;
+  h+=`<button class="btn" id="start" type="button">${L.start(x.quiz.length)}</button></main>`;
+  app.innerHTML=h;
+  $('#back').onclick=()=>go('home');
+  $('#start').onclick=()=>{S.exam=null;S.qs=x.quiz;S.qi=0;S.score=0;S.picked=null;go('quiz')};
+  const c=$('#calc');if(c)c.onclick=()=>{S.tab=1;go('home')};
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(lv){S.exam=lv;S.qs=shuffle(byLv(lv).flatMap(x=>shuffle(x.quiz).slice(0,2)));S.qi=0;S.score=0;S.picked=null;go('quiz')}
+
+function quiz(){
+  const L=U();const ex=S.exam!==null;const x=ex?null:LESSONS.find(y=>y.id===S.id);const QZ=S.qs;const item=QZ[S.qi];const Q=tr(item);const p=S.picked;
+  const title=ex?L.exT(GRADES[S.exam].n):`${L.qt}: ${tr(x.t)}`;const sub=ex?L.exS(needEx(QZ.length),QZ.length):L.qsub(need(QZ.length),QZ.length);
+  const opts=Q.o.map((o,i)=>{let c='opt';if(p!==null){if(i===item.a)c+=' right';else if(i===p)c+=' wrong'}return `<button class="${c}" data-i="${i}" type="button" ${p!==null?'disabled':''}>${o}</button>`}).join('');
+  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${ex?L.all:L.toL}</button>${langSw()}</div><h1 class="ttl">${title}</h1><p>${sub}</p>`)+`<main class="wrap">
+   <div class="progress"><div class="q-top"><span>${L.qn(S.qi+1,QZ.length)}</span><span>${L.ok(S.score)}</span></div><div class="meter"><i style="width:${(S.qi+(p!==null?1:0))/QZ.length*100}%"></i></div></div>
+   <p class="q">${Q.q}</p><div class="opts">${opts}</div>
+   ${p!==null?`<p class="expl">${p===item.a?`<b class="okc">${L.right}</b> `:`<b class="badc">${L.wrong}</b> `}${Q.e}</p><button class="btn" id="next" type="button">${S.qi<QZ.length-1?L.next:L.res}</button>`:''}
+  </main>`;
+  $('#back').onclick=()=>go(ex?'home':'lesson');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.picked=+b.dataset.i;if(S.picked===item.a)S.score++;render()});
+  const n=$('#next');if(n)n.onclick=()=>{if(S.qi<QZ.length-1){S.qi++;S.picked=null;go('quiz')}else{
+    if(ex){if(S.score>=needEx(QZ.length)){grades.add(S.exam);store.set('grades',[...grades])}}
+    else if(S.score>=need(QZ.length)){done.add(x.id);store.set('done',[...done])}
+    go('result')}};
+}
+
+function result(){
+  const L=U();const n=S.qs.length;
+  if(S.exam!==null){const g=GRADES[S.exam],pass=S.score>=needEx(n);
+    app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${L.exT(g.n)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+     ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?'':`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
+     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+     <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
+    $('#home').onclick=()=>go('home');
+    const c=$('#cert');if(c)c.onclick=openCert;
+    const r=$('#retry');if(r)r.onclick=()=>startExam(S.exam);
+    return}
+  const x=LESSONS.find(y=>y.id===S.id);const pass=S.score>=need(n);
+  const list=byLv(x.lv);const nx=list[list.indexOf(x)+1];const exReady=pass&&!nx&&lvDone(x.lv)&&!grades.has(x.lv);
+  app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${tr(x.t)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+   <div class="score">${S.score} / ${n}</div><h3>${pass?L.passT:L.failT}</h3>
+   <p class="expl">${pass?(nx?L.passNext(tr(nx.t)):L.passLast):L.fail(need(n),n)}</p></div>
+   ${pass&&nx?`<button class="btn" id="nextL" type="button">${L.nextL}</button>`:''}
+   ${exReady?`<button class="btn" id="toEx" type="button">${L.toExam}</button>`:''}
+   ${pass?'':`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+   <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
+  $('#home').onclick=()=>go('home');
+  const r=$('#retry');if(r)r.onclick=()=>{S.qi=0;S.score=0;S.picked=null;go('quiz')};
+  const nl=$('#nextL');if(nl)nl.onclick=()=>{S.id=nx.id;go('lesson')};
+  const te=$('#toEx');if(te)te.onclick=()=>startExam(x.lv);
+}
+
+
+/* calculators: grafting calendar, nursery plan, income, orchard planting */
+const fmt=(n,d=0)=>n.toFixed(d).replace('.',',').replace('-','−');
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ').replace(/ /g,' ');
+const numv=v=>+String(v).replace(',','.')||0;
+const seg=(k,opts)=>`<div class="seg" role="group">${opts.map((o,i)=>`<button type="button" data-seg="${k}" data-v="${i}" aria-pressed="${S.calc[k]===i}">${o}</button>`).join('')}</div>`;
+const fld=(id,lab,v,step=1)=>`<label class="fld" for="${id}">${lab}<input id="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${v}"></label>`;
+const cell=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
+
+// windows for the plains (Tashkent, Fergana, Samarkand): [[month,day],[month,day]]; null = not used
+const CROPS=[
+ {ru:'Яблоня',uz:'Olma',cut:[[12,1],[2,15]],spr:[[3,10],[4,10]],bark:[[4,5],[5,5]],bud:[[7,20],[9,5]]},
+ {ru:'Груша, айва',uz:'Nok, behi',cut:[[12,1],[2,15]],spr:[[3,10],[4,10]],bark:[[4,5],[5,5]],bud:[[7,15],[8,31]]},
+ {ru:'Абрикос',uz:'O\'rik',cut:[[12,1],[1,31]],spr:[[2,25],[3,25]],bark:[[3,25],[4,20]],bud:[[7,25],[8,31]]},
+ {ru:'Персик',uz:'Shaftoli',cut:[[12,1],[1,31]],spr:[[3,1],[3,31]],bark:[[4,1],[4,25]],bud:[[8,1],[9,10]]},
+ {ru:'Черешня, вишня',uz:'Gilos, olcha',cut:[[12,1],[1,31]],spr:[[2,25],[3,20]],bark:[[3,25],[4,15]],bud:[[7,1],[7,20]]},
+ {ru:'Слива, алыча',uz:'Olxo\'ri, tog\'olcha',cut:[[12,1],[2,10]],spr:[[3,1],[4,1]],bark:[[4,1],[4,30]],bud:[[7,20],[8,25]]},
+ {ru:'Хурма',uz:'Xurmo',cut:[[1,1],[2,28]],spr:[[4,10],[5,10]],bark:[[4,15],[5,15]],bud:[[7,20],[8,31]]},
+ {ru:'Грецкий орех',uz:'Yong\'oq',cut:[[1,1],[2,28]],spr:null,bark:[[4,20],[5,20]],bud:[[6,10],[7,20]]}];
+const ZSHIFT=[0,-7,10];
+const MON={ru:['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],uz:['yan','fev','mar','apr','may','iyun','iyul','avg','sen','okt','noy','dek']};
+const dsh=([m,d],k)=>{const t=new Date(2025,m-1,d+k);return [t.getMonth()+1,t.getDate()]};
+const fmtD=([m,d])=>`${d} ${MON[lang][m-1]}`;
+const doy=([m,d])=>Math.round((Date.UTC(2025,m-1,d)-Date.UTC(2025,0,1))/864e5);
+const inWin=(w,t)=>{const a=doy(w[0]),b=doy(w[1]);return a<=b?t>=a&&t<=b:t>=a||t<=b};
+const crops=()=>CROPS.map(c=>c[lang]);
+
+function calcBlock(){const L=U();const c=S.calc;
+  return `<div class="card stack"><div><h3>${L.tT}</h3><p class="expl">${L.tSub}</p></div>
+  <label class="fld" for="crop">${L.tCrop}<select id="crop">${crops().map((n,i)=>`<option value="${i}"${c.crop===i?' selected':''}>${n}</option>`).join('')}</select></label>
+  <div class="fld">${L.tZone}${seg('zone',L.tZones)}</div>
+  <div class="out money cal" id="out1"></div><p class="nowst" id="now1"></p><p class="expl">${L.tNote}</p></div>
+  <div class="card stack"><div><h3>${L.nT}</h3><p class="expl">${L.nSub}</p></div>
+  ${fld('rs',L.nRs,c.rs,100)}
+  <div class="fld">${L.nM}${seg('meth',L.nMs)}</div>
+  <div class="fld">${L.nE}${seg('exp',L.nEs)}</div>
+  <div class="out" id="out2"></div><p class="expl">${L.nNote}</p></div>
+  <div class="card stack"><div><h3>${L.mT}</h3><p class="expl">${L.mSub}</p></div>
+  <div class="pair">${fld('prs',L.mRs+', '+L.sum,c.prs,500)}${fld('psap',L.mSap+', '+L.sum,c.psap,1000)}</div>
+  ${fld('poth',L.mOth+', '+L.sum,c.poth,500)}
+  ${fld('pgr',L.mGr+', '+L.sum,c.pgr,100)}
+  <div class="out money" id="out3"></div><p class="expl">${L.mNote}</p></div>
+  <div class="card stack"><div><h3>${L.pT}</h3><p class="expl">${L.pSub}</p></div>
+  ${fld('pa',L.pA,c.pa)}
+  <div class="fld">${L.pS}${seg('ps',L.pSs)}</div>
+  <div class="pair">${fld('pr',L.pR,c.pr,0.5)}${fld('pw',L.pW,c.pw,0.5)}</div>
+  <div class="out" id="out4"></div><p class="expl">${L.pNote}</p></div>`}
+
+const PRESETS=[[6,4],[4.5,2],[3.5,1]];
+function paintCalc(){const L=U();const c=S.calc;
+  // 1. calendar
+  const cr=CROPS[c.crop],k=ZSHIFT[c.zone];const now=new Date();const t=doy([now.getMonth()+1,now.getDate()]);
+  const rows=[['tCut',cr.cut,0],['tSpr',cr.spr,k],['tBark',cr.bark,k],['tBud',cr.bud,k]];
+  let nowL=[],next=null;
+  $('#out1').innerHTML=rows.map(([key,w,s])=>{if(!w)return cell(L[key],L.tNo);const ww=[dsh(w[0],s),dsh(w[1],s)];
+    if(inWin(ww,t))nowL.push(L[key]);else{const dd=(doy(ww[0])-t+365)%365;if(!next||dd<next[1])next=[L[key],dd]}
+    return cell(L[key],`${fmtD(ww[0])} – ${fmtD(ww[1])}`)}).join('');
+  $('#now1').innerHTML=nowL.length?`<b>${L.tNow}:</b> ${nowL.join(', ')}`:next?L.tNext(next[0],next[1]):'';
+  // 2. nursery plan
+  const rs=Math.max(0,Math.round(numv(c.rs)));const take=[0.85,0.78][c.meth]-(c.exp?0:0.15);
+  const ok=Math.round(rs*take),sap=Math.round(ok*0.9);const sc=Math.ceil(rs/(c.meth?3:7)*1.2);
+  const rate=[[200,800],[100,300]][c.meth][c.exp];const days=Math.ceil(rs/rate);
+  $('#out2').innerHTML=cell(L.rTake,rs?ok+' ('+Math.round(take*100)+' %)':'—')+cell(L.rSap,rs?sap:'—')+cell(L.rSc(c.meth),rs?sc:'—')+cell(L.rTape,rs?fmt(rs*0.3):'—')+cell(L.rRate,rate)+cell(L.rDays,rs?days:'—');
+  // 3. income
+  const cost=rs*(numv(c.prs)+numv(c.poth)),rev=sap*numv(c.psap),prof=rev-cost,day=rate*numv(c.pgr);
+  $('#out3').innerHTML=cell(L.rCost,rs?money(cost)+' '+L.sum:'—')+cell(L.rRev,rs?money(rev)+' '+L.sum:'—')+`<div class="${prof<0?'neg':''}"><span>${L.rProf}</span><b>${rs?money(prof)+' '+L.sum:'—'}</b></div>`+cell(L.rDay,day?money(day)+' '+L.sum:'—');
+  // 4. planting
+  const a=numv(c.pa),r=numv(c.pr),w=numv(c.pw);const per=r>0&&w>0?r*w:0;const trees=per?Math.floor(a*100/per):0;
+  $('#out4').innerHTML=cell(L.rTrees,trees||'—')+cell(L.rHa,per?money(10000/per):'—')+cell(L.rBuy,trees?Math.ceil(trees*1.05):'—');
+}
+function bindCalc(){
+  const on=(id,k)=>{$(id).oninput=e=>{S.calc[k]=e.target.value;if(k==='pr'||k==='pw'){S.calc.ps=3;document.querySelectorAll('[data-seg="ps"]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='3'))}paintCalc()}};
+  ['rs','prs','poth','psap','pgr','pa','pr','pw'].forEach(k=>on('#'+k,k));
+  $('#crop').onchange=e=>{S.calc.crop=+e.target.value;paintCalc()};
+  document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{const k=b.dataset.seg;S.calc[k]=+b.dataset.v;
+    document.querySelectorAll(`[data-seg="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    if(k==='ps'&&S.calc.ps<3){const[p,q]=PRESETS[S.calc.ps];S.calc.pr=p;S.calc.pw=q;$('#pr').value=p;$('#pw').value=q}
+    paintCalc()});
+  paintCalc()}
+
+function bindCommon(){
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);document.documentElement.lang=lang;render()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;render()});
+}
+function render(){({home,lesson,quiz,result})[S.screen]();bindCommon()}
+function go(s){S.screen=s;render();window.scrollTo(0,0)}
+document.documentElement.lang=lang;
+go('home');
+
+</script>
+</body>
+</html>
