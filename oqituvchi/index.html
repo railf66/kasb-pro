@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>window.KASB_HUB="../"</script>
+<script src="../tg.js" defer></script>
+<script src="../feedback.js" defer></script>
+<title>Milliy sertifikat: boshlang'ich ta'lim — bepul sinov testi | Kasb Pro</title>
+<meta name="description" content="Boshlang'ich sinf o'qituvchilari uchun milliy sertifikatga bepul tayyorgarlik: imtihon formatidagi to'liq sinov (90 ta topshiriq, 3 soat), ona tili, matematika va pedagogik mahorat bo'yicha mashqlar, har bir xato izohi, daraja (A+…C) va 15% ustama kalkulyatori. O'zbek va rus tillarida.">
+<link rel="canonical" href="https://kasbpro.uz/oqituvchi/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kasb Pro">
+<meta property="og:locale" content="uz_UZ">
+<meta property="og:title" content="Milliy sertifikat: boshlang'ich ta'lim — bepul sinov testi">
+<meta property="og:description" content="90 ta topshiriq, 3 soat, imtihon formatida. Xatolar izohi, daraja va 15% ustama kalkulyatori. Bepul.">
+<meta property="og:url" content="https://kasbpro.uz/oqituvchi/">
+<meta property="og:image" content="https://kasbpro.uz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"Milliy sertifikat: boshlang'ich ta'lim — sinov testi","description":"Boshlang'ich sinf o'qituvchilari uchun milliy sertifikatga tayyorgarlik: to'liq sinov imtihoni (90 topshiriq, 3 soat), bloklar bo'yicha mashq, xatolar izohi, daraja va ustama kalkulyatori.","url":"https://kasbpro.uz/oqituvchi/","inLanguage":["uz","ru"],"isAccessibleForFree":true,"provider":{"@type":"EducationalOrganization","name":"Kasb Pro","url":"https://kasbpro.uz/"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","courseWorkload":"PT3H"},"offers":{"@type":"Offer","price":"0","priceCurrency":"UZS","category":"Free"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef1f8; --surface:#fff; --fg:#141a2b; --muted:#5b6478; --line:#d6dbe6;
+  --accent:#4f62e0; --accent-ink:#fff; --navy:#1d2452; --navy-fg:#f3f5fb;
+  --ok:#1f8a4c; --bad:#c4392f; --warn:#b7791f;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0e1120; --surface:#171b2e; --fg:#e8ebf5; --muted:#9aa2bb; --line:#2a3050;
+  --accent:#7d8cff; --accent-ink:#0b0f24; --navy:#141938; --navy-fg:#e8ebf5;
+  --ok:#3dbb72; --bad:#ef6a5f; --warn:#e0a13a; color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.app{max-width:560px;margin:0 auto;min-height:100vh;padding-bottom:90px}
+.bar{background:var(--navy);color:var(--navy-fg);padding:14px max(16px,env(safe-area-inset-left)) 18px max(16px,env(safe-area-inset-right))}
+.bar .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.bar a,.bar button.lk{color:var(--navy-fg);opacity:.85;text-decoration:none;background:none;border:0;font:inherit;padding:4px 0;cursor:pointer}
+.langs{display:flex;gap:4px;background:rgba(255,255,255,.1);border-radius:99px;padding:3px}
+.langs button{border:0;background:none;color:var(--navy-fg);font:600 13px var(--body);padding:4px 10px;border-radius:99px;cursor:pointer}
+.langs button.on{background:var(--navy-fg);color:var(--navy)}
+.bar h1{font-family:var(--display);font-size:19px;line-height:1.25;margin:0}
+.bar p{margin:4px 0 0;font-size:14px;opacity:.8}
+.wrap{padding:16px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right));display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h2{font-family:var(--display);font-size:15px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+.menu{display:flex;flex-direction:column;gap:10px}
+.mi{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.mi .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none;background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.mi b{display:block;font-size:16px}
+.mi span{font-size:13px;color:var(--muted)}
+.mi.main{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.mi.main span{color:inherit;opacity:.85}
+.mi.main .ic{background:rgba(255,255,255,.18)}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:6px;border:0;border-radius:12px;padding:13px 18px;font:600 15px var(--body);cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px}
+.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats div{background:var(--bg);border-radius:12px;padding:10px 4px}
+.stats b{display:block;font-family:var(--display);font-size:18px}
+.stats span{font-size:12px;color:var(--muted)}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+/* exam */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--muted);gap:8px}
+.timer{font-family:var(--display);font-size:15px;color:var(--navy-fg);font-variant-numeric:tabular-nums}
+.timer.low{color:#ff8a80}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--fg)}
+.qt{font-size:17px;font-weight:500;margin:10px 0 14px;white-space:pre-line}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;cursor:pointer}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:var(--bg)}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.opt.sel .l{background:var(--accent);color:var(--accent-ink)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.opt.right .l{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.opt.wrong .l{background:var(--bad);color:#fff}
+.pair{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.pair:first-child{border-top:0}
+.pair b{font-weight:600}
+select,input[type=text],input[type=number]{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+select:focus,input:focus{outline:none;border-color:var(--accent)}
+.pair.right select{border-color:var(--ok)}
+.pair.wrong select{border-color:var(--bad)}
+.expl{border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+.expl.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.expl.no{background:color-mix(in srgb,var(--bad) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent)}
+.expl b{display:block;margin-bottom:4px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-right));z-index:50}
+body:has(#kp-tg) .nav{bottom:66px;border-radius:14px 14px 0 0}
+body:has(#kp-tg) .app{padding-bottom:150px}
+body:has(.nav) #kp-fb-btn{bottom:calc(84px + env(safe-area-inset-bottom))}
+body:has(.nav):has(#kp-tg) #kp-fb-btn{bottom:calc(140px + env(safe-area-inset-bottom))}
+.nav .in{max-width:560px;margin:0 auto;display:flex;gap:8px}
+.nav .btn{flex:1;padding:12px 8px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.grid button{aspect-ratio:1;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:7px;font:600 12px var(--body);padding:0;cursor:pointer}
+.grid button.a{background:color-mix(in srgb,var(--accent) 22%,var(--surface));border-color:var(--accent)}
+.grid button.cur{outline:2px solid var(--fg)}
+.grid button.f{box-shadow:inset 0 -3px 0 var(--warn)}
+.grid .sep{grid-column:1/-1;font-size:12px;color:var(--muted);margin-top:4px}
+/* result */
+.big{font-family:var(--display);font-size:44px;line-height:1;margin:6px 0}
+.lvl{display:inline-block;font-family:var(--display);font-size:22px;padding:6px 14px;border-radius:12px;background:var(--accent);color:var(--accent-ink)}
+.lvl.no{background:var(--line);color:var(--fg)}
+.blk{margin-top:12px}
+.blk .t{display:flex;justify-content:space-between;font-size:14px}
+.rv{border-top:1px solid var(--line);padding:14px 0}
+.rv:first-child{border-top:0;padding-top:0}
+.rv .qq{font-weight:600;margin:4px 0 8px;white-space:pre-line}
+.rv .ya{font-size:14px;margin:2px 0}
+.rv .ya .x{color:var(--bad);font-weight:600}
+.rv .ya .v{color:var(--ok);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:500}
+.money{font-family:var(--display);font-size:22px}
+.note{font-size:13px;color:var(--muted)}
+ul.clean{margin:6px 0 0;padding-left:20px}
+ul.clean li{margin:4px 0}
+.modal{position:fixed;inset:0;background:rgba(10,12,25,.55);display:grid;place-items:center;z-index:100;padding:20px}
+.modal .card{max-width:400px;width:100%}
+a{color:var(--accent)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div id="navbox"></div>
+<script src="questions.js?v=1"></script>
+<script>
+(function(){
+"use strict";
+var BANK=window.OQ_BANK||[], BY={}; BANK.forEach(function(q){BY[q.id]=q});
+var tg=window.Telegram&&window.Telegram.WebApp; if(tg&&tg.initData){try{tg.ready();tg.expand()}catch(e){}}
+function ls(k,v){try{if(v===undefined){var s=localStorage.getItem('oq_'+k);return s?JSON.parse(s):null}if(v===null)localStorage.removeItem('oq_'+k);else localStorage.setItem('oq_'+k,JSON.stringify(v))}catch(e){return null}}
+var lang=(function(){try{var v=localStorage.getItem('ep_lang');try{v=JSON.parse(v)}catch(e){}return v==='ru'?'ru':'uz'}catch(e){return 'uz'}})();
+var LI=lang==='ru'?1:0;
+var EXAM_MS=3*60*60*1000, BLOCK_ORDER=['u','m','p'], OPEN_N={u:2,m:3,p:2};
+var LEVELS=[[70,'A+'],[65,'A'],[60,'B+'],[55,'B'],[50,'C+'],[46,'C']];
+var T={
+uz:{brand:"Milliy sertifikat",sub:"Boshlang'ich ta'lim o'qituvchilari uchun bepul tayyorgarlik",hub:"‹ Kasb Pro",
+ exam:"To'liq sinov imtihoni",examD:"90 ta topshiriq · 3 soat · haqiqiy formatda",cont:"Imtihonni davom ettirish",contD:"Saqlangan: savol",
+ prac:"Bloklar bo'yicha mashq",pracD:"10 ta savol, javob darhol tekshiriladi va izohlanadi",
+ wrong:"Xatolar ustida ishlash",wrongD:"Xato qilingan savollarni qayta yechish",wrongNone:"Hozircha xato yo'q",
+ calc:"Ustama kalkulyatori",calcD:"B+ va undan yuqori daraja: oyligingizga +15%",
+ info:"Imtihon haqida",infoD:"Format, darajalar, maslahatlar, manbalar",
+ last:"Oxirgi natija",best:"Eng yaxshi",tries:"Urinishlar",toB:"B+ uchun 60 ball kerak",
+ B:{u:"Ona tili va o'qish savodxonligi",m:"Matematika",p:"Pedagogik mahorat"},
+ Bs:{u:"Ona tili",m:"Matematika",p:"Pedagogika"},
+ q:"Savol",of:"dan",prev:"‹ Oldingi",next:"Keyingi ›",finish:"Yakunlash",list:"Ro'yxat",flag:"Belgilash",unflag:"Belgini olish",
+ open:"Javobingizni yozing",openH:"Javobni raqam yoki bitta so'z bilan yozing",choose:"— tanlang —",
+ typeS:"Bitta to'g'ri javobni tanlang",typeC:"Vaziyatli topshiriq",typeP:"Moslashtiring",typeO:"Qisqa javob",
+ check:"Tekshirish",right:"To'g'ri!",wrongA:"Noto'g'ri",correct:"To'g'ri javob",your:"Sizning javobingiz",none:"javob berilmagan",
+ sure:"Imtihonni yakunlaysizmi?",sureD:"Javob berilmagan savollar:",yes:"Ha, yakunlash",no:"Davom etish",
+ timeUp:"Vaqt tugadi",res:"Natija",score:"ball (taxminiy)",level:"Daraja",noLevel:"Daraja yo'q",
+ bonusYes:"Bu daraja bilan oyligingizga 15% ustama beriladi.",bonusNo:"Ustama uchun kamida B+ (60 ball) kerak.",
+ need:"B+ gacha yana taxminan {n} ta to'g'ri javob kerak.",weak:"Eng zaif blok:",weakTip:"Shu blok bo'yicha mashq qiling.",
+ review:"Xatolarni ko'rish",again:"Yangi sinov",home:"Bosh sahifa",pracBlock:"Shu blokni mashq qilish",
+ onlyWrong:"Faqat xatolar",all:"Hammasi",reviewT:"Javoblar tahlili",
+ pracT:"Mashq",pickBlock:"Blokni tanlang",mixed:"Aralash (uchala blok)",done:"Mashq tugadi",doneD:"To'g'ri javoblar:",
+ calcT:"Ustama kalkulyatori",salary:"Lavozim maoshingiz (so'm, oyiga)",lvlPick:"Sertifikat darajasi",fee:"Imtihon to'lovi (so'm)",
+ perM:"Oyiga ustama",perY:"Yiliga",per3:"3 yilda (sertifikat muddati)",payback:"Imtihon to'lovi qoplanadi:",months:"oyda",
+ calcNote:"Hisob taxminiy. Ustama lavozim maoshining 15% miqdorida, B+ va undan yuqori darajadagi sertifikat amal qilgan davrda (3 yil) to'lanadi. Soliqlar hisobga olinmagan. To'lov summasini my.gov.uz dagi bilan tekshiring.",
+ calcNo:"B va undan past darajada ustama berilmaydi. Qayta topshirib, darajani oshirish mumkin.",
+ infoT:"Imtihon haqida",
+ disc:"Savollar Kasb Pro tomonidan Bilim va malakalarni baholash agentligi e'lon qilgan spetsifikatsiya asosida tuzilgan mashq savollari. Ular rasmiy imtihon savollari emas. Ball rasmiy hisoblash usuliga emas, to'g'ri javoblar ulushiga qarab taxminiy chiqariladi.",
+ exit:"Chiqish",saved:"Imtihon saqlandi, keyin davom ettirishingiz mumkin.",start:"Boshlash",
+ examIntro:"Imtihon 3 soat davom etadi. Vaqt to'xtamaydi: sahifani yopsangiz ham hisoblanadi. Javoblar avtomatik saqlanadi.",
+ examOrder:"Tartib: ona tili (30) → matematika (30) → pedagogik mahorat (30)."},
+ru:{brand:"Нацсертификат",sub:"Бесплатная подготовка для учителей начальных классов",hub:"‹ Kasb Pro",
+ exam:"Полный пробный экзамен",examD:"90 заданий · 3 часа · в настоящем формате",cont:"Продолжить экзамен",contD:"Сохранено: вопрос",
+ prac:"Тренировка по блокам",pracD:"10 вопросов, ответ проверяется сразу с разбором",
+ wrong:"Работа над ошибками",wrongD:"Перерешать вопросы, где была ошибка",wrongNone:"Ошибок пока нет",
+ calc:"Калькулятор надбавки",calcD:"Уровень B+ и выше: +15% к окладу",
+ info:"Об экзамене",infoD:"Формат, уровни, советы, источники",
+ last:"Последний",best:"Лучший",tries:"Попыток",toB:"Для B+ нужно 60 баллов",
+ B:{u:"Узбекский язык и читательская грамотность",m:"Математика",p:"Педагогическое мастерство"},
+ Bs:{u:"Язык",m:"Математика",p:"Педагогика"},
+ q:"Вопрос",of:"из",prev:"‹ Назад",next:"Далее ›",finish:"Завершить",list:"Список",flag:"Отметить",unflag:"Снять отметку",
+ open:"Впишите ответ",openH:"Ответ — число или одно слово",choose:"— выберите —",
+ typeS:"Выберите один правильный ответ",typeC:"Ситуационное задание",typeP:"Установите соответствие",typeO:"Краткий ответ",
+ check:"Проверить",right:"Верно!",wrongA:"Неверно",correct:"Правильный ответ",your:"Ваш ответ",none:"нет ответа",
+ sure:"Завершить экзамен?",sureD:"Вопросов без ответа:",yes:"Да, завершить",no:"Продолжить",
+ timeUp:"Время вышло",res:"Результат",score:"баллов (примерно)",level:"Уровень",noLevel:"Нет уровня",
+ bonusYes:"С этим уровнем положена надбавка 15% к окладу.",bonusNo:"Для надбавки нужен минимум B+ (60 баллов).",
+ need:"До B+ не хватает примерно {n} верных ответов.",weak:"Самый слабый блок:",weakTip:"Потренируйтесь по нему.",
+ review:"Разбор ошибок",again:"Новый экзамен",home:"На главную",pracBlock:"Тренировать этот блок",
+ onlyWrong:"Только ошибки",all:"Все",reviewT:"Разбор ответов",
+ pracT:"Тренировка",pickBlock:"Выберите блок",mixed:"Вперемешку (все три блока)",done:"Тренировка окончена",doneD:"Верных ответов:",
+ calcT:"Калькулятор надбавки",salary:"Ваш должностной оклад (сум в месяц)",lvlPick:"Уровень сертификата",fee:"Стоимость экзамена (сум)",
+ perM:"Надбавка в месяц",perY:"В год",per3:"За 3 года (срок сертификата)",payback:"Экзамен окупится за",months:"мес.",
+ calcNote:"Расчёт примерный. Надбавка — 15% от должностного оклада, платится всё время действия сертификата уровня B+ и выше (3 года). Налоги не учтены. Сумму оплаты сверьте на my.gov.uz.",
+ calcNo:"При уровне B и ниже надбавка не положена. Можно пересдать и повысить уровень.",
+ infoT:"Об экзамене",
+ disc:"Вопросы составлены Kasb Pro по спецификации, опубликованной Агентством по оценке знаний и навыков. Это тренировочные вопросы, а не задания настоящего экзамена. Балл считается примерно, по доле верных ответов, а не по официальной методике.",
+ exit:"Выйти",saved:"Экзамен сохранён, его можно продолжить позже.",start:"Начать",
+ examIntro:"Экзамен длится 3 часа. Время идёт, даже если закрыть страницу. Ответы сохраняются автоматически.",
+ examOrder:"Порядок: язык (30) → математика (30) → педагогическое мастерство (30)."}
+}[lang];
+document.documentElement.lang=lang;
+
+var app=document.getElementById('app'), navbox=document.getElementById('navbox'), timerId=null;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+function fmt(n){return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')}
+function levelOf(p){for(var i=0;i<LEVELS.length;i++)if(p>=LEVELS[i][0])return LEVELS[i][1];return null}
+function bonusLvl(l){return l==='A+'||l==='A'||l==='B+'}
+function header(sub,back){
+  return '<div class="bar"><div class="top">'+(back?'<button class="lk" data-go="home">‹ '+esc(T.home)+'</button>':(window.KASB_HUB?'<a href="'+window.KASB_HUB+'">'+esc(T.hub)+'</a>':'<span></span>'))+
+  '<div class="langs"><button data-lang="uz" class="'+(lang==='uz'?'on':'')+'">UZ</button><button data-lang="ru" class="'+(lang==='ru'?'on':'')+'">RU</button></div></div>'+
+  '<h1>'+esc(back?sub:T.brand)+'</h1>'+(back?'':'<p>'+esc(T.sub)+'</p>')+'</div>';
+}
+function setNav(html){navbox.innerHTML=html?'<div class="nav"><div class="in">'+html+'</div></div>':''}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+
+/* ---------- item building ---------- */
+function mkItem(q){var it={id:q.id};if(q.t==='s'||q.t==='c')it.ord=shuffle(range(4));if(q.t==='p')it.ord=shuffle(range(q.r[0].length));return it}
+function buildExam(){
+  var items=[];
+  BLOCK_ORDER.forEach(function(b){
+    var pool=BANK.filter(function(q){return q.b===b});
+    var P=shuffle(pool.filter(function(q){return q.t==='p'})).slice(0,2);
+    var O=shuffle(pool.filter(function(q){return q.t==='o'})).slice(0,OPEN_N[b]);
+    var S=shuffle(pool.filter(function(q){return q.t==='s'||q.t==='c'})).slice(0,30-P.length-O.length);
+    shuffle(S.concat(P,O)).forEach(function(q){items.push(mkItem(q))});
+  });
+  return items;
+}
+function norm(s){return String(s||'').toLowerCase().replace(/ё/g,'е').replace(/[ʻʼ‘’`]/g,"'").replace(/[\s ]+/g,'').replace(/,/g,'.').replace(/\.$/,'')}
+function openAnswers(q){var a=q.a;return (Array.isArray(a[0])?a[LI].concat(a[0]):a)}
+function isRight(q,ans){
+  if(ans==null||ans==='')return false;
+  if(q.t==='s'||q.t==='c')return ans===0;
+  if(q.t==='p'){for(var i=0;i<q.l[0].length;i++)if(ans[i]!==i)return false;return true}
+  if(q.t==='o'){var v=norm(ans);return openAnswers(q).some(function(x){return norm(x)===v})}
+  return false;
+}
+function answered(q,ans){if(ans==null||ans==='')return false;if(q.t==='p')return ans.some(function(x){return x!=null&&x>=0});return true}
+function typeLabel(q){return {s:T.typeS,c:T.typeC,p:T.typeP,o:T.typeO}[q.t]}
+function correctText(q){
+  if(q.t==='s'||q.t==='c')return q.o[LI][0];
+  if(q.t==='p')return q.l[LI].map(function(l,i){return l+' — '+q.r[LI][i]}).join('; ');
+  return (Array.isArray(q.a[0])?q.a[LI][0]:q.a[0]);
+}
+function yourText(q,ans){
+  if(!answered(q,ans))return T.none;
+  if(q.t==='s'||q.t==='c')return q.o[LI][ans];
+  if(q.t==='p')return q.l[LI].map(function(l,i){return l+' — '+(ans[i]!=null&&ans[i]>=0?q.r[LI][ans[i]]:'?')}).join('; ');
+  return ans;
+}
+
+/* ---------- question renderer ---------- */
+function qBody(it,ans,show){
+  var q=BY[it.id], h='<div class="qt">'+esc(q.q[LI])+'</div>';
+  if(q.t==='s'||q.t==='c'){
+    h+='<div class="opts">'+it.ord.map(function(oi,k){
+      var cls='opt';
+      if(show){if(oi===0)cls+=' right';else if(ans===oi)cls+=' wrong'}else if(ans===oi)cls+=' sel';
+      return '<button class="'+cls+'" data-opt="'+oi+'"'+(show?' disabled':'')+'><span class="l">'+'ABCD'[k]+'</span><span>'+esc(q.o[LI][oi])+'</span></button>';
+    }).join('')+'</div>';
+  }else if(q.t==='p'){
+    h+='<div>'+q.l[LI].map(function(l,i){
+      var v=ans&&ans[i]!=null?ans[i]:-1, cls='pair';
+      if(show)cls+=(v===i?' right':' wrong');
+      return '<div class="'+cls+'"><b>'+esc(l)+'</b><select data-pair="'+i+'"'+(show?' disabled':'')+'><option value="-1">'+esc(T.choose)+'</option>'+
+        it.ord.map(function(ri){return '<option value="'+ri+'"'+(v===ri?' selected':'')+'>'+esc(q.r[LI][ri])+'</option>'}).join('')+'</select></div>';
+    }).join('')+'</div>';
+  }else{
+    h+='<input type="text" id="oin" autocomplete="off" placeholder="'+esc(T.open)+'" value="'+esc(ans||'')+'"'+(show?' disabled':'')+'><div class="note" style="margin-top:6px">'+esc(T.openH)+'</div>';
+  }
+  if(show){
+    var ok=isRight(q,ans);
+    h+='<div class="expl '+(ok?'ok':'no')+'"><b>'+esc(ok?T.right:T.wrongA)+'</b>'+(ok?'':'<div>'+esc(T.correct)+': <b style="display:inline">'+esc(correctText(q))+'</b></div>')+'<div style="margin-top:6px">'+esc(q.e[LI])+'</div></div>';
+  }
+  return h;
+}
+function bindAnswer(st,it,save){
+  var q=BY[it.id];
+  app.querySelectorAll('[data-opt]').forEach(function(b){b.onclick=function(){st.ans[it.id]=+b.dataset.opt;save();render()}});
+  app.querySelectorAll('[data-pair]').forEach(function(s){s.onchange=function(){var a=(st.ans[it.id]||q.l[0].map(function(){return -1})).slice();a[+s.dataset.pair]=+s.value;st.ans[it.id]=a;save()}});
+  var oin=document.getElementById('oin'); if(oin)oin.oninput=function(){st.ans[it.id]=oin.value;save()};
+}
+
+/* ---------- screens ---------- */
+var view='home', cur=null, modal='';
+function go(v){view=v;modal='';stopTimer();render();window.scrollTo(0,0)}
+
+function home(){
+  var ex=ls('cur'), hist=ls('hist')||[], wr=ls('wrong')||[];
+  var h=header();
+  h+='<div class="wrap">';
+  if(hist.length){
+    var last=hist[hist.length-1], best=Math.max.apply(null,hist.map(function(x){return x.pct}));
+    h+='<div class="card"><div class="stats"><div><b>'+last.pct+'</b><span>'+esc(T.last)+'</span></div><div><b>'+best+'</b><span>'+esc(T.best)+'</span></div><div><b>'+hist.length+'</b><span>'+esc(T.tries)+'</span></div></div>'+
+      '<div class="meter"><i style="width:'+Math.min(100,last.pct)+'%;background:'+(last.pct>=60?'var(--ok)':'var(--accent)')+'"></i></div><div class="note" style="margin-top:6px">'+esc(T.toB)+'</div></div>';
+  }
+  h+='<div class="menu">';
+  if(ex&&ex.mode==='exam')h+='<button class="mi main" data-act="cont"><div class="ic">⏱</div><div><b>'+esc(T.cont)+'</b><span>'+esc(T.contD)+' '+(ex.i+1)+' / '+ex.items.length+'</span></div></button>';
+  else h+='<button class="mi main" data-act="examintro"><div class="ic">📝</div><div><b>'+esc(T.exam)+'</b><span>'+esc(T.examD)+'</span></div></button>';
+  h+='<button class="mi" data-act="prac"><div class="ic">🎯</div><div><b>'+esc(T.prac)+'</b><span>'+esc(T.pracD)+'</span></div></button>';
+  h+='<button class="mi" data-act="wrong"><div class="ic">🔁</div><div><b>'+esc(T.wrong)+(wr.length?' ('+wr.length+')':'')+'</b><span>'+esc(wr.length?T.wrongD:T.wrongNone)+'</span></div></button>';
+  h+='<button class="mi" data-act="calc"><div class="ic">💰</div><div><b>'+esc(T.calc)+'</b><span>'+esc(T.calcD)+'</span></div></button>';
+  h+='<button class="mi" data-act="info"><div class="ic">ℹ️</div><div><b>'+esc(T.info)+'</b><span>'+esc(T.infoD)+'</span></div></button>';
+  h+='</div><p class="note">'+esc(T.disc)+'</p></div>';
+  app.innerHTML=h; setNav('');
+  app.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){
+    var a=b.dataset.act;
+    if(a==='cont'){cur=ls('cur');go('exam')}
+    else if(a==='examintro')go('examintro');
+    else if(a==='prac')go('pick');
+    else if(a==='wrong'){var w=(ls('wrong')||[]).filter(function(id){return BY[id]});if(!w.length)return;startPrac(shuffle(w).slice(0,10),'w')}
+    else go(a);
+  }});
+}
+function examIntro(){
+  app.innerHTML=header(T.exam,1)+'<div class="wrap"><div class="card"><p style="margin-top:0">'+esc(T.examIntro)+'</p><p class="muted">'+esc(T.examOrder)+'</p></div><button class="btn wide" id="st">'+esc(T.start)+'</button></div>';
+  setNav('');
+  document.getElementById('st').onclick=function(){cur={mode:'exam',items:buildExam(),ans:{},flags:{},i:0,start:Date.now()};ls('cur',cur);go('exam')};
+}
+function left(){return Math.max(0,cur.start+EXAM_MS-Date.now())}
+function hms(ms){var s=Math.floor(ms/1000);return Math.floor(s/3600)+':'+('0'+Math.floor(s%3600/60)).slice(-2)+':'+('0'+s%60).slice(-2)}
+function exam(){
+  if(!cur){cur=ls('cur');if(!cur)return go('home')}
+  if(left()<=0)return finishExam(true);
+  var it=cur.items[cur.i], q=BY[it.id], n=cur.items.length;
+  var save=function(){ls('cur',cur)};
+  var h='<div class="bar"><div class="top"><button class="lk" id="ex">‹ '+esc(T.exit)+'</button><span class="timer" id="tm">'+hms(left())+'</span></div>'+
+    '<div class="qhead" style="color:var(--navy-fg);opacity:.85"><span>'+esc(T.q)+' '+(cur.i+1)+' / '+n+'</span><span>'+esc(T.Bs[q.b])+'</span></div></div>';
+  h+='<div class="wrap"><div class="card"><span class="tag">'+esc(typeLabel(q))+'</span>'+qBody(it,cur.ans[it.id],false)+'</div>';
+  h+='<div class="row"><button class="btn ghost" id="fl">'+(cur.flags[it.id]?'⚑ '+esc(T.unflag):'⚐ '+esc(T.flag))+'</button><button class="btn ghost" id="gl">▦ '+esc(T.list)+'</button></div>';
+  if(modal==='grid'){
+    h+='<div class="card"><div class="grid">'+cur.items.map(function(x,k){
+      var sep=(k%30===0)?'<div class="sep">'+esc(T.B[BY[x.id].b])+'</div>':'';
+      var c=(answered(BY[x.id],cur.ans[x.id])?'a':'')+(k===cur.i?' cur':'')+(cur.flags[x.id]?' f':'');
+      return sep+'<button class="'+c+'" data-j="'+k+'">'+(k+1)+'</button>';
+    }).join('')+'</div></div>';
+  }
+  h+='<button class="btn ghost wide" id="fin">'+esc(T.finish)+'</button></div>';
+  if(modal==='confirm'){
+    var un=cur.items.filter(function(x){return !answered(BY[x.id],cur.ans[x.id])}).length;
+    h+='<div class="modal"><div class="card"><h2>'+esc(T.sure)+'</h2><p class="muted">'+esc(T.sureD)+' '+un+'</p><div class="row"><button class="btn ghost" id="cn">'+esc(T.no)+'</button><button class="btn" id="cy">'+esc(T.yes)+'</button></div></div></div>';
+  }
+  app.innerHTML=h;
+  setNav('<button class="btn ghost" id="pv"'+(cur.i===0?' disabled':'')+'>'+esc(T.prev)+'</button>'+(cur.i<n-1?'<button class="btn" id="nx">'+esc(T.next)+'</button>':'<button class="btn" id="nf">'+esc(T.finish)+'</button>'));
+  bindAnswer(cur,it,save);
+  function move(j){cur.i=j;save();modal=modal==='grid'?'grid':'';render();window.scrollTo(0,0)}
+  var pv=document.getElementById('pv'),nx=document.getElementById('nx'),nf=document.getElementById('nf');
+  if(pv)pv.onclick=function(){if(cur.i>0)move(cur.i-1)};
+  if(nx)nx.onclick=function(){move(cur.i+1)};
+  if(nf)nf.onclick=function(){modal='confirm';render()};
+  document.getElementById('fin').onclick=function(){modal='confirm';render()};
+  document.getElementById('fl').onclick=function(){if(cur.flags[it.id])delete cur.flags[it.id];else cur.flags[it.id]=1;save();render()};
+  document.getElementById('gl').onclick=function(){modal=modal==='grid'?'':'grid';render()};
+  document.getElementById('ex').onclick=function(){save();go('home')};
+  app.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){move(+b.dataset.j)}});
+  var cn=document.getElementById('cn'),cy=document.getElementById('cy');
+  if(cn)cn.onclick=function(){modal='';render()};
+  if(cy)cy.onclick=function(){finishExam(false)};
+  stopTimer();
+  timerId=setInterval(function(){var l=left(),el=document.getElementById('tm');if(l<=0){stopTimer();finishExam(true);return}if(el){el.textContent=hms(l);el.className='timer'+(l<10*60*1000?' low':'')}},1000);
+}
+function finishExam(timeUp){
+  stopTimer();
+  var by={u:[0,0],m:[0,0],p:[0,0]}, ok=0, wr=ls('wrong')||[];
+  cur.items.forEach(function(it){var q=BY[it.id],r=isRight(q,cur.ans[it.id]);by[q.b][1]++;if(r){by[q.b][0]++;ok++;wr=wr.filter(function(x){return x!==it.id})}else if(wr.indexOf(it.id)<0)wr.push(it.id)});
+  var pct=Math.round(ok/cur.items.length*1000)/10;
+  var res={d:Date.now(),pct:pct,ok:ok,n:cur.items.length,by:by,timeUp:!!timeUp,items:cur.items,ans:cur.ans};
+  var hist=ls('hist')||[]; hist.push({d:res.d,pct:pct,by:by}); ls('hist',hist.slice(-30));
+  ls('wrong',wr); ls('last',res); ls('cur',null); cur=null;
+  go('result');
+}
+function result(){
+  var r=ls('last'); if(!r)return go('home');
+  var lv=levelOf(r.pct), need=Math.max(0,Math.ceil(0.6*r.n-r.ok));
+  var weak=BLOCK_ORDER.slice().sort(function(a,b){return r.by[a][0]/r.by[a][1]-r.by[b][0]/r.by[b][1]})[0];
+  var h=header(T.res,1)+'<div class="wrap"><div class="card" style="text-align:center">'+(r.timeUp?'<div class="tag">'+esc(T.timeUp)+'</div>':'')+
+    '<div class="big">'+r.pct+'</div><div class="muted">'+esc(T.score)+' · '+r.ok+' / '+r.n+'</div><div style="margin:12px 0 8px"><span class="lvl'+(lv?'':' no')+'">'+esc(lv||T.noLevel)+'</span></div>'+
+    '<div>'+esc(bonusLvl(lv)?T.bonusYes:T.bonusNo)+'</div>'+(need?'<div class="muted" style="margin-top:6px">'+esc(T.need.replace('{n}',need))+'</div>':'')+'</div>';
+  h+='<div class="card">'+BLOCK_ORDER.map(function(b){var x=r.by[b],p=Math.round(x[0]/x[1]*100);return '<div class="blk"><div class="t"><span>'+esc(T.B[b])+'</span><b>'+x[0]+' / '+x[1]+'</b></div><div class="meter"><i style="width:'+p+'%;background:'+(p>=60?'var(--ok)':p>=46?'var(--warn)':'var(--bad)')+'"></i></div></div>'}).join('')+
+    '<p class="muted" style="margin-bottom:0">'+esc(T.weak)+' <b>'+esc(T.B[weak])+'</b>. '+esc(T.weakTip)+'</p></div>';
+  h+='<button class="btn wide" id="rv">'+esc(T.review)+'</button><div class="row"><button class="btn ghost" id="pb">'+esc(T.pracBlock)+'</button><button class="btn ghost" id="ag">'+esc(T.again)+'</button></div></div>';
+  app.innerHTML=h; setNav('');
+  document.getElementById('rv').onclick=function(){reviewWrongOnly=true;go('review')};
+  document.getElementById('pb').onclick=function(){startPracBlock(weak)};
+  document.getElementById('ag').onclick=function(){go('examintro')};
+}
+var reviewWrongOnly=true;
+function review(){
+  var r=ls('last'); if(!r)return go('home');
+  var h=header(T.reviewT,1)+'<div class="wrap"><div class="row"><button class="btn'+(reviewWrongOnly?'':' ghost')+'" id="ow">'+esc(T.onlyWrong)+'</button><button class="btn'+(reviewWrongOnly?' ghost':'')+'" id="al">'+esc(T.all)+'</button></div><div class="card">';
+  var rows=r.items.map(function(it,k){var q=BY[it.id];if(!q)return '';var a=r.ans[it.id],ok=isRight(q,a);if(reviewWrongOnly&&ok)return '';
+    return '<div class="rv"><span class="tag">'+(k+1)+' · '+esc(T.Bs[q.b])+'</span><div class="qq">'+esc(q.q[LI])+'</div>'+
+      '<div class="ya">'+esc(T.your)+': <span class="'+(ok?'v':'x')+'">'+esc(yourText(q,a))+'</span></div>'+(ok?'':'<div class="ya">'+esc(T.correct)+': <span class="v">'+esc(correctText(q))+'</span></div>')+
+      '<div class="note" style="margin-top:6px;font-size:14px;color:var(--fg)">'+esc(q.e[LI])+'</div></div>'}).join('');
+  h+=(rows||'<p class="muted">✓</p>')+'</div></div>';
+  app.innerHTML=h; setNav('');
+  document.getElementById('ow').onclick=function(){reviewWrongOnly=true;render()};
+  document.getElementById('al').onclick=function(){reviewWrongOnly=false;render()};
+}
+function pick(){
+  var h=header(T.pracT,1)+'<div class="wrap"><div class="muted">'+esc(T.pickBlock)+'</div><div class="menu">'+
+    BLOCK_ORDER.map(function(b){var n=BANK.filter(function(q){return q.b===b}).length;return '<button class="mi" data-b="'+b+'"><div class="ic">'+{u:'📖',m:'➗',p:'🧑‍🏫'}[b]+'</div><div><b>'+esc(T.B[b])+'</b><span>'+n+' / 10</span></div></button>'}).join('')+
+    '<button class="mi" data-b="x"><div class="ic">🔀</div><div><b>'+esc(T.mixed)+'</b><span>'+BANK.length+'</span></div></button></div></div>';
+  app.innerHTML=h; setNav('');
+  app.querySelectorAll('[data-b]').forEach(function(b){b.onclick=function(){startPracBlock(b.dataset.b)}});
+}
+function startPracBlock(b){var pool=BANK.filter(function(q){return b==='x'||q.b===b}).map(function(q){return q.id});startPrac(shuffle(pool).slice(0,10),b)}
+function startPrac(ids,b){cur={mode:'prac',b:b,items:ids.map(function(id){return mkItem(BY[id])}),ans:{},shown:{},i:0};go('prac')}
+function prac(){
+  if(!cur||cur.mode!=='prac')return go('home');
+  var n=cur.items.length;
+  if(cur.i>=n){
+    var ok=cur.items.filter(function(it){return isRight(BY[it.id],cur.ans[it.id])}).length;
+    app.innerHTML=header(T.done,1)+'<div class="wrap"><div class="card" style="text-align:center"><div class="muted">'+esc(T.doneD)+'</div><div class="big">'+ok+' / '+n+'</div></div><div class="row"><button class="btn ghost" id="hm">'+esc(T.home)+'</button><button class="btn" id="ag">'+esc(T.again)+'</button></div></div>';
+    setNav('');
+    document.getElementById('hm').onclick=function(){go('home')};
+    document.getElementById('ag').onclick=function(){if(cur.b==='w'){var w=ls('wrong')||[];if(!w.length)return go('home');startPrac(shuffle(w).slice(0,10),'w')}else startPracBlock(cur.b)};
+    return;
+  }
+  var it=cur.items[cur.i], q=BY[it.id], shown=!!cur.shown[it.id];
+  var h=header(cur.b==='w'?T.wrong:T.pracT,1)+'<div class="wrap"><div class="qhead"><span>'+esc(T.q)+' '+(cur.i+1)+' / '+n+'</span><span class="tag">'+esc(T.Bs[q.b])+'</span></div><div class="card"><span class="tag">'+esc(typeLabel(q))+'</span>'+qBody(it,cur.ans[it.id],shown)+'</div></div>';
+  app.innerHTML=h;
+  setNav(shown?'<button class="btn" id="nx">'+esc(T.next)+'</button>':'<button class="btn" id="ck">'+esc(T.check)+'</button>');
+  bindAnswer(cur,it,function(){});
+  var ck=document.getElementById('ck'),nx=document.getElementById('nx');
+  if(ck)ck.onclick=function(){if(!answered(q,cur.ans[it.id]))return;cur.shown[it.id]=1;
+    var wr=ls('wrong')||[];if(isRight(q,cur.ans[it.id]))wr=wr.filter(function(x){return x!==it.id});else if(wr.indexOf(it.id)<0)wr.push(it.id);ls('wrong',wr);render()};
+  if(nx)nx.onclick=function(){cur.i++;render();window.scrollTo(0,0)};
+}
+function calc(){
+  var c=ls('calc')||{s:'',l:'B+',f:594000};
+  var h=header(T.calcT,1)+'<div class="wrap"><div class="card"><label class="muted">'+esc(T.salary)+'</label><input type="number" inputmode="numeric" id="cs" placeholder="5 000 000" value="'+esc(c.s)+'">'+
+    '<label class="muted" style="display:block;margin-top:12px">'+esc(T.lvlPick)+'</label><select id="cl">'+['A+','A','B+','B','C+','C'].map(function(l){return '<option'+(l===c.l?' selected':'')+'>'+l+'</option>'}).join('')+'</select>'+
+    '<label class="muted" style="display:block;margin-top:12px">'+esc(T.fee)+'</label><input type="number" inputmode="numeric" id="cf" value="'+esc(c.f)+'"></div><div class="card" id="co"></div><p class="note">'+esc(T.calcNote)+'</p></div>';
+  app.innerHTML=h; setNav('');
+  function upd(){
+    var s=+document.getElementById('cs').value||0,l=document.getElementById('cl').value,f=+document.getElementById('cf').value||0;
+    ls('calc',{s:document.getElementById('cs').value,l:l,f:f});
+    var o=document.getElementById('co');
+    if(!bonusLvl(l)){o.innerHTML='<p style="margin:0">'+esc(T.calcNo)+'</p>';return}
+    var m=s*0.15;
+    o.innerHTML='<table><tr><th>'+esc(T.perM)+'</th><td class="money">'+fmt(m)+'</td></tr><tr><th>'+esc(T.perY)+'</th><td><b>'+fmt(m*12)+'</b></td></tr><tr><th>'+esc(T.per3)+'</th><td><b>'+fmt(m*36)+'</b></td></tr></table>'+
+      (m>0&&f>0?'<p class="muted" style="margin-bottom:0">'+esc(T.payback)+' <b>'+Math.max(1,Math.ceil(f/m))+'</b> '+esc(T.months)+'</p>':'');
+  }
+  ['cs','cl','cf'].forEach(function(id){var e=document.getElementById(id);e.oninput=upd;e.onchange=upd});
+  upd();
+}
+function info(){
+  var uz=lang==='uz';
+  var rows=uz?[["Topshiriqlar","90 ta (3 blok × 30)"],["Vaqt","3 soat (180 daqiqa)"],["1-blok","O'zbek tili, o'qish savodxonligi va uni o'qitish metodikasi"],["2-blok","Matematika va uni o'qitish metodikasi"],["3-blok","Pedagogik mahorat: pedagogik va psixologik bilimlar, metodik moslashuvchanlik"],["Topshiriq turlari","bitta javobli yopiq test, vaziyatli test, moslashtirish, qisqa ochiq javob"],["Sertifikat muddati","3 yil"],["Ustama","B+ va undan yuqori: lavozim maoshining 15%"],["Ro'yxatdan o'tish","my.gov.uz orqali"]]
+                 :[["Заданий","90 (3 блока × 30)"],["Время","3 часа (180 минут)"],["Блок 1","Узбекский язык, читательская грамотность и методика обучения"],["Блок 2","Математика и методика её преподавания"],["Блок 3","Педагогическое мастерство: педагогические и психологические знания, методическая гибкость"],["Типы заданий","закрытый тест с одним ответом, ситуационный тест, соответствие, краткий открытый ответ"],["Срок сертификата","3 года"],["Надбавка","B+ и выше: 15% от должностного оклада"],["Регистрация","через my.gov.uz"]];
+  var tips=uz?["Avval o'zingizga ishonchli savollarni yeching, qiyinlarini belgilab, oxirida qayting.","O'rtacha bir topshiriqqa 2 daqiqa bor. Bitta savolga uzoq to'xtab qolmang.","Vaziyatli savollarda bolaning manfaati, xavfsizlik va hamkorlikka (ota-ona, psixolog) yo'naltirilgan javob odatda to'g'ri bo'ladi. Jazo, e'tiborsizlik va uyaltirish — deyarli har doim noto'g'ri.","Matematikada javobni chamalab (yaxlitlab) tekshiring.","Har kuni 10 ta savol mashq qilish bir kunda 90 ta yechishdan foydaliroq."]
+              :["Сначала решайте уверенные вопросы, трудные отмечайте и возвращайтесь в конце.","На одно задание в среднем 2 минуты. Не застревайте на одном вопросе.","В ситуационных вопросах обычно верен ответ, где в центре интересы ребёнка, безопасность и сотрудничество (родители, психолог). Наказание, игнорирование и пристыжение почти всегда неверны.","В математике проверяйте ответ прикидкой.","10 вопросов каждый день полезнее, чем 90 за один раз."];
+  var h=header(T.infoT,1)+'<div class="wrap"><div class="card"><table>'+rows.map(function(r){return '<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><h2>'+esc(T.level)+'</h2><table><tr><th>'+(uz?'Ball':'Баллы')+'</th><th>'+esc(T.level)+'</th></tr>'+[["70+","A+"],["65–69,9","A"],["60–64,9","B+ ✓ 15%"],["55–59,9","B"],["50–54,9","C+"],["46–49,9","C"]].map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card"><h2>'+(uz?'Maslahatlar':'Советы')+'</h2><ul class="clean">'+tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>';
+  h+='<div class="card"><h2>'+(uz?'Manbalar':'Источники')+'</h2><ul class="clean"><li><a href="https://gov.uz/oz/uzbmb" target="_blank" rel="noopener">'+(uz?'Bilim va malakalarni baholash agentligi':'Агентство по оценке знаний и навыков')+'</a></li><li><a href="https://talimxabarlari.uz/82274/" target="_blank" rel="noopener">'+(uz?'Imtihon spetsifikatsiyasi haqida':'О спецификации экзамена')+'</a></li><li><a href="https://edutalim.uz/boshlangich-sinf-oqituvchilari-uchun-milliy-sertifikat-yangi-tartib-va-15-ustama/" target="_blank" rel="noopener">'+(uz?'Darajalar va 15% ustama':'Уровни и надбавка 15%')+'</a></li></ul><p class="note">'+esc(T.disc)+'</p></div></div>';
+  app.innerHTML=h; setNav('');
+}
+function render(){
+  ({home:home,examintro:examIntro,exam:exam,result:result,review:review,pick:pick,prac:prac,calc:calc,info:info}[view]||home)();
+  app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){if(view==='exam'&&cur)ls('cur',cur);go(b.dataset.go)}});
+  app.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){try{localStorage.setItem('ep_lang',JSON.stringify(b.dataset.lang))}catch(e){}location.reload()}});
+}
+render();
+})();
+</script>
+</body>
+</html>
