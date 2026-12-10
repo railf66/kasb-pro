@@ -137,7 +137,7 @@ a{color:var(--accent)}
 <body>
 <div class="app" id="app"></div>
 <div id="navbox"></div>
-<script src="questions.js?v=1"></script>
+<script src="questions.js?v=2"></script>
 <script>
 (function(){
 "use strict";
@@ -244,7 +244,7 @@ function isRight(q,ans){
   if(ans==null||ans==='')return false;
   if(q.t==='s'||q.t==='c')return ans===0;
   if(q.t==='p'){for(var i=0;i<q.l[0].length;i++)if(ans[i]!==i)return false;return true}
-  if(q.t==='o'){var v=norm(ans);return openAnswers(q).some(function(x){return norm(x)===v})}
+  if(q.t==='o'){var v=norm(ans),vd=v.replace(/[^0-9.]/g,'');return openAnswers(q).some(function(x){x=norm(x);return x===v||(/^[0-9.]+$/.test(x)&&vd===x)})}
   return false;
 }
 function answered(q,ans){if(ans==null||ans==='')return false;if(q.t==='p')return ans.some(function(x){return x!=null&&x>=0});return true}
