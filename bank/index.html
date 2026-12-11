@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>window.KASB_HUB="../"</script>
+<script src="../tg.js" defer></script>
+<script src="../feedback.js" defer></script>
+<script src="../certificate.js" defer></script>
+<title>Курс банковского кассира-операциониста: касса, валюта, вклады, кредиты — Банковский кассир Pro</title>
+<meta name="description" content="Бесплатный курс для будущих банковских кассиров и операционистов в Узбекистане: банковская тайна, проверка подлинности банкнот сума и долларов, пересчёт и упаковка, безопасность кассы, обслуживание клиентов, идентификация клиента (KYC), обмен валюты, платежи и карты Humo и Uzcard, сверка кассы, вклады и проценты, кредиты (аннуитет и дифференцированный), защита клиентов от мошенников. 3 уровня, экзамены и свидетельство Kasb Pro. Калькуляторы кредита, вклада, обмена валюты и пересчёта кассы. На русском и узбекском.">
+<link rel="canonical" href="https://kasbpro.uz/bank/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kasb Pro">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Курс банковского кассира-операциониста: касса, валюта, вклады, кредиты — Банковский кассир Pro">
+<meta property="og:description" content="Бесплатный курс кассира-операциониста банка для Узбекистана: банкноты, касса, обмен валюты, платежи, вклады, кредиты, защита от мошенников. 3 уровня, экзамены и свидетельство Kasb Pro. Калькуляторы кредита, вклада и валюты. На русском и узбекском.">
+<meta property="og:url" content="https://kasbpro.uz/bank/">
+<meta property="og:image" content="https://kasbpro.uz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Банковский кассир Pro", "description": "Бесплатный курс для будущих банковских кассиров и операционистов в Узбекистане: банковская тайна, проверка подлинности банкнот сума и долларов, пересчёт и упаковка, безопасность кассы, обслуживание клиентов, идентификация клиента (KYC), обмен валюты, платежи и карты Humo и Uzcard, сверка кассы, вклады и проценты, кредиты (аннуитет и дифференцированный), защита клиентов от мошенников. 3 уровня, экзамены и свидетельство Kasb Pro. Калькуляторы кредита, вклада, обмена валюты и пересчёта кассы. На русском и узбекском.", "url": "https://kasbpro.uz/bank/", "inLanguage": ["ru", "uz"], "isAccessibleForFree": true, "provider": {"@type": "EducationalOrganization", "name": "Kasb Pro", "url": "https://kasbpro.uz/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT4H"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UZS", "category": "Free"}}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+body{margin:0}
+
+/* Layout: one-column phone app, screens swapped in place; panel-blueprint feel with a bank-blue accent */
+:root{
+  --bg:#eef2f8; --surface:#ffffff; --fg:#14202b; --muted:#5b6876; --line:#d5dbe2;
+  --accent:#2f6fd6; --accent-ink:#ffffff; --navy:#14264a; --navy-fg:#f4f7fa;
+  --ok:#1f8a4c; --bad:#c4392f; --lock:#9aa5b1;
+  --wH:#d23b2f; --wC:#1e6fd0; --wS:#7d8790; --wF:#e07a1f; --wW:#9ed6f0;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d1320; --surface:#162033; --fg:#e7edf3; --muted:#9aa8b6; --line:#2a3750;
+  --accent:#5b93ef; --accent-ink:#06142e; --navy:#0f1d38; --navy-fg:#e7edf3;
+  --ok:#3dbb72; --bad:#ef6a5f; --lock:#5f6d7a; --wH:#ef5a4e; --wC:#4a90e8; --wS:#8f99a3; --wF:#f0913a; --wW:#2c6f8f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d1320; --surface:#162033; --fg:#e7edf3; --muted:#9aa8b6; --line:#2a3750;
+  --accent:#5b93ef; --accent-ink:#06142e; --navy:#0f1d38; --navy-fg:#e7edf3;
+  --ok:#3dbb72; --bad:#ef6a5f; --lock:#5f6d7a; --wH:#ef5a4e; --wC:#4a90e8; --wS:#8f99a3; --wF:#f0913a; --wW:#2c6f8f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.app{max-width:480px;margin:0 auto;min-height:100%}
+.bar{background:var(--navy);color:var(--navy-fg);padding-block:18px 22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .row{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
+.bar h1{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.01em}
+.bar p{margin:2px 0 0;font-size:13px;opacity:.75}
+.back{background:none;border:0;color:var(--navy-fg);font:inherit;font-size:15px;padding:6px 0;cursor:pointer;display:flex;gap:6px;align-items:center}
+.wrap{padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress .t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.progress b{color:var(--fg);font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.level h2{font-family:var(--display);font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em}
+.chip{font-family:var(--body);font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;letter-spacing:.02em;text-transform:none}
+.chip.free{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.chip.pro{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--fg)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;font:inherit;text-align:left}
+.item:first-child{border-top:0}
+.item .n{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;background:var(--bg);color:var(--muted);font-variant-numeric:tabular-nums}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-weight:600;font-size:15px}
+.item .tx span{font-size:13px;color:var(--muted)}
+.item.open{cursor:pointer}
+.item.open .n{background:var(--accent);color:var(--accent-ink)}
+.item.done .n{background:var(--ok);color:#fff}
+.item.locked{color:var(--muted)}
+.item.locked b{color:var(--muted)}
+.item:focus-visible,.btn:focus-visible,.opt:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{flex:none;color:var(--lock)}
+.go{flex:none;color:var(--accent);font-weight:700}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.diagram{padding:10px 6px 6px}
+.diagram svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 10px 4px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:22px;height:6px;border-radius:3px;display:inline-block}
+.warn{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px}
+.warn b{color:var(--bad)}
+h3{font-family:var(--display);font-size:16px;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.tip{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin:0}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:16px;padding:15px;width:100%;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.q-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{font-size:18px;font-weight:600;margin:6px 0 0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;text-align:left;font:inherit;font-size:15px;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.expl{font-size:14px;color:var(--muted);margin:0}
+.result{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding-block:10px}
+.score{font-family:var(--display);font-size:44px;font-variant-numeric:tabular-nums}
+.badge{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+
+<style>
+.bar .row{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.ttl{margin-top:6px!important;text-wrap:balance}
+.lang{display:flex;border:1.5px solid color-mix(in srgb,var(--navy-fg) 35%,transparent);border-radius:10px;overflow:hidden;flex:none}
+.lang button{appearance:none;border:0;background:none;color:var(--navy-fg);font:inherit;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:4px;background:var(--navy);padding-block:0 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs button{flex:1;appearance:none;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:600;font-size:14px;background:color-mix(in srgb,var(--navy-fg) 10%,transparent);color:var(--navy-fg);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--fg)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sv{overflow-x:auto}
+.tbl{padding:0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+td:first-child{font-weight:600;white-space:nowrap}
+.okc{color:var(--ok)}.badc{color:var(--bad)}
+.link{appearance:none;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;align-self:center;padding:8px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.fld input{font:inherit;font-size:18px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.fld select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.fld select:focus,.fld input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;appearance:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface));font-weight:700}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.out div{background:var(--navy);color:var(--navy-fg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.out span{font-size:12px;opacity:.75}
+.out b{font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
+.out.two{grid-template-columns:repeat(2,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out .wide{grid-column:1/-1;background:var(--surface);border:1px solid var(--line)}
+.tip b{color:var(--fg)}
+.hub{display:inline-block;color:var(--navy-fg);opacity:.8;font-size:13px;text-decoration:none;margin-bottom:10px}
+.hub:hover{opacity:1}
+.game{display:flex;align-items:center;gap:12px;background:var(--navy);color:var(--navy-fg);border-radius:14px;padding:14px 16px;text-decoration:none}.game .gi{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:22px;flex:none}.game .tx{flex:1;min-width:0}.game b{display:block;font-size:15px}.game span.s{font-size:13px;opacity:.75}.game .go{color:var(--accent);font-weight:700;font-size:20px}
+</style>
+<style>
+.lvlcard{display:flex;flex-direction:column;gap:10px}
+.lvlcard b{display:block;font-family:var(--display);font-size:16px}
+.medals{display:flex;gap:8px}
+.gdesc{margin:-4px 0 8px;font-size:13px;color:var(--muted)}
+.item.exam .n{background:color-mix(in srgb,var(--accent) 25%,var(--surface));color:var(--fg)}
+.item.exam.open .n{background:var(--accent);color:var(--accent-ink)}
+.item.exam.done .n{background:var(--ok);color:#fff}
+.phead,.prow{display:grid;grid-template-columns:1fr 1fr .6fr 1.3fr 32px;gap:6px;align-items:center}
+.phead span{font-size:12px;color:var(--muted)}
+.prow{margin-bottom:6px}
+.prow input,.prow select{font:inherit;font-size:15px;padding:9px 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.prow select{font-size:13px;padding:9px 2px}
+.pdel{appearance:none;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0}
+.sheets{display:flex;flex-direction:column;gap:10px}
+.sheet{margin:0}.sheet figcaption{font-size:12px;color:var(--muted);margin-bottom:4px}.sheet svg{width:100%;height:auto;display:block}
+.out .wide.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--fg)}
+</style>
+<style>
+.out span{overflow-wrap:anywhere}
+.out.money{grid-template-columns:1fr}
+.out.money div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px}
+.out.money span{font-size:14px}
+</style>
+<style>
+.out.cal b{font-size:15px;white-space:nowrap;text-align:right}
+.out.cal span{flex:1}
+.nowst{margin:0;font-size:14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.nowst:empty{display:none}
+.out .neg b{color:var(--bad)}
+.out.money div.neg{background:color-mix(in srgb,var(--bad) 18%,var(--navy))}
+</style>
+<style>
+.denoms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dn{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.dn span{font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.dn input{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);width:100%;min-width:0}
+td:first-child{white-space:normal;width:40%}
+.dn em{grid-column:1/-1;font-style:normal;font-size:12px;text-align:right;min-height:1em}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// Lesson content for Банковский кассир Pro (Bank kassiri Pro): cash desk, client service and basic banking products in Uzbekistan.
+// Each text is {ru, uz}. lv = level index: 0 = стажёр-кассир, 1 = кассир-операционист, 2 = консультант. Quiz: a = index of the right option.
+// Bank employees have no ETKS разряды, so the app uses 3 levels (honest wording, like Медсестра Pro). No real bank rates are given as facts.
+const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--muted)"/></marker></defs>';
+const svg=(body,aria,h=250)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${aria}">${DEFS}${body}</svg>`;
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||11}" font-weight="${o.w||400}" fill="${o.c||'var(--fg)'}">${s}</text>`;
+const box=(x,y,w,h,f='var(--surface)',st='var(--fg)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="${st}" stroke-width="1.5"/>`;
+const circ=(x,y,r,f,st='var(--fg)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${st}" stroke-width="1.5"/>`;
+const R=(l,ru,uz)=>l=='ru'?ru:uz;
+const AC='var(--accent)',FG='var(--fg)',MU='var(--muted)',RED='var(--bad)',GR='var(--ok)',SOFT='color-mix(in srgb,var(--accent) 16%,var(--surface))',NOTE='color-mix(in srgb,#2f9a63 22%,var(--surface))';
+const ar1=(d,c='var(--muted)',w=1.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" marker-end="url(#ar)"/>`;
+const tile6=(items)=>items.map(([x,y,ic,a,b])=>box(x,y,100,104)+tx(x+50,y+48,ic,{s:30,c:AC,w:700})+tx(x+50,y+74,a,{w:700,s:11})+tx(x+50,y+90,b,{s:9,c:MU})).join('');
+// vertical flow of steps: [[title, sub], ...]
+const flowV=items=>{const h=36,g=12;return items.map(([a,b],i)=>{const y=8+i*(h+g);return box(40,y,280,h,i%2?'var(--surface)':SOFT)+circ(40,y+h/2,12,AC,'var(--accent-ink)')+tx(40,y+h/2+4,i+1,{w:700,c:'var(--accent-ink)'})+tx(62,y+15,a,{a:'start',w:700,s:12})+tx(62,y+29,b,{a:'start',s:10,c:MU})+(i<items.length-1?ar1(`M180 ${y+h} 180 ${y+h+g-1}`):'')}).join('')};
+const fh=n=>16+n*48-12;
+
+const LESSONS=[
+/* ---------- LEVEL 1: стажёр-кассир ---------- */
+{id:'a1',lv:0,min:5,nowarn:true,
+ t:{ru:"Профессия кассира и банковская тайна",uz:"Kassir kasbi va bank siri"},s:{ru:"Кто такой операционист, рабочий день, этика",uz:"Operatsionist kim, ish kuni, odob"},
+ svg:l=>svg(tile6([[10,10,'💵',R(l,'Приём и выдача','Qabul va berish'),R(l,'наличные, сум и валюта','naqd, so\'m va valyuta')],[130,10,'💱',R(l,'Обмен валюты','Valyuta ayirboshlash'),R(l,'по курсу банка','bank kursi bo\'yicha')],[250,10,'🧾',R(l,'Платежи','To\'lovlar'),R(l,'коммуналка, переводы','kommunal, o\'tkazmalar')],
+   [10,128,'💳',R(l,'Карты и вклады','Karta va omonat'),R(l,'открыть, объяснить','ochish, tushuntirish')],[130,128,'🪪',R(l,'Документы','Hujjatlar'),R(l,'проверка личности','shaxsni tekshirish')],[250,128,'🤝',R(l,'Консультация','Maslahat'),R(l,'честно и понятно','halol va tushunarli')]]),
+  R(l,"Чем занимается кассир-операционист: наличные, обмен валюты, платежи, карты и вклады, проверка документов, консультации","Kassir-operatsionist nima qiladi: naqd pul, valyuta ayirboshlash, to'lovlar, karta va omonatlar, hujjat tekshirish, maslahat"),245),
+ table:{head:{ru:["Должность","Чем занимается"],uz:["Lavozim","Nima qiladi"]},rows:{
+  ru:[["Кассир","Принимает и выдаёт наличные, пересчитывает, проверяет подлинность, ведёт кассу"],["Операционист","Оформляет операции в программе банка: счета, платежи, переводы, карты"],["Кассир-операционист","Совмещает обе работы в одном окне — так работают большинство мини-банков и филиалов"],["Консультант (фронт-офис)","Встречает клиента, объясняет вклады, кредиты, карты, мобильное приложение"],["Старший / контролёр","Проверяет сложные операции, подписывает акты, помогает в спорных случаях"]],
+  uz:[["Kassir","Naqd pulni qabul qiladi va beradi, sanaydi, haqiqiyligini tekshiradi, kassani yuritadi"],["Operatsionist","Bank dasturida amallarni rasmiylashtiradi: hisob, to'lov, o'tkazma, karta"],["Kassir-operatsionist","Ikkala ishni bitta oynada bajaradi — ko'pchilik mini-bank va filiallarda shunday"],["Konsultant (front-ofis)","Mijozni kutib oladi, omonat, kredit, karta, mobil ilovani tushuntiradi"],["Katta xodim / nazoratchi","Murakkab amallarni tekshiradi, dalolatnomalarni imzolaydi, bahsli holatlarda yordam beradi"]]}},
+ steps:{ru:["Утром приходите заранее: получите кассу у старшего кассира под подпись и пересчитайте её при нём.","Проверьте рабочее место: программа, детектор банкнот, счётная машинка, печать, бланки, ручки.","Работайте по инструкциям своего банка. У каждого банка свои внутренние правила — их выдают при приёме на работу.","Всё, что вы узнали о клиенте (суммы, счета, вклады), — банковская тайна. Её нельзя рассказывать даже родственникам и друзьям.","Информацию о клиенте дают только самому клиенту, его законному представителю по доверенности или органам, которым это разрешает закон, — и только через руководство.","Вечером сдайте кассу и документы, сверьте остатки и только потом уходите."],
+       uz:["Ertalab oldinroq keling: kassani katta kassirdan imzo bilan qabul qiling va uning oldida sanang.","Ish joyini tekshiring: dastur, banknot detektori, sanash mashinkasi, muhr, blankalar, ruchkalar.","O'z bankingiz yo'riqnomalari bo'yicha ishlang. Har bir bankning ichki qoidalari bor — ular ishga qabul qilinganda beriladi.","Mijoz haqida bilgan hamma narsangiz (summa, hisob, omonat) — bank siri. Uni hatto qarindosh va do'stlarga ham aytib bo'lmaydi.","Mijoz haqidagi ma'lumot faqat mijozning o'ziga, ishonchnoma bo'yicha qonuniy vakiliga yoki qonun ruxsat bergan organlarga — va faqat rahbariyat orqali beriladi.","Kechqurun kassa va hujjatlarni topshiring, qoldiqlarni solishtiring va shundan keyingina keting."]},
+ tip:{ru:"Банковская тайна защищена законом Республики Узбекистан «О банковской тайне». Разговор «по-соседски» о чужом вкладе может стоить работы и привести к ответственности.",uz:"Bank siri O'zbekiston Respublikasining «Bank siri to'g'risida»gi qonuni bilan himoyalangan. Birovning omonati haqida «qo'shnichilik» suhbati ishdan ayirishi va javobgarlikka olib kelishi mumkin."},
+ quiz:[
+  {a:1,ru:{q:"Сосед спрашивает, сколько денег на вкладе у его брата. Что ответить?",o:["Сказать, ведь он родственник","Вежливо отказать: это банковская тайна","Сказать примерно"],e:"Сведения о вкладе получает только сам клиент или его представитель по доверенности."},uz:{q:"Qo'shni akasining omonatida qancha pul borligini so'rayapti. Nima deysiz?",o:["Aytaman, axir qarindosh","Muloyimlik bilan rad etaman: bu bank siri","Taxminan aytaman"],e:"Omonat haqidagi ma'lumotni faqat mijozning o'zi yoki ishonchnoma bo'yicha vakili oladi."}},
+  {a:0,ru:{q:"Как принимают кассу утром?",o:["Под подпись, с пересчётом при старшем кассире","Берут ключ и начинают работать","Пересчитывают вечером"],e:"Так видно, что недостачи не было с утра."},uz:{q:"Ertalab kassa qanday qabul qilinadi?",o:["Imzo bilan, katta kassir oldida sanab","Kalitni olib ishni boshlaydi","Kechqurun sanaydi"],e:"Shunda ertalab kamomad yo'qligi ko'rinadi."}},
+  {a:2,ru:{q:"Чем кассир-операционист отличается от просто кассира?",o:["Ничем","Работает только с валютой","Ещё и оформляет операции в программе банка"],e:"Он совмещает кассу и оформление: счета, платежи, карты."},uz:{q:"Kassir-operatsionist oddiy kassirdan nimasi bilan farq qiladi?",o:["Hech narsasi bilan","Faqat valyuta bilan ishlaydi","Bank dasturida amallarni ham rasmiylashtiradi"],e:"U kassa va rasmiylashtirishni birga bajaradi: hisob, to'lov, karta."}},
+  {a:1,ru:{q:"Где взять точные правила работы кассы?",o:["В интернете","Во внутренних инструкциях своего банка","У клиентов"],e:"Этот курс даёт основу, а точный порядок — в документах банка."},uz:{q:"Kassa ishining aniq qoidalarini qayerdan olish kerak?",o:["Internetdan","O'z bankingizning ichki yo'riqnomalaridan","Mijozlardan"],e:"Bu kurs asos beradi, aniq tartib esa bank hujjatlarida."}}]},
+
+{id:'a2',lv:0,min:7,nowarn:true,
+ t:{ru:"Банкноты сума: как проверить подлинность",uz:"So'm banknotalari: haqiqiyligini tekshirish"},s:{ru:"Смотреть, наклонять, трогать, детектор",uz:"Qarash, egish, ushlab ko'rish, detektor"},
+ svg:l=>svg(box(20,20,320,150,'color-mix(in srgb,#c9a24a 22%,var(--surface))')+box(36,40,90,110,'color-mix(in srgb,var(--surface) 70%,transparent)','var(--muted)')+tx(81,100,R(l,'водяной знак','suv belgisi'),{s:10,c:MU})+
+   `<rect x="150" y="20" width="6" height="150" fill="color-mix(in srgb,#8a8f98 70%,transparent)"/>`+box(240,34,80,34,'color-mix(in srgb,#d0a72d 55%,var(--surface))')+tx(280,56,'50 000',{w:700,s:13})+tx(280,140,'≡ ≡ ≡',{s:16,w:700,c:MU})+
+   ar1('M153 200 153 172')+tx(153,214,R(l,'защитная нить','himoya ipi'),{s:10})+ar1('M280 200 280 72')+tx(280,214,R(l,'цифра меняет цвет','raqam rangi o\'zgaradi'),{s:10})+ar1('M81 200 81 152')+tx(81,214,R(l,'на просвет','yorug\'likka'),{s:10})+
+   tx(300,155,R(l,'рельеф','bo\'rtma'),{s:9,c:MU})+tx(180,240,R(l,'Смотри · Наклоняй · Трогай · Проверь детектором','Qara · Eg · Ushla · Detektorda tekshir'),{s:11,w:700,c:AC}),
+  R(l,"Где искать защитные признаки банкноты: водяной знак на просвет, защитная нить, цифра номинала с переменным цветом, рельефная печать","Banknotaning himoya belgilari: yorug'likka qaralganda suv belgisi, himoya ipi, rangi o'zgaradigan nominal raqami, bo'rtma bosma"),250),
+ table:{head:{ru:["Как проверять","Что должно быть"],uz:["Qanday tekshirish","Nima bo'lishi kerak"]},rows:{
+  ru:[["Смотреть на просвет","Водяной знак — светлое и тёмное изображение внутри бумаги, а не нарисованное сверху. Защитная нить видна сплошной полосой"],["Наклонять","Цифра номинала (на новых банкнотах) меняет цвет, появляется скрытое изображение"],["Трогать","Бумага плотная и хрустит, рельефная печать и метки для незрячих прощупываются пальцами"],["УФ-детектор","Бумага не светится ярко-голубым, светятся только защитные волокна и элементы"],["Сравнить","Если сомневаетесь — положите рядом заведомо настоящую банкноту того же номинала"]],
+  uz:[["Yorug'likka qarash","Suv belgisi — qog'oz ichidagi och va to'q tasvir, ustidan chizilgan emas. Himoya ipi yaxlit chiziq bo'lib ko'rinadi"],["Egish","Nominal raqami (yangi banknotalarda) rangini o'zgartiradi, yashirin tasvir paydo bo'ladi"],["Ushlab ko'rish","Qog'oz zich va shitirlaydi, bo'rtma bosma va ko'zi ojizlar uchun belgilar barmoq bilan seziladi"],["UB-detektor","Qog'oz och-ko'k rangda yorqin yonmaydi, faqat himoya tolalari va elementlar yonadi"],["Solishtirish","Shubha bo'lsa — yoniga shu nominaldagi aniq haqiqiy banknotani qo'ying"]]}},
+ steps:{ru:["Узнайте номиналы, которые сейчас в обращении. Серия 2021 года и более новые банкноты — от 2 000 до 200 000 сумов; описание каждой есть на сайте Центрального банка cbu.uz.","Проверяйте каждую крупную купюру хотя бы по двум-трём признакам, а не по одному.","Используйте детектор и счётную машинку с проверкой, но не доверяйте им полностью — проверяйте глазами и пальцами.","Если банкнота вызывает сомнение, не возвращайте её клиенту и не обвиняйте его: спокойно пригласите старшего кассира.","Сомнительную банкноту оформляют по инструкции банка (акт, расписка клиенту) и отправляют на экспертизу. Клиенту объясняют порядок."],
+       uz:["Hozir muomaladagi nominallarni biling. 2021-yil seriyasi va yangiroq banknotalar — 2 000 dan 200 000 so'mgacha; har birining tavsifi Markaziy bank sayti cbu.uz da bor.","Har bir yirik pulni bitta emas, kamida ikki-uchta belgi bo'yicha tekshiring.","Detektor va tekshiruvli sanash mashinkasidan foydalaning, lekin ularga to'liq ishonmang — ko'z va barmoq bilan tekshiring.","Banknota shubhali bo'lsa, uni mijozga qaytarmang va uni ayblamang: xotirjamlik bilan katta kassirni chaqiring.","Shubhali banknota bank yo'riqnomasi bo'yicha rasmiylashtiriladi (dalolatnoma, mijozga tilxat) va ekspertizaga yuboriladi. Mijozga tartib tushuntiriladi."]},
+ tip:{ru:"Фальшивку чаще всего выдаёт бумага: она мягкая, гладкая или светится под УФ-лампой. Опытный кассир чувствует её пальцами ещё при пересчёте.",uz:"Qalbaki pulni ko'pincha qog'ozi fosh qiladi: u yumshoq, silliq yoki UB-chiroq ostida yonadi. Tajribali kassir uni sanayotganda barmoqlari bilan sezadi."},
+ quiz:[
+  {a:2,ru:{q:"Как правильно проверять подлинность купюры?",o:["Только детектором","Только на ощупь","По нескольким признакам: просвет, наклон, ощупь, детектор"],e:"Один признак можно подделать, все сразу — трудно."},uz:{q:"Pulning haqiqiyligini qanday to'g'ri tekshirish kerak?",o:["Faqat detektor bilan","Faqat ushlab ko'rib","Bir nechta belgi bo'yicha: yorug'lik, egish, ushlash, detektor"],e:"Bitta belgini soxtalashtirish mumkin, hammasini birdaniga — qiyin."}},
+  {a:0,ru:{q:"Каким должен быть водяной знак?",o:["Внутри бумаги, виден на просвет","Нарисован краской сверху","Блестящим"],e:"Нарисованный «водяной знак» — признак подделки."},uz:{q:"Suv belgisi qanday bo'lishi kerak?",o:["Qog'oz ichida, yorug'likka qaralganda ko'rinadi","Ustidan bo'yoq bilan chizilgan","Yaltiroq"],e:"Chizilgan «suv belgisi» — qalbakilik belgisi."}},
+  {a:1,ru:{q:"Вы засомневались в купюре клиента. Что делать?",o:["Вернуть клиенту и попросить другую","Не возвращать, спокойно позвать старшего и действовать по инструкции","Громко сказать, что она фальшивая"],e:"Сомнительную банкноту оформляют актом и отправляют на экспертизу. Клиента не обвиняют — он мог получить её случайно."},uz:{q:"Mijozning pulidan shubhalandingiz. Nima qilasiz?",o:["Mijozga qaytarib, boshqasini so'rayman","Qaytarmayman, xotirjam katta xodimni chaqirib, yo'riqnoma bo'yicha ish qilaman","Baland ovozda qalbaki deyman"],e:"Shubhali banknota dalolatnoma bilan rasmiylashtirilib, ekspertizaga yuboriladi. Mijoz ayblanmaydi — u uni tasodifan olgan bo'lishi mumkin."}},
+  {a:2,ru:{q:"Где посмотреть описание защитных признаков каждой банкноты сума?",o:["В соцсетях","У коллег","На сайте Центрального банка cbu.uz"],e:"ЦБ публикует описание всех банкнот в обращении."},uz:{q:"Har bir so'm banknotasining himoya belgilari tavsifini qayerda ko'rish mumkin?",o:["Ijtimoiy tarmoqlarda","Hamkasblardan","Markaziy bank sayti cbu.uz da"],e:"Markaziy bank muomaladagi barcha banknotalar tavsifini e'lon qiladi."}}]},
+
+{id:'a3',lv:0,min:6,nowarn:true,
+ t:{ru:"Пересчёт, упаковка и ветхие банкноты",uz:"Sanash, qadoqlash va eskirgan banknotalar"},s:{ru:"Веер, машинка, корешок, пачка, повреждённые купюры",uz:"Yelpig'ich, mashinka, bog'lam, pachka, shikastlangan pullar"},
+ svg:l=>svg([0,1,2,3,4].map(i=>box(20+i*4,40-i*4,90,50,'color-mix(in srgb,#c9a24a 25%,var(--surface))')).join('')+`<rect x="56" y="18" width="14" height="66" fill="${AC}" opacity=".8"/>`+tx(70,120,R(l,'корешок','bog\'lam'),{w:700,s:12})+tx(70,136,R(l,'100 листов','100 varaq'),{s:11,c:MU})+
+   ar1('M135 60 175 60')+tx(155,50,'× 10',{w:700,s:12,c:AC})+
+   [0,1,2,3,4,5,6,7,8,9].map(i=>box(190,96-i*8,120,22,'color-mix(in srgb,#c9a24a 25%,var(--surface))')).join('')+tx(250,140,R(l,'пачка','pachka'),{w:700,s:12})+tx(250,156,R(l,'10 корешков = 1 000 листов','10 bog\'lam = 1 000 varaq'),{s:11,c:MU})+
+   box(20,180,320,54,SOFT)+tx(180,202,R(l,'Один номинал в корешке, лицом в одну сторону,','Bog\'lamda bitta nominal, yuzi bir tomonga,'),{s:11})+tx(180,220,R(l,'на бандероли — номинал, сумма, дата, подпись кассира','banderolda — nominal, summa, sana, kassir imzosi'),{s:11}),
+  R(l,"Упаковка: 100 листов одного номинала — корешок, 10 корешков — пачка","Qadoqlash: bitta nominaldagi 100 varaq — bog'lam, 10 bog'lam — pachka"),245),
+ table:{head:{ru:["Что","Как обычно делают"],uz:["Nima","Odatda qanday qilinadi"]},rows:{
+  ru:[["Пересчёт при клиенте","Сумму, которую принимаете или выдаёте, считают на глазах у клиента"],["Двойной пересчёт","Крупные суммы: машинкой, затем вручную веером (или наоборот)"],["Сортировка","Годные отдельно, ветхие отдельно; все лицом в одну сторону"],["Корешок","Обычно 100 листов одного номинала, перевязаны бандеролью"],["Пачка","Обычно 10 корешков, на верхней накладке — номинал, сумма, дата, кассир"],["Ветхая и повреждённая","Порядок обмена и что считается годной банкнотой — по правилам ЦБ и инструкции банка"]],
+  uz:[["Mijoz oldida sanash","Qabul qilinadigan yoki beriladigan summa mijozning ko'z oldida sanaladi"],["Ikki marta sanash","Yirik summalar: mashinkada, keyin qo'lda yelpig'ichsimon (yoki aksincha)"],["Saralash","Yaroqlilar alohida, eskirganlari alohida; hammasining yuzi bir tomonga"],["Bog'lam","Odatda bitta nominaldagi 100 varaq, banderol bilan bog'langan"],["Pachka","Odatda 10 bog'lam, ustki qopqog'ida — nominal, summa, sana, kassir"],["Eskirgan va shikastlangan","Almashtirish tartibi va qaysi banknota yaroqli hisoblanishi — Markaziy bank qoidalari va bank yo'riqnomasi bo'yicha"]]}},
+ steps:{ru:["Сначала назовите вслух сумму, которую клиент хочет внести или получить, и проверьте её в документе.","Разложите купюры по номиналам, лицом в одну сторону. Ветхие и подозрительные — отдельно.","Пересчитайте машинкой, затем проверьте вручную: веером, по 10 штук, откладывая десятки крест-накрест.","Объявите итог клиенту: «Принято 2 350 000 сумов», и только после этого проводите операцию.","При выдаче считайте деньги при клиенте и попросите его пересчитать, не отходя от окна.","Упаковывайте корешки и пачки по правилам банка: бандероль с номиналом, суммой, датой и вашей подписью или штампом."],
+       uz:["Avval mijoz qo'ymoqchi yoki olmoqchi bo'lgan summani ovoz chiqarib ayting va hujjatda tekshiring.","Pullarni nominallar bo'yicha, yuzini bir tomonga qilib tering. Eskirgan va shubhalilari — alohida.","Mashinkada sanang, keyin qo'lda tekshiring: yelpig'ichsimon, 10 tadan, o'nliklarni ustma-ust ko'ndalang qo'yib.","Natijani mijozga e'lon qiling: «2 350 000 so'm qabul qilindi», va shundan keyingina amalni o'tkazing.","Berishda pulni mijoz oldida sanang va undan oynadan ketmay qayta sanashni so'rang.","Bog'lam va pachkalarni bank qoidalari bo'yicha qadoqlang: nominal, summa, sana va imzongiz yoki shtampingiz yozilgan banderol."]},
+ tip:{ru:"Главное правило кассы: «отошёл от окна — претензии не принимаются». Поэтому всегда предлагайте клиенту пересчитать деньги прямо у окна.",uz:"Kassaning asosiy qoidasi: «oynadan ketdingiz — e'tiroz qabul qilinmaydi». Shuning uchun mijozga doim pulni oyna oldida qayta sanashni taklif qiling."},
+ quiz:[
+  {a:1,ru:{q:"Сколько листов обычно в корешке?",o:["10","100","1 000"],e:"10 корешков = пачка, 1 000 листов."},uz:{q:"Bog'lamda odatda nechta varaq bo'ladi?",o:["10","100","1 000"],e:"10 bog'lam = pachka, 1 000 varaq."}},
+  {a:0,ru:{q:"Когда клиенту предлагают пересчитать выданные деньги?",o:["Сразу, не отходя от окна","Дома","Не предлагают"],e:"После ухода от окна спор решить гораздо труднее."},uz:{q:"Mijozga berilgan pulni qayta sanash qachon taklif qilinadi?",o:["Darhol, oynadan ketmay","Uyda","Taklif qilinmaydi"],e:"Oynadan ketgandan keyin bahsni hal qilish ancha qiyin."}},
+  {a:2,ru:{q:"Что пишут на бандероли корешка?",o:["Ничего","Имя клиента","Номинал, сумму, дату и подпись или штамп кассира"],e:"Так видно, кто упаковал и за что отвечает."},uz:{q:"Bog'lam banderoliga nima yoziladi?",o:["Hech narsa","Mijoz ismi","Nominal, summa, sana va kassir imzosi yoki shtampi"],e:"Shunda kim qadoqlagani va kim javob berishi ko'rinadi."}},
+  {a:1,ru:{q:"Как поступить с ветхими купюрами при пересчёте?",o:["Смешать с остальными","Отложить отдельно и оформить по правилам банка","Выбросить"],e:"Ветхие банкноты сортируют отдельно и сдают по инструкции."},uz:{q:"Sanashda eskirgan pullar bilan nima qilinadi?",o:["Qolganlari bilan aralashtirish","Alohida ajratib, bank qoidalari bo'yicha rasmiylashtirish","Tashlab yuborish"],e:"Eskirgan banknotalar alohida saralanadi va yo'riqnoma bo'yicha topshiriladi."}}]},
+
+{id:'a4',lv:0,min:5,
+ t:{ru:"Безопасность кассы",uz:"Kassa xavfsizligi"},s:{ru:"Порядок, ключи, тревожная кнопка, ограбление",uz:"Tartib, kalitlar, xavf tugmasi, talonchilik"},
+ warnB:{ru:"Жизнь важнее денег.",uz:"Hayot puldan qimmat."},warn:{ru:"При нападении не сопротивляйтесь, выполняйте требования и запоминайте приметы. Деньги застрахованы — люди нет.",uz:"Hujum bo'lsa, qarshilik ko'rsatmang, talablarni bajaring va belgilarini eslab qoling. Pul sug'urtalangan — odamlar emas."},
+ svg:l=>svg(tile6([[10,10,'🔐',R(l,'Касса закрыта','Kassa yopiq'),R(l,'когда отходите','ketayotganda')],[130,10,'🔑',R(l,'Ключи и пароль','Kalit va parol'),R(l,'никому не давать','hech kimga bermang')],[250,10,'🚨',R(l,'Тревожная кнопка','Xavf tugmasi'),R(l,'знать, где она','qayerdaligini biling')],
+   [10,128,'📹',R(l,'Камеры','Kameralar'),R(l,'деньги — в кадре','pul — kadrda')],[130,128,'🚪',R(l,'Дверь кассы','Kassa eshigi'),R(l,'посторонним нельзя','begonalarga mumkin emas')],[250,128,'📵',R(l,'Без телефона','Telefonsiz'),R(l,'не отвлекаться','chalg\'imaslik')]]),
+  R(l,"Правила безопасности кассы: закрывать кассу, не давать ключи и пароль, знать тревожную кнопку, работать в зоне камер","Kassa xavfsizligi qoidalari: kassani yopish, kalit va parolni bermaslik, xavf tugmasini bilish, kameralar zonasida ishlash"),245),
+ table:{head:{ru:["Ситуация","Как правильно"],uz:["Vaziyat","To'g'ri yo'l"]},rows:{
+  ru:[["Нужно отойти","Закрыть кассу и программу, деньги — в сейф или ящик под ключ"],["Просят «подменить»","Только по распоряжению старшего и с пересчётом кассы под подпись"],["Пароль от программы","Только ваш. Не говорите его и не записывайте на стикер"],["Подозрительный человек","Не показывать испуг, предупредить охрану или старшего"],["Нападение","Не сопротивляться, нажать тревожную кнопку, когда безопасно, запомнить приметы"]],
+  uz:[["Ketish kerak","Kassa va dasturni yopish, pulni seyf yoki qulflanadigan qutiga solish"],["«Almashtirib turishni» so'rashadi","Faqat katta xodim ko'rsatmasi bilan va kassani imzo bilan sanab"],["Dastur paroli","Faqat sizniki. Aytmang va stikerga yozmang"],["Shubhali odam","Qo'rquvni ko'rsatmang, qo'riqchi yoki katta xodimni ogohlantiring"],["Hujum","Qarshilik ko'rsatmang, xavfsiz bo'lganda xavf tugmasini bosing, belgilarini eslab qoling"]]}},
+ steps:{ru:["В первый день узнайте, где тревожная кнопка, сейф, огнетушитель и запасной выход.","Держите на столе только нужную для работы сумму, остальное — в сейфе.","Не пересчитывайте крупные суммы так, чтобы их видел весь зал.","Отходите от кассы, только закрыв её и выйдя из программы.","Не пускайте в кассовую зону посторонних — даже «знакомых из головного офиса» без распоряжения руководителя.","После любого происшествия напишите объяснительную или рапорт по форме банка."],
+       uz:["Birinchi kuniyoq xavf tugmasi, seyf, o't o'chirgich va zaxira chiqish qayerdaligini bilib oling.","Stolda faqat ish uchun kerakli summani saqlang, qolgani — seyfda.","Yirik summalarni butun zal ko'radigan qilib sanamang.","Kassadan faqat uni yopib, dasturdan chiqib keting.","Kassa zonasiga begonalarni kiritmang — hatto rahbar ko'rsatmasisiz «bosh ofisdan tanish»larni ham.","Har qanday hodisadan keyin bank shakli bo'yicha tushuntirish xati yoki raport yozing."]},
+ tip:{ru:"Мошенники часто давят на срочность: «быстрее, начальник ждёт!». Любую необычную просьбу проверяйте звонком старшему по известному вам номеру.",uz:"Firibgarlar ko'pincha shoshilinchlik bilan bosim qiladi: «tezroq, boshliq kutyapti!». Har qanday g'ayrioddiy iltimosni o'zingizga ma'lum raqam orqali katta xodimga qo'ng'iroq qilib tekshiring."},
+ quiz:[
+  {a:0,ru:{q:"Что сделать, если нужно отойти от кассы на пару минут?",o:["Закрыть кассу и выйти из программы","Попросить клиента подождать у окна","Оставить открытой — ведь ненадолго"],e:"Открытая касса — самая частая причина недостач."},uz:{q:"Kassadan bir-ikki daqiqaga ketish kerak bo'lsa nima qilinadi?",o:["Kassani yopib, dasturdan chiqish","Mijozdan oyna oldida kutishni so'rash","Ochiq qoldirish — axir qisqa vaqtga"],e:"Ochiq kassa — kamomadning eng ko'p uchraydigan sababi."}},
+  {a:2,ru:{q:"Как вести себя при вооружённом нападении?",o:["Сопротивляться","Убежать с деньгами","Не сопротивляться, выполнять требования, запоминать приметы"],e:"Жизнь важнее денег, а деньги банка застрахованы."},uz:{q:"Qurolli hujumda o'zini qanday tutish kerak?",o:["Qarshilik ko'rsatish","Pul bilan qochish","Qarshilik ko'rsatmaslik, talablarni bajarish, belgilarini eslab qolish"],e:"Hayot puldan qimmat, bank puli esa sug'urtalangan."}},
+  {a:1,ru:{q:"Коллега просит ваш пароль от программы «на минутку». Что ответить?",o:["Дать, он же коллега","Отказать: пароль только ваш","Написать на стикере"],e:"Все операции под вашим паролем — ваша ответственность."},uz:{q:"Hamkasb dastur parolingizni «bir daqiqaga» so'rayapti. Nima deysiz?",o:["Beraman, axir hamkasb","Rad etaman: parol faqat meniki","Stikerga yozib beraman"],e:"Parolingiz ostidagi barcha amallar — sizning javobgarligingiz."}},
+  {a:1,ru:{q:"«Проверяющий из головного офиса» просит пустить его в кассу без предупреждения. Что делать?",o:["Пустить","Не пускать, проверить через руководителя по известному номеру","Попросить показать бейдж и пустить"],e:"Бейдж можно подделать. Решение принимает руководитель."},uz:{q:"«Bosh ofisdan tekshiruvchi» ogohlantirmasdan kassaga kiritishni so'rayapti. Nima qilasiz?",o:["Kiritaman","Kiritmayman, rahbar orqali ma'lum raqam bilan tekshiraman","Beyjini ko'rsatishni so'rab kiritaman"],e:"Beyjni soxtalashtirish mumkin. Qarorni rahbar qabul qiladi."}}]},
+/* ---------- LEVEL 2: кассир-операционист ---------- */
+{id:'b1',lv:1,min:6,nowarn:true,
+ t:{ru:"Обслуживание клиента",uz:"Mijozga xizmat ko'rsatish"},s:{ru:"Приветствие, очередь, сложные клиенты, жалобы",uz:"Salomlashish, navbat, qiyin mijozlar, shikoyatlar"},
+ svg:l=>svg(flowV([[R(l,'Поприветствовать','Salomlashish'),R(l,'улыбка, на языке клиента','tabassum, mijoz tilida')],[R(l,'Выслушать','Tinglash'),R(l,'не перебивать, уточнить','gapni bo\'lmaslik, aniqlashtirish')],[R(l,'Сделать или объяснить','Bajarish yoki tushuntirish'),R(l,'просто, без терминов','oddiy, atamalarsiz')],[R(l,'Проверить вместе','Birga tekshirish'),R(l,'сумма, ФИО, реквизиты','summa, F.I.Sh., rekvizitlar')],[R(l,'Попрощаться','Xayrlashish'),R(l,'«Ещё чем-то помочь?»','«Yana yordam kerakmi?»')]]),
+  R(l,"Пять шагов обслуживания: поприветствовать, выслушать, сделать или объяснить, проверить вместе, попрощаться","Xizmatning besh qadami: salomlashish, tinglash, bajarish yoki tushuntirish, birga tekshirish, xayrlashish"),fh(5)),
+ table:{head:{ru:["Ситуация","Что сказать и сделать"],uz:["Vaziyat","Nima deyish va qilish"]},rows:{
+  ru:[["Длинная очередь","«Извините за ожидание». Работать быстро, но не небрежно"],["Клиент злится","Говорить спокойно, тише клиента. Признать неудобство, предложить решение"],["Пожилой клиент","Говорить медленнее, крупно написать сумму, не торопить"],["Не знаете ответа","«Уточню у коллеги и вернусь» — лучше, чем выдумать"],["Жалоба","Принять письменно или подсказать, как подать в банк. Не спорить и не оправдываться"]],
+  uz:[["Uzun navbat","«Kuttirganim uchun uzr». Tez, lekin beparvo emas ishlash"],["Mijoz jahli chiqqan","Xotirjam, mijozdan pastroq ovozda gapirish. Noqulaylikni tan olish, yechim taklif qilish"],["Keksa mijoz","Sekinroq gapirish, summani yirik yozib ko'rsatish, shoshirmaslik"],["Javobni bilmaysiz","«Hamkasbdan aniqlab, qaytaman» — o'ylab topgandan yaxshiroq"],["Shikoyat","Yozma qabul qilish yoki bankka qanday berishni aytish. Bahslashmaslik va oqlanmaslik"]]}},
+ steps:{ru:["Здоровайтесь первым и обращайтесь на том языке, на котором говорит клиент: узбекском или русском.","Слушайте до конца. Переспросите, если не поняли: «Правильно я понимаю, вы хотите…?»","Объясняйте простыми словами. Вместо «капитализация» — «проценты добавляются к вкладу и тоже приносят проценты».","Перед подтверждением покажите клиенту сумму, ФИО и реквизиты на экране или в документе.","Не обсуждайте при клиенте коллег, начальство и других клиентов.","В конце спросите: «Ещё чем-то могу помочь?» — и попрощайтесь."],
+       uz:["Birinchi bo'lib salom bering va mijoz qaysi tilda gapirsa, o'sha tilda murojaat qiling: o'zbek yoki rus.","Oxirigacha tinglang. Tushunmasangiz, qayta so'rang: «To'g'ri tushundimmi, siz … qilmoqchisiz?»","Oddiy so'zlar bilan tushuntiring. «Kapitalizatsiya» o'rniga — «foizlar omonatga qo'shiladi va ular ham foiz keltiradi».","Tasdiqlashdan oldin mijozga summa, F.I.Sh. va rekvizitlarni ekranda yoki hujjatda ko'rsating.","Mijoz oldida hamkasblar, rahbarlar va boshqa mijozlarni muhokama qilmang.","Oxirida so'rang: «Yana biror narsada yordam bera olamanmi?» — va xayrlashing."]},
+ tip:{ru:"Клиент запоминает не операцию, а то, как с ним говорили. Спокойный тон и имя клиента («Пожалуйста, Дилноза опа») снимают половину конфликтов.",uz:"Mijoz amalni emas, u bilan qanday gaplashilganini eslab qoladi. Xotirjam ohang va mijoz ismi («Marhamat, Dilnoza opa») nizolarning yarmini yo'qotadi."},
+ quiz:[
+  {a:1,ru:{q:"Клиент кричит из-за долгой очереди. Как лучше ответить?",o:["Ответить так же громко","Спокойно извиниться за ожидание и заняться его вопросом","Позвать охрану сразу"],e:"Спокойный тон гасит конфликт, крик его разжигает."},uz:{q:"Mijoz uzun navbat uchun baqiryapti. Qanday javob bergan yaxshi?",o:["Xuddi shunday baland javob berish","Xotirjam kuttirgani uchun uzr so'rab, uning masalasi bilan shug'ullanish","Darhol qo'riqchini chaqirish"],e:"Xotirjam ohang nizoni so'ndiradi, baqiriq esa alangalatadi."}},
+  {a:2,ru:{q:"Вы не знаете ответа на вопрос клиента. Что делать?",o:["Ответить наугад","Сказать «не знаю» и всё","Сказать, что уточните у коллеги, и вернуться с ответом"],e:"Неправильный ответ в банке может стоить клиенту денег."},uz:{q:"Mijoz savoliga javobni bilmaysiz. Nima qilasiz?",o:["Taxminan javob beraman","«Bilmayman» deyman va tamom","Hamkasbdan aniqlashimni aytib, javob bilan qaytaman"],e:"Bankda noto'g'ri javob mijozga pul qimmatiga tushishi mumkin."}},
+  {a:0,ru:{q:"Что показать клиенту перед подтверждением операции?",o:["Сумму, ФИО и реквизиты","Только итог","Ничего — это работа кассира"],e:"Так ошибку ловят до проведения, а не после."},uz:{q:"Amalni tasdiqlashdan oldin mijozga nima ko'rsatiladi?",o:["Summa, F.I.Sh. va rekvizitlar","Faqat natija","Hech narsa — bu kassir ishi"],e:"Shunda xato o'tkazilgandan keyin emas, oldin topiladi."}},
+  {a:1,ru:{q:"Как объяснить пожилому клиенту условия вклада?",o:["Быстро, профессиональными терминами","Медленно, простыми словами, записать сумму крупно","Дать буклет и не объяснять"],e:"Простые слова и записанные цифры помогают избежать недопонимания."},uz:{q:"Keksa mijozga omonat shartlarini qanday tushuntirish kerak?",o:["Tez, kasbiy atamalar bilan","Sekin, oddiy so'zlar bilan, summani yirik yozib","Buklet berib, tushuntirmaslik"],e:"Oddiy so'zlar va yozilgan raqamlar tushunmovchilikning oldini oladi."}}]},
+
+{id:'b2',lv:1,min:7,nowarn:true,
+ t:{ru:"Идентификация клиента и «Знай своего клиента»",uz:"Mijozni identifikatsiya qilish va «Mijozingni bil»"},s:{ru:"ID-карта, ПИНФЛ, доверенность, подозрительные операции",uz:"ID-karta, JShShIR, ishonchnoma, shubhali amallar"},
+ svg:l=>svg(box(30,20,300,150,SOFT)+box(46,40,80,100,'var(--surface)')+circ(86,78,18,'color-mix(in srgb,var(--muted) 30%,var(--surface))')+`<path d="M58 132 q28 -34 56 0" fill="color-mix(in srgb,var(--muted) 30%,var(--surface))" stroke="var(--fg)" stroke-width="1.2"/>`+
+   tx(140,52,R(l,'ID-КАРТА','ID-KARTA'),{a:'start',w:700,s:13,c:AC})+tx(140,76,R(l,'Фамилия, имя','Familiya, ism'),{a:'start',s:11})+tx(140,96,R(l,'Дата рождения','Tug\'ilgan sana'),{a:'start',s:11})+tx(140,116,R(l,'ПИНФЛ — 14 цифр','JShShIR — 14 raqam'),{a:'start',s:11,w:700})+tx(140,136,R(l,'Срок действия','Amal qilish muddati'),{a:'start',s:11})+
+   tx(180,196,R(l,'✓ фото похоже   ✓ документ действует','✓ surat o\'xshash   ✓ hujjat amalda'),{s:11,c:GR,w:700})+tx(180,216,R(l,'✓ данные совпадают с программой','✓ ma\'lumotlar dastur bilan mos'),{s:11,c:GR,w:700})+tx(180,236,R(l,'Нет документа — нет операции (кроме разрешённых правилами банка)','Hujjat yo\'q — amal yo\'q (bank qoidalari ruxsat berganlaridan tashqari)'),{s:9.5,c:MU}),
+  R(l,"Что проверить в ID-карте: фото, ФИО, дату рождения, ПИНФЛ, срок действия","ID-kartada nimani tekshirish kerak: surat, F.I.Sh., tug'ilgan sana, JShShIR, amal qilish muddati"),245),
+ table:{head:{ru:["Термин","Что значит"],uz:["Atama","Ma'nosi"]},rows:{
+  ru:[["Идентификация","Установить, кто перед вами: по ID-карте или паспорту, сверить фото и данные"],["ПИНФЛ","Персональный идентификационный номер физического лица, 14 цифр — по нему клиента находят в базе"],["Доверенность","Документ, по которому один человек действует за другого. Проверяют срок, полномочия и нотариальное заверение, если оно требуется"],["«Знай своего клиента» (KYC)","Банк должен понимать, кто клиент и откуда его деньги — это требование закона"],["Подозрительная операция","Необычная для клиента сумма, дробление сумм, чужие деньги, нервозность, «подсказчик» рядом"]],
+  uz:[["Identifikatsiya","Qarshingizdagi kim ekanligini aniqlash: ID-karta yoki pasport bo'yicha, surat va ma'lumotlarni solishtirish"],["JShShIR (PINFL)","Jismoniy shaxsning shaxsiy identifikatsiya raqami, 14 raqam — u bo'yicha mijoz bazadan topiladi"],["Ishonchnoma","Bir kishi boshqasi nomidan ish ko'radigan hujjat. Muddati, vakolatlari va talab qilinsa notarial tasdig'i tekshiriladi"],["«Mijozingni bil» (KYC)","Bank mijoz kimligini va puli qayerdanligini tushunishi kerak — bu qonun talabi"],["Shubhali amal","Mijoz uchun g'ayrioddiy summa, summani bo'laklash, birovning puli, asabiylik, yonida «maslahatchi»"]]}},
+ steps:{ru:["Попросите документ и сравните фото с лицом клиента. Проверьте срок действия.","Сверьте ФИО, дату рождения и ПИНФЛ с данными в программе банка.","Если клиент действует по доверенности, проверьте её срок и что именно в ней разрешено.","Обратите внимание на необычное: огромная наличная сумма без объяснений, деление суммы на части, клиент читает по бумажке или им руководит другой человек.","О подозрениях сообщайте ответственному сотруднику по внутреннему контролю по правилам банка.","Не говорите клиенту, что его операция показалась подозрительной и о ней сообщили, — закон это запрещает."],
+       uz:["Hujjatni so'rang va suratni mijoz yuzi bilan solishtiring. Amal qilish muddatini tekshiring.","F.I.Sh., tug'ilgan sana va JShShIRni bank dasturidagi ma'lumotlar bilan solishtiring.","Mijoz ishonchnoma bo'yicha ish ko'rsa, uning muddatini va aynan nimaga ruxsat berilganini tekshiring.","G'ayrioddiy narsalarga e'tibor bering: tushuntirishsiz juda katta naqd summa, summani bo'laklash, mijoz qog'ozdan o'qiyapti yoki uni boshqa odam boshqaryapti.","Shubhalar haqida bank qoidalari bo'yicha ichki nazorat mas'ul xodimiga xabar bering.","Mijozga uning amali shubhali tuyulgani va bu haqda xabar berilganini aytmang — qonun buni taqiqlaydi."]},
+ tip:{ru:"Это требования закона Республики Узбекистан о противодействии легализации преступных доходов и финансированию терроризма. Точные пороги сумм и формы — во внутренних правилах банка.",uz:"Bu O'zbekiston Respublikasining jinoiy daromadlarni legallashtirish va terrorizmni moliyalashtirishga qarshi kurashish to'g'risidagi qonuni talablari. Summalarning aniq chegaralari va shakllari — bankning ichki qoidalarida."},
+ quiz:[
+  {a:2,ru:{q:"Сколько цифр в ПИНФЛ?",o:["9","10","14"],e:"ПИНФЛ — 14-значный номер, он есть в ID-карте и биометрическом паспорте."},uz:{q:"JShShIRda nechta raqam bor?",o:["9","10","14"],e:"JShShIR — 14 xonali raqam, u ID-karta va biometrik pasportda bor."}},
+  {a:0,ru:{q:"Клиент принёс доверенность. Что проверить?",o:["Срок действия и какие операции она разрешает","Только подпись","Ничего, раз есть бумага"],e:"Доверенность может быть просрочена или не разрешать нужную операцию."},uz:{q:"Mijoz ishonchnoma olib keldi. Nimani tekshirish kerak?",o:["Amal qilish muddati va qaysi amallarga ruxsat berishini","Faqat imzoni","Hech narsani, qog'oz bo'lsa bo'ldi"],e:"Ishonchnoma muddati o'tgan yoki kerakli amalga ruxsat bermasligi mumkin."}},
+  {a:1,ru:{q:"Можно ли сказать клиенту, что о его операции сообщили как о подозрительной?",o:["Да, честно предупредить","Нет, закон это запрещает","Только если он спросит"],e:"Предупреждение клиента запрещено — это мешает проверке."},uz:{q:"Mijozga uning amali shubhali deb xabar qilinganini aytish mumkinmi?",o:["Ha, halollik bilan ogohlantirish","Yo'q, qonun buni taqiqlaydi","Faqat u so'rasa"],e:"Mijozni ogohlantirish taqiqlangan — bu tekshiruvga xalaqit beradi."}},
+  {a:2,ru:{q:"Что из этого — признак подозрительной операции?",o:["Клиент оплачивает свет","Клиент снимает пенсию","Крупную сумму делят на много мелких взносов подряд"],e:"Дробление сумм часто используют, чтобы обойти контроль."},uz:{q:"Quyidagilardan qaysi biri shubhali amal belgisi?",o:["Mijoz svet uchun to'layapti","Mijoz pensiyasini olyapti","Katta summa ketma-ket ko'p mayda to'lovlarga bo'linyapti"],e:"Summani bo'laklash ko'pincha nazoratni chetlab o'tish uchun ishlatiladi."}}]},
+
+{id:'b3',lv:1,min:7,nowarn:true,calc:true,
+ t:{ru:"Обмен валюты",uz:"Valyuta ayirboshlash"},s:{ru:"Курс покупки и продажи, спред, проверка долларов",uz:"Sotib olish va sotish kursi, spred, dollarni tekshirish"},
+ svg:l=>svg(box(20,30,140,70,SOFT)+tx(90,56,R(l,'Банк ПОКУПАЕТ','Bank SOTIB OLADI'),{w:700,s:12})+tx(90,80,R(l,'курс ниже','kurs pastroq'),{s:11,c:MU})+box(200,30,140,70,'color-mix(in srgb,var(--accent) 34%,var(--surface))')+tx(270,56,R(l,'Банк ПРОДАЁТ','Bank SOTADI'),{w:700,s:12})+tx(270,80,R(l,'курс выше','kurs yuqoriroq'),{s:11,c:MU})+
+   `<path d="M90 110 v30 h180 v-30" fill="none" stroke="${AC}" stroke-width="2"/>`+tx(180,160,R(l,'разница = спред (доход банка)','farq = spred (bank daromadi)'),{w:700,s:12,c:AC})+
+   box(20,180,320,56,'var(--surface)')+tx(180,202,R(l,'Клиент продаёт $ → получает сумы по курсу ПОКУПКИ','Mijoz $ sotadi → so\'mni SOTIB OLISH kursida oladi'),{s:11})+tx(180,222,R(l,'Клиент покупает $ → платит сумы по курсу ПРОДАЖИ','Mijoz $ sotib oladi → so\'mni SOTISH kursida to\'laydi'),{s:11}),
+  R(l,"Курс покупки ниже курса продажи; разница — спред","Sotib olish kursi sotish kursidan past; farq — spred"),245),
+ table:{head:{ru:["Признак доллара США","Как проверить"],uz:["AQSh dollari belgisi","Qanday tekshirish"]},rows:{
+  ru:[["Портрет-водяной знак","На просвет виден портрет, как на купюре, в пустом поле справа"],["Защитная нить","На просвет — полоска с надписью USA и номиналом; под УФ светится своим цветом для каждого номинала"],["Цифра номинала","На купюрах от 10 $ в правом нижнем углу меняет цвет при наклоне"],["Синяя 3D-лента (100 $)","При наклоне изображения на ленте «двигаются»"],["Рельеф","Одежда на портрете шершавая на ощупь"]],
+  uz:[["Portret — suv belgisi","Yorug'likka qaralganda o'ngdagi bo'sh joyda pul ustidagidek portret ko'rinadi"],["Himoya ipi","Yorug'likka qaralganda — USA yozuvi va nominal bilan chiziq; UB ostida har bir nominal uchun o'z rangida yonadi"],["Nominal raqami","10 $ dan boshlab pastki o'ng burchakda egilganda rangi o'zgaradi"],["Ko'k 3D-lenta (100 $)","Egilganda lentadagi tasvirlar «harakatlanadi»"],["Bo'rtma","Portretdagi kiyim ushlaganda g'adir-budur"]]}},
+ steps:{ru:["Курс на день устанавливает ваш банк и показывает на табло. Работайте только по курсу из программы.","Уточните у клиента, что он делает: продаёт валюту (курс покупки банка) или покупает (курс продажи).","Проверьте каждую купюру иностранной валюты так же внимательно, как сумы: просвет, наклон, ощупь, детектор.","Купюры с надрывами, надписями или очень старые банк может не принять или принять с комиссией — смотрите правила своего банка.","Посчитайте сумму в программе, назовите её клиенту и выдайте чек о покупке или продаже валюты.","Пересчитайте выдаваемые деньги при клиенте."],
+       uz:["Kunlik kursni bankingiz belgilaydi va tabloda ko'rsatadi. Faqat dasturdagi kurs bo'yicha ishlang.","Mijozdan nima qilayotganini aniqlang: valyuta sotyapti (bankning sotib olish kursi) yoki sotib olyapti (sotish kursi).","Har bir chet el pulini so'm kabi diqqat bilan tekshiring: yorug'lik, egish, ushlash, detektor.","Yirtilgan, yozuvli yoki juda eski pullarni bank qabul qilmasligi yoki komissiya bilan qabul qilishi mumkin — bankingiz qoidalariga qarang.","Summani dasturda hisoblang, mijozga ayting va valyuta sotib olish yoki sotish cheki bering.","Beriladigan pulni mijoz oldida qayta sanang."]},
+ tip:{ru:"Конкретные курсы и комиссии меняются каждый день и отличаются между банками. В калькуляторе вводите курс со своего табло — приложение не показывает «настоящие» курсы.",uz:"Aniq kurslar va komissiyalar har kuni o'zgaradi va banklarda farq qiladi. Kalkulyatorga o'z tablongizdagi kursni kiriting — ilova «haqiqiy» kurslarni ko'rsatmaydi."},
+ quiz:[
+  {a:0,ru:{q:"Клиент продаёт доллары банку. По какому курсу считают?",o:["По курсу покупки банка","По курсу продажи банка","По курсу ЦБ"],e:"Банк покупает у клиента валюту — значит, курс покупки."},uz:{q:"Mijoz bankka dollar sotyapti. Qaysi kurs bo'yicha hisoblanadi?",o:["Bankning sotib olish kursi bo'yicha","Bankning sotish kursi bo'yicha","Markaziy bank kursi bo'yicha"],e:"Bank mijozdan valyuta sotib oladi — demak, sotib olish kursi."}},
+  {a:1,ru:{q:"Что такое спред?",o:["Комиссия за пересчёт","Разница между курсом продажи и покупки","Курс ЦБ"],e:"Спред — основной доход банка на обмене."},uz:{q:"Spred nima?",o:["Sanash uchun komissiya","Sotish va sotib olish kurslari orasidagi farq","Markaziy bank kursi"],e:"Spred — bankning ayirboshlashdagi asosiy daromadi."}},
+  {a:2,ru:{q:"Где кассир берёт курс для операции?",o:["В интернете","У клиента","В программе банка, на текущий момент"],e:"Курс банка может меняться даже в течение дня."},uz:{q:"Kassir amal uchun kursni qayerdan oladi?",o:["Internetdan","Mijozdan","Bank dasturidan, ayni paytdagi"],e:"Bank kursi kun davomida ham o'zgarishi mumkin."}},
+  {a:1,ru:{q:"Как проверить водяной знак на долларе?",o:["Потереть пальцем","Посмотреть на просвет: в пустом поле виден портрет","Понюхать"],e:"Водяной знак — внутри бумаги, виден только на просвет."},uz:{q:"Dollardagi suv belgisini qanday tekshirish kerak?",o:["Barmoq bilan ishqalash","Yorug'likka qarash: bo'sh joyda portret ko'rinadi","Hidlash"],e:"Suv belgisi qog'oz ichida, faqat yorug'likka qaralganda ko'rinadi."}}]},
+
+{id:'b4',lv:1,min:6,nowarn:true,
+ t:{ru:"Платежи, переводы и карты",uz:"To'lovlar, o'tkazmalar va kartalar"},s:{ru:"Коммуналка, переводы, Humo и Uzcard, реквизиты",uz:"Kommunal, o'tkazmalar, Humo va Uzcard, rekvizitlar"},
+ svg:l=>svg(tile6([[10,10,'💡',R(l,'Коммуналка','Kommunal'),R(l,'свет, газ, вода','svet, gaz, suv')],[130,10,'🏛',R(l,'Налоги, штрафы','Soliq, jarima'),R(l,'по реквизитам','rekvizitlar bo\'yicha')],[250,10,'🌍',R(l,'Переводы','O\'tkazmalar'),R(l,'внутри страны и в другие','ichki va boshqa davlatlarga')],
+   [10,128,'💳',R(l,'Humo, Uzcard','Humo, Uzcard'),R(l,'местные карты','mahalliy kartalar')],[130,128,'🌐',R(l,'Visa, Mastercard','Visa, Mastercard'),R(l,'для заграницы','chet el uchun')],[250,128,'📱',R(l,'Приложение','Ilova'),R(l,'помочь установить','o\'rnatishga yordam')]]),
+  R(l,"Виды платежей и карт: коммунальные, налоги, переводы, карты Humo, Uzcard, Visa, Mastercard, мобильное приложение","To'lov va karta turlari: kommunal, soliq, o'tkazmalar, Humo, Uzcard, Visa, Mastercard kartalari, mobil ilova"),245),
+ table:{head:{ru:["Что проверить","Почему"],uz:["Nimani tekshirish","Nima uchun"]},rows:{
+  ru:[["Получатель и счёт","Ошибка в одной цифре — деньги уйдут не туда, вернуть трудно"],["Назначение платежа","Для налогов и штрафов неверное назначение = платёж «повиснет»"],["Сумма и комиссия","Клиент должен знать итог до оплаты"],["Перевод: ФИО получателя и страна","Для международных переводов — точно как в документе получателя"],["Чек или квитанция","Всегда выдавать: это доказательство оплаты"]],
+  uz:[["Oluvchi va hisob raqami","Bitta raqamda xato — pul boshqa joyga ketadi, qaytarish qiyin"],["To'lov maqsadi","Soliq va jarimalarda noto'g'ri maqsad = to'lov «osilib qoladi»"],["Summa va komissiya","Mijoz to'lovdan oldin yakuniy summani bilishi kerak"],["O'tkazma: oluvchining F.I.Sh. va davlati","Xalqaro o'tkazmalarda — oluvchi hujjatidagidek aniq"],["Chek yoki kvitansiya","Doim berish kerak: bu to'lov isboti"]]}},
+ steps:{ru:["Спросите, что и кому клиент хочет оплатить или перевести, и попросите реквизиты (квитанцию, номер лицевого счёта, данные получателя).","Введите данные и прочитайте их клиенту вслух или покажите на экране.","Назовите комиссию и итоговую сумму до проведения платежа.","При выдаче карты объясните: PIN-код знает только владелец, его не пишут на карте и никому не говорят.","Предложите помочь установить мобильное приложение банка — многие платежи клиент потом сделает сам, без очереди.","Выдайте чек и попросите проверить его, не отходя от окна."],
+       uz:["Mijoz nima va kimga to'lamoqchi yoki o'tkazmoqchi ekanini so'rang va rekvizitlarni so'rang (kvitansiya, shaxsiy hisob raqami, oluvchi ma'lumotlari).","Ma'lumotlarni kiriting va mijozga ovoz chiqarib o'qing yoki ekranda ko'rsating.","To'lovni o'tkazishdan oldin komissiya va yakuniy summani ayting.","Karta berishda tushuntiring: PIN-kodni faqat egasi biladi, u kartaga yozilmaydi va hech kimga aytilmaydi.","Bank mobil ilovasini o'rnatishga yordam berishni taklif qiling — ko'p to'lovlarni mijoz keyin o'zi, navbatsiz qiladi.","Chek bering va oynadan ketmay tekshirishni so'rang."]},
+ tip:{ru:"Humo и Uzcard — национальные платёжные системы Узбекистана для расчётов внутри страны. Для покупок за границей нужна карта международной системы — Visa, Mastercard или другой, которую выпускает банк.",uz:"Humo va Uzcard — O'zbekistonning mamlakat ichidagi hisob-kitoblar uchun milliy to'lov tizimlari. Chet elda xarid uchun xalqaro tizim kartasi kerak — Visa, Mastercard yoki bank chiqaradigan boshqasi."},
+ quiz:[
+  {a:1,ru:{q:"Почему так важно проверить номер счёта получателя?",o:["Это формальность","Ошибочный платёж трудно вернуть","Так быстрее"],e:"Деньги уйдут на чужой счёт, возврат — долгая процедура."},uz:{q:"Nima uchun oluvchi hisob raqamini tekshirish juda muhim?",o:["Bu rasmiyatchilik","Xato to'lovni qaytarish qiyin","Shunday tezroq"],e:"Pul begona hisobga ketadi, qaytarish — uzoq jarayon."}},
+  {a:0,ru:{q:"Когда клиенту называют комиссию?",o:["До проведения платежа","После, в чеке","Не называют"],e:"Клиент должен согласиться с итоговой суммой заранее."},uz:{q:"Mijozga komissiya qachon aytiladi?",o:["To'lov o'tkazilishidan oldin","Keyin, chekda","Aytilmaydi"],e:"Mijoz yakuniy summaga oldindan rozi bo'lishi kerak."}},
+  {a:2,ru:{q:"Что сказать клиенту о PIN-коде при выдаче карты?",o:["Записать его на карте","Сообщить кассиру на всякий случай","Знает только он, не записывать на карте и никому не говорить"],e:"Даже сотрудник банка никогда не спрашивает PIN-код."},uz:{q:"Karta berishda mijozga PIN-kod haqida nima deyiladi?",o:["Uni kartaga yozib qo'yish","Har ehtimolga qarshi kassirga aytish","Faqat u biladi, kartaga yozilmaydi va hech kimga aytilmaydi"],e:"Hatto bank xodimi ham PIN-kodni hech qachon so'ramaydi."}},
+  {a:1,ru:{q:"Какие карты — национальные платёжные системы Узбекистана?",o:["Visa и Mastercard","Humo и Uzcard","UnionPay и Mir"],e:"Humo и Uzcard работают внутри страны."},uz:{q:"Qaysi kartalar O'zbekistonning milliy to'lov tizimlari?",o:["Visa va Mastercard","Humo va Uzcard","UnionPay va Mir"],e:"Humo va Uzcard mamlakat ichida ishlaydi."}}]},
+
+{id:'b5',lv:1,min:6,nowarn:true,calc:true,
+ t:{ru:"Конец дня: сверка, излишки и недостачи",uz:"Kun oxiri: solishtirish, ortiqcha va kamomad"},s:{ru:"Остаток кассы, отчёт, что делать при расхождении",uz:"Kassa qoldig'i, hisobot, farq bo'lganda nima qilish"},
+ svg:l=>svg(box(20,20,320,40,SOFT)+tx(180,45,R(l,'Остаток утром + Приход − Расход = Остаток вечером','Ertalabki qoldiq + Kirim − Chiqim = Kechki qoldiq'),{w:700,s:12})+
+   box(20,80,100,60,'var(--surface)')+tx(70,104,R(l,'Совпало','Mos keldi'),{w:700,s:12,c:GR})+tx(70,122,R(l,'сдать кассу','kassani topshirish'),{s:10,c:MU})+
+   box(130,80,100,60,'var(--surface)')+tx(180,104,R(l,'Излишек','Ortiqcha'),{w:700,s:12,c:AC})+tx(180,122,R(l,'оприходовать','kirim qilish'),{s:10,c:MU})+
+   box(240,80,100,60,'var(--surface)')+tx(290,104,R(l,'Недостача','Kamomad'),{w:700,s:12,c:RED})+tx(290,122,R(l,'сообщить сразу','darhol xabar berish'),{s:10,c:MU})+
+   box(20,160,320,74,'var(--surface)')+tx(180,182,R(l,'Расхождение? Сначала ищите ошибку:','Farq bormi? Avval xatoni qidiring:'),{w:700,s:12})+tx(180,202,R(l,'пересчёт по номиналам, проверка операций,','nominallar bo\'yicha qayta sanash, amallarni tekshirish,'),{s:11})+tx(180,220,R(l,'забытые корешки, столы и ящики','unutilgan bog\'lamlar, stol va qutilar'),{s:11}),
+  R(l,"Сверка кассы в конце дня: остаток, излишек, недостача","Kun oxirida kassani solishtirish: qoldiq, ortiqcha, kamomad"),245),
+ table:{head:{ru:["Частая причина расхождения","Как избежать"],uz:["Farqning ko'p sababi","Qanday oldini olish"]},rows:{
+  ru:[["Выдали лишнюю купюру","Считать при клиенте, класть купюры по одной"],["Операцию провели, а деньги не взяли (или наоборот)","Проводить операцию только после пересчёта"],["Перепутали номинал","Сортировать по номиналам, не смешивать 50 000 и 5 000"],["Фальшивка в кассе","Проверять крупные купюры по нескольким признакам"],["Касса была открыта, кассир отходил","Закрывать кассу, даже уходя на минуту"]],
+  uz:[["Ortiqcha pul berib yuborilgan","Mijoz oldida sanash, pullarni bittadan qo'yish"],["Amal o'tkazilgan, pul olinmagan (yoki aksincha)","Amalni faqat sanab bo'lgandan keyin o'tkazish"],["Nominal adashtirilgan","Nominallar bo'yicha saralash, 50 000 va 5 000 ni aralashtirmaslik"],["Kassada qalbaki pul","Yirik pullarni bir nechta belgi bo'yicha tekshirish"],["Kassa ochiq qolgan, kassir ketgan","Bir daqiqaga ketganda ham kassani yopish"]]}},
+ steps:{ru:["В конце смены распечатайте отчёт по кассе из программы: остаток на утро, приход, расход, остаток.","Пересчитайте деньги по номиналам и запишите количество листов каждого номинала (удобно в калькуляторе «Пересчёт кассы»).","Сравните фактическую сумму с остатком по программе.","Если не сходится, проверьте ещё раз: операции за день, корешки, ящики, мусорную корзину, пол под столом.","Излишек нельзя забирать себе, недостачу нельзя «закрывать» своими деньгами тайком. О любом расхождении сразу сообщите старшему кассиру.","Сдайте кассу под подпись и подпишите отчёт."],
+       uz:["Smena oxirida dasturdan kassa hisobotini chop eting: ertalabki qoldiq, kirim, chiqim, qoldiq.","Pulni nominallar bo'yicha sanang va har bir nominal varaqlari sonini yozing («Kassani sanash» kalkulyatorida qulay).","Haqiqiy summani dasturdagi qoldiq bilan solishtiring.","Mos kelmasa, yana tekshiring: kunlik amallar, bog'lamlar, qutilar, axlat savati, stol osti.","Ortiqchani o'zingizga olish mumkin emas, kamomadni yashirincha o'z pulingiz bilan «yopish» mumkin emas. Har qanday farq haqida darhol katta kassirga xabar bering.","Kassani imzo bilan topshiring va hisobotni imzolang."]},
+ tip:{ru:"Излишек — это тоже ошибка: значит, какой-то клиент получил меньше. Банк оприходует излишек и вернёт деньги клиенту, когда тот обратится.",uz:"Ortiqcha ham xato: demak, qaysidir mijoz kamroq olgan. Bank ortiqchani kirim qiladi va mijoz murojaat qilganda pulini qaytaradi."},
+ quiz:[
+  {a:2,ru:{q:"Как считается остаток кассы вечером?",o:["Приход − Расход","Остаток утром − Приход","Остаток утром + Приход − Расход"],e:"Это формула любой кассы."},uz:{q:"Kechki kassa qoldig'i qanday hisoblanadi?",o:["Kirim − Chiqim","Ertalabki qoldiq − Kirim","Ertalabki qoldiq + Kirim − Chiqim"],e:"Bu har qanday kassaning formulasi."}},
+  {a:1,ru:{q:"В кассе излишек 50 000 сумов. Что делать?",o:["Забрать себе","Сообщить старшему, излишек оприходуют","Положить в следующий день"],e:"Излишек — чьи-то деньги, их вернут клиенту."},uz:{q:"Kassada 50 000 so'm ortiqcha. Nima qilish kerak?",o:["O'zimga olaman","Katta xodimga xabar beraman, ortiqcha kirim qilinadi","Keyingi kunga qo'yaman"],e:"Ortiqcha — kimningdir puli, u mijozga qaytariladi."}},
+  {a:0,ru:{q:"Обнаружили недостачу. Первый шаг?",o:["Перепроверить операции и пересчитать по номиналам","Доложить свои деньги, чтобы никто не узнал","Уйти домой"],e:"Часто «недостача» — это ошибка пересчёта или забытый корешок."},uz:{q:"Kamomad topildi. Birinchi qadam?",o:["Amallarni qayta tekshirish va nominallar bo'yicha sanash","Hech kim bilmasligi uchun o'z pulimni qo'shaman","Uyga ketaman"],e:"Ko'pincha «kamomad» — sanashdagi xato yoki unutilgan bog'lam."}},
+  {a:1,ru:{q:"Как снизить риск выдать лишнюю купюру?",o:["Считать быстрее","Считать при клиенте и класть купюры по одной","Не считать мелочь"],e:"Аккуратность важнее скорости."},uz:{q:"Ortiqcha pul berib yuborish xavfini qanday kamaytirish mumkin?",o:["Tezroq sanash","Mijoz oldida sanash va pullarni bittadan qo'yish","Maydasini sanamaslik"],e:"Tezlikdan ko'ra puxtalik muhimroq."}}]},
+/* ---------- LEVEL 3: консультант / старший операционист ---------- */
+{id:'c1',lv:2,min:8,nowarn:true,calc:true,
+ t:{ru:"Вклады и проценты",uz:"Omonatlar va foizlar"},s:{ru:"Срочный и до востребования, капитализация, гарантия",uz:"Muddatli va talab qilib olinguncha, kapitalizatsiya, kafolat"},
+ svg:l=>{const b=(x,h,c,a,v)=>`<rect x="${x}" y="${200-h}" width="70" height="${h}" rx="4" fill="${c}" stroke="var(--fg)" stroke-width="1.2"/>`+tx(x+35,192-h,v,{w:700,s:12})+tx(x+35,218,a,{s:11});
+  return svg(`<path d="M30 200 H330" stroke="var(--muted)" stroke-width="1.5"/>`+b(50,120,'color-mix(in srgb,var(--muted) 25%,var(--surface))',R(l,'вклад','omonat'),'10 000 000')+b(145,144,SOFT,R(l,'простые %','oddiy %'),'12 000 000')+b(240,158,'color-mix(in srgb,var(--accent) 45%,var(--surface))',R(l,'капитализация','kapitalizatsiya'),'12 193 911')+
+   tx(180,30,R(l,'Пример: 20 % годовых, 12 месяцев (ставка условная)','Misol: yillik 20 %, 12 oy (stavka shartli)'),{s:11,c:MU})+tx(180,240,R(l,'Капитализация: проценты каждый месяц добавляются к вкладу','Kapitalizatsiya: foizlar har oy omonatga qo\'shiladi'),{s:10.5,c:AC,w:700}),
+  R(l,"Сравнение: вклад 10 миллионов, простые проценты дают 12 миллионов, с ежемесячной капитализацией около 12,19 миллиона","Taqqoslash: 10 million omonat, oddiy foiz 12 million, har oylik kapitalizatsiya bilan taxminan 12,19 million"),250)},
+ table:{head:{ru:["Термин","Простыми словами"],uz:["Atama","Oddiy so'zlar bilan"]},rows:{
+  ru:[["Срочный вклад","Деньги лежат определённый срок, ставка выше. Досрочно снять можно, но проценты обычно пересчитают по низкой ставке"],["До востребования","Снять можно в любой момент, ставка низкая"],["Годовая ставка","Процент за год. За 6 месяцев на 20 % годовых получится около 10 %, а не 20 %"],["Капитализация","Проценты добавляются к вкладу и в следующем месяце тоже приносят доход"],["Пополнение и снятие","Можно ли докладывать и частично снимать — зависит от вида вклада"],["Гарантия вкладов","Вклады граждан защищены Фондом гарантирования вкладов. Размер гарантии устанавливает закон — актуальную сумму смотрите на официальном сайте"]],
+  uz:[["Muddatli omonat","Pul ma'lum muddat turadi, stavka yuqoriroq. Muddatidan oldin olish mumkin, lekin foizlar odatda past stavka bo'yicha qayta hisoblanadi"],["Talab qilib olinguncha","Istalgan payt olish mumkin, stavka past"],["Yillik stavka","Bir yil uchun foiz. Yillik 20 % da 6 oyga 20 % emas, taxminan 10 % bo'ladi"],["Kapitalizatsiya","Foizlar omonatga qo'shiladi va keyingi oyda ular ham daromad keltiradi"],["To'ldirish va yechish","Qo'shib borish va qisman yechish mumkinmi — omonat turiga bog'liq"],["Omonatlar kafolati","Fuqarolar omonatlari Omonatlarni kafolatlash jamg'armasi tomonidan himoyalangan. Kafolat miqdorini qonun belgilaydi — amaldagi summani rasmiy saytdan qarang"]]}},
+ steps:{ru:["Спросите цель: «На какой срок и для чего копите? Понадобятся ли деньги раньше?»","Предложите подходящие вклады своего банка и сравните их: срок, ставка, капитализация, пополнение, досрочное снятие.","Посчитайте доход в калькуляторе при клиенте — на реальной сумме и сроке.","Честно скажите, что будет при досрочном снятии.","Объясните налог на доход по вкладу и гарантию вкладов так, как это записано в условиях банка, без своих догадок.","Дайте клиенту договор и попросите прочитать условия перед подписью."],
+       uz:["Maqsadni so'rang: «Qancha muddatga va nima uchun yig'yapsiz? Pul oldinroq kerak bo'ladimi?»","Bankingizning mos omonatlarini taklif qiling va solishtiring: muddat, stavka, kapitalizatsiya, to'ldirish, muddatidan oldin yechish.","Daromadni mijoz oldida kalkulyatorda haqiqiy summa va muddat bilan hisoblang.","Muddatidan oldin yechilganda nima bo'lishini halol ayting.","Omonat daromadi solig'i va omonatlar kafolatini bank shartlarida yozilganidek, o'z taxminingizsiz tushuntiring.","Mijozga shartnomani bering va imzolashdan oldin shartlarni o'qishni so'rang."]},
+ tip:{ru:"Ставки по вкладам меняются вслед за ставкой Центрального банка. В приложении ставки только для примера — всегда считайте по текущим условиям своего банка.",uz:"Omonat stavkalari Markaziy bank stavkasiga qarab o'zgaradi. Ilovadagi stavkalar faqat misol uchun — doim bankingizning joriy shartlari bo'yicha hisoblang."},
+ quiz:[
+  {a:1,ru:{q:"Вклад под 20 % годовых на 6 месяцев. Какой примерно доход в процентах?",o:["20 %","Около 10 %","40 %"],e:"Ставка годовая: за полгода — примерно половина."},uz:{q:"Yillik 20 % li omonat 6 oyga. Daromad taxminan necha foiz?",o:["20 %","Taxminan 10 %","40 %"],e:"Stavka yillik: yarim yilga — taxminan yarmi."}},
+  {a:0,ru:{q:"Что такое капитализация процентов?",o:["Проценты добавляются к вкладу и тоже приносят доход","Банк забирает проценты","Проценты платят раз в 5 лет"],e:"Поэтому с капитализацией итог больше, чем с простыми процентами."},uz:{q:"Foizlar kapitalizatsiyasi nima?",o:["Foizlar omonatga qo'shiladi va ular ham daromad keltiradi","Bank foizlarni oladi","Foizlar 5 yilda bir marta to'lanadi"],e:"Shuning uchun kapitalizatsiya bilan natija oddiy foizdan ko'p."}},
+  {a:2,ru:{q:"Клиенту могут понадобиться деньги в любой момент. Что предложить?",o:["Срочный вклад на 3 года","Ничего","Вклад до востребования или вклад с частичным снятием"],e:"Иначе при досрочном снятии он потеряет проценты."},uz:{q:"Mijozga pul istalgan payt kerak bo'lishi mumkin. Nima taklif qilasiz?",o:["3 yillik muddatli omonat","Hech narsa","Talab qilib olinguncha yoki qisman yechiladigan omonat"],e:"Aks holda muddatidan oldin yechganda foizlarni yo'qotadi."}},
+  {a:1,ru:{q:"Как говорить клиенту о гарантии вкладов?",o:["«Гарантия на любую сумму, навсегда»","Как записано в законе и условиях банка, без своих догадок","Не говорить вообще"],e:"Размер гарантии устанавливает закон и он может меняться."},uz:{q:"Mijozga omonatlar kafolati haqida qanday gapirish kerak?",o:["«Har qanday summaga, abadiy kafolat»","Qonun va bank shartlarida yozilganidek, o'z taxminisiz","Umuman gapirmaslik"],e:"Kafolat miqdorini qonun belgilaydi va u o'zgarishi mumkin."}}]},
+
+{id:'c2',lv:2,min:8,nowarn:true,calc:true,
+ t:{ru:"Кредиты: аннуитет и дифференцированный платёж",uz:"Kreditlar: annuitet va differensial to'lov"},s:{ru:"График, переплата, долговая нагрузка, кредитная история",uz:"Jadval, ortiqcha to'lov, qarz yuki, kredit tarixi"},
+ svg:l=>{let s=`<path d="M30 190 H340" stroke="var(--muted)" stroke-width="1.5"/>`;for(let k=0;k<12;k++){const d=1240000-20000*k;const x=36+k*25;s+=`<rect x="${x}" y="${190-1134715/11000}" width="10" height="${1134715/11000}" fill="${SOFT}" stroke="var(--fg)" stroke-width=".8"/><rect x="${x+11}" y="${190-d/11000}" width="10" height="${d/11000}" fill="color-mix(in srgb,var(--accent) 50%,var(--surface))" stroke="var(--fg)" stroke-width=".8"/>`}
+  return svg(s+`<rect x="40" y="18" width="12" height="12" fill="${SOFT}" stroke="var(--fg)"/>`+tx(58,28,R(l,'аннуитет: 1 134 715 каждый месяц','annuitet: har oy 1 134 715'),{a:'start',s:11})+`<rect x="40" y="36" width="12" height="12" fill="color-mix(in srgb,var(--accent) 50%,var(--surface))" stroke="var(--fg)"/>`+tx(58,46,R(l,'дифференц.: 1 240 000 → 1 020 000','differensial: 1 240 000 → 1 020 000'),{a:'start',s:11})+
+   tx(180,212,R(l,'Пример: 12 000 000 на 12 месяцев, 24 % годовых (ставка условная)','Misol: 12 000 000, 12 oyga, yillik 24 % (stavka shartli)'),{s:10.5,c:MU})+tx(180,234,R(l,'Переплата: аннуитет 1 616 582 · дифференц. 1 560 000','Ortiqcha to\'lov: annuitet 1 616 582 · differensial 1 560 000'),{s:11,w:700,c:AC}),
+  R(l,"Сравнение графиков: аннуитет — равные платежи, дифференцированный — платежи уменьшаются, переплата меньше","Jadvallar taqqoslanishi: annuitet — teng to'lovlar, differensial — to'lovlar kamayadi, ortiqcha to'lov kamroq"),245)},
+ table:{head:{ru:["Термин","Простыми словами"],uz:["Atama","Oddiy so'zlar bilan"]},rows:{
+  ru:[["Аннуитетный платёж","Каждый месяц одна и та же сумма. В начале в ней больше процентов, в конце — больше долга"],["Дифференцированный","Долг гасится равными частями, проценты — на остаток. Первые платежи большие, потом меньше; переплата меньше"],["Переплата","Сколько клиент отдаст сверх взятой суммы: проценты + обязательные комиссии"],["Полная стоимость","Все расходы по кредиту в процентах годовых — сравнивать кредиты нужно по ней, а не только по ставке"],["Долговая нагрузка","Какую часть дохода съедают платежи по всем кредитам. Лимит устанавливает ЦБ, банк обязан его проверить"],["Кредитная история","Все кредиты и просрочки клиента. Банк запрашивает её в кредитном бюро"]],
+  uz:[["Annuitet to'lov","Har oy bir xil summa. Boshida unda foiz ko'proq, oxirida — qarz ko'proq"],["Differensial","Qarz teng qismlarda, foiz — qoldiqqa. Birinchi to'lovlar katta, keyin kichikroq; ortiqcha to'lov kamroq"],["Ortiqcha to'lov","Mijoz olingan summadan ortiq qancha beradi: foizlar + majburiy komissiyalar"],["To'liq qiymat","Kreditning barcha xarajatlari yillik foizda — kreditlarni faqat stavka emas, shu bo'yicha solishtirish kerak"],["Qarz yuki","Barcha kreditlar bo'yicha to'lovlar daromadning qancha qismini oladi. Chegarani Markaziy bank belgilaydi, bank uni tekshirishi shart"],["Kredit tarixi","Mijozning barcha kreditlari va kechikishlari. Bank uni kredit byurosidan so'raydi"]]}},
+ steps:{ru:["Узнайте цель кредита, нужную сумму и доход клиента.","Покажите оба вида графика, если банк их предлагает, и посчитайте платёж в калькуляторе.","Назовите не только ставку, но и переплату и полную стоимость кредита.","Объясните, что будет при просрочке: пени, испорченная кредитная история, взыскание.","Предупредите: если платёж больше трети-половины дохода, жить станет тяжело — лучше меньшая сумма или дольше срок.","Никогда не обещайте одобрение: решение принимает банк после проверки."],
+       uz:["Kredit maqsadi, kerakli summa va mijoz daromadini bilib oling.","Bank taklif qilsa, ikkala jadval turini ko'rsating va to'lovni kalkulyatorda hisoblang.","Faqat stavkani emas, ortiqcha to'lov va kreditning to'liq qiymatini ham ayting.","Kechiktirilganda nima bo'lishini tushuntiring: penya, buzilgan kredit tarixi, undirish.","Ogohlantiring: to'lov daromadning uchdan biri–yarmidan ko'p bo'lsa, yashash og'ir bo'ladi — kichikroq summa yoki uzunroq muddat yaxshiroq.","Hech qachon ma'qullashni va'da qilmang: qarorni bank tekshiruvdan keyin qabul qiladi."]},
+ tip:{ru:"Честная консультация по кредиту — это когда клиент понимает, сколько он отдаст всего, а не только «сколько в месяц».",uz:"Kredit bo'yicha halol maslahat — bu mijoz faqat «oyiga qancha» emas, jami qancha berishini tushunishi."},
+ quiz:[
+  {a:0,ru:{q:"Чем аннуитетный платёж отличается от дифференцированного?",o:["Аннуитет — равные платежи, дифференцированный — убывающие","Ничем","Аннуитет — без процентов"],e:"У дифференцированного первые платежи больше, но переплата меньше."},uz:{q:"Annuitet to'lov differensialdan nimasi bilan farq qiladi?",o:["Annuitet — teng to'lovlar, differensial — kamayib boradi","Hech narsasi bilan","Annuitet — foizsiz"],e:"Differensialda birinchi to'lovlar kattaroq, lekin ortiqcha to'lov kamroq."}},
+  {a:2,ru:{q:"По какому показателю честнее сравнивать кредиты разных банков?",o:["По рекламе","Только по ставке","По полной стоимости кредита"],e:"В неё входят и проценты, и обязательные комиссии."},uz:{q:"Turli banklar kreditlarini qaysi ko'rsatkich bo'yicha solishtirish halolroq?",o:["Reklama bo'yicha","Faqat stavka bo'yicha","Kreditning to'liq qiymati bo'yicha"],e:"Unga foizlar ham, majburiy komissiyalar ham kiradi."}},
+  {a:1,ru:{q:"Клиент просит: «Пообещайте, что одобрят». Что ответить?",o:["Обещаю","Решение принимает банк после проверки, я помогу правильно подать заявку","Скажите, что одобрят, если заплатит мне"],e:"Обещать одобрение нельзя, а брать деньги за «помощь» — преступление."},uz:{q:"Mijoz so'rayapti: «Ma'qullanishini va'da qiling». Nima deysiz?",o:["Va'da beraman","Qarorni bank tekshiruvdan keyin qabul qiladi, arizani to'g'ri topshirishga yordam beraman","Menga pul to'lasa ma'qullanadi deyman"],e:"Ma'qullashni va'da qilib bo'lmaydi, «yordam» uchun pul olish esa jinoyat."}},
+  {a:2,ru:{q:"Где банк узнаёт о прошлых кредитах и просрочках клиента?",o:["У соседей","У самого клиента на словах","В кредитном бюро (кредитная история)"],e:"Кредитная история хранит все кредиты и просрочки."},uz:{q:"Bank mijozning oldingi kreditlari va kechikishlarini qayerdan biladi?",o:["Qo'shnilardan","Mijozning o'zidan og'zaki","Kredit byurosidan (kredit tarixi)"],e:"Kredit tarixida barcha kreditlar va kechikishlar saqlanadi."}}]},
+
+{id:'c3',lv:2,min:7,
+ t:{ru:"Мошенники и социальная инженерия",uz:"Firibgarlar va ijtimoiy muhandislik"},s:{ru:"Звонки «из банка», SMS-коды, дропперы, как защитить клиента",uz:"«Bankdan» qo'ng'iroqlar, SMS-kodlar, dropperlar, mijozni qanday himoya qilish"},
+ warnB:{ru:"Сотрудник банка никогда не спрашивает SMS-код, PIN и CVV.",uz:"Bank xodimi hech qachon SMS-kod, PIN va CVV ni so'ramaydi."},warn:{ru:"Повторяйте это каждому клиенту, особенно пожилым.",uz:"Buni har bir mijozga, ayniqsa keksalarga takrorlang."},
+ svg:l=>svg(tile6([[10,10,'📞',R(l,'«Звонок из банка»','«Bankdan qo\'ng\'iroq»'),R(l,'«ваша карта заблокирована»','«kartangiz bloklandi»')],[130,10,'🔢',R(l,'Просят код','Kod so\'rashadi'),R(l,'из SMS или PIN','SMS dan yoki PIN')],[250,10,'⏱',R(l,'Торопят','Shoshirishadi'),R(l,'«срочно, иначе…»','«tezda, bo\'lmasa…»')],
+   [10,128,'👮',R(l,'«Полиция», «ЦБ»','«Militsiya», «MB»'),R(l,'«переведите на защищённый»','«himoyalanganga o\'tkazing»')],[130,128,'🎁',R(l,'Выигрыш, работа','Yutuq, ish'),R(l,'«оплатите комиссию»','«komissiya to\'lang»')],[250,128,'🪪',R(l,'Дроппер','Dropper'),R(l,'«дай карту за деньги»','«pulga kartangni ber»')]]),
+  R(l,"Признаки мошенничества: звонок из банка, просьба кода, спешка, фальшивые полицейские, выигрыши, покупка чужих карт","Firibgarlik belgilari: bankdan qo'ng'iroq, kod so'rash, shoshirish, soxta militsiya, yutuqlar, birovning kartasini sotib olish"),245),
+ table:{head:{ru:["Схема","Что сказать клиенту"],uz:["Sxema","Mijozga nima deyish kerak"]},rows:{
+  ru:[["«Служба безопасности банка» звонит","Положите трубку и сами позвоните в банк по номеру на карте"],["Просят код из SMS","Код — это ваша подпись. Никому, даже «сотруднику банка»"],["«Переведите деньги на безопасный счёт»","Безопасных счетов не бывает. Это всегда мошенники"],["Предлагают деньги за свою карту","Это дроппер: деньги преступников пойдут через вас, отвечать будете вы"],["Родственник «попал в беду» и просит перевести","Перезвоните ему сами по известному номеру"]],
+  uz:[["«Bank xavfsizlik xizmati» qo'ng'iroq qiladi","Go'shakni qo'ying va bankka o'zingiz karta ustidagi raqam orqali qo'ng'iroq qiling"],["SMS dagi kodni so'rashadi","Kod — sizning imzoingiz. Hech kimga, hatto «bank xodimi»ga ham"],["«Pulni xavfsiz hisobga o'tkazing»","Xavfsiz hisob degan narsa yo'q. Bu doim firibgarlar"],["Kartangiz uchun pul taklif qilishadi","Bu dropper: jinoyatchilar puli siz orqali o'tadi, javobni siz berasiz"],["Qarindosh «muammoga tushib», pul o'tkazishni so'rayapti","Unga o'zingiz ma'lum raqam orqali qayta qo'ng'iroq qiling"]]}},
+ steps:{ru:["Будьте внимательны, если клиент нервничает, торопится, снимает или переводит необычно крупную сумму, всё время говорит по телефону.","Тактично спросите: «Скажите, вам кто-то звонил и попросил снять или перевести деньги?»","Объясните, что банк и полиция никогда не просят переводить деньги на «безопасный счёт».","Если подозреваете обман, по правилам банка можно предложить отложить операцию и пригласить старшего. Решение остаётся за клиентом.","Если клиент сообщает, что карту украли или данные узнали мошенники, сразу помогите заблокировать карту.","Не принимайте и не передавайте ничьи карты, коды и пароли — даже по просьбе коллег."],
+       uz:["Mijoz asabiylashsa, shoshilsa, g'ayrioddiy katta summa yechsa yoki o'tkazsa, doim telefonda gaplashib tursa, ehtiyot bo'ling.","Muloyim so'rang: «Ayting-chi, sizga kimdir qo'ng'iroq qilib pul yechish yoki o'tkazishni so'radimi?»","Bank va militsiya hech qachon pulni «xavfsiz hisob»ga o'tkazishni so'ramasligini tushuntiring.","Aldov deb shubhalansangiz, bank qoidalari bo'yicha amalni kechiktirishni taklif qilib, katta xodimni chaqirishingiz mumkin. Qaror mijozda qoladi.","Mijoz kartasi o'g'irlanganini yoki ma'lumotlarini firibgarlar bilib olganini aytsa, darhol kartani bloklashga yordam bering.","Hech kimning kartasi, kodi va parolini qabul qilmang va bermang — hatto hamkasblar so'rasa ham."]},
+ tip:{ru:"Одна спокойная фраза кассира «Вам случайно никто не звонил?» спасает пенсионерам миллионы сумов. Это и есть настоящая забота о клиенте.",uz:"Kassirning bitta xotirjam gapi «Sizga tasodifan hech kim qo'ng'iroq qilmadimi?» nafaqaxo'rlarning millionlab so'mini qutqaradi. Mijozga haqiqiy g'amxo'rlik shu."},
+ quiz:[
+  {a:2,ru:{q:"Кто может спросить у клиента код из SMS?",o:["Сотрудник банка","Полиция","Никто — код нельзя сообщать никому"],e:"Код из SMS подтверждает операцию от имени клиента."},uz:{q:"Mijozdan SMS kodni kim so'rashi mumkin?",o:["Bank xodimi","Militsiya","Hech kim — kodni hech kimga aytib bo'lmaydi"],e:"SMS kod amalni mijoz nomidan tasdiqlaydi."}},
+  {a:0,ru:{q:"Пенсионерка снимает все сбережения и постоянно говорит с кем-то по телефону. Ваши действия?",o:["Тактично спросить, не звонил ли ей кто-то, и предупредить о мошенниках","Молча выдать деньги","Отказать без объяснений"],e:"Типичный признак обмана. Решение — за клиентом, но предупредить нужно."},uz:{q:"Nafaqaxo'r ayol barcha jamg'armasini yechyapti va doim kim bilandir telefonda gaplashyapti. Nima qilasiz?",o:["Muloyim, unga kimdir qo'ng'iroq qilganini so'rab, firibgarlar haqida ogohlantiraman","Indamay pulni beraman","Tushuntirmasdan rad etaman"],e:"Aldovning odatiy belgisi. Qaror mijozda, lekin ogohlantirish kerak."}},
+  {a:1,ru:{q:"Кто такой дроппер?",o:["Сотрудник банка","Человек, через карту которого проводят деньги мошенников","Курьер"],e:"За это грозит ответственность, даже если человек «просто продал карту»."},uz:{q:"Dropper kim?",o:["Bank xodimi","Kartasi orqali firibgarlar puli o'tkaziladigan odam","Kuryer"],e:"Odam «shunchaki kartasini sotgan» bo'lsa ham, buning uchun javobgarlik bor."}},
+  {a:1,ru:{q:"Что посоветовать клиенту, если звонит «служба безопасности банка»?",o:["Выполнить их просьбы","Положить трубку и самому позвонить в банк по номеру на карте","Назвать только CVV"],e:"Номер на карте — надёжный способ связаться с настоящим банком."},uz:{q:"«Bank xavfsizlik xizmati» qo'ng'iroq qilsa, mijozga nima maslahat berasiz?",o:["Ularning iltimoslarini bajarish","Go'shakni qo'yib, bankka o'zi karta ustidagi raqam orqali qo'ng'iroq qilish","Faqat CVV ni aytish"],e:"Karta ustidagi raqam — haqiqiy bank bilan bog'lanishning ishonchli yo'li."}}]},
+
+{id:'c4',lv:2,min:6,nowarn:true,
+ t:{ru:"Консультация и честные продажи, карьера",uz:"Maslahat, halol sotuv va martaba"},s:{ru:"Потребность клиента, без навязывания, как расти в банке",uz:"Mijoz ehtiyoji, majburlashsiz, bankda qanday o'sish"},
+ svg:l=>svg(flowV([[R(l,'Кассир-операционист','Kassir-operatsionist'),R(l,'касса, платежи, обмен','kassa, to\'lovlar, ayirboshlash')],[R(l,'Старший кассир','Katta kassir'),R(l,'касса филиала, контроль','filial kassasi, nazorat')],[R(l,'Консультант / менеджер','Konsultant / menejer'),R(l,'вклады, кредиты, карты','omonat, kredit, karta')],[R(l,'Кредитный специалист','Kredit mutaxassisi'),R(l,'анализ заёмщиков','qarz oluvchilar tahlili')],[R(l,'Руководитель офиса','Ofis rahbari'),R(l,'команда, план, клиенты','jamoa, reja, mijozlar')]]),
+  R(l,"Карьера в банке: кассир-операционист, старший кассир, консультант, кредитный специалист, руководитель офиса","Bankdagi martaba: kassir-operatsionist, katta kassir, konsultant, kredit mutaxassisi, ofis rahbari"),fh(5)),
+ table:{head:{ru:["Шаг консультации","Пример"],uz:["Maslahat qadami","Misol"]},rows:{
+  ru:[["Выявить потребность","«Для чего вам деньги? Когда понадобятся?»"],["Предложить 1–2 подходящих продукта","«Вам подойдёт вклад на 6 месяцев с пополнением»"],["Показать цифры","Посчитать доход или платёж в калькуляторе"],["Сказать о минусах","«Если снимете раньше, проценты пересчитают»"],["Дать подумать","«Возьмите условия, обсудите с семьёй»"]],
+  uz:[["Ehtiyojni aniqlash","«Pul nima uchun kerak? Qachon kerak bo'ladi?»"],["1–2 ta mos mahsulot taklif qilish","«Sizga to'ldiriladigan 6 oylik omonat mos keladi»"],["Raqamlarni ko'rsatish","Daromad yoki to'lovni kalkulyatorda hisoblash"],["Kamchiliklarini aytish","«Oldinroq yechsangiz, foizlar qayta hisoblanadi»"],["O'ylashga vaqt berish","«Shartlarni oling, oilangiz bilan maslahatlashing»"]]}},
+ steps:{ru:["Сначала вопросы, потом предложение. Клиенту нужно решение, а не «продукт месяца».","Предлагайте то, что клиенту реально нужно и по силам. Навязанный кредит или страховка вернутся жалобой.","Дополнительные продукты (карта, приложение, вклад) предлагайте, когда они помогают клиенту, — один раз, без давления.","Изучайте продукты своего банка: условия меняются, держите под рукой актуальные памятки.","Чтобы расти: работайте без недостач, учите узбекский и русский (полезен и английский), осваивайте кредитные и валютные операции.","Внутреннее обучение и аттестации банка — главный путь к повышению. Этот курс — только начальная подготовка."],
+       uz:["Avval savollar, keyin taklif. Mijozga «oyning mahsuloti» emas, yechim kerak.","Mijozga haqiqatan kerak va kuchi yetadigan narsani taklif qiling. Majburlangan kredit yoki sug'urta shikoyat bo'lib qaytadi.","Qo'shimcha mahsulotlarni (karta, ilova, omonat) mijozga yordam berganda — bir marta, bosimsiz taklif qiling.","Bankingiz mahsulotlarini o'rganing: shartlar o'zgaradi, amaldagi eslatmalarni qo'l ostida saqlang.","O'sish uchun: kamomadsiz ishlang, o'zbek va rus tillarini o'rganing (ingliz tili ham foydali), kredit va valyuta amallarini o'zlashtiring.","Bankning ichki o'qishlari va attestatsiyalari — lavozim ko'tarilishining asosiy yo'li. Bu kurs — faqat boshlang'ich tayyorgarlik."]},
+ tip:{ru:"Чтобы устроиться в банк, обычно нужно среднее специальное или высшее образование (экономика, финансы — плюс), уверенная работа с компьютером и аккуратность. Требования у банков разные — смотрите вакансии.",uz:"Bankka ishga kirish uchun odatda o'rta maxsus yoki oliy ma'lumot (iqtisod, moliya — afzallik), kompyuterda ishonchli ishlash va puxtalik kerak. Banklarning talablari har xil — vakansiyalarni qarang."},
+ quiz:[
+  {a:1,ru:{q:"С чего начинается хорошая консультация?",o:["С рассказа о продукте месяца","С вопросов о целях клиента","С подписания договора"],e:"Без понимания цели нельзя предложить подходящее решение."},uz:{q:"Yaxshi maslahat nimadan boshlanadi?",o:["Oyning mahsuloti haqida gapirishdan","Mijoz maqsadlari haqidagi savollardan","Shartnoma imzolashdan"],e:"Maqsadni tushunmay turib, mos yechim taklif qilib bo'lmaydi."}},
+  {a:0,ru:{q:"Нужно ли говорить клиенту о минусах продукта?",o:["Да, честно и заранее","Нет, он сам прочитает","Только если спросит"],e:"Скрытые минусы превращаются в жалобы и недоверие."},uz:{q:"Mijozga mahsulot kamchiliklarini aytish kerakmi?",o:["Ha, halol va oldindan","Yo'q, o'zi o'qiydi","Faqat so'rasa"],e:"Yashirilgan kamchiliklar shikoyat va ishonchsizlikka aylanadi."}},
+  {a:2,ru:{q:"Клиент пришёл оплатить свет. Как предложить ему приложение банка?",o:["Не отпускать, пока не установит","Не предлагать никогда","Один раз коротко сказать, что так можно платить без очереди"],e:"Предложение без давления — это помощь, а не навязывание."},uz:{q:"Mijoz svet uchun to'lagani keldi. Unga bank ilovasini qanday taklif qilish kerak?",o:["O'rnatmaguncha qo'yib yubormaslik","Hech qachon taklif qilmaslik","Bir marta qisqa, shunday navbatsiz to'lash mumkinligini aytish"],e:"Bosimsiz taklif — majburlash emas, yordam."}},
+  {a:1,ru:{q:"Что главное для повышения в банке?",o:["Знакомства","Работа без ошибок, знание продуктов и внутреннее обучение банка","Только стаж"],e:"Банки растят сотрудников через свои программы обучения и аттестации."},uz:{q:"Bankda lavozim ko'tarilishi uchun eng muhimi nima?",o:["Tanish-bilishlar","Xatosiz ish, mahsulotlarni bilish va bankning ichki o'qishlari","Faqat ish staji"],e:"Banklar xodimlarni o'z o'quv dasturlari va attestatsiyalari orqali o'stiradi."}}]}
+];
+
+// Level titles, short descriptions and certificate sources (Kasb Pro, unofficial). Bank staff have no ETKS разряды.
+const GRADES=[
+ {n:'1',nm:{ru:'Стажёр-кассир',uz:'Stajyor-kassir'},d:{ru:"Профессия, банкноты сума, пересчёт и безопасность кассы",uz:"Kasb, so'm banknotalari, sanash va kassa xavfsizligi"}},
+ {n:'2',nm:{ru:'Кассир-операционист',uz:'Kassir-operatsionist'},d:{ru:"Обслуживание, идентификация клиента, валюта, платежи, сверка кассы",uz:"Xizmat, mijozni identifikatsiya qilish, valyuta, to'lovlar, kassani solishtirish"}},
+ {n:'3',nm:{ru:'Консультант',uz:'Konsultant'},d:{ru:"Вклады, кредиты, защита от мошенников, честная консультация",uz:"Omonatlar, kreditlar, firibgarlardan himoya, halol maslahat"}}];
+const SOURCES={
+ ru:["Закон Республики Узбекистан «О банках и банковской деятельности»","Закон Республики Узбекистан «О банковской тайне»","Закон Республики Узбекистан «О противодействии легализации доходов, полученных от преступной деятельности, финансированию терроризма и финансированию распространения оружия массового уничтожения»","Центральный банк Республики Узбекистан (cbu.uz): описание банкнот и монет, требования к защите прав потребителей банковских услуг","Закон Республики Узбекистан «О гарантиях защиты вкладов граждан в банках» и сайт Фонда гарантирования вкладов"],
+ uz:["O'zbekiston Respublikasining «Banklar va bank faoliyati to'g'risida»gi qonuni","O'zbekiston Respublikasining «Bank siri to'g'risida»gi qonuni","O'zbekiston Respublikasining «Jinoiy faoliyatdan olingan daromadlarni legallashtirishga, terrorizmni moliyalashtirishga va ommaviy qirg'in qurolini tarqatishni moliyalashtirishga qarshi kurashish to'g'risida»gi qonuni","O'zbekiston Respublikasi Markaziy banki (cbu.uz): banknota va tangalar tavsifi, bank xizmatlari iste'molchilari huquqlarini himoya qilish talablari","O'zbekiston Respublikasining «Fuqarolarning banklardagi omonatlarini himoya qilish kafolatlari to'g'risida»gi qonuni va Omonatlarni kafolatlash jamg'armasi sayti"]};
+
+// UI for Банковский кассир Pro (Bank kassiri Pro). Needs LESSONS, GRADES, SOURCES from lessons*.js.
+// Levels (bank staff have no ETKS разряды): 1 стажёр-кассир, 2 кассир-операционист, 3 консультант. After all lessons of a level: exam (2 random questions per lesson, pass ceil(n*0.8)) -> medal.
+// Passed levels unlock the unofficial Kasb Pro certificate (shared ../certificate.js, window.KasbCert).
+const PAYWALL=false; // true = levels above the first need payment
+const gname=(n,l)=>GRADES[n-1].nm[l];
+const UI={
+ru:{brand:'Банковский кассир Pro',tag:'Кассир-операционист и консультант банка · 3 уровня · 13 уроков',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
+ gr:n=>`Уровень ${n} · ${gname(n,'ru')}`,free:'Бесплатно',pro:'Pro',locked:'Закрыто',done:'Пройдено',
+ tabs:['Уроки','Калькулятор'],all:'‹ Все уроки',lvl:(g,n,m)=>`${g} · урок ${n} · ~${m} мин`,
+ warnB:'Осторожно.',warn:'Действуйте по инструкции своего банка.',
+ stepsT:'Пошагово',tipT:'Важно',start:n=>`Пройти тест · ${n} вопроса`,openCalc:'Открыть калькулятор',toL:'‹ К уроку',qt:'Тест',qsub:(k,n)=>`Ответьте верно на ${k} из ${n}, чтобы открыть следующий урок`,
+ qn:(i,n)=>`Вопрос ${i} из ${n}`,ok:s=>`Верно: ${s}`,right:'Верно.',wrong:'Неверно.',next:'Дальше',res:'Результат',
+ passT:'Урок пройден!',failT:'Почти получилось',passNext:t=>`Открыт следующий урок: «${t}».`,passLast:'Все уроки уровня пройдены — открыт экзамен.',fail:(k,n)=>`Нужно ${k} правильных ответов из ${n}. Перечитайте урок и попробуйте ещё раз.`,retry:'Пройти тест заново',home:'К списку уроков',nextL:'Следующий урок',
+ exT:n=>`Экзамен: уровень ${n} · ${gname(n,'ru')}`,exS:(k,n)=>`${n} вопросов по всем урокам уровня, нужно ${k} верных`,exLock:'Пройдите все уроки уровня',exGo:'Сдать экзамен',exDone:'Сдан',
+ exPass:n=>`Экзамен сдан! Уровень «${gname(n,'ru')}» пройден.`,exFail:(k,n)=>`Нужно ${k} из ${n}. Повторите уроки уровня и попробуйте снова — вопросы будут другие.`,toExam:'К экзамену',
+ lvlT:'Ваш уровень',lvlNone:'Пройдите уроки и экзамен 1-го уровня',lvlHas:n=>`Уровень ${n} · ${gname(n,'ru')}`,cert:'Получить свидетельство',certSoon:'Свидетельство скоро появится здесь.',
+ certNote:'Неофициальное свидетельство Kasb Pro о прохождении короткого курса. Это не диплом и не допуск к работе: банки обучают и аттестуют сотрудников сами.',
+ basis:'В банках нет рабочих разрядов: это должности. Уровни здесь — по ступеням работы в отделении банка. Курс для самообразования и подготовки к собеседованию; точные правила — во внутренних инструкциях вашего банка.',
+ sum:'сум',
+ kT:'Кредит',kSub:'Ежемесячный платёж и переплата. Ставку впишите из условий банка — здесь она только для примера',kS:'Сумма кредита',kR:'Ставка, % годовых',kM:'Срок, месяцев',kTp:'График',kTps:['Аннуитет','Дифференцированный'],
+ rPay:'Платёж в месяц',rFirst:'Первый платёж',rLast:'Последний платёж',rOver:'Переплата (проценты)',rTotal:'Всего вернуть',
+ kNote:'Расчёт без комиссий и страховок. Переплату по полной стоимости кредита смотрите в договоре банка.',
+ dT:'Вклад',dSub:'Сколько принесёт вклад. Ставка условная — впишите ставку своего банка',dS:'Сумма вклада',dR:'Ставка, % годовых',dM:'Срок, месяцев',dAdd:'Пополнение каждый месяц',dC:'Проценты',dCs:['В конце / на карту','Капитализация'],
+ rEnd:'В конце срока',rInc:'Доход',rIn:'Внесено всего',
+ dNote:'Без учёта налога на доход по вкладу и досрочного снятия. Капитализация — проценты раз в месяц добавляются к вкладу.',
+ xT:'Обмен валюты',xSub:'Впишите курсы с табло своего банка',xOp:'Операция',xOps:['Клиент продаёт валюту','Клиент покупает валюту'],xA:'Сумма в валюте',xB:'Курс покупки банка',xS:'Курс продажи банка',
+ rGive:'Выдать клиенту',rTake:'Принять от клиента',rSpread:'Спред',rBank:'Разница курсов на этой сумме',
+ xNote:'Клиент продаёт валюту — банк платит по курсу покупки. Клиент покупает — платит по курсу продажи. Комиссии, если есть, добавьте по правилам банка.',
+ cT:'Пересчёт кассы',cSub:'Впишите количество листов каждого номинала — покажу сумму и расхождение',cN:'листов',cCoins:'Монеты и мелочь, сумов',cBook:'Остаток по программе, сумов',
+ rCash:'Наличными в кассе',rDiff:'Расхождение',rOk:'Совпало',rPlus:'Излишек',rMinus:'Недостача',
+ cNote:'При расхождении пересчитайте ещё раз и проверьте операции за день. О любом излишке или недостаче сообщите старшему кассиру.',
+ reset:'Сбросить прогресс',paid:'Доступно в версии Pro'},
+uz:{brand:'Bank kassiri Pro',tag:'Bank kassir-operatsionisti va konsultanti · 3 daraja · 13 ta dars',prog:'Sizning natijangiz',of:(d,t)=>`${t} tadan ${d} ta dars`,
+ gr:n=>`${n}-daraja · ${gname(n,'uz')}`,free:'Bepul',pro:'Pro',locked:'Yopiq',done:'O\'tildi',
+ tabs:['Darslar','Kalkulyator'],all:'‹ Barcha darslar',lvl:(g,n,m)=>`${g} · ${n}-dars · ~${m} daq`,
+ warnB:'Ehtiyot bo\'ling.',warn:'Bankingiz yo\'riqnomasi bo\'yicha ish ko\'ring.',
+ stepsT:'Bosqichma-bosqich',tipT:'Muhim',start:n=>`Testdan o\'tish · ${n} ta savol`,openCalc:'Kalkulyatorni ochish',toL:'‹ Darsga qaytish',qt:'Test',qsub:(k,n)=>`Keyingi darsni ochish uchun ${n} tadan ${k} tasiga to\'g\'ri javob bering`,
+ qn:(i,n)=>`Savol ${i} / ${n}`,ok:s=>`To\'g\'ri: ${s}`,right:'To\'g\'ri.',wrong:'Noto\'g\'ri.',next:'Keyingisi',res:'Natija',
+ passT:'Dars o\'tildi!',failT:'Sal qoldi',passNext:t=>`Keyingi dars ochildi: «${t}».`,passLast:'Darajaning barcha darslari o\'tildi — imtihon ochildi.',fail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darsni qayta o\'qing va yana urinib ko\'ring.`,retry:'Testni qayta topshirish',home:'Darslar ro\'yxatiga',nextL:'Keyingi dars',
+ exT:n=>`Imtihon: ${n}-daraja · ${gname(n,'uz')}`,exS:(k,n)=>`Darajaning barcha darslari bo\'yicha ${n} ta savol, ${k} ta to\'g\'ri kerak`,exLock:'Darajaning barcha darslarini o\'ting',exGo:'Imtihon topshirish',exDone:'Topshirildi',
+ exPass:n=>`Imtihon topshirildi! «${gname(n,'uz')}» darajasi o\'tildi.`,exFail:(k,n)=>`${n} tadan ${k} ta kerak. Daraja darslarini takrorlang va yana urinib ko\'ring — savollar boshqa bo\'ladi.`,toExam:'Imtihonga',
+ lvlT:'Sizning darajangiz',lvlNone:'1-daraja darslari va imtihonidan o\'ting',lvlHas:n=>`${n}-daraja · ${gname(n,'uz')}`,cert:'Guvohnoma olish',certSoon:'Guvohnoma tez orada shu yerda paydo bo\'ladi.',
+ certNote:'Qisqa kursni o\'tganlik haqida Kasb Pro norasmiy guvohnomasi. Bu diplom ham, ishga ruxsat ham emas: banklar xodimlarni o\'zlari o\'qitadi va attestatsiyadan o\'tkazadi.',
+ basis:'Banklarda ishchi razryadlari yo\'q: bular lavozimlar. Bu yerdagi darajalar bank bo\'limidagi ish bosqichlari bo\'yicha. Kurs o\'z-o\'zini o\'qitish va suhbatga tayyorlanish uchun; aniq qoidalar — bankingizning ichki yo\'riqnomalarida.',
+ sum:'so\'m',
+ kT:'Kredit',kSub:'Oylik to\'lov va ortiqcha to\'lov. Stavkani bank shartlaridan yozing — bu yerda faqat misol uchun',kS:'Kredit summasi',kR:'Stavka, yillik %',kM:'Muddat, oy',kTp:'Jadval',kTps:['Annuitet','Differensial'],
+ rPay:'Oylik to\'lov',rFirst:'Birinchi to\'lov',rLast:'Oxirgi to\'lov',rOver:'Ortiqcha to\'lov (foizlar)',rTotal:'Jami qaytarish',
+ kNote:'Hisob komissiya va sug\'urtasiz. Kreditning to\'liq qiymati bo\'yicha ortiqcha to\'lovni bank shartnomasidan qarang.',
+ dT:'Omonat',dSub:'Omonat qancha daromad keltiradi. Stavka shartli — bankingiz stavkasini yozing',dS:'Omonat summasi',dR:'Stavka, yillik %',dM:'Muddat, oy',dAdd:'Har oy to\'ldirish',dC:'Foizlar',dCs:['Oxirida / kartaga','Kapitalizatsiya'],
+ rEnd:'Muddat oxirida',rInc:'Daromad',rIn:'Jami qo\'yilgan',
+ dNote:'Omonat daromadi solig\'i va muddatidan oldin yechish hisobga olinmagan. Kapitalizatsiya — foizlar oyda bir marta omonatga qo\'shiladi.',
+ xT:'Valyuta ayirboshlash',xSub:'Bankingiz tablosidagi kurslarni yozing',xOp:'Amal',xOps:['Mijoz valyuta sotadi','Mijoz valyuta sotib oladi'],xA:'Valyutadagi summa',xB:'Bankning sotib olish kursi',xS:'Bankning sotish kursi',
+ rGive:'Mijozga berish',rTake:'Mijozdan qabul qilish',rSpread:'Spred',rBank:'Shu summadagi kurslar farqi',
+ xNote:'Mijoz valyuta sotadi — bank sotib olish kursida to\'laydi. Mijoz sotib oladi — sotish kursida to\'laydi. Komissiya bo\'lsa, bank qoidalari bo\'yicha qo\'shing.',
+ cT:'Kassani sanash',cSub:'Har bir nominal varaqlari sonini yozing — summa va farqni ko\'rsataman',cN:'varaq',cCoins:'Tanga va mayda, so\'m',cBook:'Dastur bo\'yicha qoldiq, so\'m',
+ rCash:'Kassadagi naqd',rDiff:'Farq',rOk:'Mos keldi',rPlus:'Ortiqcha',rMinus:'Kamomad',
+ cNote:'Farq bo\'lsa, qayta sanang va kunlik amallarni tekshiring. Har qanday ortiqcha yoki kamomad haqida katta kassirga xabar bering.',
+ reset:'Natijani tozalash',paid:'Pro versiyada mavjud'}};
+
+// language is shared with the Kasb Pro hub (ep_lang); progress is ours (bk_)
+const PFX='bk';
+const pk=k=>(k==='lang'?'ep_':PFX+'_')+k;
+const store={get(k,d){try{const v=localStorage.getItem(pk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(pk(k),JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','ru');
+let done=new Set(store.get('done',[]));
+let grades=new Set(store.get('grades',[]));
+let S={screen:'home',tab:0,id:null,exam:null,qs:[],qi:0,score:0,picked:null,
+ calc:{ks:20000000,kr:24,km:24,kt:0,ds:10000000,dr:18,dm:12,dadd:0,dc:1,xo:0,xa:100,xb:12500,xs:12650,cn:[],coins:0,book:0}};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const U=()=>UI[lang];
+const tr=o=>o&&(o[lang]??o.ru);
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
+
+const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
+const isPaid=x=>PAYWALL&&x.lv>0;
+function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
+const need=n=>Math.ceil(n*0.75);
+const needEx=n=>Math.ceil(n*0.8);
+const lvDone=lv=>byLv(lv).every(x=>done.has(x.id));
+const topGrade=()=>{let g=-1;grades.forEach(v=>{if(v>g)g=v});return g};
+
+const logo='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linejoin="round"/><path d="M6 10.5v7M10 10.5v7M14 10.5v7M18 10.5v7" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round"/><path d="M3.5 20.5h17" stroke="var(--accent-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const medal=(n,on,sz=30)=>`<svg class="medal${on?' on':''}" width="${sz}" height="${sz}" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h5l-3 9H7zM17 2h5l3 9h-5z" fill="${on?'var(--wC)':'var(--line)'}"/><circle cx="16" cy="20" r="10" fill="${on?'var(--accent)':'var(--surface)'}" stroke="${on?'var(--accent-ink)':'var(--lock)'}" stroke-width="2"/><text x="16" y="24.5" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'var(--accent-ink)':'var(--lock)'}">${n}</text></svg>`;
+const lockI=()=>`<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-label="${U().locked}"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const langSw=()=>`<div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-l="ru" aria-pressed="${lang==='ru'}">RU</button><button type="button" data-l="uz" aria-pressed="${lang==='uz'}">UZ</button></div>`;
+
+function header(inner){return `<header class="bar">${inner}</header>`}
+function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
+
+function home(){
+  const L=U();const total=LESSONS.length;const d=LESSONS.filter(x=>done.has(x.id)).length;
+  let h=header(`${window.KASB_HUB?`<a class="hub" href="${window.KASB_HUB}">‹ Kasb Pro</a>`:''}<div class="row"><div class="brand"><div class="logo">${logo}</div><div><h1>${L.brand}</h1><p>${L.tag}</p></div></div>${langSw()}</div>`)+tabs();
+  if(S.tab===1){app.innerHTML=h+`<main class="wrap">${calcBlock()}</main>`;bindCalc();return}
+  const tg_=topGrade();
+  h+=`<main class="wrap"><div class="progress"><div class="t"><span>${L.prog}</span><b>${L.of(d,total)}</b></div><div class="meter"><i style="width:${d/total*100}%"></i></div></div>`;
+  h+=`<div class="card lvlcard"><div class="medals">${GRADES.map((g,i)=>medal(g.n,grades.has(i),34)).join('')}</div><div><span class="expl">${L.lvlT}</span><b>${tg_<0?L.lvlNone:L.lvlHas(GRADES[tg_].n)}</b></div>${tg_<0?'':`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg"></p>`}<p class="note">${L.basis}</p></div>`;
+  GRADES.forEach((g,lv)=>{
+    const chip=lv===0||!PAYWALL?'':`<span class="chip pro">${L.pro}</span>`;
+    h+=`<section class="level"><h2>${medal(g.n,grades.has(lv),24)} ${L.gr(g.n)} ${lv===0&&PAYWALL?`<span class="chip free">${L.free}</span>`:chip}</h2><p class="gdesc">${tr(g.d)}</p><div class="list">`;
+    byLv(lv).forEach((x,i)=>{
+      const open=isOpen(x),isDone=done.has(x.id);
+      const cls=isDone?'done open':open?'open':'locked';
+      const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
+      const sub=!open&&!isDone&&isPaid(x)?L.paid:tr(x.s);
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
+    });
+    const can=lvDone(lv),passed=grades.has(lv),n=byLv(lv).length*2;
+    h+=can?`<button class="item exam ${passed?'done':''} open" type="button" data-ex="${lv}">`:`<div class="item exam locked">`;
+    h+=`<span class="n">★</span><span class="tx"><b>${L.exT(g.n)}</b><span>${passed?L.exDone:can?L.exS(needEx(n),n):L.exLock}</span></span>${passed?'<span class="go">✓</span>':can?'<span class="go">›</span>':lockI()}${can?'</button>':'</div>'}`;
+    h+='</div></section>';
+  });
+  h+=`<button class="link" id="reset" type="button">${L.reset}</button></main>`;
+  app.innerHTML=h;
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>startExam(+b.dataset.ex));
+  const c=$('#cert');if(c)c.onclick=openCert;
+  const r=$('#reset');r.onclick=()=>{if(r.dataset.c){done=new Set();grades=new Set();store.set('done',[]);store.set('grades',[]);render()}else{r.dataset.c=1;r.textContent=lang==='ru'?'Нажмите ещё раз, чтобы сбросить':'Tozalash uchun yana bosing'}};
+}
+
+function openCert(){
+  const g=topGrade();if(g<0)return;
+  const topics={ru:[],uz:[]};const n=g+1;
+  LESSONS.filter(x=>x.lv<=g).forEach(x=>{topics.ru.push(`${GRADES[x.lv].n} ур. — ${x.t.ru}`);topics.uz.push(`${GRADES[x.lv].n}-d. — ${x.t.uz}`)});
+  const prof={ru:'Банковский кассир-операционист',uz:'Bank kassir-operatsionisti'};
+  if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof,grade:GRADES[g].n,topics,sources:SOURCES,url:'kasbpro.uz/bank/',start:'bank',
+    unit:{ru:'УРОВЕНЬ',uz:'DARAJA'},did:{ru:`прошёл(ла) сокращённый курс «${prof.ru}», уровень «${gname(n,'ru')}»`,uz:`«${prof.uz}» qisqartirilgan kursini o'tdi, daraja: «${gname(n,'uz')}»`},
+    note:{ru:'Неофициальный документ. Это короткий курс для самообразования, а не банковское образование и не допуск к работе. Банки обучают и аттестуют сотрудников сами.',uz:'Norasmiy hujjat. Bu o\'z-o\'zini o\'qitish uchun qisqa kurs, bank ta\'limi ham, ishga ruxsat ham emas. Banklar xodimlarni o\'zlari o\'qitadi va attestatsiyadan o\'tkazadi.'},
+    shareText:{ru:`Я прошёл(ла) курс «${prof.ru}» (уровень «${gname(n,'ru')}») в Kasb Pro. Попробуй тоже:`,uz:`Men Kasb Pro'da «${prof.uz}» kursini o'tdim («${gname(n,'uz')}» darajasi). Sen ham sinab ko'r:`}});return}
+  const m=$('#certmsg');if(m)m.textContent=U().certSoon;
+}
+
+function lesson(){
+  const L=U();const x=LESSONS.find(y=>y.id===S.id);const list=byLv(x.lv);const n=list.indexOf(x)+1;
+  let h=header(`<div class="row"><button class="back" id="back" type="button">${L.all}</button>${langSw()}</div><h1 class="ttl">${tr(x.t)}</h1><p>${L.lvl(L.gr(GRADES[x.lv].n),n,x.min)}</p>`)+'<main class="wrap">';
+  if(x.svg)h+=`<div class="card diagram"><div class="sv">${x.svg(lang)}</div></div>`;
+  if(!x.nowarn)h+=`<div class="warn"><span aria-hidden="true">⚠</span><div><b>${x.warnB?tr(x.warnB):L.warnB}</b> ${x.warn?tr(x.warn):L.warn}</div></div>`;
+  if(x.table){h+=`<div class="card tbl"><table><thead><tr>${tr(x.table.head).map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${tr(x.table.rows).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  h+=`<div class="card stack"><h3>${L.stepsT}</h3><ol class="steps">${tr(x.steps).map(s=>`<li><span>${s}</span></li>`).join('')}</ol><p class="tip"><b>${L.tipT}:</b> ${tr(x.tip)}</p></div>`;
+  if(x.calc)h+=`<button class="btn ghost" id="calc" type="button">${L.openCalc}</button>`;
+  h+=`<button class="btn" id="start" type="button">${L.start(x.quiz.length)}</button></main>`;
+  app.innerHTML=h;
+  $('#back').onclick=()=>go('home');
+  $('#start').onclick=()=>{S.exam=null;S.qs=x.quiz;S.qi=0;S.score=0;S.picked=null;go('quiz')};
+  const c=$('#calc');if(c)c.onclick=()=>{S.tab=1;go('home')};
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(lv){S.exam=lv;S.qs=shuffle(byLv(lv).flatMap(x=>shuffle(x.quiz).slice(0,2)));S.qi=0;S.score=0;S.picked=null;go('quiz')}
+
+function quiz(){
+  const L=U();const ex=S.exam!==null;const x=ex?null:LESSONS.find(y=>y.id===S.id);const QZ=S.qs;const item=QZ[S.qi];const Q=tr(item);const p=S.picked;
+  const title=ex?L.exT(GRADES[S.exam].n):`${L.qt}: ${tr(x.t)}`;const sub=ex?L.exS(needEx(QZ.length),QZ.length):L.qsub(need(QZ.length),QZ.length);
+  const opts=Q.o.map((o,i)=>{let c='opt';if(p!==null){if(i===item.a)c+=' right';else if(i===p)c+=' wrong'}return `<button class="${c}" data-i="${i}" type="button" ${p!==null?'disabled':''}>${o}</button>`}).join('');
+  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${ex?L.all:L.toL}</button>${langSw()}</div><h1 class="ttl">${title}</h1><p>${sub}</p>`)+`<main class="wrap">
+   <div class="progress"><div class="q-top"><span>${L.qn(S.qi+1,QZ.length)}</span><span>${L.ok(S.score)}</span></div><div class="meter"><i style="width:${(S.qi+(p!==null?1:0))/QZ.length*100}%"></i></div></div>
+   <p class="q">${Q.q}</p><div class="opts">${opts}</div>
+   ${p!==null?`<p class="expl">${p===item.a?`<b class="okc">${L.right}</b> `:`<b class="badc">${L.wrong}</b> `}${Q.e}</p><button class="btn" id="next" type="button">${S.qi<QZ.length-1?L.next:L.res}</button>`:''}
+  </main>`;
+  $('#back').onclick=()=>go(ex?'home':'lesson');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.picked=+b.dataset.i;if(S.picked===item.a)S.score++;render()});
+  const n=$('#next');if(n)n.onclick=()=>{if(S.qi<QZ.length-1){S.qi++;S.picked=null;go('quiz')}else{
+    if(ex){if(S.score>=needEx(QZ.length)){grades.add(S.exam);store.set('grades',[...grades])}}
+    else if(S.score>=need(QZ.length)){done.add(x.id);store.set('done',[...done])}
+    go('result')}};
+}
+
+function result(){
+  const L=U();const n=S.qs.length;
+  if(S.exam!==null){const g=GRADES[S.exam],pass=S.score>=needEx(n);
+    app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${L.exT(g.n)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+     ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?'':`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
+     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+     <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
+    $('#home').onclick=()=>go('home');
+    const c=$('#cert');if(c)c.onclick=openCert;
+    const r=$('#retry');if(r)r.onclick=()=>startExam(S.exam);
+    return}
+  const x=LESSONS.find(y=>y.id===S.id);const pass=S.score>=need(n);
+  const list=byLv(x.lv);const nx=list[list.indexOf(x)+1];const exReady=pass&&!nx&&lvDone(x.lv)&&!grades.has(x.lv);
+  app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${tr(x.t)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+   <div class="score">${S.score} / ${n}</div><h3>${pass?L.passT:L.failT}</h3>
+   <p class="expl">${pass?(nx?L.passNext(tr(nx.t)):L.passLast):L.fail(need(n),n)}</p></div>
+   ${pass&&nx?`<button class="btn" id="nextL" type="button">${L.nextL}</button>`:''}
+   ${exReady?`<button class="btn" id="toEx" type="button">${L.toExam}</button>`:''}
+   ${pass?'':`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+   <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
+  $('#home').onclick=()=>go('home');
+  const r=$('#retry');if(r)r.onclick=()=>{S.qi=0;S.score=0;S.picked=null;go('quiz')};
+  const nl=$('#nextL');if(nl)nl.onclick=()=>{S.id=nx.id;go('lesson')};
+  const te=$('#toEx');if(te)te.onclick=()=>startExam(x.lv);
+}
+
+
+/* calculators: credit, deposit, currency exchange, cash count */
+const fmt=(n,d=0)=>n.toFixed(d).replace('.',',').replace('-','−');
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ').replace(/ /g,' ').replace('-','−');
+const numv=v=>+String(v).replace(/\s/g,'').replace(',','.')||0;
+const seg=(k,opts)=>`<div class="seg" role="group">${opts.map((o,i)=>`<button type="button" data-seg="${k}" data-v="${i}" aria-pressed="${S.calc[k]===i}">${o}</button>`).join('')}</div>`;
+const fld=(id,lab,v,step=1)=>`<label class="fld" for="${id}">${lab}<input id="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${v}"></label>`;
+const cell=(t,v,cls='')=>`<div class="${cls}"><span>${t}</span><b>${v}</b></div>`;
+const DENOMS=[200000,100000,50000,20000,10000,5000,2000,1000];
+const NUM_KEYS=['ks','kr','km','ds','dr','dm','dadd','xa','xb','xs','coins','book'];
+
+function calcBlock(){const L=U();const c=S.calc;
+  return `<div class="card stack"><div><h3>${L.kT}</h3><p class="expl">${L.kSub}</p></div>
+  ${fld('ks',L.kS+', '+L.sum,c.ks,1000000)}
+  <div class="pair">${fld('kr',L.kR,c.kr,0.5)}${fld('km',L.kM,c.km,1)}</div>
+  <div class="fld">${L.kTp}${seg('kt',L.kTps)}</div>
+  <div class="out money" id="out1"></div><p class="expl">${L.kNote}</p></div>
+  <div class="card stack"><div><h3>${L.dT}</h3><p class="expl">${L.dSub}</p></div>
+  ${fld('ds',L.dS+', '+L.sum,c.ds,1000000)}
+  <div class="pair">${fld('dr',L.dR,c.dr,0.5)}${fld('dm',L.dM,c.dm,1)}</div>
+  ${fld('dadd',L.dAdd+', '+L.sum,c.dadd,100000)}
+  <div class="fld">${L.dC}${seg('dc',L.dCs)}</div>
+  <div class="out money" id="out2"></div><p class="expl">${L.dNote}</p></div>
+  <div class="card stack"><div><h3>${L.xT}</h3><p class="expl">${L.xSub}</p></div>
+  <div class="fld">${L.xOp}${seg('xo',L.xOps)}</div>
+  ${fld('xa',L.xA,c.xa,10)}
+  <div class="pair">${fld('xb',L.xB,c.xb,10)}${fld('xs',L.xS,c.xs,10)}</div>
+  <div class="out money" id="out3"></div><p class="expl">${L.xNote}</p></div>
+  <div class="card stack"><div><h3>${L.cT}</h3><p class="expl">${L.cSub}</p></div>
+  <div class="denoms">${DENOMS.map((d,i)=>`<label class="dn" for="cn${i}"><span>${money(d)}</span><input id="cn${i}" type="number" inputmode="numeric" min="0" step="1" value="${c.cn[i]||''}" placeholder="0"><em id="cs${i}"></em></label>`).join('')}</div>
+  ${fld('coins',L.cCoins,c.coins,100)}
+  ${fld('book',L.cBook,c.book,1000)}
+  <div class="out money" id="out4"></div><p class="expl">${L.cNote}</p></div>`}
+
+function paintCalc(){const L=U();const c=S.calc;const s=' '+L.sum;
+  // 1. credit
+  const K=numv(c.ks),i=numv(c.kr)/1200,n=Math.max(0,Math.round(numv(c.km)));let h='';
+  if(K>0&&n>0){
+    if(c.kt===0){const p=i>0?K*i/(1-Math.pow(1+i,-n)):K/n;h=cell(L.rPay,money(p)+s)+cell(L.rOver,money(p*n-K)+s)+cell(L.rTotal,money(p*n)+s)}
+    else{const b=K/n,over=i*b*n*(n+1)/2;h=cell(L.rFirst,money(b+K*i)+s)+cell(L.rLast,money(b+b*i)+s)+cell(L.rOver,money(over)+s)+cell(L.rTotal,money(K+over)+s)}
+  }else h=cell(L.rPay,'—');
+  $('#out1').innerHTML=h;
+  // 2. deposit (monthly accrual; top-up at the end of each month)
+  const D=numv(c.ds),r=numv(c.dr)/1200,m=Math.max(0,Math.round(numv(c.dm))),add=numv(c.dadd);
+  let bal=D,paid=0;for(let k=0;k<m;k++){const pr=bal*r;if(c.dc===1)bal+=pr;else paid+=pr;if(k<m-1)bal+=add}
+  const put=D+add*Math.max(0,m-1);
+  $('#out2').innerHTML=D>0&&m>0?cell(L.rIn,money(put)+s)+cell(L.rInc,money(c.dc===1?bal-put:paid)+s)+cell(L.rEnd,money(c.dc===1?bal:bal+paid)+s):cell(L.rEnd,'—');
+  // 3. exchange
+  const a=numv(c.xa),xb=numv(c.xb),xs=numv(c.xs);
+  const rate=c.xo===0?xb:xs;
+  $('#out3').innerHTML=a>0&&rate>0?cell(c.xo===0?L.rGive:L.rTake,money(a*rate)+s)+(xb>0&&xs>0?cell(L.rSpread,money(xs-xb)+s+' ('+fmt((xs-xb)/xs*100,2)+' %)')+cell(L.rBank,money(a*(xs-xb))+s):''):cell(c.xo===0?L.rGive:L.rTake,'—');
+  // 4. cash count
+  let cash=numv(c.coins);DENOMS.forEach((d,k)=>{const q=Math.max(0,Math.round(numv(c.cn[k]||0)));cash+=q*d;const e=$('#cs'+k);if(e)e.textContent=q?money(q*d):''});
+  const book=numv(c.book),diff=cash-book;
+  $('#out4').innerHTML=cell(L.rCash,money(cash)+s)+(book>0?cell(diff===0?L.rDiff:diff>0?L.rPlus:L.rMinus,diff===0?L.rOk:money(Math.abs(diff))+s,diff<0?'neg':''):'');
+}
+function bindCalc(){
+  NUM_KEYS.forEach(k=>{$('#'+k).oninput=e=>{S.calc[k]=e.target.value;paintCalc()}});
+  DENOMS.forEach((d,k)=>{$('#cn'+k).oninput=e=>{S.calc.cn[k]=e.target.value;paintCalc()}});
+  document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{const k=b.dataset.seg;S.calc[k]=+b.dataset.v;
+    document.querySelectorAll(`[data-seg="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));paintCalc()});
+  paintCalc()}
+
+function bindCommon(){
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);document.documentElement.lang=lang;render()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;render()});
+}
+function render(){({home,lesson,quiz,result})[S.screen]();bindCommon()}
+function go(s){S.screen=s;render();window.scrollTo(0,0)}
+document.documentElement.lang=lang;
+go('home');
+
+</script>
+</body>
+</html>
