@@ -154,6 +154,8 @@ td:first-child{font-weight:600;white-space:nowrap}
 .exfrom{margin:0 0 -6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .bigmedal{display:flex;justify-content:center}
 .result .list{text-align:left;margin-top:8px}
+.gstep{margin:2px 0 0;font-size:14px;line-height:1.4}.gstep b{display:block;margin-bottom:6px}.gstep .meter{margin:0}
+.ghow{font-size:13.5px;line-height:1.45}.ghow summary{cursor:pointer;font-weight:700;color:var(--accent)}.ghow p{margin:6px 0 0}
 td:first-child{white-space:normal;min-width:6.5em}
 </style>
 </head>
@@ -653,39 +655,56 @@ ru:{mine:'Ваш уровень',none:'Пройдите уроки 1-го уро
  have:g=>`Пройден уровень «${gname(g,'ru')}»`,cert:'Моё свидетельство',
  disc:(GCFG.basis&&GCFG.basis.ru)||'Это короткий курс по официальным источникам, а не диплом и не допуск к работе.',
  exam:(g,k)=>`Экзамен уровня · ${k} вопросов`,exLock:'Экзамен откроется, когда пройдёте все уроки уровня',
- exDone:'Экзамен сдан · пересдать',passedChip:'сдано',exT:g=>`Экзамен: ${gname(g,'ru')}`,exSub:(k,n)=>`Нужно ${k} верных из ${n}. Вопросы из всех уроков уровня.`,
+ exDone:'🔁 Пересдать экзамен (уже сдан)',passedChip:'сдано',exT:g=>`Экзамен: ${gname(g,'ru')}`,exSub:(k,n)=>`Нужно ${k} верных из ${n}. Вопросы из всех уроков уровня.`,
  exPass:g=>`Поздравляем! Вы прошли уровень «${gname(g,'ru')}».`,exFail:(k,n)=>`Нужно ${k} верных ответов из ${n}. Повторите уроки и попробуйте ещё раз.`,
- reread:'Повторите эти уроки:',nextG:g=>`Перейти к уровню «${gname(g,'ru')}»`,toExam:'Сдать экзамен уровня',getCert:'Получить свидетельство'},
+ reread:'Повторите эти уроки:',nextG:g=>`Перейти к уровню «${gname(g,'ru')}»`,toExam:'Сдать экзамен уровня',getCert:'Получить свидетельство',
+ how:'Как получить уровень: пройдите все уроки уровня по порядку (после каждого короткий тест), затем сдайте экзамен уровня — 80 % верных ответов дают медаль. Уровни 2 и 3 открыты сразу, их можно проходить так же. Экзамен можно пересдавать сколько угодно.',
+ stepL:(g,d,n)=>`Следующий шаг: «${gname(g,'ru')}» — пройдено ${d} из ${n} уроков`,stepE:g=>`Следующий шаг: экзамен «${gname(g,'ru')}»`,cont:'Продолжить уроки',
+ allDone:'Все уровни пройдены! Пересдать экзамен можно кнопкой под уроками каждого уровня.',exLeft:k=>`осталось уроков: ${k}`},
 uz:{mine:'Sizning darajangiz',none:'Birinchi nishonni olish uchun 1-daraja darslarini o\'ting va imtihon topshiring.',
  have:g=>`«${gname(g,'uz')}» darajasi o\'tildi`,cert:'Mening guvohnomam',
  disc:(GCFG.basis&&GCFG.basis.uz)||'Bu rasmiy manbalar bo\'yicha qisqa kurs, diplom ham, ishga ruxsat ham emas.',
  exam:(g,k)=>`Daraja imtihoni · ${k} ta savol`,exLock:'Imtihon darajaning barcha darslari o\'tilgandan keyin ochiladi',
- exDone:'Imtihon topshirildi · qayta topshirish',passedChip:'topshirildi',exT:g=>`Imtihon: ${gname(g,'uz')}`,exSub:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Savollar darajaning barcha darslaridan.`,
+ exDone:'🔁 Imtihonni qayta topshirish (topshirilgan)',passedChip:'topshirildi',exT:g=>`Imtihon: ${gname(g,'uz')}`,exSub:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Savollar darajaning barcha darslaridan.`,
  exPass:g=>`Tabriklaymiz! Siz «${gname(g,'uz')}» darajasidan o\'tdingiz.`,exFail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darslarni takrorlang va yana urinib ko\'ring.`,
- reread:'Bu darslarni takrorlang:',nextG:g=>`«${gname(g,'uz')}» darajasiga o\'tish`,toExam:'Daraja imtihonini topshirish',getCert:'Guvohnoma olish'}}:{
+ reread:'Bu darslarni takrorlang:',nextG:g=>`«${gname(g,'uz')}» darajasiga o\'tish`,toExam:'Daraja imtihonini topshirish',getCert:'Guvohnoma olish',
+ how:'Darajani qanday olish mumkin: daraja darslarini tartib bilan o\'ting (har biridan keyin qisqa test), keyin daraja imtihonini topshiring — 80 % to\'g\'ri javob medal beradi. 2 va 3-darajalar darhol ochiq, ular ham xuddi shunday o\'tiladi. Imtihonni xohlagancha qayta topshirish mumkin.',
+ stepL:(g,d,n)=>`Keyingi qadam: «${gname(g,'uz')}» — ${n} tadan ${d} ta dars o\'tildi`,stepE:g=>`Keyingi qadam: «${gname(g,'uz')}» imtihoni`,cont:'Darslarni davom ettirish',
+ allDone:'Barcha darajalar o\'tildi! Imtihonni har bir daraja darslari ostidagi tugma orqali qayta topshirish mumkin.',exLeft:k=>`${k} ta dars qoldi`}}:{
 ru:{mine:'Ваш уровень',none:`Пройдите уроки ${GRADE_NUM[0]}-го разряда и сдайте экзамен, чтобы получить первый значок.`,
  have:g=>`Подготовка к ${GRADE_NUM[g]}-му разряду пройдена`,cert:'Моё свидетельство',
  disc:(GCFG.basis&&GCFG.basis.ru)||'Это экспресс-подготовка по справочнику ЕТКС, а не официальный разряд. Разряд присваивает учебный центр или комиссия на работе.',
  exam:(g,k)=>`Экзамен: подготовка к ${GRADE_NUM[g]}-му разряду · ${k} вопросов`,exLock:'Экзамен откроется, когда пройдёте все уроки разряда',
- exDone:'Экзамен сдан · пересдать',passedChip:'сдано',exT:g=>`Экзамен: ${GRADE_NUM[g]}-й разряд`,exSub:(k,n)=>`Нужно ${k} верных из ${n}. Вопросы из всех уроков разряда.`,
+ exDone:'🔁 Пересдать экзамен (уже сдан)',passedChip:'сдано',exT:g=>`Экзамен: ${GRADE_NUM[g]}-й разряд`,exSub:(k,n)=>`Нужно ${k} верных из ${n}. Вопросы из всех уроков разряда.`,
  exPass:g=>`Поздравляем! Вы прошли подготовку к ${GRADE_NUM[g]}-му разряду.`,exFail:(k,n)=>`Нужно ${k} верных ответов из ${n}. Повторите уроки и попробуйте ещё раз.`,
- reread:'Повторите эти уроки:',nextG:g=>`Перейти к ${GRADE_NUM[g]}-му разряду`,toExam:'Сдать экзамен разряда',getCert:'Получить свидетельство'},
+ reread:'Повторите эти уроки:',nextG:g=>`Перейти к ${GRADE_NUM[g]}-му разряду`,toExam:'Сдать экзамен разряда',getCert:'Получить свидетельство',
+ how:'Как получить разряд: пройдите все уроки разряда по порядку (после каждого короткий тест), затем сдайте экзамен разряда — 80 % верных ответов дают медаль. Все разряды открыты сразу. Экзамен можно пересдавать сколько угодно.',
+ stepL:(g,d,n)=>`Следующий шаг: ${GRADE_NUM[g]}-й разряд — пройдено ${d} из ${n} уроков`,stepE:g=>`Следующий шаг: экзамен ${GRADE_NUM[g]}-го разряда`,cont:'Продолжить уроки',
+ allDone:'Все разряды пройдены! Пересдать экзамен можно кнопкой под уроками каждого разряда.',exLeft:k=>`осталось уроков: ${k}`},
 uz:{mine:'Sizning darajangiz',none:`Birinchi nishonni olish uchun ${GRADE_NUM[0]}-razryad darslarini o\'ting va imtihon topshiring.`,
  have:g=>`${GRADE_NUM[g]}-razryadga tayyorgarlik o\'tildi`,cert:'Mening guvohnomam',
  disc:(GCFG.basis&&GCFG.basis.uz)||'Bu ETKS ma\'lumotnomasi bo\'yicha tezkor tayyorgarlik, rasmiy razryad emas. Razryadni o\'quv markazi yoki ishxonadagi komissiya beradi.',
  exam:(g,k)=>`Imtihon: ${GRADE_NUM[g]}-razryadga tayyorgarlik · ${k} ta savol`,exLock:'Imtihon razryadning barcha darslari o\'tilgandan keyin ochiladi',
- exDone:'Imtihon topshirildi · qayta topshirish',passedChip:'topshirildi',exT:g=>`Imtihon: ${GRADE_NUM[g]}-razryad`,exSub:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Savollar razryadning barcha darslaridan.`,
+ exDone:'🔁 Imtihonni qayta topshirish (topshirilgan)',passedChip:'topshirildi',exT:g=>`Imtihon: ${GRADE_NUM[g]}-razryad`,exSub:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Savollar razryadning barcha darslaridan.`,
  exPass:g=>`Tabriklaymiz! Siz ${GRADE_NUM[g]}-razryadga tayyorgarlikdan o\'tdingiz.`,exFail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darslarni takrorlang va yana urinib ko\'ring.`,
- reread:'Bu darslarni takrorlang:',nextG:g=>`${GRADE_NUM[g]}-razryadga o\'tish`,toExam:'Razryad imtihonini topshirish',getCert:'Guvohnoma olish'}};
+ reread:'Bu darslarni takrorlang:',nextG:g=>`${GRADE_NUM[g]}-razryadga o\'tish`,toExam:'Razryad imtihonini topshirish',getCert:'Guvohnoma olish',
+ how:'Razryadni qanday olish mumkin: razryad darslarini tartib bilan o\'ting (har biridan keyin qisqa test), keyin razryad imtihonini topshiring — 80 % to\'g\'ri javob medal beradi. Barcha razryadlar darhol ochiq. Imtihonni xohlagancha qayta topshirish mumkin.',
+ stepL:(g,d,n)=>`Keyingi qadam: ${GRADE_NUM[g]}-razryad — ${n} tadan ${d} ta dars o\'tildi`,stepE:g=>`Keyingi qadam: ${GRADE_NUM[g]}-razryad imtihoni`,cont:'Darslarni davom ettirish',
+ allDone:'Barcha razryadlar o\'tildi! Imtihonni har bir razryad darslari ostidagi tugma orqali qayta topshirish mumkin.',exLeft:k=>`${k} ta dars qoldi`}};
 const G=()=>GX[lang];
 const medal=(n,sz=44)=>`<svg class="medal" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 2h7l4 14h-7zM33 2h-7l-4 14h7z" fill="var(--accent)"/><circle cx="24" cy="30" r="16" fill="#c9a227"/><circle cx="24" cy="30" r="12.5" fill="var(--navy)"/><text x="24" y="35.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${n}</text></svg>`;
 const examN=g=>byLv(g).length*2;
+function nextStep(){for(let g=0;g<GRADE_NUM.length;g++){if(grades.has(g))continue;const ls=byLv(g);if(isPaid(ls[0]))return null;
+  const d=ls.filter(x=>done.has(x.id)).length;return {g,d,n:ls.length,x:ls.find(x=>!done.has(x.id)&&isOpen(x))||null}}return {all:true}}
+function stepBlock(){const Gx=G(),st=nextStep();if(!st)return '';if(st.all)return `<p class="gstep">✅ ${Gx.allDone}</p>`;
+  const ex=st.d>=st.n;return `<div class="gstep"><b>${ex?Gx.stepE(st.g):Gx.stepL(st.g,st.d,st.n)}</b><div class="meter"><i style="width:${st.d/st.n*100}%"></i></div></div>`+
+   (ex?`<button class="btn" type="button" data-exam="${st.g}">${Gx.exam(st.g,examN(st.g))}</button>`:st.x?`<button class="btn" id="gstep" type="button" data-sid="${st.x.id}">${Gx.cont}</button>`:'')}
 function gradeCard(){const Gx=G();const t=topGrade();
-  return `<div class="card lvcard">${t>=0?`<div class="lvrow">${medal(GRADE_NUM[t],52)}<div><span class="s">${Gx.mine}</span><b>${Gx.have(t)}</b></div></div><button class="btn" id="cert" type="button">${Gx.cert}</button>`:`<div class="lvrow">${medal('?',52)}<div><span class="s">${Gx.mine}</span><b>${Gx.none}</b></div></div>`}<p class="disc">${Gx.disc}</p></div>`}
+  return `<div class="card lvcard">${t>=0?`<div class="lvrow">${medal(GRADE_NUM[t],52)}<div><span class="s">${Gx.mine}</span><b>${Gx.have(t)}</b></div></div><button class="btn ghost" id="cert" type="button">${Gx.cert}</button>`:`<div class="lvrow">${medal('?',52)}<div><span class="s">${Gx.mine}</span><b>${Gx.none}</b></div></div>`}${stepBlock()}<details class="ghow"><summary>❓ ${Gx.how.split(':')[0]}?</summary><p>${Gx.how.slice(Gx.how.indexOf(':')+1).trim()}</p></details><p class="disc">${Gx.disc}</p></div>`}
 function gradeHead(lv){return `${grades.has(lv)?medal(GRADE_NUM[lv],26):''}`}
 function gradeChip(lv){return grades.has(lv)?`<span class="chip free">✓ ${G().passedChip}</span>`:''}
-function examBtn(lv){if(isPaid(byLv(lv)[0]))return '';return gradeDone(lv)?`<button class="btn exam${grades.has(lv)?' ghost':''}" type="button" data-exam="${lv}">${grades.has(lv)?G().exDone:G().exam(lv,examN(lv))}</button>`:`<p class="exlock">🔒 ${G().exLock}</p>`}
-function bindGrades(){document.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>startExam(+b.dataset.exam));const ce=$('#cert');if(ce)ce.onclick=openCert}
+function examBtn(lv){if(isPaid(byLv(lv)[0]))return '';return gradeDone(lv)?`<button class="btn exam${grades.has(lv)?' ghost':''}" type="button" data-exam="${lv}">${grades.has(lv)?G().exDone:G().exam(lv,examN(lv))}</button>`:`<p class="exlock">🔒 ${G().exLock} · ${G().exLeft(byLv(lv).filter(x=>!done.has(x.id)).length)}</p>`}
+function bindGrades(){document.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>startExam(+b.dataset.exam));const ce=$('#cert');if(ce)ce.onclick=openCert;const gs=$('#gstep');if(gs)gs.onclick=()=>{S.id=gs.dataset.sid;go('lesson')}}
 function openCert(){const t=topGrade();if(t<0||!window.KasbCert)return;
   const topics={ru:[],uz:[]};LESSONS.filter(x=>grades.has(x.lv)&&x.lv<=t).forEach(x=>{topics.ru.push(x.t.ru);topics.uz.push(x.t.uz)});
   const o={prefix:pk('x').replace(/_x$/,''),lang,prof:GCFG.prof,grade:GRADE_NUM[t],topics,sources:GCFG.sources,url:GCFG.url,start:GCFG.start};
