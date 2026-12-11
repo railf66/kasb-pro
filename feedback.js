@@ -3,8 +3,8 @@
 (function(){
   var HOOK='https://hook.eu1.make.com/3wlehy4owvje6954yuua2k3vo9yegks4';
   var T={
-    ru:{btn:'Пожелания',title:'Ваши пожелания',lead:'Чего не хватает? Какую профессию или урок добавить? Нашли ошибку? Напишите, мы читаем каждое сообщение.',ph:'Ваше сообщение…',contact:'Имя или @telegram (по желанию)',send:'Отправить',sending:'Отправляем…',ok:'Спасибо! Сообщение отправлено.',err:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',empty:'Напишите хотя бы пару слов.',close:'Закрыть'},
-    uz:{btn:'Takliflar',title:'Taklif va istaklaringiz',lead:'Nima yetishmayapti? Qaysi kasb yoki darsni qo\'shaylik? Xato topdingizmi? Yozing, har bir xabarni o\'qiymiz.',ph:'Xabaringiz…',contact:'Ism yoki @telegram (ixtiyoriy)',send:'Yuborish',sending:'Yuborilmoqda…',ok:'Rahmat! Xabar yuborildi.',err:'Yuborib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.',empty:'Kamida bir-ikki so\'z yozing.',close:'Yopish'}
+    ru:{btn:'Пожелания',title:'Пожелания и ошибки',lead:'Это не поиск и не выбор профессии. Напишите своими словами: какой урок или функцию добавить, что не понравилось, где ошибка. Мы читаем каждое сообщение.',hint:'Нажмите на пример и допишите:',chips:[['📚 Добавьте урок','Добавьте урок про '],['🐞 Нашёл ошибку','Нашёл ошибку: '],['👎 Не понравилось','Мне не понравилось: '],['💡 Идея','Было бы удобно, если бы ']],ph:'Например: «Нужен урок про расчёт материалов» или «В калькуляторе ошибка: …»',contact:'Ваше имя или @telegram для ответа (по желанию)',send:'Отправить',sending:'Отправляем…',ok:'Спасибо! Сообщение отправлено.',err:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',empty:'Напишите хотя бы пару слов.',short:'Напишите чуть подробнее: что именно добавить или что не так? Если всё верно, нажмите «Отправить» ещё раз.',close:'Закрыть'},
+    uz:{btn:'Takliflar',title:'Taklif va xatolar',lead:'Bu qidiruv yoki kasb tanlash emas. O\'z so\'zlaringiz bilan yozing: qaysi dars yoki funksiya kerak, nima yoqmadi, qayerda xato bor. Har bir xabarni o\'qiymiz.',hint:'Namunani bosing va davom ettiring:',chips:[['📚 Dars qo\'shing','Shu mavzuda dars qo\'shing: '],['🐞 Xato topdim','Xato topdim: '],['👎 Yoqmadi','Menga yoqmadi: '],['💡 G\'oya','Qulay bo\'lardi, agar ']],ph:'Masalan: «Material hisoblash haqida dars kerak» yoki «Kalkulyatorda xato: …»',contact:'Javob uchun ismingiz yoki @telegram (ixtiyoriy)',send:'Yuborish',sending:'Yuborilmoqda…',ok:'Rahmat! Xabar yuborildi.',err:'Yuborib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.',empty:'Kamida bir-ikki so\'z yozing.',short:'Batafsilroq yozing: aynan nima qo\'shish kerak yoki nima noto\'g\'ri? Hammasi to\'g\'ri bo\'lsa, «Yuborish»ni yana bir bor bosing.',close:'Yopish'}
   };
   function L(){return (document.documentElement.lang||'ru').slice(0,2)==='uz'?'uz':'ru'}
   function tgUser(){try{var u=window.Telegram.WebApp.initDataUnsafe.user;if(!u)return '';return [u.first_name,u.last_name].filter(Boolean).join(' ')+(u.username?' @'+u.username:'')+' (id '+u.id+')'}catch(e){return ''}}
@@ -21,19 +21,33 @@
     '#kp-fb textarea{min-height:120px;resize:vertical}'+
     '#kp-fb .send{border:0;border-radius:12px;padding:14px;background:#f5a524;color:#1b1b1b;font:700 16px system-ui,sans-serif;cursor:pointer}'+
     '#kp-fb .send:disabled{opacity:.6}'+
+    '#kp-fb .hint{font-size:13px;opacity:.75;margin:2px 0 -4px}'+
+    '#kp-fb .chips{display:flex;flex-wrap:wrap;gap:8px}'+
+    '#kp-fb .chips button{border:1px solid #f5a524;background:rgba(245,165,36,.12);color:inherit;border-radius:18px;padding:8px 12px;font:14px system-ui,sans-serif;cursor:pointer}'+
     '#kp-fb .msg{font-size:14px;min-height:1em}#kp-fb .msg.ok{color:#1f9d55;font-weight:700}#kp-fb .msg.bad{color:#d64545}';
   function open(){
     if(document.getElementById('kp-fb'))return;
     var t=T[L()];
     var w=document.createElement('div');w.id='kp-fb';w.setAttribute('role','dialog');w.setAttribute('aria-modal','true');
-    w.innerHTML='<div class="box"><h3><span></span><button type="button" class="x">×</button></h3><p class="lead"></p><textarea maxlength="3000"></textarea><input type="text" maxlength="120" autocomplete="name"><button type="button" class="send"></button><div class="msg" aria-live="polite"></div></div>';
+    w.innerHTML='<div class="box"><h3><span></span><button type="button" class="x">×</button></h3><p class="lead"></p><p class="hint"></p><div class="chips"></div><textarea maxlength="3000"></textarea><input type="text" maxlength="120" autocomplete="name"><button type="button" class="send"></button><div class="msg" aria-live="polite"></div></div>';
     w.querySelector('h3 span').textContent=t.title;
     w.querySelector('.x').setAttribute('aria-label',t.close);
     w.querySelector('.lead').textContent=t.lead;
+    w.querySelector('.hint').textContent=t.hint;
     var ta=w.querySelector('textarea'),inp=w.querySelector('input'),b=w.querySelector('.send'),m=w.querySelector('.msg');
     ta.placeholder=t.ph;inp.placeholder=t.contact;b.textContent=t.send;
     try{ta.value=sessionStorage.getItem('kp_fb_draft')||''}catch(e){}
-    ta.oninput=function(){try{sessionStorage.setItem('kp_fb_draft',ta.value)}catch(e){}};
+    ta.oninput=function(){warned=false;try{sessionStorage.setItem('kp_fb_draft',ta.value)}catch(e){}};
+    var warned=false,ch=w.querySelector('.chips');
+    t.chips.forEach(function(c){
+      var cb=document.createElement('button');cb.type='button';cb.textContent=c[0];
+      cb.onclick=function(){
+        var cur=ta.value.trim();
+        ta.value=cur?cur+'\n'+c[1]:c[1];
+        ta.oninput();ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length)}catch(e){}
+      };
+      ch.appendChild(cb);
+    });
     function close(){w.remove()}
     w.querySelector('.x').onclick=close;
     w.onclick=function(e){if(e.target===w)close()};
@@ -41,6 +55,8 @@
     b.onclick=function(){
       var txt=ta.value.trim();
       if(txt.length<2){m.className='msg bad';m.textContent=t.empty;ta.focus();return}
+      // одно короткое слово (например, название профессии): попросить написать подробнее, второе нажатие отправляет
+      if(!warned&&txt.length<15&&!/\s/.test(txt)){warned=true;m.className='msg bad';m.textContent=t.short;ta.focus();return}
       b.disabled=true;b.textContent=t.sending;m.className='msg';m.textContent='';
       var body=new URLSearchParams({text:txt,contact:inp.value.trim(),who:tgUser(),lang:L(),page:location.pathname+location.search});
       fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
