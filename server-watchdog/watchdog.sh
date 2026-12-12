@@ -30,6 +30,8 @@ name_of() {
     olx-bot) echo "бот Makon Radar";;
     sd-game) echo "сервер игры «Стальной двор»";;
     caddy)   echo "веб-сервер Caddy (HTTPS для игры и счётчика)";;
+    malika-voice) echo "голос Малики";;
+    n8n)     echo "n8n (автоматизации)";;
     *)       echo "служба $1";;
   esac
 }
