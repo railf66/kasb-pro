@@ -2,7 +2,7 @@
 # Установка n8n (бесплатная версия Community) на VPS. Запуск от root:
 #   curl -fsSL https://raw.githubusercontent.com/railf66/kasb-pro/main/n8n/install.sh | bash
 # Бот Makon Radar, игра, голос Малики и другие сайты не трогаются:
-# n8n работает в отдельном контейнере Docker с ограничением памяти (400 МБ, остальное уходит в swap) и процессора,
+# n8n работает в отдельном контейнере Docker с ограничением памяти (380 МБ в оперативной памяти, остальное уходит в swap) и процессора,
 # в Caddy только добавляется новый адрес n8n.45-130-148-137.sslip.io.
 # Повторный запуск безопасен: обновляет настройки и n8n, данные сохраняются.
 set -e
@@ -69,8 +69,7 @@ N8N_DIAGNOSTICS_ENABLED=false
 EXECUTIONS_DATA_PRUNE=true
 EXECUTIONS_DATA_MAX_AGE=168
 EXECUTIONS_DATA_PRUNE_MAX_COUNT=5000
-NODE_OPTIONS=--max-old-space-size=256
-N8N_RUNNERS_MAX_OLD_SPACE_SIZE=128
+NODE_OPTIONS=--max-old-space-size=512
 N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15
 N8N_VERSION_NOTIFICATIONS_ENABLED=false
 EOF
@@ -86,7 +85,7 @@ Requires=docker.service
 
 [Service]
 ExecStartPre=-$DOCKER rm -f n8n
-ExecStart=$DOCKER run --rm --name n8n -p 127.0.0.1:$PORT:5678 --memory 400m --memory-swap 1200m --cpus 0.8 --cpu-shares 512 --env-file $DIR/n8n.env -v $DIR/data:/home/node/.n8n $IMAGE
+ExecStart=$DOCKER run --rm --name n8n -p 127.0.0.1:$PORT:5678 --memory 380m --memory-swap 1600m --cpus 0.8 --cpu-shares 512 --env-file $DIR/n8n.env -v $DIR/data:/home/node/.n8n $IMAGE
 ExecStop=$DOCKER stop -t 20 n8n
 Restart=always
 RestartSec=10
@@ -144,12 +143,13 @@ for i in $(seq 1 36); do
   curl -fsS -m 5 "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1 && break
   sleep 5
 done
+sleep 30
 if ! curl -fsS -m 5 "http://127.0.0.1:$PORT/healthz" >/dev/null 2>&1; then
-  echo "n8n пока не запустился. Скопируйте это сообщение и отправьте Claude:"
-  systemctl status n8n --no-pager -n 0 | head -5; docker logs --tail 15 n8n 2>&1 || true
+  echo "n8n не запустился или падает. Скопируйте это сообщение и отправьте Claude:"
+  systemctl status n8n --no-pager -n 0 | head -4
+  journalctl -u n8n --no-pager -n 25 -o cat 2>&1 | grep -v '^$' | tail -25
   exit 1
 fi
-sleep 5
 if curl -fsS -m 15 -o /dev/null "https://$HOST/healthz"; then
   echo; echo "ГОТОВО. n8n работает: https://$HOST"
 else
