@@ -172,6 +172,27 @@ body{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.75) 0 7%,tran
 #oStars i.off{filter:grayscale(1);opacity:.25}
 @keyframes star{60%{transform:scale(1.35)}100%{transform:scale(1);opacity:1}}
 #oStars i.off{animation:none;transform:none;opacity:.25}
+/* ===== 13 Dec: detailed bakery scene behind the cake (drawn once; only small parts move with transform/opacity) ===== */
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cake{position:relative}
+#scene .sway{transform-box:view-box;animation:sway 3.6s ease-in-out infinite;will-change:transform}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+#scene .cld{animation:cld 26s linear infinite;will-change:transform}
+@keyframes cld{0%{transform:translateX(-70px)}100%{transform:translateX(110px)}}
+#scene .bulb{animation:bulb 2.2s ease-in-out infinite}
+@keyframes bulb{0%,100%{opacity:1}50%{opacity:.35}}
+#scene .tail{transform-box:view-box;animation:tail 1.8s ease-in-out infinite}
+@keyframes tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+#scene .blink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#scene .flag{transform-box:fill-box;transform-origin:50% 0;animation:flag 2.8s ease-in-out infinite}
+@keyframes flag{0%,100%{transform:skewX(0)}50%{transform:skewX(7deg)}}
+body.lite #scene .cld,body.lite #scene .bulb,body.lite #scene .flag{animation:none}
+/* shop-front awning on the menu and result cards */
+#menu .panel,#over .panel{padding-top:50px;overflow:hidden}
+#menu .panel:before,#over .panel:before{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(90deg,#ff5f9e 0 26px,#fff 26px 52px);box-shadow:inset 0 -3px 0 rgba(160,30,90,.18)}
+#menu .panel:after,#over .panel:after{content:"";position:absolute;left:0;right:0;top:27px;height:14px;background:radial-gradient(circle at 13px 0,#ff5f9e 12.5px,transparent 13px) 0 0/52px 14px repeat-x,radial-gradient(circle at 39px 0,#fff 12.5px,transparent 13px) 0 0/52px 14px repeat-x;filter:drop-shadow(0 3px 1px rgba(160,30,90,.2))}
+#musicBtn{top:48px}
 </style>
 </head>
 <body>
@@ -191,7 +212,7 @@ body{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.75) 0 7%,tran
       <div id="patience"><i></i></div>
     </div>
   </div>
-  <div id="stage"><svg id="bunting" viewBox="0 0 300 34" preserveAspectRatio="none"></svg><div id="shelf">🧁🍪🫙</div><div id="shelf2">🍩🥐🧁</div><svg id="cake" viewBox="0 0 200 200"></svg><div id="float"></div><div id="combo"></div></div>
+  <div id="stage"><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="cake" viewBox="0 0 200 200"></svg><div id="float"></div><div id="combo"></div></div>
   <div id="controls">
     <div class="row"><b data-t="shape"></b><div class="opts" id="o-shape"></div></div>
     <div class="row"><b data-t="tiers"></b><div class="opts" id="o-tiers"></div></div>
@@ -269,7 +290,7 @@ body{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.75) 0 7%,tran
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-07-r1';
+window.TORT_BUILD = '2026-12-13-r1';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -533,12 +554,22 @@ function drawCake(svg, c, opts = {}) {
   const sideFill = grad(defs, 'linearGradient', [[0, shade(col, .5)], [.14, shade(col, .78)], [.32, mix(col, .42)], [.46, col], [.78, shade(col, .74)], [1, shade(col, .48)]]);
   const fillBand = grad(defs, 'linearGradient', [[0, shade(col, .7)], [.32, mix(col, .78)], [.5, mix(col, .6)], [1, shade(col, .72)]]);
   const topFill = grad(defs, 'radialGradient', [[0, mix(col, .62)], [.35, mix(col, .22)], [.8, col], [1, shade(col, .84)]], { cx: .38, cy: .28, r: .85 });
+  // lace paper doily under the cake: scalloped edge and a ring of little holes
+  { const [cy0, s0] = layers[0], dy = cy0 + 33, rx = s0 * 1.1, ry = rx * .52; let d = '';
+    for (let k = 0; k <= 160; k++) { const a = k / 160 * Math.PI * 2, r = 1 + .05 * Math.abs(Math.sin(a * 18)); d += (k ? 'L' : 'M') + (100 + Math.cos(a) * rx * r).toFixed(1) + ',' + (dy + Math.sin(a) * ry * r).toFixed(1); }
+    el('path', { d: d + 'Z', fill: '#fffafc', stroke: '#f1cfdd', 'stroke-width': .8 }, g);
+    for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2; el('ellipse', { cx: 100 + Math.cos(a) * rx * .93, cy: dy + Math.sin(a) * ry * .93, rx: 1.5, ry: 1, fill: '#f6dbe6' }, g); } }
+  const rosFill = ball(g, mix(col, .3)), pearl = ball(g, '#fff6fa');
   layers.forEach(([cy, s], li) => {
     const side = li ? 24 : 30;
     // soft shadow of the tier on what is below it
     el('path', { d: shapePath(c.shape, 101, cy + side + 4, s * 1.04), fill: 'rgba(90,30,50,.22)' }, g);
     // side wall: stacked slices, with a light cream filling band in the middle
     for (let k = side; k > 0; k -= 2) el('path', { d: shapePath(c.shape, 100, cy + k, s), fill: k > side * .44 && k < side * .58 ? fillBand : sideFill }, g);
+    // sugar-pearl swags draped along the front of the side wall
+    { const sy = cy + side * .42, rp = ringPts(c.shape, 100, sy, s * 1.4, li ? 12 : 14), sw = mix(col, .72);
+      rp.forEach(([x, y], k) => { const [x2, y2] = rp[(k + 1) % rp.length]; if (y > sy + 1 && y2 > sy + 1) el('path', { d: `M${x.toFixed(1)},${y.toFixed(1)} Q${((x + x2) / 2).toFixed(1)},${((y + y2) / 2 + 6).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, stroke: sw, 'stroke-width': 1.8, fill: 'none', 'stroke-linecap': 'round' }, g); });
+      rp.forEach(([x, y]) => { if (y > sy + 1) el('circle', { cx: x, cy: y, r: 2.1, fill: pearl }, g); }); }
     // piped cream beads along the bottom edge (front half)
     const beadFill = ball(g, mix(col, .15));
     ringPts(c.shape, 100, cy + side, s * 1.42, 22).forEach(([x, y]) => { if (y > cy + side - 2) { el('circle', { cx: x, cy: y + 1, r: 4, fill: beadFill }, g); } });
@@ -547,6 +578,11 @@ function drawCake(svg, c, opts = {}) {
     el('path', { d: shapePath(c.shape, 94, cy - 3, s * .62), fill: grad(defs, 'radialGradient', [[0, '#fff', .55], [1, '#fff', 0]], { cx: .4, cy: .4, r: .6 }) }, g);
     // drips on the front edge
     ringPts(c.shape, 100, cy, s * 1.38, 16).forEach(([x, y], k) => { if (y > cy + 2) { const h = 6 + (k * 7) % 9; el('path', { d: `M${x - 4},${y - 1} q0,${h} 4,${h} q4,0 4,${-h}Z`, fill: mix(col, .1), stroke: shade(col, .8), 'stroke-width': .5 }, g); el('ellipse', { cx: x - 1.4, cy: y + h * .45, rx: .9, ry: 2, fill: 'rgba(255,255,255,.7)' }, g); } });
+    // piped cream rosettes all around the top rim
+    ringPts(c.shape, 100, cy, s * 1.4, li ? 13 : 18).sort((a, b) => a[1] - b[1]).forEach(([x, y]) => {
+      el('circle', { cx: x, cy: y, r: 3.8, fill: rosFill }, g);
+      el('path', { d: `M${(x - 2.2).toFixed(1)},${(y + .2).toFixed(1)} a2.2,1.9 0 1,1 2.4,1.6`, stroke: 'rgba(255,255,255,.6)', 'stroke-width': .9, fill: 'none', 'stroke-linecap': 'round' }, g);
+    });
     if (li === layers.length - 1 && c.tops && c.tops.length) {
       const n = c.tops.length === 1 ? 6 : 8, pts = ringPts(c.shape, 100, cy, s, n);
       const ring = c.tops.filter(k => !CENTER.includes(k)), cen = c.tops.filter(k => CENTER.includes(k));
@@ -818,10 +854,111 @@ function confetti() { recConfetti();
     d.style.setProperty('--dx', (Math.random() * 260 - 130) + 'px'); d.style.setProperty('--dy', (Math.random() * 200 - 40) + 'px'); d.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); d.style.animationDelay = (Math.random() * .1) + 's';
     document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
 }
-function drawBunting() {
-  const b = $('bunting'); b.innerHTML = ''; const cols = ['#ff8fb8', '#ffd25e', '#7cc7ff', '#9be38c', '#b9a2ff'];
-  el('path', { d: 'M0,4 Q150,16 300,4', stroke: '#c98a5d', 'stroke-width': 1.2, fill: 'none' }, b);
-  for (let i = 0; i < 12; i++) { const x = 12 + i * 25, y = 4 + Math.sin(x / 300 * Math.PI) * 10; el('path', { d: `M${x - 9},${y} L${x + 9},${y} L${x},${y + 16}Z`, fill: cols[i % 5] }, b); }
+// ---------- bakery scene behind the cake: wallpaper, window with sky, lamps, garland, shelves, counter, mixer, cat ----------
+// drawn once (and again only when the language changes); only lamps, clouds, bulbs, flags and the cat move, with transform/opacity
+function drawScene() {
+  const s = $('scene'); s.innerHTML = '';
+  const D = el('defs', {}, s), g = el('g', {}, s);
+  const R = (a, p = g) => el('rect', a, p), C = (cx, cy, r, fill, p = g, ex) => el('circle', Object.assign({ cx, cy, r, fill }, ex || {}), p), P = (d, fill, p = g, ex) => el('path', Object.assign({ d, fill }, ex || {}), p);
+  const lin = (stops, a) => grad(D, 'linearGradient', stops, Object.assign({ x1: 0, y1: 0, x2: 0, y2: 1 }, a || {}));
+  // wallpaper: soft pink stripes with tiny hearts and dots
+  const wp = el('pattern', { id: 'scWp', width: 28, height: 28, patternUnits: 'userSpaceOnUse' }, D);
+  R({ width: 28, height: 28, fill: '#ffd3e6' }, wp); R({ width: 14, height: 28, fill: '#ffc6df' }, wp);
+  P('M21,7 c-1.6,-2.2 -4.4,-.6 -3,1.6 l3,3 l3,-3 c1.4,-2.2 -1.4,-3.8 -3,-1.6Z', '#ffadd0', wp); C(7, 21, 1.4, '#fff3f8', wp);
+  R({ width: 400, height: 300, fill: 'url(#scWp)' });
+  // warm light from above onto the cake
+  R({ width: 400, height: 300, fill: grad(D, 'radialGradient', [[0, '#fff', .9], [.55, '#fff6e8', .35], [1, '#fff', 0]], { cx: .5, cy: .55, r: .5 }) });
+  // wainscot panels under the window line
+  R({ x: 0, y: 150, width: 400, height: 60, fill: lin([[0, '#fff7fb'], [1, '#ffe4f0']]) });
+  R({ x: 0, y: 146, width: 400, height: 6, fill: '#fff', stroke: '#f6bcd6', 'stroke-width': 1 });
+  for (let x = 8; x < 400; x += 48) R({ x, y: 160, width: 38, height: 42, rx: 4, fill: 'none', stroke: '#f6c3da', 'stroke-width': 1.6 });
+  // window with sky, sun, hills, a blue dome, drifting clouds and curtains
+  const win = 'M14,136 V74 A44,40 0 0 1 102,74 V136Z';
+  const cp = el('clipPath', { id: 'scWin' }, D); P(win, '#000', cp);
+  P(win, lin([[0, '#7fcfff'], [.7, '#d4f0ff'], [1, '#fff4d6']]));
+  const wg = el('g', { 'clip-path': 'url(#scWin)' }, g);
+  C(80, 66, 16, grad(D, 'radialGradient', [[0, '#fff6b0', .9], [1, '#fff6b0', 0]]), wg); C(80, 66, 8, '#ffd84a', wg);
+  const cl = el('g', { class: 'cld' }, wg);
+  [[34, 60, 1], [70, 88, .8], [8, 100, .7]].forEach(([x, y, k]) => { [[0, 0, 7], [8, -3, 8.5], [17, 0, 6.5], [8, 3, 7]].forEach(([a, b, r]) => C(x + a * k, y + b * k, r * k, '#fff', cl)); });
+  P('M14,124 Q34,106 56,118 T102,112 V140 H14Z', '#8fd88a', wg); P('M14,130 Q44,118 70,128 T102,124 V140 H14Z', '#62c27a', wg);
+  P('M44,121 a9,9 0 0 1 18,0Z', '#3aa7d6', wg); R({ x: 43, y: 120, width: 20, height: 9, fill: '#f4e2c4' }, wg); R({ x: 51.5, y: 108, width: 3, height: 5, fill: '#ffd34d' }, wg);
+  R({ x: 66, y: 102, width: 4.5, height: 26, fill: '#f0d8b0' }, wg); P('M65,102 h6.5 l-3.25,-6Z', '#3aa7d6', wg);
+  P(win, 'none', g, { stroke: '#fff', 'stroke-width': 5 }); R({ x: 56.5, y: 36, width: 3, height: 100, fill: '#fff' }); R({ x: 14, y: 92, width: 88, height: 3, fill: '#fff' });
+  R({ x: 8, y: 134, width: 100, height: 7, rx: 2, fill: lin([[0, '#fff'], [1, '#f3cfe0']]) });
+  // curtains with tie-backs
+  const cur = lin([[0, '#ff8fbf'], [1, '#ff5f9e']], { x2: 1, y2: 0 });
+  P('M4,28 Q30,28 34,30 Q22,70 30,96 Q24,120 26,146 L4,146Z', cur); P('M112,28 Q86,28 82,30 Q94,70 86,96 Q92,120 90,146 L112,146Z', cur);
+  [[14, 29, 104], [98, 87, 104]].forEach(([x1, x2, y]) => R({ x: Math.min(x1, x2) - 2, y, width: Math.abs(x2 - x1) + 4, height: 5, rx: 2.5, fill: '#ffd34d' }));
+  R({ x: 0, y: 24, width: 118, height: 6, rx: 3, fill: '#c98a5d' });
+  for (let x = 6; x < 112; x += 12) P(`M${x},30 q6,9 12,0Z`, '#ffb8d6');
+  // shelves on the right with candy jars, a macaron tower and cupcakes
+  [[78, '#c98a5d'], [130, '#c98a5d']].forEach(([y, c]) => { R({ x: 296, y, width: 104, height: 6, rx: 2, fill: c }); R({ x: 296, y: y + 6, width: 104, height: 2, fill: 'rgba(90,40,20,.2)' }); P(`M304,${y + 6} l4,8 h3 l-1,-8Z M388,${y + 6} l-4,8 h-3 l1,-8Z`, '#a8683d'); });
+  [[312, '#ff6fa6'], [338, '#7cc7ff'], [364, '#ffd25e']].forEach(([x, c], i) => {
+    R({ x: x - 10, y: 50, width: 20, height: 28, rx: 6, fill: 'rgba(255,255,255,.55)', stroke: '#e8c9d8', 'stroke-width': 1 });
+    for (let k = 0; k < 9; k++) C(x - 6 + (k % 3) * 6, 74 - (k / 3 | 0) * 5.5, 2.6, k % 2 ? c : ['#9be38c', '#b9a2ff', '#fff'][i], g);
+    R({ x: x - 11, y: 45, width: 22, height: 6, rx: 2, fill: ['#ff8fbf', '#9fd6ff', '#ffe08a'][i] }); R({ x: x - 7, y: 56, width: 3, height: 14, rx: 1.5, fill: 'rgba(255,255,255,.7)' });
+  });
+  const mc = ['#ff9cc0', '#8fe0b0', '#c2a4f5', '#ffd75e', '#ffb38a'];
+  [[5, 0], [4, 1], [3, 2], [2, 3], [1, 4]].forEach(([n, row]) => { for (let k = 0; k < n; k++) { const x = 344 - (n - 1) * 4.5 + k * 9, y = 126 - row * 6.5, c = mc[(k + row) % 5]; el('ellipse', { cx: x, cy: y, rx: 4.6, ry: 3.2, fill: ball(g, c) }, g); R({ x: x - 4, y: y - .5, width: 8, height: 1.4, fill: '#fffaf0' }); } });
+  [312, 376].forEach((x, i) => {
+    P(`M${x - 9},${116} L${x - 7},${130} H${x + 7} L${x + 9},${116}Z`, i ? '#7cc7ff' : '#ffd25e'); for (let k = -6; k <= 6; k += 3) R({ x: x + k - .5, y: 117, width: 1, height: 12, fill: 'rgba(255,255,255,.5)' });
+    P(`M${x - 11},${117} Q${x - 12},${108} ${x - 5},${107} Q${x - 4},${99} ${x + 2},${101} Q${x + 9},${101} ${x + 8},${108} Q${x + 13},${110} ${x + 11},${117}Z`, ball(g, i ? '#ffd1e6' : '#fff4fa'), g, { stroke: '#f0a8c8', 'stroke-width': .8 });
+    C(x + 1, 100, 3, ball(g, '#e8123c')); [[-6, 112, '#4fb4ff'], [4, 113, '#ffc21e'], [-1, 109, '#5fd36e']].forEach(([a, y, c]) => R({ x: x + a, y, width: 3.2, height: 1.3, rx: .6, fill: c }));
+  });
+  // wall clock
+  C(200, 46, 15, '#fff', g, { stroke: '#ff8fbf', 'stroke-width': 3.5 }); for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; C(200 + Math.cos(a) * 10.5, 46 + Math.sin(a) * 10.5, k % 3 ? .8 : 1.4, '#c98a5d'); }
+  P('M200,46 L200,38', 'none', g, { stroke: '#4a2a3a', 'stroke-width': 1.8, 'stroke-linecap': 'round' }); P('M200,46 L206,49', 'none', g, { stroke: '#4a2a3a', 'stroke-width': 1.6, 'stroke-linecap': 'round' }); C(200, 46, 1.6, '#ff4f93');
+  // pendant lamps that sway a little, with a warm glow
+  [[140, 0], [262, 1.3]].forEach(([x, dl]) => {
+    const lg = el('g', { class: 'sway', style: `transform-origin:${x}px 0px;animation-delay:-${dl}s` }, g);
+    R({ x: x - .7, y: 0, width: 1.4, height: 40, fill: '#7a4a35' }, lg);
+    C(x, 56, 22, grad(D, 'radialGradient', [[0, '#fff3c0', .75], [1, '#fff3c0', 0]]), lg);
+    P(`M${x - 14},${52} Q${x - 13},${38} ${x},${38} Q${x + 13},${38} ${x + 14},${52}Z`, lin([[0, '#9ae6cf'], [1, '#55c7a6']], { x2: 1, y2: 0 }), lg);
+    R({ x: x - 15, y: 50, width: 30, height: 3.5, rx: 1.7, fill: '#3fae8d' }, lg); C(x, 55, 4.2, '#fff8d8', lg);
+    P(`M${x - 6},${42} Q${x - 4},${40} ${x},${40}`, 'none', lg, { stroke: 'rgba(255,255,255,.75)', 'stroke-width': 1.6, 'stroke-linecap': 'round' });
+  });
+  // garland: string lights + flags across the top
+  const cy = x => 6 + Math.sin(x / 400 * Math.PI) * 18;
+  P('M0,6 Q200,42 400,6', 'none', g, { stroke: '#a0623c', 'stroke-width': 1.2 });
+  const fc = ['#ff6fa6', '#ffd25e', '#7cc7ff', '#9be38c', '#b9a2ff'];
+  for (let i = 0; i < 13; i++) { const x = 16 + i * 30.5, y = cy(x); P(`M${x - 10},${y} L${x + 10},${y} L${x},${y + 17}Z`, fc[i % 5], g, { class: 'flag', style: `animation-delay:-${(i * .37).toFixed(2)}s` }); P(`M${x - 6},${y + 2} L${x - 1},${y + 2} L${x - 3},${y + 8}Z`, 'rgba(255,255,255,.45)'); }
+  for (let i = 0; i < 12; i++) { const x = 31 + i * 30.5, y = cy(x) + 1, c = ['#fff27a', '#ffb3d6', '#b5f0ff'][i % 3]; C(x, y + 4, 6, grad(D, 'radialGradient', [[0, c, .9], [1, c, 0]]), g, { class: 'bulb', style: `animation-delay:-${(i * .55 % 2.2).toFixed(2)}s` }); el('ellipse', { cx: x, cy: y + 4, rx: 2.4, ry: 3.2, fill: c }, g); R({ x: x - 1.5, y: y - .5, width: 3, height: 2.5, fill: '#8a6a50' }); }
+  // counter: marble top with veins, pink wooden front with panels and gold trim
+  R({ x: 0, y: 194, width: 400, height: 34, fill: lin([[0, '#f9dcc0'], [1, '#e4b48c']]) });
+  P('M0,201 q60,-3 120,1 t130,0 t150,-1 M0,210 q80,3 160,0 t140,2 t100,-1 M0,219 q50,-2 110,1 t150,-1 t140,1', 'none', g, { stroke: 'rgba(170,100,60,.28)', 'stroke-width': 1.1 });
+  R({ x: 0, y: 194, width: 400, height: 2, fill: 'rgba(255,255,255,.6)' });
+  R({ x: 0, y: 226, width: 400, height: 4, fill: '#ffc94d' });
+  R({ x: 0, y: 230, width: 400, height: 70, fill: lin([[0, '#ff9ec6'], [1, '#e86aa2']]) });
+  for (let x = 6; x < 400; x += 66) { R({ x, y: 240, width: 56, height: 52, rx: 6, fill: 'rgba(255,255,255,.14)', stroke: 'rgba(255,255,255,.45)', 'stroke-width': 1.5 }); C(x + 28, 266, 3, '#ffd34d'); }
+  // stand mixer on the left of the counter
+  const mx = 44;
+  el('ellipse', { cx: mx, cy: 206, rx: 26, ry: 4, fill: 'rgba(120,50,80,.2)' }, g);
+  P(`M${mx - 24},${206} Q${mx - 24},${198} ${mx - 14},${198} H${mx + 18} Q${mx + 24},${198} ${mx + 24},${206}Z`, lin([[0, '#a8ecd6'], [1, '#55c7a6']]));
+  P(`M${mx + 10},${200} V${158} Q${mx + 10},${146} ${mx - 2},${146} H${mx - 22} Q${mx - 32},${146} ${mx - 32},${156} Q${mx - 32},${166} ${mx - 20},${166} H${mx - 2} V${200}Z`, lin([[0, '#a8ecd6'], [.5, '#7fd8c0'], [1, '#4fbf9e']], { x2: 1, y2: 0 }));
+  P(`M${mx - 18},${150} Q${mx - 10},${148} ${mx},${149}`, 'none', g, { stroke: 'rgba(255,255,255,.8)', 'stroke-width': 2.2, 'stroke-linecap': 'round' });
+  R({ x: mx - 17, y: 166, width: 3, height: 10, fill: '#c9d3da' });
+  P(`M${mx - 30},${176} H${mx + 2} Q${mx},${198} ${mx - 14},${198} Q${mx - 28},${198} ${mx - 30},${176}Z`, lin([[0, '#f4f8fb'], [.5, '#c9d3da'], [1, '#eef3f6']], { x2: 1, y2: 0 }));
+  P(`M${mx - 28},${178} Q${mx - 14},${172} ${mx},${178}`, 'none', g, { stroke: '#fff4fa', 'stroke-width': 4, 'stroke-linecap': 'round' });
+  C(mx + 3, 158, 2.4, '#ffd34d');
+  // cat on the right of the counter: blinks and wags its tail
+  const kx = 362, ky = 196;
+  el('ellipse', { cx: kx, cy: ky + 2, rx: 22, ry: 4, fill: 'rgba(120,50,80,.2)' }, g);
+  const tl = el('g', { class: 'tail', style: `transform-origin:${kx + 12}px ${ky - 4}px` }, g);
+  P(`M${kx + 12},${ky - 4} Q${kx + 30},${ky - 6} ${kx + 26},${ky - 26} Q${kx + 25},${ky - 32} ${kx + 21},${ky - 28} Q${kx + 24},${ky - 12} ${kx + 10},${ky - 10}Z`, '#f6a24a', tl);
+  P(`M${kx + 22.5},${ky - 26} Q${kx + 25},${ky - 31} ${kx + 21},${ky - 28}Z`, '#fff4e6', tl);
+  P(`M${kx - 16},${ky} Q${kx - 18},${ky - 30} ${kx},${ky - 32} Q${kx + 18},${ky - 30} ${kx + 16},${ky}Z`, ball(g, '#ffb766'));
+  P(`M${kx - 7},${ky} Q${kx - 8},${ky - 18} ${kx},${ky - 20} Q${kx + 8},${ky - 18} ${kx + 7},${ky}Z`, '#fff4e6');
+  el('ellipse', { cx: kx - 8, cy: ky - 1, rx: 5, ry: 3, fill: '#fff4e6' }, g); el('ellipse', { cx: kx + 8, cy: ky - 1, rx: 5, ry: 3, fill: '#fff4e6' }, g);
+  P(`M${kx - 14},${ky - 40} L${kx - 13},${ky - 56} L${kx - 3},${ky - 47}Z M${kx + 14},${ky - 40} L${kx + 13},${ky - 56} L${kx + 3},${ky - 47}Z`, '#f6a24a');
+  P(`M${kx - 12},${ky - 44} L${kx - 12},${ky - 52} L${kx - 6},${ky - 47}Z M${kx + 12},${ky - 44} L${kx + 12},${ky - 52} L${kx + 6},${ky - 47}Z`, '#ffb3c8');
+  el('ellipse', { cx: kx, cy: ky - 38, rx: 16, ry: 13, fill: ball(g, '#ffb766') }, g);
+  P(`M${kx - 4},${ky - 50} l2,6 M${kx},${ky - 51} v6 M${kx + 4},${ky - 50} l-2,6`, 'none', g, { stroke: '#e0842e', 'stroke-width': 1.4, 'stroke-linecap': 'round' });
+  el('ellipse', { cx: kx, cy: ky - 32, rx: 7, ry: 5, fill: '#fff4e6' }, g);
+  const ey = el('g', { class: 'blink' }, g);
+  [-6, 6].forEach(a => { el('ellipse', { cx: kx + a, cy: ky - 39, rx: 2.4, ry: 3, fill: '#3b2a20' }, ey); C(kx + a + .8, ky - 40.2, .9, '#fff', ey); });
+  P(`M${kx - 1.6},${ky - 34} h3.2 l-1.6,1.8Z`, '#ff7a9c'); P(`M${kx},${ky - 32.2} q-1.5,2 -3.5,1 M${kx},${ky - 32.2} q1.5,2 3.5,1`, 'none', g, { stroke: '#7a4a35', 'stroke-width': .8, 'stroke-linecap': 'round' });
+  el('ellipse', { cx: kx - 9, cy: ky - 34, rx: 2.6, ry: 1.6, fill: 'rgba(255,110,150,.45)' }, g); el('ellipse', { cx: kx + 9, cy: ky - 34, rx: 2.6, ry: 1.6, fill: 'rgba(255,110,150,.45)' }, g);
+  P(`M${kx - 9},${ky - 24} Q${kx},${ky - 20} ${kx + 9},${ky - 24}`, 'none', g, { stroke: '#ff5f9e', 'stroke-width': 2.4, 'stroke-linecap': 'round' }); C(kx, ky - 21.5, 1.8, '#ffd34d');
 }
 function renderShop() {
   $('shopBank').innerHTML = t('bank') + bank + ' 🪙<br><small style="color:#9a7486;font-weight:700">' + t('newIn') + '</small>'; const L = $('shopList'); L.innerHTML = '';
@@ -948,7 +1085,8 @@ let shopFrom = 'menu';
 $('shopBack').onclick = () => { $('shop').classList.add('hidden'); $(shopFrom).classList.remove('hidden'); render(); };
 $('overShop').onclick = () => { audio(); shopFrom = 'over'; renderShop(); $('over').classList.add('hidden'); $('shop').classList.remove('hidden'); };
 $('toMenu').onclick = () => { $('over').classList.add('hidden'); $('menu').classList.remove('hidden'); state = 'menu'; render(); };
-drawBunting();
+if (LITE) document.body.classList.add('lite');
+drawScene();
 decorate();
 $('langBtn').onclick = () => { setLang(L3('uz', 'en', 'ru')); render(); };
 
@@ -994,7 +1132,7 @@ function svgPic(id) {
   const html = svg.innerHTML, o = recImg[id] || (recImg[id] = { html: null, img: null });
   if (o.html !== html) {
     o.html = html;
-    const c = svg.cloneNode(true); c.setAttribute('xmlns', NS); c.setAttribute('width', 600); c.setAttribute('height', id === 'face' ? 600 : 600);
+    const c = svg.cloneNode(true); c.setAttribute('xmlns', NS); c.setAttribute('width', id === 'scene' ? 800 : 600); c.setAttribute('height', 600);
     const im = new Image(); im.onload = () => { if (o.html === html) o.img = im; };
     im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c));
   }
@@ -1038,10 +1176,11 @@ function recCompose() {
   // stage with the cake
   const sy = 482, sh = 590;
   c.save(); rr(c, 24, sy, RW - 48, sh, 40); c.clip();
-  const gr = c.createLinearGradient(0, sy, 0, sy + sh); gr.addColorStop(0, '#ff9fcb'); gr.addColorStop(.4, '#ffc3e0'); gr.addColorStop(.74, '#e9c6ff'); gr.addColorStop(.74, '#ffb07a'); gr.addColorStop(1, '#b8602e'); c.fillStyle = gr; c.fillRect(24, sy, RW - 48, sh);
-  { const sp = c.createRadialGradient(RW / 2, sy + sh * .56, 0, RW / 2, sy + sh * .56, sh * .5); sp.addColorStop(0, 'rgba(255,255,255,.9)'); sp.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = sp; c.fillRect(24, sy, RW - 48, sh); }
-  const bc = ['#ff8fb8', '#ffd25e', '#7cc7ff', '#9be38c', '#b9a2ff']; for (let i = 0; i < 12; i++) { const x = 24 + 28 + i * 56, y = sy + 6 + Math.sin(i / 11 * Math.PI) * 18; c.fillStyle = bc[i % 5]; c.beginPath(); c.moveTo(x - 22, y); c.lineTo(x + 22, y); c.lineTo(x, y + 38); c.fill(); }
-  const cake = svgPic('cake'); if (cake) c.drawImage(cake, 60, sy + 20, RW - 120, RW - 120);
+  const scene = svgPic('scene');
+  if (scene) c.drawImage(scene, RW / 2 - sh * 2 / 3, sy, sh * 4 / 3, sh);
+  else { c.fillStyle = '#ffc6df'; c.fillRect(24, sy, RW - 48, sh); }
+  // the cake sits on the counter exactly as on the phone screen (square, as tall as the stage)
+  const cake = svgPic('cake'); if (cake) c.drawImage(cake, RW / 2 - sh / 2, sy, sh, sh);
   c.restore();
   // "Perfect! +45" floating text
   const f = recFx.float;
