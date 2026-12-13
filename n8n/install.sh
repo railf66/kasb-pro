@@ -2,7 +2,7 @@
 # Установка n8n (бесплатная версия Community) на VPS. Запуск от root:
 #   curl -fsSL https://raw.githubusercontent.com/railf66/kasb-pro/main/n8n/install.sh | bash
 # Бот Makon Radar, игра, голос Малики и другие сайты не трогаются:
-# n8n работает в отдельном контейнере Docker с ограничением памяти (380 МБ в оперативной памяти, остальное уходит в swap) и процессора,
+# n8n работает в отдельном контейнере Docker с ограничением памяти (до 800 МБ оперативной памяти и 1,5 ядра из 2, чтобы ботам и игре всегда хватало) и процессора,
 # в Caddy только добавляется новый адрес n8n.45-130-148-137.sslip.io.
 # Повторный запуск безопасен: обновляет настройки и n8n, данные сохраняются.
 set -e
@@ -69,7 +69,7 @@ N8N_DIAGNOSTICS_ENABLED=false
 EXECUTIONS_DATA_PRUNE=true
 EXECUTIONS_DATA_MAX_AGE=168
 EXECUTIONS_DATA_PRUNE_MAX_COUNT=5000
-NODE_OPTIONS=--max-old-space-size=512
+NODE_OPTIONS=--max-old-space-size=640
 N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15
 N8N_VERSION_NOTIFICATIONS_ENABLED=false
 EOF
@@ -85,7 +85,7 @@ Requires=docker.service
 
 [Service]
 ExecStartPre=-$DOCKER rm -f n8n
-ExecStart=$DOCKER run --rm --name n8n -p 127.0.0.1:$PORT:5678 --memory 380m --memory-swap 1600m --cpus 0.8 --cpu-shares 512 --env-file $DIR/n8n.env -v $DIR/data:/home/node/.n8n $IMAGE
+ExecStart=$DOCKER run --rm --name n8n -p 127.0.0.1:$PORT:5678 --memory 800m --memory-swap 1600m --cpus 1.5 --cpu-shares 512 --env-file $DIR/n8n.env -v $DIR/data:/home/node/.n8n $IMAGE
 ExecStop=$DOCKER stop -t 20 n8n
 Restart=always
 RestartSec=10
