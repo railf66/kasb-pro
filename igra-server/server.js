@@ -93,7 +93,13 @@ p{font-size:12px;opacity:.6}.me{margin-top:10px;background:#12301f;border-radius
 
 // ---------- Kasb Pro counter: /khit from kp-count.js on kasbpro.uz, /kstats (page) and /kstats.txt (Telegram summary) ----------
 const KSTATS_FILE = process.env.KSTATS_FILE || '/var/tmp/kp-stats.json';
-const KSTATS_KEY_SHA = '1391e3ca7e903e386d966fb2537788374b863832b4d8827a11cacd9a9c45a5bd';
+// page token: made on the server at first start, never in the code; the link comes to Rail inside the Telegram summary
+const KTOKEN_FILE = process.env.KTOKEN_FILE || '/var/tmp/kp-stats-token';
+let KTOKEN = ''; try { KTOKEN = fs.readFileSync(KTOKEN_FILE, 'utf8').trim(); } catch (e) {}
+if (!KTOKEN) { KTOKEN = crypto.randomBytes(18).toString('base64url'); try { fs.writeFileSync(KTOKEN_FILE, KTOKEN, { mode: 0o600 }); } catch (e) {} }
+const KPUSH_HOOK = process.env.KPUSH_HOOK || 'https://hook.eu1.make.com/fgdywe3qdmb0xxrha71tbrihlvp5iy92'; // Make: «Kasb Pro — сводка счётчика» → Rail in Telegram
+const KPUSH_HOUR = 21; // daily summary at 21:00 Tashkent
+const KHOST = process.env.KHOST || '45-130-148-137.sslip.io';
 const KAPP = { hub: 'Главная', elektrik: 'Электрик', santehnik: 'Сантехник', medsestra: 'Медсестра', optik: 'Оптик', svarshik: 'Сварщик', holod: 'Холод', avtoelektrik: 'Автоэлектрик', videonablyudenie: 'Видеонаблюдение', povar: 'Повар', slabotochnik: 'Слаботочник', konditer: 'Кондитер', modeler: 'Модельер', kafel: 'Кафельщик', mebel: 'Мебельщик', sadovnik: 'Садовник', bank: 'Банк. кассир', qassob: 'Обвальщик мяса', oqituvchi: "O'qituvchi", hunar: 'Hunar', prorab: 'Прораб', sputnik: 'Спутники', tortik: 'Тортик-студия' };
 const KSRC = { tg: 'Telegram', search: 'Поиск Google/Яндекс', ig: 'Instagram', fb: 'Facebook', yt: 'YouTube', web: 'Другие сайты', direct: 'Прямой заход/закладка', kp: 'Внутри сайта' };
 const kName = a => KAPP[a] || (a.endsWith('-igra') ? 'Игра ' + (KAPP[a.slice(0, -5)] || a.slice(0, -5)) : a);
@@ -173,7 +179,21 @@ p{font-size:12px;opacity:.6}.me{margin-top:10px;background:#12301f;border-radius
 <p>«Людей» — сколько разных телефонов/компьютеров открыли сайт или приложение за день. «Новых» — открыли Kasb Pro впервые. «Люде-дней» — сумма по дням (один человек 3 дня подряд = 3). Урок считается, когда пройден тест урока; экзамен — когда сдан экзамен разряда/уровня (в O'qituvchi — каждый пробный тест). Счёт идёт с 14.12.2026. Время ташкентское.</p>
 </body></html>`;
 }
-const kKeyOk = u => crypto.createHash('sha256').update(String(u.searchParams.get('k') || '')).digest('hex') === KSTATS_KEY_SHA;
+const kKeyOk = u => { const a = Buffer.from(String(u.searchParams.get('k') || '')), b = Buffer.from(KTOKEN); return a.length === b.length && crypto.timingSafeEqual(a, b); };
+let kLastPush = 0;
+function kPush(why) {
+  if (Date.now() - kLastPush < 30000) return false; kLastPush = Date.now();
+  const body = JSON.stringify({ text: kText() + (why === 'daily' ? '' : '\n\n(по запросу /stats)'), link: `https://${KHOST}/kstats?k=${KTOKEN}` });
+  try {
+    const r = require(KPUSH_HOOK.startsWith('https') ? 'https' : 'http').request(KPUSH_HOOK, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body) }, timeout: 15000 }, res => res.resume());
+    r.on('error', () => {}); r.on('timeout', () => r.destroy()); r.end(body);
+  } catch (e) {}
+  return true;
+}
+setInterval(() => { // daily push once per Tashkent day, at or after KPUSH_HOUR
+  const t = new Date(Date.now() + 5 * 3600e3), dk = dayKey();
+  if (t.getUTCHours() >= KPUSH_HOUR && kst.pushed !== dk) { kst.pushed = dk; kstDirty = true; saveKst(); kPush('daily'); }
+}, 60000);
 
 const server = http.createServer((req, res) => {
   let n = 0; for (const r of rooms.values()) n += r.players.size;
@@ -182,6 +202,9 @@ const server = http.createServer((req, res) => {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
     countKHit(u.searchParams, ip);
     res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); res.end(); return;
+  }
+  if (u.pathname === '/kpush') { // /stats in @kasbpro_uz_bot: send the summary to Rail now (goes only to Rail's chat)
+    const ok = kPush('ask'); res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end(ok ? 'ok\n' : 'wait\n'); return;
   }
   if (u.pathname === '/kstats' || u.pathname === '/kstats.txt') {
     if (!kKeyOk(u)) { res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Нет доступа\n'); return; }
