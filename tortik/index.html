@@ -291,7 +291,7 @@ body.lite #scene .cld,body.lite #scene .bulb,body.lite #scene .flag{animation:no
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-13-r1';
+window.TORT_BUILD = '2026-12-14-r1';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -1117,7 +1117,8 @@ setTimeout(() => { try { if (state === 'menu' && giftReady() && new URLSearchPar
   } catch (e) {}
 })();
 // ---------- video recording (vertical 9:16 for YouTube Shorts) ----------
-const REC_MAX = 60, RW = 720, RH = 1280, REC_LINK = 'kasbpro.uz/tort';
+const REC_MAX = 25, RW = 720, RH = 1280, REC_LINK = 'kasbpro.uz/tort'; // short clips keep YouTube Shorts viewers to the end
+const REC_TITLES = ['Когда клиент хочет торт «как на картинке» 🎂', 'Когда заказов много, а рук всего две', 'Когда торт вышел лучше, чем в кондитерской', 'Когда мама попросила «просто торт» 🎂', 'Когда гости уже пришли, а торт не готов', 'Когда украсила торт и жалко его есть'];
 const rec = { on: false, t0: 0, mr: null, chunks: [], cv: null, cx: null, dest: null, blob: null, url: '', ext: 'webm', overT: 0, timer: 0 };
 const recFx = { float: null, conf: [] };
 const recImg = {};
@@ -1256,7 +1257,7 @@ function recFile() {
 }
 $('recBtn').onclick = () => { audio(); rec.on ? recStop() : recStart(); };
 $('recSave').onclick = () => { const a = document.createElement('a'); a.href = rec.url; a.download = (recFile() || {}).name || 'tortik-studiya.' + rec.ext; document.body.appendChild(a); a.click(); a.remove(); };
-$('recShare').onclick = async () => { const f = recFile(); if (!f) return; try { await navigator.share({ files: [f], title: L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), text: L3('Играй бесплатно: ', 'Bepul o‘yna: ', 'Play free: ') + 'https://' + REC_LINK }); } catch (e) {} };
+$('recShare').onclick = async () => { const f = recFile(); if (!f) return; try { await navigator.share({ files: [f], title: L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), text: L3(REC_TITLES[Math.random() * REC_TITLES.length | 0] + '\n', '', '') + L3('Играй бесплатно: ', 'Bepul o‘yna: ', 'Play free: ') + 'https://' + REC_LINK }); } catch (e) {} };
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid').pause(); recPaused = false; last = performance.now(); };
 
 window.__bank = v => { bank = v; saveBank(); render(); };
