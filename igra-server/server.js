@@ -48,7 +48,6 @@ let stats = { days: {} }, statsDirty = false;
 try { stats = JSON.parse(fs.readFileSync(STATS_FILE, 'utf8')); if (!stats.days) stats.days = {}; } catch (e) {}
 function saveStats() { if (!statsDirty) return; statsDirty = false; try { fs.writeFileSync(STATS_FILE + '.tmp', JSON.stringify(stats)); fs.renameSync(STATS_FILE + '.tmp', STATS_FILE); } catch (e) {} }
 setInterval(saveStats, 20000);
-process.on('SIGTERM', () => { saveStats(); process.exit(0); });
 const dayKey = (t = Date.now()) => new Date(t + 5 * 3600e3).toISOString().slice(0, 10); // Tashkent date
 const ipHits = new Map();
 setInterval(() => ipHits.clear(), 60000);
@@ -92,9 +91,103 @@ p{font-size:12px;opacity:.6}.me{margin-top:10px;background:#12301f;border-radius
 </body></html>`;
 }
 
+// ---------- Kasb Pro counter: /khit from kp-count.js on kasbpro.uz, /kstats (page) and /kstats.txt (Telegram summary) ----------
+const KSTATS_FILE = process.env.KSTATS_FILE || '/var/tmp/kp-stats.json';
+const KSTATS_KEY_SHA = '1391e3ca7e903e386d966fb2537788374b863832b4d8827a11cacd9a9c45a5bd';
+const KAPP = { hub: 'Главная', elektrik: 'Электрик', santehnik: 'Сантехник', medsestra: 'Медсестра', optik: 'Оптик', svarshik: 'Сварщик', holod: 'Холод', avtoelektrik: 'Автоэлектрик', videonablyudenie: 'Видеонаблюдение', povar: 'Повар', slabotochnik: 'Слаботочник', konditer: 'Кондитер', modeler: 'Модельер', kafel: 'Кафельщик', mebel: 'Мебельщик', sadovnik: 'Садовник', bank: 'Банк. кассир', qassob: 'Обвальщик мяса', oqituvchi: "O'qituvchi", hunar: 'Hunar', prorab: 'Прораб', sputnik: 'Спутники', tortik: 'Тортик-студия' };
+const KSRC = { tg: 'Telegram', search: 'Поиск Google/Яндекс', ig: 'Instagram', fb: 'Facebook', yt: 'YouTube', web: 'Другие сайты', direct: 'Прямой заход/закладка', kp: 'Внутри сайта' };
+const kName = a => KAPP[a] || (a.endsWith('-igra') ? 'Игра ' + (KAPP[a.slice(0, -5)] || a.slice(0, -5)) : a);
+let kst = { days: {} }, kstDirty = false;
+try { kst = JSON.parse(fs.readFileSync(KSTATS_FILE, 'utf8')); if (!kst.days) kst.days = {}; } catch (e) {}
+function saveKst() { if (!kstDirty) return; kstDirty = false; try { fs.writeFileSync(KSTATS_FILE + '.tmp', JSON.stringify(kst)); fs.renameSync(KSTATS_FILE + '.tmp', KSTATS_FILE); } catch (e) {} }
+setInterval(saveKst, 20000);
+process.on('SIGTERM', () => { saveKst(); saveStats(); process.exit(0); });
+const kIpHits = new Map();
+setInterval(() => kIpHits.clear(), 60000);
+const kDay = k => kst.days[k] || (kst.days[k] = { all: { uniq: 0, nw: 0 }, apps: {}, src: {}, me: { open: 0, lesson: 0, exam: 0 } });
+function countKHit(q, ip) {
+  const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 60) return; // flood guard per IP per minute
+  const e = ['open', 'lesson', 'exam'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
+  const a = String(q.get('a') || 'hub').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || 'hub';
+  if (!KAPP[a] && !(a.endsWith('-igra') && KAPP[a.slice(0, -5)])) return; // only known pages
+  const d = kDay(dayKey());
+  if (q.get('me') === '1') { d.me[e]++; kstDirty = true; return; } // owner's own devices: kept apart
+  const ap = d.apps[a] || (d.apps[a] = { open: 0, uniq: 0, lesson: 0, exam: 0 });
+  ap[e]++;
+  if (e === 'open') {
+    if (q.get('u') === '1') ap.uniq++;
+    if (q.get('d') === '1') {
+      d.all.uniq++;
+      let s = String(q.get('s') || 'direct').replace(/[^a-z]/g, ''); if (!KSRC[s]) s = 'web';
+      d.src[s] = (d.src[s] || 0) + 1;
+    }
+    if (q.get('n') === '1') d.all.nw++;
+  }
+  const keys = Object.keys(kst.days).sort(); while (keys.length > 400) delete kst.days[keys.shift()];
+  kstDirty = true;
+}
+function kSum(keys) {
+  const t = { uniq: 0, nw: 0, lesson: 0, exam: 0, apps: {} };
+  for (const k of keys) { const d = kst.days[k]; if (!d) continue; t.uniq += d.all.uniq; t.nw += d.all.nw;
+    for (const a in d.apps) { const x = d.apps[a], y = t.apps[a] || (t.apps[a] = { uniq: 0, lesson: 0, exam: 0 }); y.uniq += x.uniq; y.lesson += x.lesson; y.exam += x.exam; t.lesson += x.lesson; t.exam += x.exam; } }
+  return t;
+}
+const lastDays = n => { const r = []; for (let i = 0; i < n; i++) r.push(dayKey(Date.now() - i * 864e5)); return r; };
+const ddmm = k => k.slice(8) + '.' + k.slice(5, 7);
+function kText() {
+  const tk = dayKey(), d = kst.days[tk] || kDay(tk), w = kSum(lastDays(7)), all = kSum(Object.keys(kst.days));
+  const first = Object.keys(kst.days).sort()[0] || tk;
+  const appLines = Object.keys(d.apps).sort((a, b) => d.apps[b].uniq - d.apps[a].uniq || d.apps[b].lesson - d.apps[a].lesson)
+    .map(a => `• ${kName(a)}: ${d.apps[a].uniq} чел.` + (d.apps[a].lesson ? `, уроков ${d.apps[a].lesson}` : '') + (d.apps[a].exam ? `, экзаменов ${d.apps[a].exam}` : '')).join('\n') || '• пока никого';
+  const src = Object.keys(d.src).sort((a, b) => d.src[b] - d.src[a]).map(s => `${KSRC[s]} ${d.src[s]}`).join(', ') || 'нет данных';
+  const td = kSum([tk]);
+  return `📊 Kasb Pro за ${ddmm(tk)} (время Ташкента)\n\n` +
+    `Людей на сайте: ${d.all.uniq} (новых ${d.all.nw}, вернулись ${Math.max(0, d.all.uniq - d.all.nw)})\n` +
+    `Пройдено уроков: ${td.lesson}, сдано экзаменов: ${td.exam}\n\n` +
+    `По приложениям:\n${appLines}\n\nОткуда пришли: ${src}\n\n` +
+    `За 7 дней: новых людей ${w.nw}, уроков ${w.lesson}, экзаменов ${w.exam}\n` +
+    `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}`;
+}
+function kPage() {
+  const tk = dayKey(), today = kst.days[tk] || kDay(tk);
+  const days = Object.keys(kst.days).sort().reverse().slice(0, 30);
+  const w = kSum(lastDays(7)), all = kSum(Object.keys(kst.days));
+  const appRows = t => Object.keys(t.apps).sort((a, b) => t.apps[b].uniq - t.apps[a].uniq).map(a => `<tr><td>${kName(a)}</td><td>${t.apps[a].uniq}</td><td>${t.apps[a].lesson}</td><td>${t.apps[a].exam}</td></tr>`).join('') || '<tr><td colspan=4>пока нет</td></tr>';
+  const dayRows = days.map(k => { const d = kst.days[k], s = kSum([k]); return `<tr><td>${ddmm(k)}</td><td>${d.all.uniq}</td><td>${d.all.nw}</td><td>${s.lesson}</td><td>${s.exam}</td></tr>`; }).join('') || '<tr><td colspan=5>пока нет</td></tr>';
+  const srcRows = Object.keys(today.src).sort((a, b) => today.src[b] - today.src[a]).map(s => `<tr><td>${KSRC[s]}</td><td>${today.src[s]}</td></tr>`).join('') || '<tr><td colspan=2>пока нет</td></tr>';
+  const td = kSum([tk]);
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kasb Pro: статистика</title>
+<style>body{font:15px system-ui,sans-serif;margin:0;padding:14px;background:#0b0f14;color:#e8edf2}h1{font-size:19px;margin:0 0 10px}h2{font-size:16px;margin:20px 0 6px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.c{background:#18202a;border-radius:12px;padding:10px}.c b{display:block;font-size:26px}.c span{font-size:12px;opacity:.7}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #253040;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:12px;opacity:.7;font-weight:600}
+p{font-size:12px;opacity:.6}.me{margin-top:10px;background:#12301f;border-radius:12px;padding:10px;font-size:14px;line-height:1.5}.me a{display:inline-block;margin-top:8px;background:#22c55e;color:#04120a;font-weight:700;text-decoration:none;padding:8px 12px;border-radius:10px}</style></head><body>
+<h1>Kasb Pro · статистика</h1>
+<div class="cards"><div class="c"><b>${today.all.uniq}</b><span>человек сегодня</span></div><div class="c"><b>${today.all.nw}</b><span>из них новых</span></div>
+<div class="c"><b>${td.lesson}</b><span>уроков пройдено сегодня</span></div><div class="c"><b>${td.exam}</b><span>экзаменов сдано сегодня</span></div></div>
+<div class="me">Ваши заходы сегодня: <b>${today.me.open}</b>, уроков: <b>${today.me.lesson}</b>. Они <u>не входят</u> в цифры.<br><a href="https://kasbpro.uz/?me=1">Это мой телефон — не считать меня</a></div>
+<h2>Сегодня по приложениям</h2><table><tr><th>Приложение</th><th>Людей</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(kSum([tk]))}</table>
+<h2>Сегодня: откуда пришли</h2><table><tr><th>Откуда</th><th>Людей</th></tr>${srcRows}</table>
+<h2>По дням</h2><table><tr><th>День</th><th>Людей</th><th>Новых</th><th>Уроков</th><th>Экзам.</th></tr>${dayRows}</table>
+<h2>За 7 дней по приложениям</h2><table><tr><th>Приложение</th><th>Люде-дней</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(w)}</table>
+<h2>За всё время</h2><table><tr><th>Приложение</th><th>Люде-дней</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(all)}<tr><td><b>Новых людей всего</b></td><td colspan=3><b>${all.nw}</b></td></tr></table>
+<p>«Людей» — сколько разных телефонов/компьютеров открыли сайт или приложение за день. «Новых» — открыли Kasb Pro впервые. «Люде-дней» — сумма по дням (один человек 3 дня подряд = 3). Урок считается, когда пройден тест урока; экзамен — когда сдан экзамен разряда/уровня (в O'qituvchi — каждый пробный тест). Счёт идёт с 14.12.2026. Время ташкентское.</p>
+</body></html>`;
+}
+const kKeyOk = u => crypto.createHash('sha256').update(String(u.searchParams.get('k') || '')).digest('hex') === KSTATS_KEY_SHA;
+
 const server = http.createServer((req, res) => {
   let n = 0; for (const r of rooms.values()) n += r.players.size;
   const u = new URL(req.url, 'http://x');
+  if (u.pathname === '/khit') {
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    countKHit(u.searchParams, ip);
+    res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); res.end(); return;
+  }
+  if (u.pathname === '/kstats' || u.pathname === '/kstats.txt') {
+    if (!kKeyOk(u)) { res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Нет доступа\n'); return; }
+    const txt = u.pathname === '/kstats.txt';
+    res.writeHead(200, { 'Content-Type': (txt ? 'text/plain' : 'text/html') + '; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(txt ? kText() : kPage()); return;
+  }
   if (u.pathname === '/hit') {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
     countHit(u.searchParams, ip);
