@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>window.KASB_HUB="../"</script>
+<script src="../tg.js" defer></script>
+<script src="../feedback.js" defer></script>
+<script src="../certificate.js" defer></script>
+<title>Уроки мясника: разделка говядины и баранины, обвалка, халяль — Мясник Pro (Qassob Pro)</title>
+<meta name="description" content="Бесплатный курс мясника для Узбекистана по разрядам (2–5, по образцу ЕТКС: жиловщик, обвальщик мяса): нож и безопасность, санитария, жиловка, приёмка и ветеринарное клеймо, холод и сроки, разделка говядины на отрубы по ГОСТ 31797, разделка баранины и курдюк, обвалка бедра, сорта мяса по ГОСТ 7596, субпродукты, халяль, выход мяса и себестоимость, своя мясная точка. Экзамены, значки и свидетельство Kasb Pro. Калькуляторы выхода мяса, себестоимости, наценки и мяса на блюдо. На русском и узбекском.">
+<meta name="keywords" content="мясник, обвальщик мяса, жиловщик, разделка туши, qassob, go'sht bo'laklash, qassob kasbi, halol so'yish">
+<link rel="canonical" href="https://kasbpro.uz/qassob/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kasb Pro">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Уроки мясника: разделка говядины и баранины, обвалка, халяль — Мясник Pro (Qassob Pro)">
+<meta property="og:description" content="Бесплатный курс мясника по разрядам (2–5): разделка говядины и баранины по ГОСТ, санитария, холод, халяль, выход мяса и себестоимость. Экзамены и свидетельство Kasb Pro. Калькуляторы выхода мяса и цены. На русском и узбекском.">
+<meta property="og:url" content="https://kasbpro.uz/qassob/">
+<meta property="og:image" content="https://kasbpro.uz/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "Мясник Pro (Qassob Pro)", "description": "Бесплатный курс мясника для Узбекистана по разрядам (2–5, по образцу ЕТКС: жиловщик, обвальщик мяса): нож и безопасность, санитария, жиловка, приёмка и ветеринарное клеймо, холод и сроки, разделка говядины на отрубы по ГОСТ 31797, разделка баранины и курдюк, обвалка бедра, сорта мяса по ГОСТ 7596, субпродукты, халяль, выход мяса и себестоимость, своя мясная точка. Экзамены, значки и свидетельство Kasb Pro. Калькуляторы выхода мяса, себестоимости, наценки и мяса на блюдо. На русском и узбекском.", "url": "https://kasbpro.uz/qassob/", "inLanguage": ["ru", "uz"], "isAccessibleForFree": true, "provider": {"@type": "EducationalOrganization", "name": "Kasb Pro", "url": "https://kasbpro.uz/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT4H"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "UZS", "category": "Free"}}</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
+<style>
+body{margin:0}
+
+/* Layout: one-column phone app, screens swapped in place; panel-blueprint feel with a meat-red accent */
+:root{
+  --bg:#f7f0ed; --surface:#ffffff; --fg:#14202b; --muted:#5b6876; --line:#d5dbe2;
+  --accent:#c0392b; --accent-ink:#ffffff; --navy:#3a1714; --navy-fg:#f4f7fa;
+  --ok:#1f8a4c; --bad:#c4392f; --lock:#9aa5b1;
+  --wH:#d23b2f; --wC:#1e6fd0; --wS:#7d8790; --wF:#e07a1f; --wW:#9ed6f0;
+  --display:"Unbounded","Golos Text",system-ui,sans-serif;
+  --body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#150f0e; --surface:#211816; --fg:#e7edf3; --muted:#9aa8b6; --line:#3d2c29;
+  --accent:#e5604f; --accent-ink:#1a0504; --navy:#24100e; --navy-fg:#e7edf3;
+  --ok:#3dbb72; --bad:#ef6a5f; --lock:#5f6d7a; --wH:#ef5a4e; --wC:#4a90e8; --wS:#8f99a3; --wF:#f0913a; --wW:#2c6f8f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#150f0e; --surface:#211816; --fg:#e7edf3; --muted:#9aa8b6; --line:#3d2c29;
+  --accent:#e5604f; --accent-ink:#1a0504; --navy:#24100e; --navy-fg:#e7edf3;
+  --ok:#3dbb72; --bad:#ef6a5f; --lock:#5f6d7a; --wH:#ef5a4e; --wC:#4a90e8; --wS:#8f99a3; --wF:#f0913a; --wW:#2c6f8f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
+.app{max-width:480px;margin:0 auto;min-height:100%}
+.bar{background:var(--navy);color:var(--navy-fg);padding-block:18px 22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar .row{display:flex;align-items:center;gap:12px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;flex:none}
+.bar h1{font-family:var(--display);font-size:20px;margin:0;letter-spacing:.01em}
+.bar p{margin:2px 0 0;font-size:13px;opacity:.75}
+.back{background:none;border:0;color:var(--navy-fg);font:inherit;font-size:15px;padding:6px 0;cursor:pointer;display:flex;gap:6px;align-items:center}
+.wrap{padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress .t{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.progress b{color:var(--fg);font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.level h2{font-family:var(--display);font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em}
+.chip{font-family:var(--body);font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;letter-spacing:.02em;text-transform:none}
+.chip.free{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.chip.pro{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--fg)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:inherit;font:inherit;text-align:left}
+.item:first-child{border-top:0}
+.item .n{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;background:var(--bg);color:var(--muted);font-variant-numeric:tabular-nums}
+.item .tx{flex:1;min-width:0}
+.item .tx b{display:block;font-weight:600;font-size:15px}
+.item .tx span{font-size:13px;color:var(--muted)}
+.item.open{cursor:pointer}
+.item.open .n{background:var(--accent);color:var(--accent-ink)}
+.item.done .n{background:var(--ok);color:#fff}
+.item.locked{color:var(--muted)}
+.item.locked b{color:var(--muted)}
+.item:focus-visible,.btn:focus-visible,.opt:focus-visible,.back:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ic{flex:none;color:var(--lock)}
+.go{flex:none;color:var(--accent);font-weight:700}
+.note{font-size:13px;color:var(--muted);text-align:center;margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.diagram{padding:10px 6px 6px}
+.diagram svg{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 16px;padding:10px 10px 4px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:22px;height:6px;border-radius:3px;display:inline-block}
+.warn{background:color-mix(in srgb,var(--bad) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);border-radius:14px;padding:12px 14px;font-size:14px;display:flex;gap:10px}
+.warn b{color:var(--bad)}
+h3{font-family:var(--display);font-size:16px;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:12px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-weight:700;font-size:13px}
+.tip{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px;margin:0}
+.btn{appearance:none;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:16px;padding:15px;width:100%;cursor:pointer}
+.btn.ghost{background:var(--surface);color:var(--fg);border:1px solid var(--line)}
+.q-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.q{font-size:18px;font-weight:600;margin:6px 0 0;text-wrap:balance}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{appearance:none;text-align:left;font:inherit;font-size:15px;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.expl{font-size:14px;color:var(--muted);margin:0}
+.result{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding-block:10px}
+.score{font-family:var(--display);font-size:44px;font-variant-numeric:tabular-nums}
+.badge{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+
+<style>
+.bar .row{justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.ttl{margin-top:6px!important;text-wrap:balance}
+.lang{display:flex;border:1.5px solid color-mix(in srgb,var(--navy-fg) 35%,transparent);border-radius:10px;overflow:hidden;flex:none}
+.lang button{appearance:none;border:0;background:none;color:var(--navy-fg);font:inherit;font-size:13px;font-weight:700;padding:6px 10px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.tabs{display:flex;gap:4px;background:var(--navy);padding-block:0 12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tabs button{flex:1;appearance:none;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:600;font-size:14px;background:color-mix(in srgb,var(--navy-fg) 10%,transparent);color:var(--navy-fg);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--fg)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.sv{overflow-x:auto}
+.tbl{padding:0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{border-top:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+td:first-child{font-weight:600;white-space:nowrap}
+.okc{color:var(--ok)}.badc{color:var(--bad)}
+.link{appearance:none;background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;align-self:center;padding:8px}
+.fld{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+.fld input{font:inherit;font-size:18px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.fld select{font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
+.fld select:focus,.fld input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;appearance:none;font:inherit;font-size:14px;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface));font-weight:700}
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.out div{background:var(--navy);color:var(--navy-fg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.out span{font-size:12px;opacity:.75}
+.out b{font-family:var(--display);font-size:18px;font-variant-numeric:tabular-nums}
+.out.two{grid-template-columns:repeat(2,1fr)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.out .wide{grid-column:1/-1;background:var(--surface);border:1px solid var(--line)}
+.tip b{color:var(--fg)}
+.hub{display:inline-block;color:var(--navy-fg);opacity:.8;font-size:13px;text-decoration:none;margin-bottom:10px}
+.hub:hover{opacity:1}
+.game{display:flex;align-items:center;gap:12px;background:var(--navy);color:var(--navy-fg);border-radius:14px;padding:14px 16px;text-decoration:none}.game .gi{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:22px;flex:none}.game .tx{flex:1;min-width:0}.game b{display:block;font-size:15px}.game span.s{font-size:13px;opacity:.75}.game .go{color:var(--accent);font-weight:700;font-size:20px}
+</style>
+<style>
+.lvlcard{display:flex;flex-direction:column;gap:10px}
+.lvlcard b{display:block;font-family:var(--display);font-size:16px}
+.medals{display:flex;gap:8px}
+.gdesc{margin:-4px 0 8px;font-size:13px;color:var(--muted)}
+.item.exam .n{background:color-mix(in srgb,var(--accent) 25%,var(--surface));color:var(--fg)}
+.item.exam.open .n{background:var(--accent);color:var(--accent-ink)}
+.item.exam.done .n{background:var(--ok);color:#fff}
+.phead,.prow{display:grid;grid-template-columns:1fr 1fr .6fr 1.3fr 32px;gap:6px;align-items:center}
+.phead span{font-size:12px;color:var(--muted)}
+.prow{margin-bottom:6px}
+.prow input,.prow select{font:inherit;font-size:15px;padding:9px 6px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.prow select{font-size:13px;padding:9px 2px}
+.pdel{appearance:none;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;padding:0}
+.sheets{display:flex;flex-direction:column;gap:10px}
+.sheet{margin:0}.sheet figcaption{font-size:12px;color:var(--muted);margin-bottom:4px}.sheet svg{width:100%;height:auto;display:block}
+.out .wide.bad{background:color-mix(in srgb,var(--bad) 12%,var(--surface));color:var(--fg)}
+</style>
+<style>
+.out span{overflow-wrap:anywhere}
+.out.money{grid-template-columns:1fr}
+.out.money div{flex-direction:row;justify-content:space-between;align-items:baseline;gap:10px}
+.out.money span{font-size:14px}
+</style>
+<style>
+.out.cal b{font-size:15px;white-space:nowrap;text-align:right}
+.out.cal span{flex:1}
+.nowst{margin:0;font-size:14px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,var(--surface))}
+.nowst:empty{display:none}
+.out .neg b{color:var(--bad)}
+.out.money div.neg{background:color-mix(in srgb,var(--bad) 18%,var(--navy))}
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<script>
+// Lesson content for Мясник Pro (Qassob Pro): butcher / meat cutter for Uzbekistan (beef, lamb, halal).
+// Each text is {ru, uz}. lv = grade index: 0 = 2nd grade (жиловщик мяса), 1..3 = 3rd..5th grade (обвальщик мяса), ETKS «Производство мясных продуктов». Quiz: a = index of the right option.
+const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--muted)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>';
+const svg=(body,aria,h=250)=>`<svg viewBox="0 0 360 ${h}" role="img" aria-label="${aria}">${DEFS}${body}</svg>`;
+const tx=(x,y,s,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||11}" font-weight="${o.w||400}" fill="${o.c||'var(--fg)'}">${s}</text>`;
+const line=(d,c,w=3,dash)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${dash?` stroke-dasharray="${dash}"`:''}/>`;
+const box=(x,y,w,h,f='var(--surface)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="var(--fg)" stroke-width="1.5"/>`;
+const circ=(x,y,r,f,st='var(--fg)')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${st}" stroke-width="1.5"/>`;
+const R=(l,ru,uz)=>l=='ru'?ru:uz;
+const AC='var(--accent)',FG='var(--fg)',MU='var(--muted)',BLUE='var(--wC)',RED='var(--wH)',GR='var(--ok)';
+const arr=(d,c=AC,w=2)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" marker-start="url(#ar2)" marker-end="url(#ar2)"/>`;
+const ar1=(d,c='var(--muted)',w=1.5)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" marker-end="url(#ar)"/>`;
+const tile6=(items)=>items.map(([x,y,ic,a,b])=>box(x,y,100,104)+tx(x+50,y+48,ic,{s:30,c:AC,w:700})+tx(x+50,y+74,a,{w:700,s:11})+tx(x+50,y+90,b,{s:9,c:MU})).join('');
+const rect=(x,y,w,h,f=MEAT,st='var(--fg)',sw=1.2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const poly=(pts,f,st='var(--fg)',sw=1.2)=>`<polygon points="${pts}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+
+const MEAT='color-mix(in srgb,#c0392b 30%,var(--surface))',MEAT2='color-mix(in srgb,#c0392b 50%,var(--surface))',MEAT3='color-mix(in srgb,#c0392b 18%,var(--surface))',FAT='color-mix(in srgb,#f3dfb0 75%,var(--surface))',BONE='color-mix(in srgb,#e9e4d8 85%,var(--surface))';
+const num=(x,y,n)=>circ(x,y,9,'var(--surface)')+tx(x,y+4,n,{s:11,w:700});
+// side view of a beef carcass split into the main ГОСТ 31797 cuts (numbers = table rows)
+const COW=l=>svg(
+ poly('40,62 82,52 82,128 46,120',MEAT3)+poly('82,52 142,50 142,128 82,128',MEAT2)+poly('82,128 150,128 150,166 92,170 82,150',MEAT)+
+ poly('142,50 212,50 212,100 142,100',MEAT3)+poly('212,50 252,52 252,100 212,100',MEAT2)+poly('142,100 252,100 252,160 150,166 150,128 142,128',FAT)+
+ poly('252,52 318,60 326,110 300,142 252,142',MEAT)+poly('92,170 112,170 110,218 96,218',BONE)+poly('276,142 298,142 296,218 280,218',BONE)+
+ `<rect x="214" y="86" width="36" height="10" rx="3" fill="${MEAT2}" stroke="var(--fg)" stroke-width="1" stroke-dasharray="3 2"/>`+
+ circ(26,66,16,MEAT3)+
+ num(60,92,1)+num(112,88,2)+num(118,150,3)+num(177,76,4)+num(232,72,5)+tx(232,112,R(l,'вырезка ⁶','file ⁶'),{s:9,c:MU})+num(198,134,7)+num(288,100,8)+num(103,196,9)+num(288,196,9)+
+ tx(180,240,R(l,'Говядина: основные отрубы (ГОСТ 31797-2012)','Mol go\'shti: asosiy bo\'laklar (GOST 31797-2012)'),{s:11,w:700}),
+ R(l,'Схема разделки говяжьей туши на отрубы: 1 шея, 2 лопатка, 3 грудинка, 4 толстый край, 5 тонкий край, 6 вырезка, 7 пашина, 8 тазобедренная часть, 9 голяшки','Mol tanasini bo\'laklash sxemasi: 1 bo\'yin, 2 kurak, 3 to\'sh, 4 yo\'g\'on qirra, 5 ingichka qirra, 6 file, 7 biqin, 8 son qismi, 9 boldirlar'),250);
+// side view of a fat-tailed sheep carcass
+const SHEEP=l=>svg(
+ poly('52,70 90,62 90,122 58,118',MEAT3)+poly('90,62 150,60 150,124 90,122',MEAT2)+poly('90,122 165,124 165,156 100,160',MEAT)+
+ poly('150,60 250,62 250,124 165,124 150,124',MEAT3)+poly('250,62 300,70 306,128 282,150 250,150',MEAT)+
+ `<ellipse cx="318" cy="132" rx="22" ry="30" fill="${FAT}" stroke="var(--fg)" stroke-width="1.5"/>`+
+ poly('104,160 120,160 118,212 106,212',BONE)+poly('266,150 284,150 282,212 268,212',BONE)+circ(38,74,14,MEAT3)+
+ num(72,94,1)+num(120,92,2)+num(130,144,3)+num(200,92,4)+num(276,108,5)+num(318,134,6)+num(112,190,7)+num(275,190,7)+
+ tx(180,240,R(l,'Баранина: отрубы и курдюк','Qo\'y go\'shti: bo\'laklar va dumba'),{s:11,w:700}),
+ R(l,'Схема разделки бараньей туши: 1 шея, 2 лопатка, 3 грудинка, 4 корейка, 5 задняя нога, 6 курдюк, 7 голяшки','Qo\'y tanasini bo\'laklash sxemasi: 1 bo\'yin, 2 kurak, 3 to\'sh, 4 qovurg\'a-bel, 5 orqa son, 6 dumba, 7 boldirlar'),250);
+// thermometer of meat states
+const THERMO=l=>{const rows=[[ '+35…+38','Парное','Issiq (yangi so\'yilgan)',RED],['до +12','Остывшее','Sovigan',MEAT2],['0…+4','Охлаждённое','Sovutilgan',GR],['−2…−3','Подмороженное','Yarim muzlatilgan',BLUE],['−8 и ниже','Замороженное','Muzlatilgan',BLUE],['−18 и ниже','Глубокая заморозка','Chuqur muzlatilgan',BLUE]];
+ return svg(`<rect x="30" y="18" width="18" height="200" rx="9" fill="var(--surface)" stroke="var(--fg)" stroke-width="1.5"/>`+circ(39,224,14,RED)+`<rect x="35" y="60" width="8" height="160" fill="${RED}"/>`+
+ rows.map(([t,ru,uz,c],i)=>{const y=30+i*34;return line(`M52 ${y} H70`,c,3)+tx(78,y+4,R(l,t,t.replace('до','gacha ').replace(' и ниже',' va past')),{a:'start',s:12,w:700,c})+tx(170,y+4,R(l,ru,uz),{a:'start',s:12})}).join(''),
+ R(l,'Состояния мяса по температуре в толще мышц: парное, остывшее, охлаждённое 0…+4, подмороженное −2…−3, замороженное −8 и ниже, глубокая заморозка −18','Go\'sht holatlari mushak ichidagi harorat bo\'yicha: issiq, sovigan, sovutilgan 0…+4, yarim muzlatilgan −2…−3, muzlatilgan −8 va past, chuqur muzlatilgan −18'),250)};
+// bar of yield shares
+const YIELD=l=>{const parts=[[71,MEAT2,R(l,'мякоть 71 %','lahm 71 %')],[22,BONE,R(l,'кости 22 %','suyak 22 %')],[4,FAT,R(l,'жилы 4 %','pay 4 %')],[2,MEAT3,R(l,'жир 2 %','yog\' 2 %')],[1,'var(--line)','']];let x=20;
+ return svg(parts.map(([p,c,t],i)=>{const w=p*3.2;const r=`<rect x="${x}" y="60" width="${w}" height="50" fill="${c}" stroke="var(--fg)" stroke-width="1"/>`;const lab=t?tx(i<2?x+w/2:x+w/2,i<2?92:(i===2?140:160),t,{s:11,w:i<2?700:400}):'';x+=w;return r+lab}).join('')+
+ tx(180,40,R(l,'Обвалка говяжьей туши 1-й категории (ориентир)','1-toifali mol tanasini suyakdan ajratish (taxminiy)'),{s:12,w:700})+tx(180,200,R(l,'Остальное ~1 % — потери при обвалке (усушка, зачистка)','Qolgan ~1 % — ajratishdagi yo\'qotish (qurish, tozalash)'),{s:10,c:MU}),
+ R(l,'Примерный выход при обвалке говядины: мякоть 71 %, кости 22 %, хрящи и сухожилия 4 %, жир 2 %, потери 1 %','Mol go\'shtini ajratishda taxminiy chiqish: lahm 71 %, suyak 22 %, tog\'ay va pay 4 %, yog\' 2 %, yo\'qotish 1 %'),220)};
+
+const LESSONS=[
+/* ---------- 2nd GRADE: helper / жиловщик ---------- */
+{id:'a1',lv:0,min:6,
+ t:{ru:"Нож, мусат и безопасность",uz:"Pichoq, musat va xavfsizlik"},s:{ru:"Какие ножи нужны, заточка, кольчужная перчатка",uz:"Qanday pichoqlar kerak, charxlash, temir qo'lqop"},
+ svg:l=>svg(tile6([[10,10,'🔪',R(l,'Обвалочный','Suyakdan ajratish'),R(l,'15 см, узкий','15 sm, ingichka')],[130,10,'🗡',R(l,'Жиловочный','Pay tozalash'),R(l,'гибкий, тонкий','egiluvchan, yupqa')],[250,10,'🪓',R(l,'Топор / тесак','Bolta / tesak'),R(l,'рубить кость','suyak chopish')],
+   [10,128,'🪵',R(l,'Колода, доски','To\'nka, taxtalar'),R(l,'по цвету','rangi bo\'yicha')],[130,128,'🧲',R(l,'Мусат','Musat'),R(l,'править кромку','tig\'ni to\'g\'rilash')],[250,128,'🧤',R(l,'Кольчужная','Temir'),R(l,'перчатка, фартук','qo\'lqop, fartuk')]]),
+  R(l,"Инструмент мясника: обвалочный и жиловочный нож, топор, колода и доски, мусат, кольчужная перчатка и фартук","Qassob asboblari: suyakdan ajratish va pay tozalash pichog'i, bolta, to'nka va taxtalar, musat, temir qo'lqop va fartuk"),245),
+ table:{head:{ru:["Инструмент","Зачем и совет"],uz:["Asbob","Nima uchun va maslahat"]},rows:{
+  ru:[["Обвалочный нож","Отделять мясо от кости. Лезвие 13–16 см, узкое и жёсткое"],["Жиловочный нож","Срезать плёнки, сухожилия, жир. Тонкий и гибкий"],["Нож-тесак, топор","Рубить кости. Только на колоде, не на столе"],["Мусат","Править кромку несколько раз за смену. Не точит, а выпрямляет"],["Брусок / станок","Заточка, когда мусат уже не помогает"],["Кольчужная перчатка","На руку, которая держит мясо. Обязательна при обвалке"],["Фартук, нарукавники","Водостойкие, светлые — видно грязь"]],
+  uz:[["Suyakdan ajratish pichog'i","Go'shtni suyakdan ajratish. Tig'i 13–16 sm, ingichka va qattiq"],["Pay tozalash pichog'i","Parda, pay va yog'ni kesish. Yupqa va egiluvchan"],["Tesak, bolta","Suyak chopish. Faqat to'nkada, stolda emas"],["Musat","Smenada bir necha marta tig'ni to'g'rilash. Charxlamaydi, to'g'rilaydi"],["Charx tosh / stanok","Musat yordam bermay qolganda charxlash"],["Temir qo'lqop","Go'shtni ushlab turgan qo'lga. Suyakdan ajratishda majburiy"],["Fartuk, yengcha","Suv o'tkazmaydigan, och rangli — kir ko'rinadi"]]}},
+ warnB:{ru:"Нож мясника — главная причина травм в профессии.",uz:"Qassob pichog'i — kasbdagi jarohatlarning asosiy sababi."},warn:{ru:"Режьте от себя, кольчужная перчатка — на руке, которая держит мясо. Падающий нож не ловите.",uz:"O'zingizdan nariga kesing, temir qo'lqop — go'shtni ushlagan qo'lda. Tushayotgan pichoqni ushlamang."},
+ steps:{ru:["Перед сменой проверьте нож: острый нож легко режет лист бумаги на весу. Тупой нож соскальзывает — он опаснее острого.","Правьте нож на мусате: лезвие под углом 15–20°, лёгкие движения от пятки к кончику, по 5–6 раз с каждой стороны.","Если мусат не помогает, заточите на бруске или станке. Потом снимите заусенец и снова пройдитесь мусатом.","Наденьте кольчужную перчатку на руку, которая держит мясо, и фартук. Рукоять ножа и руки должны быть сухими.","Нож кладите на стол лезвием от себя, не оставляйте в мойке под водой и в куске мяса.","Не ловите падающий нож — отойдите. Передавайте нож рукоятью вперёд или кладите на стол."],
+       uz:["Smenadan oldin pichoqni tekshiring: o'tkir pichoq havoda turgan qog'ozni oson kesadi. O'tmas pichoq sirg'aladi — u o'tkirdan xavfliroq.","Pichoqni musatda to'g'rilang: tig' 15–20° burchakda, tovonidan uchigacha yengil harakat, har tomondan 5–6 marta.","Musat yordam bermasa, charx tosh yoki stanokda charxlang. Keyin tig' qirrasini tozalab, yana musatdan o'tkazing.","Go'shtni ushlaydigan qo'lga temir qo'lqop va fartuk kiying. Pichoq dastasi va qo'llar quruq bo'lsin.","Pichoqni stolga tig'ini o'zingizdan teskari qo'ying, yuvish joyida suv ostida va go'sht ichida qoldirmang.","Tushayotgan pichoqni ushlamang — chetga chiqing. Pichoqni dastasi bilan uzating yoki stolga qo'ying."]},
+ tip:{ru:"Большинство порезов у мясников — не от острого ножа, а от спешки и мокрых рук. Сухая рукоять и перчатка спасают пальцы.",uz:"Qassoblardagi ko'p kesilishlar o'tkir pichoqdan emas, shoshilish va ho'l qo'llardan. Quruq dasta va qo'lqop barmoqlarni saqlaydi."},
+ quiz:[
+  {a:1,ru:{q:"Для чего мусат?",o:["Рубить кости","Править (выпрямлять) кромку ножа","Чистить доску"],e:"Мусат выпрямляет завернувшуюся кромку. Затупившийся нож точат на бруске."},uz:{q:"Musat nima uchun?",o:["Suyak chopish","Pichoq tig'ini to'g'rilash","Taxtani tozalash"],e:"Musat qayrilgan tig'ni to'g'rilaydi. O'tmaslashgan pichoq tosh bilan charxlanadi."}},
+  {a:0,ru:{q:"На какую руку надевают кольчужную перчатку?",o:["На руку, которая держит мясо","На руку с ножом","Не нужна"],e:"Нож соскальзывает в сторону руки, которая держит кусок."},uz:{q:"Temir qo'lqop qaysi qo'lga kiyiladi?",o:["Go'shtni ushlagan qo'lga","Pichoqli qo'lga","Kerak emas"],e:"Pichoq bo'lakni ushlab turgan qo'l tomonga sirg'aladi."}},
+  {a:2,ru:{q:"Что делать, если нож падает?",o:["Поймать","Подставить ногу","Отойти и дать упасть"],e:"Ловить падающий нож — частая причина глубоких порезов."},uz:{q:"Pichoq tushib ketsa nima qilish kerak?",o:["Ushlab olish","Oyoqni tutish","Chetga chiqib, tushishiga qo'yish"],e:"Tushayotgan pichoqni ushlash — chuqur kesilishning ko'p uchraydigan sababi."}},
+  {a:1,ru:{q:"Где рубят кости топором?",o:["На пластиковой доске","На колоде","На прилавке"],e:"Колода держит удар, доска и прилавок ломаются, а осколки попадают в мясо."},uz:{q:"Suyak bolta bilan qayerda chopiladi?",o:["Plastik taxtada","To'nkada","Peshtaxtada"],e:"To'nka zarbaga chidaydi, taxta va peshtaxta sinadi, parchalar go'shtga tushadi."}}]},
+
+{id:'a2',lv:0,min:6,nowarn:true,
+ t:{ru:"Гигиена и санитария",uz:"Gigiyena va sanitariya"},s:{ru:"Медкнижка, мытьё рук, доски по цвету, чистка места",uz:"Tibbiy daftarcha, qo'l yuvish, rangli taxtalar, joyni tozalash"},
+ svg:l=>svg(tile6([[10,10,'🟥',R(l,'Красная доска','Qizil taxta'),R(l,'сырое мясо','xom go\'sht')],[130,10,'🟨',R(l,'Жёлтая','Sariq'),R(l,'сырая птица','xom parranda')],[250,10,'🟦',R(l,'Синяя','Ko\'k'),R(l,'рыба','baliq')],
+   [10,128,'🟩',R(l,'Зелёная','Yashil'),R(l,'овощи','sabzavot')],[130,128,'🧼',R(l,'Руки','Qo\'llar'),R(l,'мыло, 30 секунд','sovun, 30 soniya')],[250,128,'🩺',R(l,'Медкнижка','Tibbiy daftar'),R(l,'осмотр вовремя','vaqtida ko\'rik')]]),
+  R(l,"Цвета разделочных досок: красная — сырое мясо, жёлтая — птица, синяя — рыба, зелёная — овощи; мытьё рук и медкнижка","Taxta ranglari: qizil — xom go'sht, sariq — parranda, ko'k — baliq, yashil — sabzavot; qo'l yuvish va tibbiy daftarcha"),245),
+ steps:{ru:["Работать с мясом можно только с медицинской книжкой и вовремя пройденным медосмотром. С порезом без перчатки, температурой или расстройством желудка — к мясу не подходите.","Перед работой: чистая одежда, головной убор, короткие ногти без лака, без колец и часов.","Мойте руки с мылом не меньше 30 секунд: перед работой, после туалета, после денег и телефона, после мусора.","Сырое мясо разделывайте только на своей доске (обычно красной) и своим ножом. Готовые продукты на неё не кладите.","В конце смены: убрать отходы, вымыть столы, доски, ножи и колоду горячей водой с моющим средством, затем дезинфицирующим раствором по инструкции.","Колоду скоблите ножом-скребком и посыпайте солью. Отходы и кости — в закрытый бак, вывозить каждый день."],
+       uz:["Go'sht bilan faqat tibbiy daftarcha va vaqtida o'tilgan tibbiy ko'rik bilan ishlash mumkin. Qo'lqopsiz kesilgan joy, isitma yoki oshqozon buzilishi bilan go'shtga yaqinlashmang.","Ishdan oldin: toza kiyim, bosh kiyim, qisqa tirnoq laksiz, uzuk va soatsiz.","Qo'lni sovun bilan kamida 30 soniya yuving: ishdan oldin, hojatxonadan keyin, pul va telefondan keyin, chiqindidan keyin.","Xom go'shtni faqat o'z taxtasida (odatda qizil) va o'z pichog'ida kesing. Tayyor mahsulotni unga qo'ymang.","Smena oxirida: chiqindini olib tashlash, stol, taxta, pichoq va to'nkani issiq suv va yuvish vositasi bilan, keyin dezinfeksiya eritmasi bilan yo'riqnoma bo'yicha yuvish.","To'nkani qirg'ich bilan qirib, tuz seping. Chiqindi va suyaklar — yopiq bakka, har kuni olib chiqish."]},
+ tip:{ru:"Покупатель на базаре смотрит не только на мясо, но и на фартук, руки и прилавок. Чистота — это бесплатная реклама.",uz:"Bozorda xaridor faqat go'shtga emas, fartuk, qo'l va peshtaxtaga ham qaraydi. Tozalik — bepul reklama."},
+ quiz:[
+  {a:2,ru:{q:"Сколько минимум мыть руки с мылом?",o:["5 секунд","Только сполоснуть","30 секунд"],e:"За 30 секунд мыло успевает смыть жир и микробы."},uz:{q:"Qo'lni sovun bilan kamida qancha yuvish kerak?",o:["5 soniya","Faqat chayish","30 soniya"],e:"30 soniyada sovun yog' va mikroblarni yuvib ulguradi."}},
+  {a:0,ru:{q:"Зачем доски разного цвета?",o:["Чтобы микробы с сырого не попали на другие продукты","Для красоты","Так дешевле"],e:"Это защита от перекрёстного загрязнения."},uz:{q:"Nega taxtalar har xil rangda?",o:["Xom go'shtdagi mikroblar boshqa mahsulotga o'tmasligi uchun","Chiroy uchun","Arzonroq"],e:"Bu o'zaro ifloslanishdan himoya."}},
+  {a:1,ru:{q:"Работник порезал палец. Что правильно?",o:["Продолжать без перчатки","Обработать, заклеить и работать в перчатке","Не обращать внимания"],e:"Открытая рана опасна и для работника, и для мяса."},uz:{q:"Ishchi barmog'ini kesib oldi. Qaysi biri to'g'ri?",o:["Qo'lqopsiz davom etish","Ishlov berib, yopishtirib, qo'lqopda ishlash","E'tibor bermaslik"],e:"Ochiq yara ishchi uchun ham, go'sht uchun ham xavfli."}},
+  {a:1,ru:{q:"Без какого документа нельзя работать с мясом?",o:["Без водительских прав","Без медицинской книжки","Без диплома"],e:"Медкнижка подтверждает, что работник прошёл медосмотр."},uz:{q:"Qaysi hujjatsiz go'sht bilan ishlash mumkin emas?",o:["Haydovchilik guvohnomasisiz","Tibbiy daftarchasiz","Diplomsiz"],e:"Tibbiy daftarcha ishchi tibbiy ko'rikdan o'tganini tasdiqlaydi."}}]},
+
+{id:'a3',lv:0,min:7,nowarn:true,
+ t:{ru:"Строение мяса и жиловка",uz:"Go'sht tuzilishi va pay tozalash"},s:{ru:"Мышцы, плёнки, сухожилия; сорта жилованного мяса",uz:"Mushak, parda, pay; tozalangan go'sht navlari"},
+ table:{head:{ru:["Сорт жилованной говядины","Что остаётся в мясе"],uz:["Tozalangan mol go'shti navi","Go'shtda nima qoladi"]},rows:{
+  ru:[["Высший","Чистая мышца без видимых плёнок, жира и хрящей"],["Первый","Соединительной ткани и жира не больше 6 %"],["Второй","Соединительной ткани и жира не больше 20 %"],["Жирная","Жира больше 35 % (для фарша)"]],
+  uz:[["Oliy","Ko'rinadigan parda, yog' va tog'aysiz toza mushak"],["Birinchi","Biriktiruvchi to'qima va yog' 6 % dan ko'p emas"],["Ikkinchi","Biriktiruvchi to'qima va yog' 20 % dan ko'p emas"],["Yog'li","Yog' 35 % dan ko'p (qiyma uchun)"]]}},
+ steps:{ru:["Мясо — это мышцы (мякоть), соединительная ткань (плёнки, сухожилия, хрящи), жир и кости. Чем меньше в куске плёнок и жил, тем он нежнее и дороже.","Мышечные волокна идут пучками. Режьте поперёк волокон — так мясо будет мягче для покупателя.","Жиловка: положите кусок на доску, подцепите плёнку кончиком ножа, лезвие держите почти параллельно доске и ведите под плёнкой, оттягивая её рукой.","Сухожилия, хрящи, кровоподтёки и лимфоузлы срезайте полностью. Мякоть раскладывайте по сортам в разные ёмкости.","Обрезки с жилами не выбрасывайте: это второй сорт для фарша или на бульон.","Работайте с охлаждённым мясом (0…+4 °C): тёплое мясо мажется, а нож хуже идёт под плёнкой."],
+       uz:["Go'sht — bu mushak (lahm), biriktiruvchi to'qima (parda, pay, tog'ay), yog' va suyak. Bo'lakda parda va pay qancha kam bo'lsa, u shuncha yumshoq va qimmat.","Mushak tolalari dasta bo'lib boradi. Tolaga ko'ndalang kesing — xaridor uchun go'sht yumshoqroq bo'ladi.","Pay tozalash: bo'lakni taxtaga qo'ying, pardani pichoq uchi bilan ilib, tig'ni taxtaga deyarli parallel tutib, pardani qo'l bilan tortib, uning ostidan yurgizing.","Pay, tog'ay, qon ugan joylar va limfa tugunlarini to'liq kesib oling. Lahmni navlar bo'yicha alohida idishlarga soling.","Payli qoldiqlarni tashlamang: bu qiyma yoki sho'rva uchun ikkinchi nav.","Sovutilgan go'sht (0…+4 °C) bilan ishlang: iliq go'sht surkaladi, pichoq parda ostida yomon yuradi."]},
+ tip:{ru:"Хорошая жиловка — это деньги: срежете вместе с плёнкой 1 см мякоти — с каждой туши теряете несколько килограммов.",uz:"Yaxshi pay tozalash — bu pul: parda bilan birga 1 sm lahm kesib yuborsangiz, har tanadan bir necha kilogramm yo'qotasiz."},
+ quiz:[
+  {a:0,ru:{q:"Как резать мясо, чтобы оно было мягче?",o:["Поперёк волокон","Вдоль волокон","Неважно"],e:"Поперёк волокон получаются короткие волокна — мясо нежнее."},uz:{q:"Go'sht yumshoq bo'lishi uchun qanday kesish kerak?",o:["Tolaga ko'ndalang","Tola bo'ylab","Farqi yo'q"],e:"Ko'ndalang kesilganda tolalar qisqa bo'ladi — go'sht yumshoqroq."}},
+  {a:1,ru:{q:"Высший сорт жилованной говядины — это…",o:["Мясо с жиром до 20 %","Чистая мышца без видимых плёнок и жира","Обрезки"],e:"В высшем сорте видимых включений нет."},uz:{q:"Tozalangan mol go'shtining oliy navi — bu…",o:["20 % gacha yog'li go'sht","Ko'rinadigan parda va yog'siz toza mushak","Qoldiqlar"],e:"Oliy navda ko'rinadigan aralashmalar yo'q."}},
+  {a:2,ru:{q:"Куда идут обрезки с жилами?",o:["В мусор","Продают как высший сорт","Второй сорт: фарш, бульон"],e:"Обрезки — это тоже деньги, если их правильно рассортировать."},uz:{q:"Payli qoldiqlar qayerga ketadi?",o:["Chiqindiga","Oliy nav sifatida sotiladi","Ikkinchi nav: qiyma, sho'rva"],e:"To'g'ri saralansa, qoldiqlar ham pul."}},
+  {a:1,ru:{q:"Какое мясо удобнее жиловать?",o:["Тёплое парное","Охлаждённое 0…+4 °C","Замороженное камнем"],e:"Охлаждённое мясо плотное, нож хорошо идёт под плёнкой."},uz:{q:"Qaysi go'shtni tozalash qulayroq?",o:["Iliq yangi so'yilgan","Sovutilgan 0…+4 °C","Tosh kabi muzlagan"],e:"Sovutilgan go'sht zich, pichoq parda ostida yaxshi yuradi."}}]},
+
+/* ---------- 3rd GRADE: обвальщик ---------- */
+{id:'b1',lv:1,min:7,nowarn:true,
+ t:{ru:"Приёмка: клеймо и свежесть",uz:"Qabul qilish: tamg'a va yangilik"},s:{ru:"Ветеринарное клеймо, справка, как проверить свежесть",uz:"Veterinariya tamg'asi, ma'lumotnoma, yangilikni tekshirish"},
+ table:{head:{ru:["Признак","Свежее","Несвежее"],uz:["Belgi","Yangi","Eskirgan"]},rows:{
+  ru:[["Поверхность","Сухая плёнка подсыхания, розовая или красная","Липкая, слизь, серые или зелёные пятна"],["Разрез","Влажный, не липкий, сок прозрачный","Липкий, сок мутный"],["Упругость","Ямка от пальца быстро выравнивается","Ямка остаётся надолго"],["Запах","Приятный, свойственный мясу","Кислый, затхлый, гнилостный"],["Жир (говядина)","Белый, кремовый или желтоватый, плотный","Серый, мажется, прогорклый запах"]],
+  uz:[["Yuzasi","Quruq parda, pushti yoki qizil","Yopishqoq, shilimshiq, kulrang yoki yashil dog'lar"],["Kesik joyi","Nam, yopishmaydi, shira tiniq","Yopishqoq, shira loyqa"],["Elastikligi","Barmoq izi tez tekislanadi","Iz uzoq qoladi"],["Hidi","Yoqimli, go'shtga xos","Achchiq, dimiqqan, chirigan"],["Yog' (mol)","Oq, krem yoki sarg'ish, zich","Kulrang, surkaladi, taxir hid"]]}},
+ steps:{ru:["Принимайте мясо только с ветеринарным клеймом на туше и ветеринарной справкой (сертификатом) на партию. Без клейма мясо не продают — это закон.","Клеймо ставят после ветеринарно-санитарной экспертизы. На базаре её делает лаборатория рынка, на бойне — ветврач.","Сверьте: вид мяса и количество в справке совпадают с тем, что привезли.","Осмотрите поверхность и разрез, понюхайте, нажмите пальцем — признаки свежести в таблице.","Измерьте температуру в толще бедра щупом-термометром. Охлаждённое мясо должно быть 0…+4 °C.","Сомнительную тушу не принимайте и не «спасайте» маринадом — верните поставщику и сообщите ветврачу."],
+       uz:["Go'shtni faqat tanadagi veterinariya tamg'asi va partiyaga veterinariya ma'lumotnomasi (sertifikati) bilan qabul qiling. Tamg'asiz go'sht sotilmaydi — bu qonun.","Tamg'a veterinariya-sanitariya ekspertizasidan keyin qo'yiladi. Bozorda uni bozor laboratoriyasi, so'yish joyida veterinar qiladi.","Solishtiring: ma'lumotnomadagi go'sht turi va miqdori olib kelinganiga mos.","Yuzasi va kesik joyini ko'ring, hidlang, barmoq bilan bosing — yangilik belgilari jadvalda.","Son ichidagi haroratni termometr-shchup bilan o'lchang. Sovutilgan go'sht 0…+4 °C bo'lishi kerak.","Shubhali tanani qabul qilmang va marinad bilan «qutqarmang» — yetkazuvchiga qaytaring va veterinarga xabar bering."]},
+ tip:{ru:"Сфотографируйте клеймо и справку на телефон при каждой приёмке. Если придёт проверка или покупатель пожалуется, у вас будет доказательство.",uz:"Har qabulda tamg'a va ma'lumotnomani telefonga suratga oling. Tekshiruv kelsa yoki xaridor shikoyat qilsa, sizda dalil bo'ladi."},
+ quiz:[
+  {a:1,ru:{q:"Можно ли продавать мясо без ветеринарного клейма?",o:["Можно, если свежее","Нельзя","Можно своим"],e:"Клеймо подтверждает, что мясо прошло ветсанэкспертизу."},uz:{q:"Veterinariya tamg'asisiz go'sht sotish mumkinmi?",o:["Yangi bo'lsa mumkin","Mumkin emas","Tanishlarga mumkin"],e:"Tamg'a go'sht veterinariya-sanitariya ekspertizasidan o'tganini tasdiqlaydi."}},
+  {a:0,ru:{q:"Ямка от пальца быстро выровнялась. Это…",o:["Признак свежести","Признак порчи","Признак заморозки"],e:"У свежего мяса упругие мышцы."},uz:{q:"Barmoq izi tez tekislandi. Bu…",o:["Yangilik belgisi","Buzilish belgisi","Muzlatish belgisi"],e:"Yangi go'shtning mushaklari elastik."}},
+  {a:2,ru:{q:"Какая температура охлаждённого мяса в толще мышц?",o:["+10…+15 °C","−18 °C","0…+4 °C"],e:"Охлаждённое — 0…+4 °C, так оно хранится и продаётся."},uz:{q:"Sovutilgan go'shtning mushak ichidagi harorati qancha?",o:["+10…+15 °C","−18 °C","0…+4 °C"],e:"Sovutilgan — 0…+4 °C, shunday saqlanadi va sotiladi."}},
+  {a:1,ru:{q:"Туша с липкой поверхностью и кислым запахом. Что делать?",o:["Замариновать и продать","Не принимать, вернуть, сообщить ветврачу","Продать дешевле"],e:"Испорченное мясо опасно, маринад его не исправит."},uz:{q:"Yuzasi yopishqoq va achchiq hidli tana. Nima qilish kerak?",o:["Marinadlab sotish","Qabul qilmaslik, qaytarish, veterinarga xabar berish","Arzonroq sotish"],e:"Buzilgan go'sht xavfli, marinad uni tuzatmaydi."}}]},
+
+{id:'b2',lv:1,min:6,nowarn:true,
+ t:{ru:"Холод: хранение и сроки",uz:"Sovuq: saqlash va muddatlar"},s:{ru:"Парное, охлаждённое, замороженное; холодильник, разморозка",uz:"Issiq, sovutilgan, muzlatilgan; muzlatkich, eritish"},
+ svg:THERMO,
+ steps:{ru:["Парное мясо после убоя тёплое (+35…+38 °C). Его нужно как можно быстрее охладить: в тепле микробы размножаются очень быстро.","Охлаждённое мясо (0…+4 °C) храните в холодильной камере на крюках или решётках, туши не должны касаться друг друга и стен.","Замороженное мясо (−8 °C и ниже, лучше −18 °C) храните в морозильнике. Повторно замораживать размороженное мясо нельзя.","Размораживайте медленно: в холодильнике при 0…+4 °C, сутки и больше. Не в тёплой воде и не на солнце.","Фарш портится быстрее всего: делайте его в день продажи и держите в холоде.","Проверяйте термометр холодильника утром и вечером и записывайте в журнал. Летом в Узбекистане прилавок без холода — это порча за несколько часов."],
+       uz:["So'yilgandan keyin go'sht issiq (+35…+38 °C). Uni imkon qadar tez sovutish kerak: issiqda mikroblar juda tez ko'payadi.","Sovutilgan go'shtni (0…+4 °C) sovutish kamerasida ilgak yoki panjarada saqlang, tanalar bir-biriga va devorga tegmasin.","Muzlatilgan go'shtni (−8 °C va past, yaxshisi −18 °C) muzlatkichda saqlang. Eritilgan go'shtni qayta muzlatish mumkin emas.","Sekin eriting: muzlatkichda 0…+4 °C da, bir kun va undan ko'p. Iliq suvda va quyoshda emas.","Qiyma eng tez buziladi: uni sotish kuni tayyorlang va sovuqda saqlang.","Muzlatkich termometrini ertalab va kechqurun tekshirib, jurnalga yozing. Yozda O'zbekistonda sovuqsiz peshtaxta — bir necha soatda buzilish."]},
+ tip:{ru:"Правило для прилавка: на витрине — только то, что продадите за 2–3 часа, остальное в холодильнике. Летом это сохраняет и мясо, и деньги.",uz:"Peshtaxta qoidasi: vitrinada faqat 2–3 soatda sotiladigani, qolgani muzlatkichda. Yozda bu go'shtni ham, pulni ham saqlaydi."},
+ quiz:[
+  {a:2,ru:{q:"Как правильно размораживать мясо?",o:["В горячей воде","На солнце","В холодильнике при 0…+4 °C"],e:"Медленная разморозка сохраняет сок и не даёт размножаться микробам."},uz:{q:"Go'shtni qanday to'g'ri eritish kerak?",o:["Issiq suvda","Quyoshda","Muzlatkichda 0…+4 °C da"],e:"Sekin eritish shirani saqlaydi va mikroblarga ko'payishga yo'l qo'ymaydi."}},
+  {a:0,ru:{q:"Можно ли снова заморозить размороженное мясо?",o:["Нельзя","Можно, если не пахнет","Можно один раз"],e:"При повторной заморозке мясо теряет качество и быстрее портится."},uz:{q:"Eritilgan go'shtni qayta muzlatish mumkinmi?",o:["Mumkin emas","Hidi bo'lmasa mumkin","Bir marta mumkin"],e:"Qayta muzlatishda go'sht sifatini yo'qotadi va tezroq buziladi."}},
+  {a:1,ru:{q:"Что портится быстрее всего?",o:["Целая туша","Фарш","Замороженная лопатка"],e:"В фарше большая поверхность, микробы попадают внутрь."},uz:{q:"Nima eng tez buziladi?",o:["Butun tana","Qiyma","Muzlatilgan kurak"],e:"Qiymada yuza katta, mikroblar ichiga tushadi."}},
+  {a:1,ru:{q:"Замороженным считается мясо с температурой…",o:["0…+4 °C","−8 °C и ниже","−1 °C"],e:"Замороженное — не выше −8 °C, глубокой заморозки — −18 °C и ниже."},uz:{q:"Muzlatilgan go'sht harorati…",o:["0…+4 °C","−8 °C va past","−1 °C"],e:"Muzlatilgan — −8 °C dan yuqori emas, chuqur muzlatilgan — −18 °C va past."}}]},
+
+{id:'b3',lv:1,min:8,calc:true,
+ t:{ru:"Разделка говядины на отрубы",uz:"Mol go'shtini bo'laklarga ajratish"},s:{ru:"Схема ГОСТ 31797: шея, лопатка, толстый и тонкий край, вырезка",uz:"GOST 31797 sxemasi: bo'yin, kurak, yo'g'on va ingichka qirra, file"},
+ svg:COW,
+ table:{head:{ru:["№","Отруб","Лучше всего для"],uz:["№","Bo'lak","Eng yaxshisi"]},rows:{
+  ru:[["1","Шея","Фарш, тушение, шурпа"],["2","Лопатка","Плов, гуляш, тушение"],["3","Грудинка","Шурпа, бульон, на кости"],["4","Толстый край","Стейк, жаркое, казан-кабоб"],["5","Тонкий край","Стейк, шашлык"],["6","Вырезка","Самое нежное: шашлык, стейк"],["7","Пашина","Фарш, рулет"],["8","Тазобедренная","Плов, шашлык, бефстроганов"],["9","Голяшки","Холодец, шурпа, нихари"]],
+  uz:[["1","Bo'yin","Qiyma, dimlama, sho'rva"],["2","Kurak","Osh, gulyash, dimlama"],["3","To'sh","Sho'rva, qaynatma, suyakli"],["4","Yo'g'on qirra","Steyk, qovurma, qozon kabob"],["5","Ingichka qirra","Steyk, shashlik"],["6","File","Eng yumshoq: shashlik, steyk"],["7","Biqin","Qiyma, rulet"],["8","Son qismi","Osh, shashlik, befstroganov"],["9","Boldirlar","Xolodets, sho'rva, nihori"]]}},
+ warnB:{ru:"Тяжёлая туша.",uz:"Og'ir tana."},warn:{ru:"Четвертина говядины весит 50–80 кг. Снимайте с крюка вдвоём, спина прямая.",uz:"Mol choragi 50–80 kg. Ilgakdan ikki kishi bo'lib oling, bel tekis."},
+ steps:{ru:["Говяжью тушу делят вдоль позвоночника на две полутуши, а полутушу — на переднюю и заднюю четвертины между 11-м и 12-м ребром.","Передняя четвертина: отделите шею по первому шейному позвонку, затем лопатку — подрезая мышцы под ней, она снимается без пилы.","Отпилите грудинку по линии, где рёбра переходят в хрящ, и толстый край — спинную часть с рёбрами.","Задняя четвертина: срежьте пашину (брюшную стенку), снимите вырезку — длинную мышцу под поясницей, аккуратно, без порезов.","Отделите тонкий край (поясничную часть) от тазобедренной по последнему поясничному позвонку.","Отрубите голяшки по суставу. Каждый отруб подпишите и уложите в холод, кости — отдельно."],
+       uz:["Mol tanasi umurtqa bo'ylab ikki yarim tanaga, yarim tana esa 11- va 12-qovurg'a orasidan old va orqa choraklarga bo'linadi.","Old chorak: bo'yinni birinchi bo'yin umurtqasi bo'yicha ajrating, keyin kurakni — ostidagi mushaklarni kesib, u arrasiz ajraladi.","To'shni qovurg'alar tog'ayga o'tgan chiziq bo'yicha, yo'g'on qirrani — qovurg'ali orqa qismni arralang.","Orqa chorak: biqinni (qorin devori) kesing, fileni — bel ostidagi uzun mushakni ehtiyotkorlik bilan, kesmasdan oling.","Ingichka qirrani (bel qismi) son qismidan oxirgi bel umurtqasi bo'yicha ajrating.","Boldirlarni bo'g'im bo'yicha chopib oling. Har bir bo'lakni belgilab, sovuqqa qo'ying, suyaklar — alohida."]},
+ tip:{ru:"Режьте по суставам и между мышцами, а не через них: нож проходит легче, отрубы получаются ровные и красивые, костной крошки нет. Выход мякоти и костей — во вкладке «Калькулятор».",uz:"Mushak orqali emas, bo'g'im va mushaklar orasidan kesing: pichoq oson o'tadi, bo'laklar tekis va chiroyli chiqadi, suyak ushog'i bo'lmaydi. Lahm va suyak chiqishi — «Kalkulyator» bo'limida."},
+ quiz:[
+  {a:1,ru:{q:"Где делят полутушу на четвертины?",o:["Между 5-м и 6-м ребром","Между 11-м и 12-м ребром","По последнему позвонку"],e:"Так получаются передняя и задняя четвертины."},uz:{q:"Yarim tana choraklarga qayerdan bo'linadi?",o:["5- va 6-qovurg'a orasidan","11- va 12-qovurg'a orasidan","Oxirgi umurtqa bo'yicha"],e:"Shunda old va orqa choraklar hosil bo'ladi."}},
+  {a:0,ru:{q:"Самый нежный отруб говядины?",o:["Вырезка","Голяшка","Шея"],e:"Вырезка почти не работает при жизни животного — поэтому нежная и дорогая."},uz:{q:"Mol go'shtining eng yumshoq bo'lagi?",o:["File","Boldir","Bo'yin"],e:"File hayvon hayotida deyarli ishlamaydi — shuning uchun yumshoq va qimmat."}},
+  {a:2,ru:{q:"Покупатель хочет мясо на плов. Что предложить?",o:["Голяшку","Пашину","Лопатку или тазобедренную часть"],e:"Для плова нужна мякоть, которая не разваривается: лопатка или бедро."},uz:{q:"Xaridor osh uchun go'sht so'rayapti. Nima taklif qilish kerak?",o:["Boldir","Biqin","Kurak yoki son qismi"],e:"Osh uchun ezilib ketmaydigan lahm kerak: kurak yoki son."}},
+  {a:1,ru:{q:"Как правильно отделять отруб?",o:["Рубить топором через мышцу","По суставам и между мышцами","Пилить везде"],e:"По естественным границам — меньше потерь и костной крошки."},uz:{q:"Bo'lakni qanday to'g'ri ajratish kerak?",o:["Mushak orqali bolta bilan chopish","Bo'g'im va mushaklar orasidan","Hamma joyni arralash"],e:"Tabiiy chegaralar bo'yicha — kam yo'qotish va suyak ushog'i yo'q."}}]},
+
+{id:'b4',lv:1,min:7,nowarn:true,
+ t:{ru:"Разделка баранины",uz:"Qo'y go'shtini bo'laklash"},s:{ru:"Лопатка, корейка, задняя нога, курдюк",uz:"Kurak, qovurg'a-bel, orqa son, dumba"},
+ svg:SHEEP,
+ table:{head:{ru:["№","Отруб","Лучше всего для"],uz:["№","Bo'lak","Eng yaxshisi"]},rows:{
+  ru:[["1","Шея","Шурпа, тушение"],["2","Лопатка","Плов, казан-кабоб"],["3","Грудинка","Шурпа, рёбрышки на мангал"],["4","Корейка","Каре, шашлык на косточке"],["5","Задняя нога","Плов, шашлык, запекание"],["6","Курдюк","Плов, шашлык, манты, самса"],["7","Голяшки","Шурпа, холодец"]],
+  uz:[["1","Bo'yin","Sho'rva, dimlama"],["2","Kurak","Osh, qozon kabob"],["3","To'sh","Sho'rva, mangal qovurg'alari"],["4","Qovurg'a-bel","Kare, suyakli shashlik"],["5","Orqa son","Osh, shashlik, pishirish"],["6","Dumba","Osh, shashlik, manti, somsa"],["7","Boldirlar","Sho'rva, xolodets"]]}},
+ steps:{ru:["Баранью тушу обычно не делят на четвертины: её разрубают вдоль позвоночника пополам или сразу режут на отрубы.","Сначала отделите курдюк — срежьте его у основания хвоста, не задевая мякоть задних ног. Курдюк продают отдельно, по своей цене.","Отрежьте задние ноги по последнему поясничному позвонку, затем передние лопатки — они снимаются ножом, без пилы.","Отрубите шею по первому ребру. Корейку (спинную часть с рёбрами) отделите от грудинки по линии, где рёбра становятся тоньше.","Голяшки отрубите по суставу. Крупный отруб по желанию покупателя разрубите на порционные куски на колоде.","Почки, печень и сердце сразу отложите в отдельную ёмкость в холод — это субпродукты, они портятся быстрее мяса."],
+       uz:["Qo'y tanasi odatda choraklarga bo'linmaydi: uni umurtqa bo'ylab ikkiga chopiladi yoki darhol bo'laklarga kesiladi.","Avval dumbani ajrating — uni dum asosidan, orqa son lahmiga tegmasdan kesing. Dumba alohida, o'z narxida sotiladi.","Orqa sonlarni oxirgi bel umurtqasi bo'yicha, keyin old kuraklarni kesing — ular pichoq bilan, arrasiz ajraladi.","Bo'yinni birinchi qovurg'a bo'yicha chopib oling. Qovurg'a-belni (qovurg'ali orqa qism) to'shdan qovurg'alar ingichkalashgan chiziq bo'yicha ajrating.","Boldirlarni bo'g'im bo'yicha chopib oling. Katta bo'lakni xaridor xohishiga ko'ra to'nkada porsiyalarga chopib bering.","Buyrak, jigar va yurakni darhol alohida idishga sovuqqa qo'ying — bu ichki a'zolar, ular go'shtdan tez buziladi."]},
+ tip:{ru:"У гиссарских и курдючных овец курдюк может весить 10–15 % туши. Покупатели в Узбекистане часто просят «мясо с курдюком» на плов — держите нарезанный курдюк под рукой.",uz:"Hisor va dumbali qo'ylarda dumba tananing 10–15 % iga teng bo'lishi mumkin. O'zbekistonda xaridorlar osh uchun ko'pincha «dumbali go'sht» so'raydi — kesilgan dumbani qo'l ostida tuting."},
+ quiz:[
+  {a:0,ru:{q:"Что отделяют от бараньей туши первым?",o:["Курдюк","Шею","Голяшки"],e:"Курдюк срезают первым, чтобы не испортить мякоть задних ног."},uz:{q:"Qo'y tanasidan birinchi nima ajratiladi?",o:["Dumba","Bo'yin","Boldirlar"],e:"Orqa son lahmini buzmaslik uchun dumba birinchi kesiladi."}},
+  {a:2,ru:{q:"Какой отруб баранины берут на шашлык на косточке?",o:["Голяшку","Шею","Корейку"],e:"Корейка — спинная часть с рёбрами, из неё делают каре."},uz:{q:"Suyakli shashlik uchun qo'yning qaysi bo'lagi olinadi?",o:["Boldir","Bo'yin","Qovurg'a-bel"],e:"Qovurg'a-bel — qovurg'ali orqa qism, undan kare qilinadi."}},
+  {a:1,ru:{q:"Как снимают лопатку?",o:["Пилой","Ножом, подрезая мышцы под ней","Топором"],e:"Лопатка крепится к туше только мышцами."},uz:{q:"Kurak qanday ajratiladi?",o:["Arra bilan","Ostidagi mushaklarni kesib, pichoq bilan","Bolta bilan"],e:"Kurak tanaga faqat mushaklar bilan birikkan."}},
+  {a:1,ru:{q:"Почему субпродукты убирают в холод сразу?",o:["Они тяжёлые","Они портятся быстрее мяса","Так красивее"],e:"В печени и почках много влаги и ферментов, они портятся быстро."},uz:{q:"Nega ichki a'zolar darhol sovuqqa qo'yiladi?",o:["Ular og'ir","Ular go'shtdan tez buziladi","Chiroyliroq"],e:"Jigar va buyrakda namlik va fermentlar ko'p, ular tez buziladi."}}]},
+
+/* ---------- 4th GRADE ---------- */
+{id:'c1',lv:2,min:8,
+ t:{ru:"Обвалка тазобедренной части",uz:"Son qismini suyakdan ajratish"},s:{ru:"Верхний, внутренний, боковой и наружный куски",uz:"Ustki, ichki, yon va tashqi bo'laklar"},
+ table:{head:{ru:["Кусок бедра","Где","Для чего"],uz:["Son bo'lagi","Qayerda","Nima uchun"]},rows:{
+  ru:[["Верхний (кострец)","Над тазовой костью","Стейк, шашлык"],["Внутренний","С внутренней стороны бедра","Бефстроганов, шашлык, плов"],["Боковой","Сбоку, у бедренной кости","Запекание, плов"],["Наружный","Снаружи, к голяшке","Тушение, фарш, плов"]],
+  uz:[["Ustki","Chanoq suyagi ustida","Steyk, shashlik"],["Ichki","Son ichki tomonida","Befstroganov, shashlik, osh"],["Yon","Yon tomonda, son suyagi yonida","Pishirish, osh"],["Tashqi","Tashqi tomonda, boldir tomon","Dimlama, qiyma, osh"]]}},
+ steps:{ru:["Положите тазобедренную часть на стол внутренней стороной вверх. Кольчужная перчатка — на левой руке (у правши).","Обнажите тазовую кость: короткими движениями кончика ножа ведите вплотную к кости, мясо оттягивайте рукой.","Вырежьте тазовую кость по суставу, перерезав связку в тазобедренном суставе.","Вдоль бедренной кости сделайте разрез и выньте её целиком, не оставляя мякоть на кости.","Разделите мякоть на четыре куска по естественным плёнкам между мышцами: верхний, внутренний, боковой и наружный.","Зачистите кости ножом — остатки мяса идут на фарш. Взвесьте мякоть и кости: так видно, как хорошо вы обваливаете."],
+       uz:["Son qismini stolga ichki tomoni bilan yuqoriga qo'ying. Temir qo'lqop — chap qo'lda (o'naqay uchun).","Chanoq suyagini oching: pichoq uchi bilan qisqa harakatlarda suyakka yopishtirib yuring, go'shtni qo'l bilan torting.","Chanoq suyagini bo'g'im bo'yicha, son bo'g'imidagi boylamni kesib ajrating.","Son suyagi bo'ylab kesik qilib, uni butunligicha, suyakda lahm qoldirmay chiqarib oling.","Lahmni mushaklar orasidagi tabiiy pardalar bo'yicha to'rt bo'lakka ajrating: ustki, ichki, yon va tashqi.","Suyaklarni pichoq bilan tozalang — go'sht qoldiqlari qiymaga ketadi. Lahm va suyakni torting: qanchalik yaxshi ajratayotganingiz ko'rinadi."]},
+ tip:{ru:"Нож всегда ведите вдоль кости, кончиком к кости. Мастера 5-го разряда оставляют на костях так мало мяса, что их почти не нужно зачищать.",uz:"Pichoqni doim suyak bo'ylab, uchini suyakka qaratib yuring. 5-razryad ustalari suyakda shunchalik kam go'sht qoldiradiki, ularni deyarli tozalash shart emas."},
+ quiz:[
+  {a:1,ru:{q:"На какой руке кольчужная перчатка у правши?",o:["На правой","На левой","Не нужна"],e:"Левой рукой правша держит мясо — к ней идёт нож."},uz:{q:"O'naqayda temir qo'lqop qaysi qo'lda?",o:["O'ngda","Chapda","Kerak emas"],e:"O'naqay chap qo'li bilan go'shtni ushlaydi — pichoq unga qarab yuradi."}},
+  {a:0,ru:{q:"Как делят мякоть бедра на куски?",o:["По плёнкам между мышцами","Как получится","Поперёк всех мышц"],e:"Каждая мышца — свой кусок со своим назначением."},uz:{q:"Son lahmi bo'laklarga qanday bo'linadi?",o:["Mushaklar orasidagi pardalar bo'yicha","Qanday chiqsa","Barcha mushaklarga ko'ndalang"],e:"Har bir mushak — o'z maqsadiga ega alohida bo'lak."}},
+  {a:2,ru:{q:"Зачем взвешивать мякоть и кости после обвалки?",o:["Для отчёта","Не нужно","Чтобы видеть выход и качество работы"],e:"Сравните с нормой выхода во вкладке «Калькулятор»."},uz:{q:"Ajratgandan keyin lahm va suyakni nega tortish kerak?",o:["Hisobot uchun","Kerak emas","Chiqish va ish sifatini ko'rish uchun"],e:"«Kalkulyator» bo'limidagi chiqish me'yori bilan solishtiring."}},
+  {a:1,ru:{q:"Куда идут остатки мяса, срезанные с костей?",o:["В мусор","На фарш","Собакам"],e:"Зачистка костей — это дополнительный фарш на продажу."},uz:{q:"Suyakdan qirib olingan go'sht qoldiqlari qayerga ketadi?",o:["Chiqindiga","Qiymaga","Itlarga"],e:"Suyakni tozalash — sotish uchun qo'shimcha qiyma."}}]},
+
+{id:'c2',lv:2,min:6,nowarn:true,
+ t:{ru:"Сорта мяса и совет покупателю",uz:"Go'sht navlari va xaridorga maslahat"},s:{ru:"ГОСТ 7596: 1, 2 и 3 сорт; что брать на плов, шашлык, шурпу",uz:"GOST 7596: 1, 2, 3-nav; osh, shashlik, sho'rva uchun nima olish"},
+ table:{head:{ru:["Сорт (говядина)","Части туши"],uz:["Nav (mol)","Tana qismlari"]},rows:{
+  ru:[["1 сорт","Спинная часть (толстый и тонкий край), задняя (тазобедренная) часть, вырезка"],["2 сорт","Лопаточная и плечевая части, пашина"],["3 сорт","Шея (зарез), передняя и задняя голяшки"]],
+  uz:[["1-nav","Orqa qism (yo'g'on va ingichka qirra), son qismi, file"],["2-nav","Kurak va yelka qismi, biqin"],["3-nav","Bo'yin, old va orqa boldirlar"]]}},
+ steps:{ru:["Сорт зависит от того, сколько в части туши мякоти, жил и костей. 1 сорт — самые мясные части, 3 сорт — много жил и костей.","Плов: мякоть лопатки или бедра, баранина или говядина, плюс курдюк. Около 100 г мяса на человека.","Шашлык: вырезка, тонкий край, мякоть бедра без жил; из баранины — корейка и задняя нога. Около 250 г мякоти на человека.","Шурпа: грудинка и шея на кости, голяшки — дают наваристый бульон.","Манты, самса, чучвара: фарш из мякоти лопатки или шеи с курдюком.","Спросите покупателя «Что будете готовить и на сколько человек?» — и предложите кусок и вес. Расчёт веса на блюдо — в «Калькуляторе»."],
+       uz:["Nav tana qismida qancha lahm, pay va suyak borligiga bog'liq. 1-nav — eng go'shtli qismlar, 3-navda pay va suyak ko'p.","Osh: kurak yoki son lahmi, qo'y yoki mol go'shti, qo'shimcha dumba. Bir kishiga taxminan 100 g go'sht.","Shashlik: file, ingichka qirra, paysiz son lahmi; qo'ydan — qovurg'a-bel va orqa son. Bir kishiga taxminan 250 g lahm.","Sho'rva: suyakli to'sh va bo'yin, boldirlar — quyuq sho'rva beradi.","Manti, somsa, chuchvara: kurak yoki bo'yin lahmidan dumba bilan qiyma.","Xaridordan «Nima pishirasiz va necha kishiga?» deb so'rang — bo'lak va vaznni taklif qiling. Taomga vazn hisobi — «Kalkulyator»da."]},
+ tip:{ru:"Покупатель, которому вы один раз честно подсказали кусок на плов, станет постоянным. Не продавайте 3 сорт под видом 1-го — на базаре все друг друга знают.",uz:"Bir marta osh uchun bo'lakni halol maslahat bergan xaridoringiz doimiy bo'ladi. 3-navni 1-nav deb sotmang — bozorda hamma bir-birini taniydi."},
+ quiz:[
+  {a:0,ru:{q:"Какая часть говядины относится к 1 сорту?",o:["Тазобедренная","Голяшка","Шея"],e:"По ГОСТ 7596 к 1 сорту — спинная и задняя части."},uz:{q:"Mol go'shtining qaysi qismi 1-navga kiradi?",o:["Son qismi","Boldir","Bo'yin"],e:"GOST 7596 bo'yicha 1-navga — orqa va son qismlari."}},
+  {a:2,ru:{q:"Что лучше для наваристой шурпы?",o:["Вырезка","Мякоть без костей","Грудинка и голяшки на кости"],e:"Кости и соединительная ткань дают бульону вкус и густоту."},uz:{q:"Quyuq sho'rva uchun nima yaxshi?",o:["File","Suyaksiz lahm","Suyakli to'sh va boldirlar"],e:"Suyak va biriktiruvchi to'qima sho'rvaga ta'm va quyuqlik beradi."}},
+  {a:1,ru:{q:"Сколько примерно мякоти на шашлык на человека?",o:["50 г","250 г","1 кг"],e:"Около 250 г сырой мякоти на порцию."},uz:{q:"Bir kishiga shashlik uchun taxminan qancha lahm?",o:["50 g","250 g","1 kg"],e:"Bir porsiyaga taxminan 250 g xom lahm."}},
+  {a:1,ru:{q:"Голяшка — это какой сорт?",o:["1 сорт","3 сорт","Высший"],e:"В голяшке много сухожилий — 3 сорт, но для шурпы и холодца она лучшая."},uz:{q:"Boldir — qaysi nav?",o:["1-nav","3-nav","Oliy"],e:"Boldirda pay ko'p — 3-nav, lekin sho'rva va xolodets uchun eng yaxshisi."}}]},
+
+{id:'c3',lv:2,min:6,nowarn:true,
+ t:{ru:"Субпродукты",uz:"Ichki a'zolar (subproduktlar)"},s:{ru:"I и II категория, обработка и хранение",uz:"I va II toifa, ishlov berish va saqlash"},
+ table:{head:{ru:["Категория","Что входит"],uz:["Toifa","Nima kiradi"]},rows:{
+  ru:[["I категория","Печень, язык, почки, сердце, мозги, вымя, диафрагма, мясокостный хвост"],["II категория","Головы, лёгкие, рубцы (желудок), ноги, уши, губы, селезёнка, трахея"]],
+  uz:[["I toifa","Jigar, til, buyrak, yurak, miya, yelin, diafragma, go'shtli dum"],["II toifa","Kalla, o'pka, qorin (oshqozon), oyoqlar, quloq, lab, taloq, traxeya"]]}},
+ steps:{ru:["Субпродукты проходят ветеринарный осмотр вместе с тушей. Печень, лёгкие и сердце без отметки ветврача не продавайте.","Сразу после убоя промойте субпродукты холодной водой и охладите до 0…+4 °C. Храните их отдельно от мяса.","Печень: срежьте желчный проток и крупные сосуды, следите, чтобы не разлилась желчь — она горькая.","Почки: снимите жировую капсулу и плёнку. Сердце: разрежьте, удалите сгустки крови.","Голову и ноги опалите или ошпарьте, очистите от шерсти — их берут на холодец и нихари.","Продавайте субпродукты в тот же день или замораживайте: срок хранения у них короче, чем у мяса."],
+       uz:["Ichki a'zolar tana bilan birga veterinariya ko'rigidan o'tadi. Veterinar belgisisiz jigar, o'pka va yurakni sotmang.","So'yilgandan so'ng darhol ichki a'zolarni sovuq suvda yuvib, 0…+4 °C gacha sovuting. Ularni go'shtdan alohida saqlang.","Jigar: o't yo'li va yirik tomirlarni kesing, o't to'kilmasligiga qarang — u achchiq.","Buyrak: yog' qobig'i va pardasini oling. Yurak: kesib, qon laxtalarini olib tashlang.","Kalla va oyoqlarni kuydiring yoki qaynoq suvga soling, jundan tozalang — ular xolodets va nihori uchun olinadi.","Ichki a'zolarni o'sha kuni soting yoki muzlating: ularning saqlash muddati go'shtnikidan qisqa."]},
+ tip:{ru:"В Узбекистане на субпродукты стабильный спрос: печень на жаркое, лёгкие и сердце на хасып и самсу, голова и ноги на холодец. Это хорошая добавка к выручке с туши.",uz:"O'zbekistonda ichki a'zolarga doimiy talab bor: jigar qovurma uchun, o'pka va yurak hasip va somsa uchun, kalla-pocha xolodets uchun. Bu tanadan tushumga yaxshi qo'shimcha."},
+ quiz:[
+  {a:0,ru:{q:"Печень — это субпродукт какой категории?",o:["I категории","II категории","Не субпродукт"],e:"I категория — самые ценные: печень, язык, почки, сердце."},uz:{q:"Jigar qaysi toifadagi subprodukt?",o:["I toifa","II toifa","Subprodukt emas"],e:"I toifa — eng qimmatlilari: jigar, til, buyrak, yurak."}},
+  {a:1,ru:{q:"Что важно при обработке печени?",o:["Сразу заморозить с желчью","Не разлить желчь","Опалить"],e:"Желчь делает печень горькой."},uz:{q:"Jigarga ishlov berishda nima muhim?",o:["O't bilan birga darhol muzlatish","O'tni to'kmaslik","Kuydirish"],e:"O't jigarni achchiq qiladi."}},
+  {a:2,ru:{q:"Как хранят субпродукты?",o:["Вместе с мясом на одном подносе","В тепле","Отдельно от мяса, 0…+4 °C, недолго"],e:"Они портятся быстрее мяса."},uz:{q:"Ichki a'zolar qanday saqlanadi?",o:["Go'sht bilan bir patnisda","Issiqda","Go'shtdan alohida, 0…+4 °C, qisqa muddat"],e:"Ular go'shtdan tez buziladi."}},
+  {a:1,ru:{q:"Лёгкие относятся к…",o:["I категории","II категории","Мякоти"],e:"Лёгкие, рубцы, головы, ноги — II категория."},uz:{q:"O'pka qaysi toifaga kiradi?",o:["I toifa","II toifa","Lahm"],e:"O'pka, qorin, kalla, oyoq — II toifa."}}]},
+
+/* ---------- 5th GRADE ---------- */
+{id:'d1',lv:3,min:7,nowarn:true,
+ t:{ru:"Халяль: основные правила",uz:"Halol: asosiy qoidalar"},s:{ru:"Условия убоя, обескровливание, сертификат «Halol»",uz:"So'yish shartlari, qonsizlantirish, «Halol» sertifikati"},
+ steps:{ru:["Животное должно быть здоровым и допущенным ветврачом. Перед убоем его не мучают: дают воду, не тащат за ноги, не режут на глазах у других животных.","Нож точат заранее, не перед животным. Нож очень острый — разрез одним быстрым движением, чтобы животное не страдало.","Убой совершает мусульманин с произнесением «Bismillahi, Allohu akbar». Животное кладут на левый бок, головой к кибле.","Разрезают горло: трахею, пищевод и крупные кровеносные сосуды шеи (сонные артерии и яремные вены), не отрубая голову.","Кровь должна полностью стечь (обескровливание). Разделывать тушу начинают только после того, как животное полностью затихло.","Свинина и мясо, смешанное с ней, не халяль. Для продажи с маркировкой нужен сертификат «Halol»: в Узбекистане его выдаёт уполномоченный орган при агентстве «Узстандарт» вместе с Управлением мусульман."],
+       uz:["Hayvon sog'lom va veterinar ruxsat bergan bo'lishi kerak. So'yishdan oldin uni qiynamaydilar: suv beriladi, oyog'idan sudralmaydi, boshqa hayvonlar ko'z oldida so'yilmaydi.","Pichoq oldindan, hayvon oldida emas, charxlanadi. Pichoq juda o'tkir — hayvon azoblanmasligi uchun bitta tez harakat bilan kesiladi.","So'yishni musulmon «Bismillahi, Allohu akbar» deb bajaradi. Hayvon chap yoniga, boshi qiblaga qaratib yotqiziladi.","Bo'g'iz kesiladi: traxeya, qizilo'ngach va bo'yinning yirik qon tomirlari (uyqu arteriyalari va bo'yinturuq venalari), bosh uzib tashlanmaydi.","Qon to'liq oqib chiqishi kerak. Tanani bo'laklash hayvon butunlay tinchigandan keyingina boshlanadi.","Cho'chqa go'shti va u bilan aralashgan go'sht halol emas. Belgi bilan sotish uchun «Halol» sertifikati kerak: O'zbekistonda uni «O'zstandart» agentligi qoshidagi vakolatli organ Musulmonlar idorasi bilan birga beradi."]},
+ tip:{ru:"Это базовые правила, общие для большинства мазхабов. По тонким вопросам (оглушение, машинный убой) обращайтесь к имаму или в Управление мусульман Узбекистана.",uz:"Bu ko'pchilik mazhablar uchun umumiy asosiy qoidalar. Nozik masalalar (hushdan ketkazish, mashinada so'yish) bo'yicha imomga yoki O'zbekiston musulmonlari idorasiga murojaat qiling."},
+ quiz:[
+  {a:1,ru:{q:"Где точат нож для халяльного убоя?",o:["Перед животным","Заранее, не на глазах у животного","Не точат"],e:"Животное не должно видеть нож и мучиться от страха."},uz:{q:"Halol so'yish uchun pichoq qayerda charxlanadi?",o:["Hayvon oldida","Oldindan, hayvon ko'z oldida emas","Charxlanmaydi"],e:"Hayvon pichoqni ko'rmasligi va qo'rquvdan azoblanmasligi kerak."}},
+  {a:2,ru:{q:"Что перерезают при халяльном убое?",o:["Только трахею","Отрубают голову","Трахею, пищевод и крупные сосуды шеи"],e:"Так кровь быстро и полностью вытекает."},uz:{q:"Halol so'yishda nima kesiladi?",o:["Faqat traxeya","Bosh uziladi","Traxeya, qizilo'ngach va bo'yinning yirik tomirlari"],e:"Shunda qon tez va to'liq oqib chiqadi."}},
+  {a:0,ru:{q:"Когда начинают разделку туши?",o:["После полного обескровливания, когда животное затихло","Сразу после разреза","Через неделю"],e:"Разделка раньше времени — нарушение правил и мучение животного."},uz:{q:"Tanani bo'laklash qachon boshlanadi?",o:["To'liq qonsizlanib, hayvon tinchigandan keyin","Kesgandan so'ng darhol","Bir haftadan keyin"],e:"Vaqtidan oldin bo'laklash — qoida buzilishi va hayvonni qiynash."}},
+  {a:1,ru:{q:"Кто в Узбекистане выдаёт сертификат «Halol»?",o:["Любой магазин","Уполномоченный орган при «Узстандарте» вместе с Управлением мусульман","Сам мясник"],e:"Маркировать продукцию знаком «Halol» можно только с сертификатом."},uz:{q:"O'zbekistonda «Halol» sertifikatini kim beradi?",o:["Har qanday do'kon","«O'zstandart» qoshidagi vakolatli organ Musulmonlar idorasi bilan","Qassobning o'zi"],e:"Mahsulotni «Halol» belgisi bilan faqat sertifikat bo'lsa belgilash mumkin."}}]},
+
+{id:'d2',lv:3,min:7,nowarn:true,calc:true,
+ t:{ru:"Выход мяса и себестоимость",uz:"Go'sht chiqishi va tannarx"},s:{ru:"Сколько мякоти с туши и почём продавать килограмм",uz:"Tanadan qancha lahm chiqadi va kilogrammni qanchadan sotish"},
+ svg:YIELD,
+ steps:{ru:["Убойный выход: из живого веса туша составляет примерно 50–58 % у бычков и 45–50 % у баранов. Покупая скот живым весом, считайте это заранее.","При обвалке туши получаются мякоть, кости, хрящи и сухожилия, жир и небольшие потери (усушка, зачистка).","Мякоть стоит дороже туши за кг: вы платите за всю тушу, а кости продаёте дешевле.","Себестоимость кг мякоти = (стоимость туши + расходы − выручка за кости и жир) ÷ кг мякоти.","Цена продажи = себестоимость + наценка. Наценка покрывает аренду места, свет, холод, ваше время и потери.","Посчитайте во вкладке «Калькулятор» на своих цифрах — и сравните цены с соседями на базаре."],
+       uz:["So'yish chiqishi: tirik vazndan tana buqachalarda taxminan 50–58 %, qo'chqorlarda 45–50 %. Molni tirik vaznda sotib olsangiz, buni oldindan hisoblang.","Tanani ajratishda lahm, suyak, tog'ay va pay, yog' va kichik yo'qotishlar (qurish, tozalash) chiqadi.","Lahmning kilogrammi tananikidan qimmat: siz butun tana uchun to'laysiz, suyakni esa arzonroq sotasiz.","1 kg lahm tannarxi = (tana narxi + xarajatlar − suyak va yog'dan tushum) ÷ lahm kg.","Sotish narxi = tannarx + ustama. Ustama joy ijarasi, svet, sovuq, vaqtingiz va yo'qotishlarni qoplaydi.","«Kalkulyator» bo'limida o'z raqamlaringiz bilan hisoblang — va narxlarni bozordagi qo'shnilar bilan solishtiring."]},
+ tip:{ru:"Наценка и маржа — разные вещи. Купили за 100, продали за 125: наценка 25 % (от закупки), а маржа 20 % (от цены продажи). Калькулятор показывает обе.",uz:"Ustama va marja — har xil narsa. 100 ga olib, 125 ga sotdingiz: ustama 25 % (xarid narxidan), marja esa 20 % (sotish narxidan). Kalkulyator ikkalasini ko'rsatadi."},
+ quiz:[
+  {a:1,ru:{q:"Примерный выход мякоти при обвалке говядины 1-й категории?",o:["30 %","Около 70 %","95 %"],e:"Около 70 % мякоти, около 20 % костей, остальное жилы, жир и потери."},uz:{q:"1-toifali mol go'shtini ajratishda lahm taxminan qancha chiqadi?",o:["30 %","Taxminan 70 %","95 %"],e:"Taxminan 70 % lahm, 20 % atrofida suyak, qolgani pay, yog' va yo'qotish."}},
+  {a:0,ru:{q:"Почему кг мякоти дороже кг туши?",o:["Кости в туше продаются дешевле, а платите за всё","Так принято","Мякоть тяжелее"],e:"Стоимость туши распределяется на меньший вес мякоти."},uz:{q:"Nega 1 kg lahm 1 kg tanadan qimmat?",o:["Tanadagi suyak arzon sotiladi, siz esa hammasi uchun to'laysiz","Shunday odat","Lahm og'irroq"],e:"Tana narxi lahmning kamroq vazniga taqsimlanadi."}},
+  {a:2,ru:{q:"Купили за 100, продали за 125. Какая наценка?",o:["20 %","125 %","25 %"],e:"Наценка считается от цены закупки: 25 ÷ 100 = 25 %."},uz:{q:"100 ga olib, 125 ga sotdingiz. Ustama qancha?",o:["20 %","125 %","25 %"],e:"Ustama xarid narxidan hisoblanadi: 25 ÷ 100 = 25 %."}},
+  {a:1,ru:{q:"Какой убойный выход у барана примерно?",o:["80 %","45–50 % живого веса","10 %"],e:"Голова, шкура, внутренности и кровь — это вторая половина живого веса."},uz:{q:"Qo'chqorning so'yish chiqishi taxminan qancha?",o:["80 %","Tirik vaznning 45–50 %","10 %"],e:"Kalla, teri, ichak-chavoq va qon — tirik vaznning ikkinchi yarmi."}}]},
+
+{id:'d3',lv:3,min:6,nowarn:true,
+ t:{ru:"Своя мясная точка",uz:"O'z go'sht do'koningiz"},s:{ru:"Документы, весы, касса, честная торговля, рост",uz:"Hujjatlar, tarozi, kassa, halol savdo, o'sish"},
+ table:{head:{ru:["Что нужно","Зачем"],uz:["Nima kerak","Nima uchun"]},rows:{
+  ru:[["Регистрация (ИП / самозанятый)","Законно торговать и платить налог"],["Медкнижка у всех, кто работает","Требование санитарных правил"],["Вет. документы на каждую партию","Без них мясо конфискуют"],["Поверенные весы","Обязательная проверка весов; честный вес"],["Холодильник с термометром","Хранить при 0…+4 °C, вести журнал"],["Онлайн-касса / виртуальная касса и приём карт","Чек покупателю, учёт выручки"]],
+  uz:[["Ro'yxatdan o'tish (YaTT / o'zini o'zi band qilgan)","Qonuniy savdo va soliq to'lash"],["Ishlaydiganlarning hammasida tibbiy daftarcha","Sanitariya qoidalari talabi"],["Har partiyaga veterinariya hujjatlari","Ularsiz go'sht musodara qilinadi"],["Tekshirilgan (poverkadan o'tgan) tarozi","Tarozini majburiy tekshirish; halol vazn"],["Termometrli muzlatkich","0…+4 °C da saqlash, jurnal yuritish"],["Onlayn-kassa / virtual kassa va karta qabul qilish","Xaridorga chek, tushum hisobi"]]}},
+ steps:{ru:["Начните с места: прилавок на рынке с ветлабораторией рядом или маленький магазин у дома. Посмотрите, сколько покупателей проходит утром.","Оформите регистрацию и документы из таблицы. Точные требования уточните в налоговой и у ветслужбы района — они меняются.","Найдите 1–2 надёжных поставщика с ветдокументами. Постоянный поставщик даёт лучшую цену и предсказуемое качество.","Весы держите на виду у покупателя, тару вычитайте. Обвес — самый быстрый способ потерять базар.","Сделайте Telegram-канал или страницу: фото свежих отрубов утром, цены, приём заказов. Постоянные клиенты будут заказывать заранее.","Записывайте каждый день: сколько купили, продали, сколько осталось. Через месяц будет видно, какие отрубы приносят прибыль."],
+       uz:["Joydan boshlang: yonida veterinariya laboratoriyasi bor bozordagi peshtaxta yoki uy yonidagi kichik do'kon. Ertalab qancha xaridor o'tishini kuzating.","Jadvaldagi ro'yxatdan o'tish va hujjatlarni rasmiylashtiring. Aniq talablarni soliq idorasi va tuman veterinariya xizmatidan aniqlang — ular o'zgaradi.","Veterinariya hujjatlari bor 1–2 ishonchli yetkazuvchini toping. Doimiy yetkazuvchi yaxshiroq narx va barqaror sifat beradi.","Tarozini xaridor ko'z oldida tuting, idish vaznini ayiring. Kam tortish — bozorni yo'qotishning eng tez yo'li.","Telegram-kanal yoki sahifa oching: ertalab yangi bo'laklar surati, narxlar, buyurtma qabul qilish. Doimiy mijozlar oldindan buyurtma beradi.","Har kuni yozib boring: qancha oldingiz, sotdingiz, qancha qoldi. Bir oydan keyin qaysi bo'laklar foyda keltirishi ko'rinadi."]},
+ tip:{ru:"Хороший мясник 5-го разряда может работать обвальщиком на мясокомбинате, мастером цеха, открыть свою точку или делать разделку на заказ — на свадьбы и Курбан-хайит спрос всегда большой.",uz:"Yaxshi 5-razryadli qassob go'sht kombinatida suyakdan ajratuvchi, sex ustasi bo'lib ishlashi, o'z do'konini ochishi yoki buyurtma bo'yicha bo'laklashi mumkin — to'ylar va Qurbon hayitda talab doim katta."},
+ quiz:[
+  {a:1,ru:{q:"Зачем весы держат на виду у покупателя?",o:["Так удобнее мыть","Покупатель видит честный вес","Так требует поставщик"],e:"Доверие покупателя — главный капитал мясника."},uz:{q:"Nega tarozi xaridor ko'z oldida turadi?",o:["Yuvish qulay","Xaridor halol vaznni ko'radi","Yetkazuvchi shuni talab qiladi"],e:"Xaridor ishonchi — qassobning asosiy boyligi."}},
+  {a:0,ru:{q:"Что будет с мясом без ветеринарных документов при проверке?",o:["Его могут изъять","Ничего","Дадут скидку"],e:"Мясо без документов считается небезопасным."},uz:{q:"Tekshiruvda veterinariya hujjatlarisiz go'sht bilan nima bo'ladi?",o:["Musodara qilinishi mumkin","Hech narsa","Chegirma beriladi"],e:"Hujjatsiz go'sht xavfsiz emas deb hisoblanadi."}},
+  {a:2,ru:{q:"Зачем каждый день записывать закупку и продажи?",o:["Для налоговой только","Не нужно","Видеть, какие отрубы приносят прибыль"],e:"Учёт показывает, на чём вы зарабатываете, а на чём теряете."},uz:{q:"Nega har kuni xarid va sotuvni yozish kerak?",o:["Faqat soliq uchun","Kerak emas","Qaysi bo'laklar foyda keltirishini ko'rish uchun"],e:"Hisob nimada ishlab, nimada yo'qotayotganingizni ko'rsatadi."}},
+  {a:1,ru:{q:"Когда у мясника в Узбекистане самый большой спрос на разделку на заказ?",o:["В январе","На свадьбы и Курбан-хайит","Никогда"],e:"В эти дни мясников приглашают разделывать туши для семей."},uz:{q:"O'zbekistonda qassobga buyurtma bo'yicha bo'laklashga eng katta talab qachon?",o:["Yanvarda","To'ylar va Qurbon hayitda","Hech qachon"],e:"Bu kunlarda qassoblar oilalar uchun tana bo'laklashga taklif qilinadi."}}]}
+];
+
+const GRADES=[
+ {n:'2',d:{ru:"Жиловщик: нож и безопасность, санитария, жиловка и сорта мякоти",uz:"Pay tozalovchi: pichoq va xavfsizlik, sanitariya, pay tozalash va lahm navlari"}},
+ {n:'3',d:{ru:"Обвальщик: приёмка и свежесть, холод, разделка говядины и баранины",uz:"Suyakdan ajratuvchi: qabul va yangilik, sovuq, mol va qo'y go'shtini bo'laklash"}},
+ {n:'4',d:{ru:"Обвалка бедра, сорта мяса для покупателя, субпродукты",uz:"Sonni ajratish, xaridor uchun go'sht navlari, ichki a'zolar"}},
+ {n:'5',d:{ru:"Халяль, выход и себестоимость, своя мясная точка",uz:"Halol, chiqish va tannarx, o'z go'sht do'koningiz"}}];
+const SOURCES={
+ ru:["ЕТКС, раздел «Производство мясных продуктов»: жиловщик мяса и субпродуктов, обвальщик мяса (3–5 разряд)","ГОСТ 31797-2012 «Мясо. Разделка говядины на отрубы. Технические условия»","ГОСТ 31777-2012 «Овцы и козы для убоя. Баранина, ягнятина и козлятина в тушах»","ГОСТ 7596-81 «Мясо. Разделка для розничной торговли»","ТР ТС 034/2013 «О безопасности мяса и мясной продукции» (термины и температуры)","Положения о сертификации «Halol» в Узбекистане (агентство «Узстандарт», Управление мусульман Узбекистана)"],
+ uz:["YaTMS (ETKS), «Go'sht mahsulotlari ishlab chiqarish» bo'limi: go'sht va subprodukt tozalovchi, go'shtni suyakdan ajratuvchi (3–5-razryad)","GOST 31797-2012 «Go'sht. Mol go'shtini bo'laklarga ajratish. Texnik shartlar»","GOST 31777-2012 «So'yish uchun qo'y va echkilar. Tanadagi qo'y, qo'zichoq va echki go'shti»","GOST 7596-81 «Go'sht. Chakana savdo uchun bo'laklash»","TR TS 034/2013 «Go'sht va go'sht mahsulotlari xavfsizligi to'g'risida» (atamalar va haroratlar)","O'zbekistonda «Halol» sertifikatlash qoidalari («O'zstandart» agentligi, O'zbekiston musulmonlari idorasi)"]};
+
+// UI for Мясник Pro (Qassob Pro). Needs LESSONS, GRADES, SOURCES from lessons.js.
+// Levels are ETKS-style grades (2nd жиловщик, 3rd..5th обвальщик мяса). After all lessons of a grade: exam (2 random questions per lesson, pass ceil(n*0.8)) -> medal.
+// Passed grades unlock the unofficial Kasb Pro certificate (shared ../certificate.js, window.KasbCert).
+const PAYWALL=false; // true = grades above the first need payment
+const UI={
+ru:{brand:'Мясник Pro',tag:'Разделка говядины и баранины, санитария, халяль · 13 уроков',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
+ gr:n=>`${n}-й разряд`,free:'Бесплатно',pro:'Pro',locked:'Закрыто',done:'Пройдено',
+ tabs:['Уроки','Калькулятор'],all:'‹ Все уроки',lvl:(g,n,m)=>`${g} · урок ${n} · ~${m} мин`,
+ warnB:'Осторожно: острый нож.',warn:'Режьте от себя, кольчужная перчатка — на руке, которая держит мясо.',
+ stepsT:'Пошагово',tipT:'Важно',start:n=>`Пройти тест · ${n} вопроса`,openCalc:'Открыть калькулятор',toL:'‹ К уроку',qt:'Тест',qsub:(k,n)=>`Ответьте верно на ${k} из ${n}, чтобы открыть следующий урок`,
+ qn:(i,n)=>`Вопрос ${i} из ${n}`,ok:s=>`Верно: ${s}`,right:'Верно.',wrong:'Неверно.',next:'Дальше',res:'Результат',
+ passT:'Урок пройден!',failT:'Почти получилось',passNext:t=>`Открыт следующий урок: «${t}».`,passLast:'Все уроки разряда пройдены — открыт экзамен.',fail:(k,n)=>`Нужно ${k} правильных ответов из ${n}. Перечитайте урок и попробуйте ещё раз.`,retry:'Пройти тест ещё раз',home:'К списку уроков',nextL:'Следующий урок',
+ exT:n=>`Экзамен: подготовка к ${n}-му разряду`,exS:(k,n)=>`${n} вопросов по всем урокам разряда, нужно ${k} верных`,exLock:'Пройдите все уроки разряда',exGo:'Сдать экзамен',exDone:'Сдан',
+ exPass:n=>`Экзамен сдан! Вы подготовлены к ${n}-му разряду.`,exFail:(k,n)=>`Нужно ${k} из ${n}. Повторите уроки разряда и попробуйте снова — вопросы будут другие.`,toExam:'К экзамену',
+ lvlT:'Ваш уровень',lvlNone:'Пройдите уроки и экзамен 2-го разряда',lvlHas:n=>`Подготовка к ${n}-му разряду`,cert:'Получить свидетельство',certSoon:'Свидетельство скоро появится здесь.',
+ certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает квалификационная комиссия предприятия или учебный центр.',
+ sum:'сум',kg:'кг',
+ yT:'Выход мяса с туши',ySub:'Сколько получится мякоти, костей, жил и жира после обвалки',yK:'Мясо',yKs:['Говядина','Баранина'],yC:'Категория (упитанность)',yCs:['1-я','2-я'],yW:'Вес туши, кг',
+ rMeat:'Мякоть',rBone:'Кости',rSin:'Хрящи и сухожилия',rFat:'Жир',rLoss:'Потери',
+ yNote:'Ориентировочные нормы выхода при промышленной обвалке. Реальный выход зависит от упитанности и мастерства. Курдюк у баранины не входит — взвешивайте и продавайте его отдельно.',
+ cT:'Себестоимость и цена',cSub:'Вес мякоти, костей и жира берётся из расчёта выше. Цены примерные — впишите свои',cP:'Цена туши за 1 кг',cE:'Прочие расходы на тушу (доставка, место, свет)',cB:'Цена костей за 1 кг',cF:'Цена жира за 1 кг',cM:'Наценка, %',
+ rBuy:'Стоимость туши',rBack:'Выручка за кости и жир',rCost:'Себестоимость 1 кг мякоти',rSell:'Цена продажи 1 кг мякоти',rProf:'Прибыль с туши',
+ cNote:'Себестоимость = (туша + расходы − кости и жир) ÷ кг мякоти. Сравните итоговую цену с ценами соседей на базаре.',
+ mT:'Наценка и маржа',mSub:'Сравните закупочную цену и цену продажи',mB:'Закупка за 1 кг',mS:'Продажа за 1 кг',rMk:'Наценка (от закупки)',rMg:'Маржа (от цены продажи)',rPk:'Прибыль с 1 кг',
+ dT:'Сколько мяса на блюдо',dSub:'Подскажите покупателю, сколько взять',dD:'Блюдо',dG:'Человек',
+ dishes:['Плов','Шашлык','Шурпа','Манты, самса','Казан-кабоб'],cuts:['лопатка или бедро + курдюк','вырезка, тонкий край, бедро; баранья корейка','грудинка, шея, голяшки на кости','фарш из лопатки или шеи + курдюк','рёбра и лопатка на кости'],
+ rNeed:'Взять мяса',rCut:'Какой кусок',dNote:'Ориентир на сырой вес: плов ~100 г на человека, шашлык ~250 г мякоти, шурпа ~200 г на кости, манты ~100 г фарша, казан-кабоб ~300 г на кости.',
+ reset:'Сбросить прогресс',paid:'Доступно в версии Pro'},
+uz:{brand:'Qassob Pro',tag:'Mol va qo\'y go\'shtini bo\'laklash, sanitariya, halol · 13 ta dars',prog:'Sizning natijangiz',of:(d,t)=>`${t} tadan ${d} ta dars`,
+ gr:n=>`${n}-razryad`,free:'Bepul',pro:'Pro',locked:'Yopiq',done:'O\'tildi',
+ tabs:['Darslar','Kalkulyator'],all:'‹ Barcha darslar',lvl:(g,n,m)=>`${g} · ${n}-dars · ~${m} daq`,
+ warnB:'Ehtiyot bo\'ling: o\'tkir pichoq.',warn:'O\'zingizdan nariga kesing, temir qo\'lqop — go\'shtni ushlagan qo\'lda.',
+ stepsT:'Bosqichma-bosqich',tipT:'Muhim',start:n=>`Testdan o\'tish · ${n} ta savol`,openCalc:'Kalkulyatorni ochish',toL:'‹ Darsga qaytish',qt:'Test',qsub:(k,n)=>`Keyingi darsni ochish uchun ${n} tadan ${k} tasiga to\'g\'ri javob bering`,
+ qn:(i,n)=>`Savol ${i} / ${n}`,ok:s=>`To\'g\'ri: ${s}`,right:'To\'g\'ri.',wrong:'Noto\'g\'ri.',next:'Keyingisi',res:'Natija',
+ passT:'Dars o\'tildi!',failT:'Sal qoldi',passNext:t=>`Keyingi dars ochildi: «${t}».`,passLast:'Razryadning barcha darslari o\'tildi — imtihon ochildi.',fail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darsni qayta o\'qing va yana urinib ko\'ring.`,retry:'Testni qayta topshirish',home:'Darslar ro\'yxatiga',nextL:'Keyingi dars',
+ exT:n=>`Imtihon: ${n}-razryadga tayyorgarlik`,exS:(k,n)=>`Razryadning barcha darslari bo\'yicha ${n} ta savol, ${k} ta to\'g\'ri kerak`,exLock:'Razryadning barcha darslarini o\'ting',exGo:'Imtihon topshirish',exDone:'Topshirildi',
+ exPass:n=>`Imtihon topshirildi! Siz ${n}-razryadga tayyorsiz.`,exFail:(k,n)=>`${n} tadan ${k} ta kerak. Razryad darslarini takrorlang va yana urinib ko\'ring — savollar boshqa bo\'ladi.`,toExam:'Imtihonga',
+ lvlT:'Sizning darajangiz',lvlNone:'2-razryad darslari va imtihonidan o\'ting',lvlHas:n=>`${n}-razryadga tayyorgarlik`,cert:'Guvohnoma olish',certSoon:'Guvohnoma tez orada shu yerda paydo bo\'ladi.',
+ certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni korxona malaka komissiyasi yoki o\'quv markazi beradi.',
+ sum:'so\'m',kg:'kg',
+ yT:'Tanadan go\'sht chiqishi',ySub:'Ajratgandan keyin qancha lahm, suyak, pay va yog\' chiqadi',yK:'Go\'sht',yKs:['Mol go\'shti','Qo\'y go\'shti'],yC:'Toifa (semizlik)',yCs:['1-toifa','2-toifa'],yW:'Tana vazni, kg',
+ rMeat:'Lahm',rBone:'Suyak',rSin:'Tog\'ay va pay',rFat:'Yog\'',rLoss:'Yo\'qotish',
+ yNote:'Sanoatda ajratishdagi taxminiy chiqish me\'yorlari. Haqiqiy chiqish semizlik va mahoratga bog\'liq. Qo\'yning dumbasi kirmaydi — uni alohida torting va soting.',
+ cT:'Tannarx va narx',cSub:'Lahm, suyak va yog\' vazni yuqoridagi hisobdan olinadi. Narxlar taxminiy — o\'zingiznikini yozing',cP:'Tananing 1 kg narxi',cE:'Tanaga boshqa xarajatlar (yetkazish, joy, svet)',cB:'Suyakning 1 kg narxi',cF:'Yog\'ning 1 kg narxi',cM:'Ustama, %',
+ rBuy:'Tana narxi',rBack:'Suyak va yog\'dan tushum',rCost:'1 kg lahm tannarxi',rSell:'1 kg lahm sotish narxi',rProf:'Tanadan foyda',
+ cNote:'Tannarx = (tana + xarajatlar − suyak va yog\') ÷ lahm kg. Yakuniy narxni bozordagi qo\'shnilar narxi bilan solishtiring.',
+ mT:'Ustama va marja',mSub:'Xarid va sotish narxini solishtiring',mB:'1 kg xarid narxi',mS:'1 kg sotish narxi',rMk:'Ustama (xariddan)',rMg:'Marja (sotish narxidan)',rPk:'1 kg dan foyda',
+ dT:'Taomga qancha go\'sht',dSub:'Xaridorga qancha olishni maslahat bering',dD:'Taom',dG:'Kishi',
+ dishes:['Osh','Shashlik','Sho\'rva','Manti, somsa','Qozon kabob'],cuts:['kurak yoki son + dumba','file, ingichka qirra, son; qo\'y qovurg\'a-beli','suyakli to\'sh, bo\'yin, boldirlar','kurak yoki bo\'yin qiymasi + dumba','suyakli qovurg\'a va kurak'],
+ rNeed:'Go\'sht olish',rCut:'Qaysi bo\'lak',dNote:'Xom vazn bo\'yicha taxminan: osh ~100 g kishiga, shashlik ~250 g lahm, sho\'rva ~200 g suyakli, manti ~100 g qiyma, qozon kabob ~300 g suyakli.',
+ reset:'Natijani tozalash',paid:'Pro versiyada mavjud'}};
+
+// language is shared with the Kasb Pro hub (ep_lang); progress is ours (qs_)
+const PFX='qs';
+const pk=k=>(k==='lang'?'ep_':PFX+'_')+k;
+const store={get(k,d){try{const v=localStorage.getItem(pk(k));return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(pk(k),JSON.stringify(v))}catch(e){}}};
+let lang=store.get('lang','ru');
+let done=new Set(store.get('done',[]));
+let grades=new Set(store.get('grades',[]));
+let S={screen:'home',tab:0,id:null,exam:null,qs:[],qi:0,score:0,picked:null,
+ calc:{kind:0,cat:0,w:200,cp:75000,cm:20,cb:8000,cf:15000,ce:300000,mb:90000,ms:110000,dish:0,g:10}};
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const U=()=>UI[lang];
+const tr=o=>o&&(o[lang]??o.ru);
+const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
+
+const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
+const isPaid=x=>PAYWALL&&x.lv>0;
+function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
+const need=n=>Math.ceil(n*0.75);
+const needEx=n=>Math.ceil(n*0.8);
+const lvDone=lv=>byLv(lv).every(x=>done.has(x.id));
+const topGrade=()=>{let g=-1;grades.forEach(v=>{if(v>g)g=v});return g};
+
+const logo='<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h11v9H6a2 2 0 0 1-2-2z" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linejoin="round"/><path d="M15 9h3l2 2v9" stroke="var(--accent-ink)" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="7.5" cy="7" r="1.1" fill="var(--accent-ink)"/></svg>';
+const medal=(n,on,sz=30)=>`<svg class="medal${on?' on':''}" width="${sz}" height="${sz}" viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h5l-3 9H7zM17 2h5l3 9h-5z" fill="${on?'var(--wC)':'var(--line)'}"/><circle cx="16" cy="20" r="10" fill="${on?'var(--accent)':'var(--surface)'}" stroke="${on?'var(--accent-ink)':'var(--lock)'}" stroke-width="2"/><text x="16" y="24.5" text-anchor="middle" font-size="12" font-weight="700" fill="${on?'var(--accent-ink)':'var(--lock)'}">${n}</text></svg>`;
+const lockI=()=>`<svg class="ic" width="18" height="18" viewBox="0 0 24 24" aria-label="${U().locked}"><rect x="5" y="11" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>`;
+const langSw=()=>`<div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-l="ru" aria-pressed="${lang==='ru'}">RU</button><button type="button" data-l="uz" aria-pressed="${lang==='uz'}">UZ</button></div>`;
+
+function header(inner){return `<header class="bar">${inner}</header>`}
+function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
+
+function home(){
+  const L=U();const total=LESSONS.length;const d=LESSONS.filter(x=>done.has(x.id)).length;
+  let h=header(`${window.KASB_HUB?`<a class="hub" href="${window.KASB_HUB}">‹ Kasb Pro</a>`:''}<div class="row"><div class="brand"><div class="logo">${logo}</div><div><h1>${L.brand}</h1><p>${L.tag}</p></div></div>${langSw()}</div>`)+tabs();
+  if(S.tab===1){app.innerHTML=h+`<main class="wrap">${calcBlock()}</main>`;bindCalc();return}
+  const tg_=topGrade();
+  h+=`<main class="wrap"><div class="progress"><div class="t"><span>${L.prog}</span><b>${L.of(d,total)}</b></div><div class="meter"><i style="width:${d/total*100}%"></i></div></div>`;
+  h+=`<div class="card lvlcard"><div class="medals">${GRADES.map((g,i)=>medal(g.n,grades.has(i),34)).join('')}</div><div><span class="expl">${L.lvlT}</span><b>${tg_<0?L.lvlNone:L.lvlHas(GRADES[tg_].n)}</b></div>${tg_<0?'':`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg"></p>`}</div>`;
+  GRADES.forEach((g,lv)=>{
+    const chip=lv===0||!PAYWALL?'':`<span class="chip pro">${L.pro}</span>`;
+    h+=`<section class="level"><h2>${medal(g.n,grades.has(lv),24)} ${L.gr(g.n)} ${lv===0&&PAYWALL?`<span class="chip free">${L.free}</span>`:chip}</h2><p class="gdesc">${tr(g.d)}</p><div class="list">`;
+    byLv(lv).forEach((x,i)=>{
+      const open=isOpen(x),isDone=done.has(x.id);
+      const cls=isDone?'done open':open?'open':'locked';
+      const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
+      const sub=!open&&!isDone&&isPaid(x)?L.paid:tr(x.s);
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
+    });
+    const can=lvDone(lv),passed=grades.has(lv),n=byLv(lv).length*2;
+    h+=can?`<button class="item exam ${passed?'done':''} open" type="button" data-ex="${lv}">`:`<div class="item exam locked">`;
+    h+=`<span class="n">★</span><span class="tx"><b>${L.exT(g.n)}</b><span>${passed?L.exDone:can?L.exS(needEx(n),n):L.exLock}</span></span>${passed?'<span class="go">✓</span>':can?'<span class="go">›</span>':lockI()}${can?'</button>':'</div>'}`;
+    h+='</div></section>';
+  });
+  h+=`<button class="link" id="reset" type="button">${L.reset}</button></main>`;
+  app.innerHTML=h;
+  document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
+  document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>startExam(+b.dataset.ex));
+  const c=$('#cert');if(c)c.onclick=openCert;
+  const r=$('#reset');r.onclick=()=>{if(r.dataset.c){done=new Set();grades=new Set();store.set('done',[]);store.set('grades',[]);render()}else{r.dataset.c=1;r.textContent=lang==='ru'?'Нажмите ещё раз, чтобы сбросить':'Tozalash uchun yana bosing'}};
+}
+
+function openCert(){
+  const g=topGrade();if(g<0)return;
+  const topics={ru:[],uz:[]};
+  LESSONS.filter(x=>x.lv<=g).forEach(x=>{topics.ru.push(`${GRADES[x.lv].n} р. — ${x.t.ru}`);topics.uz.push(`${GRADES[x.lv].n}-r. — ${x.t.uz}`)});
+  if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof:{ru:'Мясник (жиловщик, обвальщик мяса)',uz:'Qassob (go\'sht tozalovchi, suyakdan ajratuvchi)'},grade:GRADES[g].n,topics,sources:SOURCES,url:'kasbpro.uz/qassob/',start:'qassob'});return}
+  const m=$('#certmsg');if(m)m.textContent=U().certSoon;
+}
+
+function lesson(){
+  const L=U();const x=LESSONS.find(y=>y.id===S.id);const list=byLv(x.lv);const n=list.indexOf(x)+1;
+  let h=header(`<div class="row"><button class="back" id="back" type="button">${L.all}</button>${langSw()}</div><h1 class="ttl">${tr(x.t)}</h1><p>${L.lvl(L.gr(GRADES[x.lv].n),n,x.min)}</p>`)+'<main class="wrap">';
+  if(x.svg)h+=`<div class="card diagram"><div class="sv">${x.svg(lang)}</div></div>`;
+  if(!x.nowarn)h+=`<div class="warn"><span aria-hidden="true">⚠</span><div><b>${x.warnB?tr(x.warnB):L.warnB}</b> ${x.warn?tr(x.warn):L.warn}</div></div>`;
+  if(x.table){h+=`<div class="card tbl"><table><thead><tr>${tr(x.table.head).map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${tr(x.table.rows).map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+  h+=`<div class="card stack"><h3>${L.stepsT}</h3><ol class="steps">${tr(x.steps).map(s=>`<li><span>${s}</span></li>`).join('')}</ol><p class="tip"><b>${L.tipT}:</b> ${tr(x.tip)}</p></div>`;
+  if(x.calc)h+=`<button class="btn ghost" id="calc" type="button">${L.openCalc}</button>`;
+  h+=`<button class="btn" id="start" type="button">${L.start(x.quiz.length)}</button></main>`;
+  app.innerHTML=h;
+  $('#back').onclick=()=>go('home');
+  $('#start').onclick=()=>{S.exam=null;S.qs=x.quiz;S.qi=0;S.score=0;S.picked=null;go('quiz')};
+  const c=$('#calc');if(c)c.onclick=()=>{S.tab=1;go('home')};
+}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startExam(lv){S.exam=lv;S.qs=shuffle(byLv(lv).flatMap(x=>shuffle(x.quiz).slice(0,2)));S.qi=0;S.score=0;S.picked=null;go('quiz')}
+
+function quiz(){
+  const L=U();const ex=S.exam!==null;const x=ex?null:LESSONS.find(y=>y.id===S.id);const QZ=S.qs;const item=QZ[S.qi];const Q=tr(item);const p=S.picked;
+  const title=ex?L.exT(GRADES[S.exam].n):`${L.qt}: ${tr(x.t)}`;const sub=ex?L.exS(needEx(QZ.length),QZ.length):L.qsub(need(QZ.length),QZ.length);
+  const opts=Q.o.map((o,i)=>{let c='opt';if(p!==null){if(i===item.a)c+=' right';else if(i===p)c+=' wrong'}return `<button class="${c}" data-i="${i}" type="button" ${p!==null?'disabled':''}>${o}</button>`}).join('');
+  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${ex?L.all:L.toL}</button>${langSw()}</div><h1 class="ttl">${title}</h1><p>${sub}</p>`)+`<main class="wrap">
+   <div class="progress"><div class="q-top"><span>${L.qn(S.qi+1,QZ.length)}</span><span>${L.ok(S.score)}</span></div><div class="meter"><i style="width:${(S.qi+(p!==null?1:0))/QZ.length*100}%"></i></div></div>
+   <p class="q">${Q.q}</p><div class="opts">${opts}</div>
+   ${p!==null?`<p class="expl">${p===item.a?`<b class="okc">${L.right}</b> `:`<b class="badc">${L.wrong}</b> `}${Q.e}</p><button class="btn" id="next" type="button">${S.qi<QZ.length-1?L.next:L.res}</button>`:''}
+  </main>`;
+  $('#back').onclick=()=>go(ex?'home':'lesson');
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{S.picked=+b.dataset.i;if(S.picked===item.a)S.score++;render()});
+  const n=$('#next');if(n)n.onclick=()=>{if(S.qi<QZ.length-1){S.qi++;S.picked=null;go('quiz')}else{
+    if(ex){if(S.score>=needEx(QZ.length)){grades.add(S.exam);store.set('grades',[...grades])}}
+    else if(S.score>=need(QZ.length)){done.add(x.id);store.set('done',[...done])}
+    go('result')}};
+}
+
+function result(){
+  const L=U();const n=S.qs.length;
+  if(S.exam!==null){const g=GRADES[S.exam],pass=S.score>=needEx(n);
+    app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${L.exT(g.n)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+     ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?'':`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
+     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+     <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
+    $('#home').onclick=()=>go('home');
+    const c=$('#cert');if(c)c.onclick=openCert;
+    const r=$('#retry');if(r)r.onclick=()=>startExam(S.exam);
+    return}
+  const x=LESSONS.find(y=>y.id===S.id);const pass=S.score>=need(n);
+  const list=byLv(x.lv);const nx=list[list.indexOf(x)+1];const exReady=pass&&!nx&&lvDone(x.lv)&&!grades.has(x.lv);
+  app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${tr(x.t)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+   <div class="score">${S.score} / ${n}</div><h3>${pass?L.passT:L.failT}</h3>
+   <p class="expl">${pass?(nx?L.passNext(tr(nx.t)):L.passLast):L.fail(need(n),n)}</p></div>
+   ${pass&&nx?`<button class="btn" id="nextL" type="button">${L.nextL}</button>`:''}
+   ${exReady?`<button class="btn" id="toEx" type="button">${L.toExam}</button>`:''}
+   ${pass?'':`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+   <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
+  $('#home').onclick=()=>go('home');
+  const r=$('#retry');if(r)r.onclick=()=>{S.qi=0;S.score=0;S.picked=null;go('quiz')};
+  const nl=$('#nextL');if(nl)nl.onclick=()=>{S.id=nx.id;go('lesson')};
+  const te=$('#toEx');if(te)te.onclick=()=>startExam(x.lv);
+}
+
+
+/* calculators: carcass yield, cost and price, markup/margin, meat per dish */
+const fmt=(n,d=0)=>n.toFixed(d).replace('.',',').replace('-','−');
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/,/g,' ').replace(/ /g,' ');
+const numv=v=>+String(v).replace(',','.')||0;
+const seg=(k,opts)=>`<div class="seg" role="group">${opts.map((o,i)=>`<button type="button" data-seg="${k}" data-v="${i}" aria-pressed="${S.calc[k]===i}">${o}</button>`).join('')}</div>`;
+const fld=(id,lab,v,step=1)=>`<label class="fld" for="${id}">${lab}<input id="${id}" type="number" inputmode="decimal" min="0" step="${step}" value="${v}"></label>`;
+const cell=(t,v)=>`<div><span>${t}</span><b>${v}</b></div>`;
+
+// yield shares, % of carcass weight: [meat, bone, cartilage+sinew, fat, losses]; [kind][category]
+const YLD=[[[71,22,4,2,1],[68,25,4.5,1.5,1]],[[67,24,1.5,7,0.5],[63,28,1.5,7,0.5]]];
+const PER=[0.1,0.25,0.2,0.1,0.3]; // kg per person for each dish
+
+function calcBlock(){const L=U();const c=S.calc;
+  return `<div class="card stack"><div><h3>${L.yT}</h3><p class="expl">${L.ySub}</p></div>
+  <div class="fld">${L.yK}${seg('kind',L.yKs)}</div>
+  <div class="fld">${L.yC}${seg('cat',L.yCs)}</div>
+  ${fld('w',L.yW,c.w,5)}
+  <div class="out" id="out1"></div><p class="expl">${L.yNote}</p></div>
+  <div class="card stack"><div><h3>${L.cT}</h3><p class="expl">${L.cSub}</p></div>
+  <div class="pair">${fld('cp',L.cP+', '+L.sum,c.cp,1000)}${fld('cm',L.cM,c.cm,1)}</div>
+  <div class="pair">${fld('cb',L.cB+', '+L.sum,c.cb,1000)}${fld('cf',L.cF+', '+L.sum,c.cf,1000)}</div>
+  ${fld('ce',L.cE+', '+L.sum,c.ce,10000)}
+  <div class="out money" id="out2"></div><p class="expl">${L.cNote}</p></div>
+  <div class="card stack"><div><h3>${L.mT}</h3><p class="expl">${L.mSub}</p></div>
+  <div class="pair">${fld('mb',L.mB+', '+L.sum,c.mb,1000)}${fld('ms',L.mS+', '+L.sum,c.ms,1000)}</div>
+  <div class="out money" id="out3"></div></div>
+  <div class="card stack"><div><h3>${L.dT}</h3><p class="expl">${L.dSub}</p></div>
+  <label class="fld" for="dish">${L.dD}<select id="dish">${L.dishes.map((n,i)=>`<option value="${i}"${c.dish===i?' selected':''}>${n}</option>`).join('')}</select></label>
+  ${fld('g',L.dG,c.g,1)}
+  <div class="out money" id="out4"></div><p class="expl">${L.dNote}</p></div>`}
+
+function paintCalc(){const L=U();const c=S.calc;
+  // 1. yield
+  const w=Math.max(0,numv(c.w));const y=YLD[c.kind][c.cat];const kg=y.map(p=>w*p/100);
+  $('#out1').innerHTML=[L.rMeat,L.rBone,L.rSin,L.rFat,L.rLoss].map((t,i)=>cell(`${t} · ${fmt(y[i],y[i]%1?1:0)} %`,w?fmt(kg[i],kg[i]<100?1:0)+' '+L.kg:'—')).join('');
+  // 2. cost and price
+  const buy=w*numv(c.cp),back=kg[1]*numv(c.cb)+kg[3]*numv(c.cf),cost=kg[0]?(buy+numv(c.ce)-back)/kg[0]:0,sell=cost*(1+numv(c.cm)/100),prof=(sell-cost)*kg[0];
+  $('#out2').innerHTML=cell(L.rBuy,w?money(buy)+' '+L.sum:'—')+cell(L.rBack,w?money(back)+' '+L.sum:'—')+cell(L.rCost,cost?money(cost)+' '+L.sum:'—')+cell(L.rSell,cost?money(sell)+' '+L.sum:'—')+`<div class="${prof<0?'neg':''}"><span>${L.rProf}</span><b>${cost?money(prof)+' '+L.sum:'—'}</b></div>`;
+  // 3. markup / margin
+  const b=numv(c.mb),s=numv(c.ms),d=s-b;
+  $('#out3').innerHTML=cell(L.rMk,b?fmt(d/b*100,1)+' %':'—')+cell(L.rMg,s?fmt(d/s*100,1)+' %':'—')+`<div class="${d<0?'neg':''}"><span>${L.rPk}</span><b>${b&&s?money(d)+' '+L.sum:'—'}</b></div>`;
+  // 4. meat per dish
+  const g=Math.max(0,Math.round(numv(c.g)));const need=g*PER[c.dish];
+  $('#out4').innerHTML=cell(L.rNeed,g?fmt(need,need<10?1:0)+' '+L.kg:'—')+`<div><span>${L.rCut}: ${L.cuts[c.dish]}</span></div>`;
+}
+function bindCalc(){
+  const on=(id,k)=>{$(id).oninput=e=>{S.calc[k]=e.target.value;paintCalc()}};
+  ['w','cp','cm','cb','cf','ce','mb','ms','g'].forEach(k=>on('#'+k,k));
+  $('#dish').onchange=e=>{S.calc.dish=+e.target.value;paintCalc()};
+  document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{const k=b.dataset.seg;S.calc[k]=+b.dataset.v;
+    document.querySelectorAll(`[data-seg="${k}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));paintCalc()});
+  paintCalc()}
+
+function bindCommon(){
+  document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);document.documentElement.lang=lang;render()});
+  document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;render()});
+}
+function render(){({home,lesson,quiz,result})[S.screen]();bindCommon()}
+function go(s){S.screen=s;render();window.scrollTo(0,0)}
+document.documentElement.lang=lang;
+go('home');
+
+</script>
+</body>
+</html>
