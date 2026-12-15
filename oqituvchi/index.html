@@ -177,6 +177,14 @@ uz:{brand:"Milliy sertifikat",sub:"Boshlang'ich ta'lim o'qituvchilari uchun bepu
  disc:"Savollar Kasb Pro tomonidan Bilim va malakalarni baholash agentligi e'lon qilgan spetsifikatsiya asosida tuzilgan mashq savollari. Ular rasmiy imtihon savollari emas. Ball rasmiy hisoblash usuliga emas, to'g'ri javoblar ulushiga qarab taxminiy chiqariladi.",
  exit:"Chiqish",saved:"Imtihon saqlandi, keyin davom ettirishingiz mumkin.",start:"Boshlash",
  examIntro:"Imtihon 3 soat davom etadi. Vaqt to'xtamaydi: sahifani yopsangiz ham hisoblanadi. Javoblar avtomatik saqlanadi.",
+ dl:"📥 Natijani yuklab olish",dlT:"Natija rasmi",dlAsk:"Rasmga ismingizni yozamizmi? (shart emas)",dlPh:"Ism va familiya",dlMake:"Rasmni tayyorlash",
+ dlSave:"Yuklab olish",dlShare:"Ulashish",dlEdit:"Ismni o'zgartirish",dlClose:"Yopish",dlHold:"Telefonga saqlash uchun rasmni bosib turing.",
+ dlHoldTg:"«Chatga olish» tugmasini bosing: Kasb Pro boti rasmni chatga yuboradi, u yerdan galereyaga saqlash oson.",dlChat:"📩 Chatga olish",dlSending:"Yuborilmoqda…",
+ dlSent:"Tayyor! Rasm Kasb Pro boti bilan chatga yuborildi. Bir daqiqada kelmasa, yana bosing.",dlErr:"Yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.",dlGo:"Chatga o'tish",
+ dlCap:"📝 Sinov imtihoni natijangiz (Kasb Pro). Saqlash uchun: rasmni oching, ⋮ ni bosing va «Galereyaga saqlash».",
+ dlShareText:"Milliy sertifikatga sinov imtihonida {p} ball oldim. Bepul tayyorlaning:",lastOpen:"Oxirgi natijani ochish ›",
+ imT:"SINOV IMTIHONI NATIJASI",imS:"Milliy sertifikatga tayyorgarlik · Boshlang'ich ta'lim",imScore:"ball (taxminiy)",imOk:"to'g'ri javob",imLvl:"Taxminiy daraja",imDate:"Sana",imWm:"SINOV",
+ imNote:"Bu rasmiy sertifikat emas. Bu Kasb Pro'dagi mashq (sinov) imtihoni natijasi. Rasmiy natija va sertifikatni faqat Bilim va malakalarni baholash agentligi beradi.",imFoot:"Bepul tayyorgarlik:",
  examOrder:"Tartib: ona tili (30) → matematika (30) → pedagogik mahorat (30)."},
 ru:{brand:"Нацсертификат",sub:"Бесплатная подготовка для учителей начальных классов",hub:"‹ Kasb Pro",
  exam:"Полный пробный экзамен",examD:"90 заданий · 3 часа · в настоящем формате",cont:"Продолжить экзамен",contD:"Сохранено: вопрос",
@@ -206,6 +214,14 @@ ru:{brand:"Нацсертификат",sub:"Бесплатная подгото�
  disc:"Вопросы составлены Kasb Pro по спецификации, опубликованной Агентством по оценке знаний и навыков. Это тренировочные вопросы, а не задания настоящего экзамена. Балл считается примерно, по доле верных ответов, а не по официальной методике.",
  exit:"Выйти",saved:"Экзамен сохранён, его можно продолжить позже.",start:"Начать",
  examIntro:"Экзамен длится 3 часа. Время идёт, даже если закрыть страницу. Ответы сохраняются автоматически.",
+ dl:"📥 Скачать результат",dlT:"Картинка с результатом",dlAsk:"Написать ваше имя на картинке? (необязательно)",dlPh:"Имя и фамилия",dlMake:"Сделать картинку",
+ dlSave:"Скачать",dlShare:"Поделиться",dlEdit:"Изменить имя",dlClose:"Закрыть",dlHold:"Чтобы сохранить на телефоне, нажмите на картинку и подержите.",
+ dlHoldTg:"Нажмите «Получить в чат»: бот Kasb Pro пришлёт картинку в чат, оттуда её легко сохранить в галерею.",dlChat:"📩 Получить в чат",dlSending:"Отправляем…",
+ dlSent:"Готово! Картинка отправлена в чат с ботом Kasb Pro. Если через минуту не пришла, нажмите ещё раз.",dlErr:"Не получилось отправить. Проверьте интернет и попробуйте ещё раз.",dlGo:"Перейти в чат",
+ dlCap:"📝 Ваш результат пробного экзамена (Kasb Pro). Чтобы сохранить: откройте картинку, нажмите ⋮ и «Сохранить в галерею».",
+ dlShareText:"Набрал(а) {p} баллов на пробном экзамене к нацсертификату. Готовьтесь бесплатно:",lastOpen:"Открыть последний результат ›",
+ imT:"РЕЗУЛЬТАТ ПРОБНОГО ЭКЗАМЕНА",imS:"Подготовка к нацсертификату · Начальные классы",imScore:"баллов (примерно)",imOk:"верных ответов",imLvl:"Примерный уровень",imDate:"Дата",imWm:"ПРОБНЫЙ",
+ imNote:"Это не официальный сертификат. Это результат тренировочного (пробного) экзамена в Kasb Pro. Официальный результат и сертификат выдаёт только Агентство по оценке знаний и навыков.",imFoot:"Бесплатная подготовка:",
  examOrder:"Порядок: язык (30) → математика (30) → педагогическое мастерство (30)."}
 }[lang];
 document.documentElement.lang=lang;
@@ -304,7 +320,7 @@ function home(){
   if(hist.length){
     var last=hist[hist.length-1], best=Math.max.apply(null,hist.map(function(x){return x.pct}));
     h+='<div class="card"><div class="stats"><div><b>'+last.pct+'</b><span>'+esc(T.last)+'</span></div><div><b>'+best+'</b><span>'+esc(T.best)+'</span></div><div><b>'+hist.length+'</b><span>'+esc(T.tries)+'</span></div></div>'+
-      '<div class="meter"><i style="width:'+Math.min(100,last.pct)+'%;background:'+(last.pct>=60?'var(--ok)':'var(--accent)')+'"></i></div><div class="note" style="margin-top:6px">'+esc(T.toB)+'</div></div>';
+      '<div class="meter"><i style="width:'+Math.min(100,last.pct)+'%;background:'+(last.pct>=60?'var(--ok)':'var(--accent)')+'"></i></div><div class="note" style="margin-top:6px">'+esc(T.toB)+'</div>'+(ls('last')?'<button class="btn ghost wide" data-act="lastres" style="margin-top:10px">'+esc(T.lastOpen)+'</button>':'')+'</div>';
   }
   h+='<div class="menu">';
   if(ex&&ex.mode==='exam')h+='<button class="mi main" data-act="cont"><div class="ic">⏱</div><div><b>'+esc(T.cont)+'</b><span>'+esc(T.contD)+' '+(ex.i+1)+' / '+ex.items.length+'</span></div></button>';
@@ -318,6 +334,7 @@ function home(){
   app.querySelectorAll('[data-act]').forEach(function(b){b.onclick=function(){
     var a=b.dataset.act;
     if(a==='cont'){cur=ls('cur');go('exam')}
+    else if(a==='lastres')go('result');
     else if(a==='examintro')go('examintro');
     else if(a==='prac')go('pick');
     else if(a==='wrong'){var w=(ls('wrong')||[]).filter(function(id){return BY[id]});if(!w.length)return;startPrac(shuffle(w).slice(0,10),'w')}
@@ -390,11 +407,98 @@ function result(){
     '<div>'+esc(bonusLvl(lv)?T.bonusYes:T.bonusNo)+'</div>'+(need?'<div class="muted" style="margin-top:6px">'+esc(T.need.replace('{n}',need))+'</div>':'')+'</div>';
   h+='<div class="card">'+BLOCK_ORDER.map(function(b){var x=r.by[b],p=Math.round(x[0]/x[1]*100);return '<div class="blk"><div class="t"><span>'+esc(T.B[b])+'</span><b>'+x[0]+' / '+x[1]+'</b></div><div class="meter"><i style="width:'+p+'%;background:'+(p>=60?'var(--ok)':p>=46?'var(--warn)':'var(--bad)')+'"></i></div></div>'}).join('')+
     '<p class="muted" style="margin-bottom:0">'+esc(T.weak)+' <b>'+esc(T.B[weak])+'</b>. '+esc(T.weakTip)+'</p></div>';
-  h+='<button class="btn wide" id="rv">'+esc(T.review)+'</button><div class="row"><button class="btn ghost" id="pb">'+esc(T.pracBlock)+'</button><button class="btn ghost" id="ag">'+esc(T.again)+'</button></div></div>';
+  h+='<button class="btn wide" id="dlr" style="margin-bottom:10px">'+esc(T.dl)+'</button><button class="btn wide" id="rv">'+esc(T.review)+'</button><div class="row"><button class="btn ghost" id="pb">'+esc(T.pracBlock)+'</button><button class="btn ghost" id="ag">'+esc(T.again)+'</button></div></div>';
   app.innerHTML=h; setNav('');
+  document.getElementById('dlr').onclick=function(){openDownload(r)};
   document.getElementById('rv').onclick=function(){reviewWrongOnly=true;go('review')};
   document.getElementById('pb').onclick=function(){startPracBlock(weak)};
   document.getElementById('ag').onclick=function(){go('examintro')};
+}
+/* result picture (PNG) — practice result, not a certificate */
+var DL_HOOK='https://hook.eu1.make.com/qq4jdjrub4hyaylndyr5i1kpive8otlj'; // Make 8848306 (same as certificate.js): @kasbpro_uz_bot sends the picture to the user's chat
+function tgAuth(){var u=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user;if(!u||!tg.initData)return null;
+  var p=new URLSearchParams(tg.initData),h=p.get('hash');if(!h)return null;p.delete('hash');var keys=[];p.forEach(function(v,k){keys.push(k)});keys.sort();
+  return {chat:String(u.id),hash:h,dcs:keys.map(function(k){return k+'='+p.get(k)}).join('\n')}}
+function rrect(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function wrapT(x,t,mw){var w=String(t).split(' '),out=[],c='';w.forEach(function(s){var n=c?c+' '+s:s;if(x.measureText(n).width>mw&&c){out.push(c);c=s}else c=n});if(c)out.push(c);return out}
+function drawResult(r,name){
+  var W=1080,H=1480,c=document.createElement('canvas');c.width=W;c.height=H;var x=c.getContext('2d');
+  var D='Unbounded,"Golos Text",system-ui,sans-serif',B='"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+  var NAVY='#1d2452',ACC='#4f62e0',INK='#141a2b',MUT='#5b6478',LINE='#d6dbe6';
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#eef1f8');g.addColorStop(1,'#e2e7f5');x.fillStyle=g;x.fillRect(0,0,W,H);
+  // watermark
+  x.save();x.translate(W/2,H/2+40);x.rotate(-Math.PI/7);x.fillStyle='rgba(79,98,224,.06)';x.font='700 190px '+D;x.textAlign='center';x.textBaseline='middle';x.fillText(T.imWm,0,0);x.restore();
+  // header band
+  x.fillStyle=NAVY;x.fillRect(0,0,W,250);
+  x.textAlign='center';x.fillStyle='#aab3ff';x.font='700 28px '+D;x.fillText('KASB PRO',W/2,70);
+  var fs=46;x.font='700 '+fs+'px '+D;while(x.measureText(T.imT).width>W-120&&fs>28){fs--;x.font='700 '+fs+'px '+D}
+  x.fillStyle='#fff';x.fillText(T.imT,W/2,145);
+  x.fillStyle='#d6dbf5';x.font='500 28px '+B;x.fillText(T.imS,W/2,200);
+  var y=320;
+  if(name){var nf=52;x.font='600 '+nf+'px '+B;while(x.measureText(name).width>W-160&&nf>30){nf--;x.font='600 '+nf+'px '+B}
+    x.fillStyle=INK;x.fillText(name,W/2,y+10);x.strokeStyle=ACC;x.lineWidth=3;x.beginPath();x.moveTo(260,y+36);x.lineTo(W-260,y+36);x.stroke();y+=90}
+  else y+=10;
+  // score circle
+  var cy=y+150,R=150;x.beginPath();x.arc(W/2,cy,R,0,Math.PI*2);x.fillStyle='#fff';x.fill();
+  x.lineWidth=22;x.strokeStyle=LINE;x.beginPath();x.arc(W/2,cy,R-20,0,Math.PI*2);x.stroke();
+  x.strokeStyle=r.pct>=60?'#1f8a4c':ACC;x.lineCap='round';x.beginPath();x.arc(W/2,cy,R-20,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(100,r.pct)/100);x.stroke();x.lineCap='butt';
+  x.fillStyle=INK;x.font='700 84px '+D;x.textBaseline='middle';x.fillText(String(r.pct),W/2,cy-8);x.textBaseline='alphabetic';
+  var sf=26;x.font='500 '+sf+'px '+B;while(x.measureText(T.imScore).width>2*R-90&&sf>16){sf--;x.font='500 '+sf+'px '+B}x.fillStyle=MUT;x.fillText(T.imScore,W/2,cy+60);
+  y=cy+R+60;x.fillStyle=INK;x.font='500 32px '+B;x.fillText(r.ok+' / '+r.n+' '+T.imOk,W/2,y);
+  // level pill
+  var lv=levelOf(r.pct),lt=T.imLvl+': '+(lv||T.noLevel);x.font='700 32px '+B;var pw=x.measureText(lt).width+60;y+=30;
+  rrect(x,(W-pw)/2,y,pw,64,32);x.fillStyle=lv?ACC:LINE;x.fill();x.fillStyle=lv?'#fff':INK;x.fillText(lt,W/2,y+43);y+=120;
+  // blocks
+  x.textAlign='left';BLOCK_ORDER.forEach(function(b){var v=r.by[b],p=v[1]?v[0]/v[1]:0;
+    x.fillStyle=INK;x.font='500 28px '+B;x.fillText(T.B[b],110,y);x.textAlign='right';x.font='700 28px '+B;x.fillText(v[0]+' / '+v[1],W-110,y);x.textAlign='left';
+    rrect(x,110,y+16,W-220,16,8);x.fillStyle=LINE;x.fill();if(p>0){rrect(x,110,y+16,Math.max(16,(W-220)*p),16,8);x.fillStyle=p>=.6?'#1f8a4c':p>=.46?'#b7791f':'#c4392f';x.fill()}
+    y+=82});
+  // date
+  var d=new Date(r.d||Date.now()),ds=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
+  x.textAlign='center';x.fillStyle=MUT;x.font='500 26px '+B;x.fillText(T.imDate+': '+ds,W/2,y+10);
+  // disclaimer
+  x.font='500 25px '+B;var nl=wrapT(x,T.imNote,W-240),bh=nl.length*34+44,by=H-110-bh;
+  rrect(x,90,by,W-180,bh,18);x.fillStyle='#fff4dc';x.fill();x.strokeStyle='#e0b45a';x.lineWidth=2;x.stroke();
+  x.fillStyle='#6b4a0e';nl.forEach(function(l,i){x.fillText(l,W/2,by+50+i*34)});
+  x.fillStyle=NAVY;x.font='600 28px '+B;x.fillText(T.imFoot+' kasbpro.uz/oqituvchi',W/2,H-50);
+  return c;
+}
+function openDownload(r){
+  var key='name',L=T,auth=tgAuth(),bg=document.createElement('div');bg.className='modal';bg.style.overflow='auto';bg.style.alignItems='start';
+  var box=document.createElement('div');box.className='card';box.style.maxWidth='460px';box.style.margin='auto 0';bg.appendChild(box);document.body.appendChild(bg);
+  function close(){bg.remove()}
+  bg.addEventListener('click',function(e){if(e.target===bg)close()});
+  function ask(){var nm=ls(key)||'';
+    box.innerHTML='<h2 style="margin-top:0">'+esc(L.dlT)+'</h2><p class="muted" style="margin-top:0">'+esc(L.dlAsk)+'</p><input id="dl-n" maxlength="48" placeholder="'+esc(L.dlPh)+'" value="'+esc(nm)+'" style="width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);margin-bottom:12px">'+
+      '<button class="btn wide" id="dl-go">'+esc(L.dlMake)+'</button><button class="btn ghost wide" id="dl-x" style="margin-top:8px">'+esc(L.dlClose)+'</button>';
+    var inp=box.querySelector('#dl-n');
+    function go(){var v=inp.value.trim().replace(/\s+/g,' ');ls(key,v||null);show(v)}
+    box.querySelector('#dl-go').onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go()};box.querySelector('#dl-x').onclick=close}
+  function show(name){
+    box.innerHTML='<p class="muted">…</p>';
+    var fonts=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('700 40px Unbounded'),document.fonts.load('500 20px "Golos Text"'),document.fonts.load('700 20px "Golos Text"')]).catch(function(){}):Promise.resolve();
+    Promise.race([fonts,new Promise(function(ok){setTimeout(ok,2500)})]).then(function(){
+    var c=drawResult(r,name),url=c.toDataURL('image/png'),fn='kasbpro-sinov-natija-'+String(r.pct).replace('.','_')+'.png';
+    box.innerHTML='<img src="'+url+'" alt="'+esc(L.imT)+'" style="width:100%;height:auto;border-radius:10px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.2)">'+
+      '<p class="note" id="dl-h">'+esc(auth?L.dlHoldTg:L.dlHold)+'</p>'+
+      (auth?'<button class="btn wide" id="dl-chat">'+esc(L.dlChat)+'</button>':'<a class="btn wide" id="dl-a" href="'+url+'" download="'+fn+'" style="text-decoration:none;box-sizing:border-box">'+esc(L.dlSave)+'</a>')+
+      '<button class="btn wide" id="dl-sh" style="margin-top:8px">'+esc(L.dlShare)+'</button>'+
+      '<div class="row" style="margin-top:8px"><button class="btn ghost" id="dl-ed" style="flex:1">'+esc(L.dlEdit)+'</button><button class="btn ghost" id="dl-x" style="flex:1">'+esc(L.dlClose)+'</button></div>';
+    box.querySelector('#dl-x').onclick=close;box.querySelector('#dl-ed').onclick=ask;
+    var cb=box.querySelector('#dl-chat');
+    if(cb)cb.onclick=function(){var h=box.querySelector('#dl-h');cb.disabled=true;cb.textContent=L.dlSending;
+      var img=c.toDataURL('image/jpeg',0.9).split(',')[1];
+      fetch(DL_HOOK,{method:'POST',mode:'no-cors',body:new URLSearchParams({chat:auth.chat,dcs:auth.dcs,hash:auth.hash,img:img,caption:L.dlCap})})
+        .then(function(){h.textContent=L.dlSent;cb.disabled=false;cb.textContent=L.dlGo;cb.onclick=function(){try{tg.close()}catch(e){close()}}})
+        .catch(function(){h.textContent=L.dlErr;cb.disabled=false;cb.textContent=L.dlChat})};
+    box.querySelector('#dl-sh').onclick=function(){
+      var text=L.dlShareText.replace('{p}',r.pct),link='https://t.me/kasbpro_uz_bot?start=oqituvchi';
+      function fallback(){var sh='https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(text);if(tg&&tg.openTelegramLink){try{tg.openTelegramLink(sh);return}catch(e){}}window.open(sh,'_blank')}
+      try{c.toBlob(function(blob){try{var f=new File([blob],fn,{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:text+' '+link}).catch(function(e){if(!e||e.name!=='AbortError')fallback()});return}}catch(e){}fallback()},'image/png')}catch(e){fallback()}};
+    });
+  }
+  ask();
 }
 var reviewWrongOnly=true;
 function review(){
