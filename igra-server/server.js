@@ -132,6 +132,61 @@ function countKHit(q, ip) {
   const keys = Object.keys(kst.days).sort(); while (keys.length > 400) delete kst.days[keys.shift()];
   kstDirty = true;
 }
+// ---------- Other sites (getyordamchi.uz, relax-mind.uz): /shit from count.js on each site; shown in the same summary ----------
+const KSITE = { gy: 'getyordamchi.uz', rm: 'relax-mind.uz' };
+const SPAGE = { '/': 'Главная', '/uz/': 'Главная UZ', '/taro/': 'Таро', '/privacy': 'Политика', '/privacy.html': 'Политика' };
+function countSHit(q, ip) {
+  const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 60) return; // flood guard per IP per minute
+  const site = String(q.get('site') || ''); if (!KSITE[site]) return;
+  const e = ['open', 'click'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
+  const d = kDay(dayKey()), ss = d.sites || (d.sites = {});
+  const x = ss[site] || (ss[site] = { uniq: 0, nw: 0, views: 0, clicks: 0, pages: {}, src: {}, me: 0 });
+  if (q.get('me') === '1') { x.me++; kstDirty = true; return; } // owner's own devices: kept apart
+  if (e === 'click') { x.clicks++; kstDirty = true; return; }
+  x.views++;
+  let pg = String(q.get('p') || '/').toLowerCase().replace(/[^a-z0-9/._-]/g, '').slice(0, 48) || '/';
+  if (!x.pages[pg] && Object.keys(x.pages).length >= 40) pg = 'другие';
+  x.pages[pg] = (x.pages[pg] || 0) + 1;
+  if (q.get('d') === '1') { x.uniq++; let s = String(q.get('s') || 'direct').replace(/[^a-z]/g, ''); if (!KSRC[s]) s = 'web'; x.src[s] = (x.src[s] || 0) + 1; }
+  if (q.get('n') === '1') x.nw++;
+  kstDirty = true;
+}
+const sName = p => SPAGE[p] || p.replace(/^\/|\/$/g, '');
+function sSum(site, keys) {
+  const t = { uniq: 0, nw: 0, views: 0, clicks: 0, pages: {}, src: {} };
+  for (const k of keys) { const x = kst.days[k] && kst.days[k].sites && kst.days[k].sites[site]; if (!x) continue;
+    t.uniq += x.uniq; t.nw += x.nw; t.views += x.views; t.clicks += x.clicks;
+    for (const p in x.pages) t.pages[p] = (t.pages[p] || 0) + x.pages[p];
+    for (const s in x.src) t.src[s] = (t.src[s] || 0) + x.src[s]; }
+  return t;
+}
+const topList = (o, nm, n) => Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0, n).map(k => `${nm(k)} ${o[k]}`).join(', ');
+function sText() {
+  const tk = dayKey(), w7 = lastDays(7);
+  return Object.keys(KSITE).map(site => {
+    const t = sSum(site, [tk]), w = sSum(site, w7), gy = site === 'gy';
+    return `\n\n🌐 ${KSITE[site]} за ${ddmm(tk)}\n` +
+      `Людей: ${t.uniq} (новых ${t.nw}), просмотров страниц: ${t.views}` + (gy ? `, нажали на бота/контакт: ${t.clicks}` : '') + '\n' +
+      (t.views ? `Страницы: ${topList(t.pages, sName, 6)}\nОткуда: ${topList(t.src, s => KSRC[s], 6) || 'нет данных'}\n` : '') +
+      `За 7 дней: людей ${w.uniq}, новых ${w.nw}` + (gy ? `, нажали на бота ${w.clicks}` : '');
+  }).join('');
+}
+function sPage() {
+  const tk = dayKey(), days = Object.keys(kst.days).sort().reverse().slice(0, 30);
+  return Object.keys(KSITE).map(site => {
+    const t = sSum(site, [tk]), w = sSum(site, lastDays(7)), me = ((kst.days[tk] || {}).sites || {})[site];
+    const rows = (o, nm) => Object.keys(o).sort((a, b) => o[b] - o[a]).map(k => `<tr><td>${nm(k)}</td><td>${o[k]}</td></tr>`).join('') || '<tr><td colspan=2>пока нет</td></tr>';
+    const dayRows = days.map(k => { const x = sSum(site, [k]); return `<tr><td>${ddmm(k)}</td><td>${x.uniq}</td><td>${x.nw}</td><td>${x.views}</td><td>${x.clicks}</td></tr>`; }).join('');
+    return `<h1 style="margin-top:28px">${KSITE[site]}</h1>
+<div class="cards"><div class="c"><b>${t.uniq}</b><span>человек сегодня</span></div><div class="c"><b>${t.nw}</b><span>из них новых</span></div>
+<div class="c"><b>${t.views}</b><span>просмотров страниц</span></div><div class="c"><b>${t.clicks}</b><span>нажали на бота/контакт</span></div></div>
+<div class="me">Ваши заходы сегодня: <b>${me ? me.me : 0}</b> (не входят в цифры).<br><a href="https://${KSITE[site]}/?me=1">Это мой телефон — не считать меня</a></div>
+<h2>Сегодня: страницы</h2><table><tr><th>Страница</th><th>Просм.</th></tr>${rows(t.pages, sName)}</table>
+<h2>Сегодня: откуда пришли</h2><table><tr><th>Откуда</th><th>Людей</th></tr>${rows(t.src, s => KSRC[s])}</table>
+<h2>За 7 дней: страницы</h2><table><tr><th>Страница</th><th>Просм.</th></tr>${rows(w.pages, sName)}</table>
+<h2>По дням</h2><table><tr><th>День</th><th>Людей</th><th>Новых</th><th>Просм.</th><th>Бот</th></tr>${dayRows}</table>`;
+  }).join('') + '<p>Счёт этих сайтов идёт с 15.12.2026. «Нажали на бота/контакт» — нажатия на ссылки Telegram, WhatsApp, Instagram и телефон.</p>';
+}
 function kSum(keys) {
   const t = { uniq: 0, nw: 0, lesson: 0, exam: 0, apps: {} };
   for (const k of keys) { const d = kst.days[k]; if (!d) continue; t.uniq += d.all.uniq; t.nw += d.all.nw;
@@ -152,7 +207,7 @@ function kText() {
     `Пройдено уроков: ${td.lesson}, сдано экзаменов: ${td.exam}\n\n` +
     `По приложениям:\n${appLines}\n\nОткуда пришли: ${src}\n\n` +
     `За 7 дней: новых людей ${w.nw}, уроков ${w.lesson}, экзаменов ${w.exam}\n` +
-    `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}`;
+    `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}` + sText();
 }
 function kPage() {
   const tk = dayKey(), today = kst.days[tk] || kDay(tk);
@@ -162,7 +217,7 @@ function kPage() {
   const dayRows = days.map(k => { const d = kst.days[k], s = kSum([k]); return `<tr><td>${ddmm(k)}</td><td>${d.all.uniq}</td><td>${d.all.nw}</td><td>${s.lesson}</td><td>${s.exam}</td></tr>`; }).join('') || '<tr><td colspan=5>пока нет</td></tr>';
   const srcRows = Object.keys(today.src).sort((a, b) => today.src[b] - today.src[a]).map(s => `<tr><td>${KSRC[s]}</td><td>${today.src[s]}</td></tr>`).join('') || '<tr><td colspan=2>пока нет</td></tr>';
   const td = kSum([tk]);
-  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kasb Pro: статистика</title>
+  return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Статистика: Kasb Pro и сайты</title>
 <style>body{font:15px system-ui,sans-serif;margin:0;padding:14px;background:#0b0f14;color:#e8edf2}h1{font-size:19px;margin:0 0 10px}h2{font-size:16px;margin:20px 0 6px}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.c{background:#18202a;border-radius:12px;padding:10px}.c b{display:block;font-size:26px}.c span{font-size:12px;opacity:.7}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid #253040;text-align:right}td:first-child,th:first-child{text-align:left}th{font-size:12px;opacity:.7;font-weight:600}
@@ -177,6 +232,7 @@ p{font-size:12px;opacity:.6}.me{margin-top:10px;background:#12301f;border-radius
 <h2>За 7 дней по приложениям</h2><table><tr><th>Приложение</th><th>Люде-дней</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(w)}</table>
 <h2>За всё время</h2><table><tr><th>Приложение</th><th>Люде-дней</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(all)}<tr><td><b>Новых людей всего</b></td><td colspan=3><b>${all.nw}</b></td></tr></table>
 <p>«Людей» — сколько разных телефонов/компьютеров открыли сайт или приложение за день. «Новых» — открыли Kasb Pro впервые. «Люде-дней» — сумма по дням (один человек 3 дня подряд = 3). Урок считается, когда пройден тест урока; экзамен — когда сдан экзамен разряда/уровня (в O'qituvchi — каждый пробный тест). Счёт идёт с 14.12.2026. Время ташкентское.</p>
+${sPage()}
 </body></html>`;
 }
 const kKeyOk = u => { const a = Buffer.from(String(u.searchParams.get('k') || '')), b = Buffer.from(KTOKEN); return a.length === b.length && crypto.timingSafeEqual(a, b); };
@@ -201,6 +257,11 @@ const server = http.createServer((req, res) => {
   if (u.pathname === '/khit') {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
     countKHit(u.searchParams, ip);
+    res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); res.end(); return;
+  }
+  if (u.pathname === '/shit') {
+    const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+    countSHit(u.searchParams, ip);
     res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); res.end(); return;
   }
   if (u.pathname === '/kpush') { // /stats in @kasbpro_uz_bot: send the summary to Rail now (goes only to Rail's chat)
