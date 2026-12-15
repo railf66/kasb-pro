@@ -125,7 +125,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}
 td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
 th{color:var(--muted);font-weight:500}
 .money{font-family:var(--display);font-size:22px}
-.note{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}.realc{margin:0 0 12px;padding:12px 14px;border-radius:12px;border:1px solid var(--accent);border-left-width:4px;background:var(--surface);font-size:14px;line-height:1.45}
 ul.clean{margin:6px 0 0;padding-left:20px}
 ul.clean li{margin:4px 0}
 .modal{position:fixed;inset:0;background:rgba(10,12,25,.55);display:grid;place-items:center;z-index:100;padding:20px}
@@ -184,7 +184,7 @@ uz:{brand:"Milliy sertifikat",sub:"Boshlang'ich ta'lim o'qituvchilari uchun bepu
  dlCap:"📝 Sinov imtihoni natijangiz (Kasb Pro). Saqlash uchun: rasmni oching, ⋮ ni bosing va «Galereyaga saqlash».",
  dlShareText:"Milliy sertifikatga sinov imtihonida {p} ball oldim. Bepul tayyorlaning:",lastOpen:"Oxirgi natijani ochish ›",
  imT:"SINOV IMTIHONI NATIJASI",imS:"Milliy sertifikatga tayyorgarlik · Boshlang'ich ta'lim",imScore:"ball (taxminiy)",imOk:"to'g'ri javob",imLvl:"Taxminiy daraja",imDate:"Sana",imWm:"SINOV",
- imNote:"Bu rasmiy sertifikat emas. Bu Kasb Pro'dagi mashq (sinov) imtihoni natijasi. Rasmiy natija va sertifikatni faqat Bilim va malakalarni baholash agentligi beradi.",imFoot:"Bepul tayyorgarlik:",
+ realCert:"⚠️ Bu bepul tayyorgarlik — rasmiy milliy sertifikat imtihoni formatida. Bu yerdagi ball va natija sertifikat emas. Haqiqiy milliy sertifikatni faqat Bilim va malakalarni baholash agentligi o'zining rasmiy (pullik) imtihonidan keyin beradi.",imNote:"Bu rasmiy sertifikat emas. Bu Kasb Pro'dagi mashq (sinov) imtihoni natijasi. Rasmiy natija va sertifikatni faqat Bilim va malakalarni baholash agentligi beradi.",imFoot:"Bepul tayyorgarlik:",
  examOrder:"Tartib: ona tili (30) → matematika (30) → pedagogik mahorat (30)."},
 ru:{brand:"Нацсертификат",sub:"Бесплатная подготовка для учителей начальных классов",hub:"‹ Kasb Pro",
  exam:"Полный пробный экзамен",examD:"90 заданий · 3 часа · в настоящем формате",cont:"Продолжить экзамен",contD:"Сохранено: вопрос",
@@ -221,7 +221,7 @@ ru:{brand:"Нацсертификат",sub:"Бесплатная подгото�
  dlCap:"📝 Ваш результат пробного экзамена (Kasb Pro). Чтобы сохранить: откройте картинку, нажмите ⋮ и «Сохранить в галерею».",
  dlShareText:"Набрал(а) {p} баллов на пробном экзамене к нацсертификату. Готовьтесь бесплатно:",lastOpen:"Открыть последний результат ›",
  imT:"РЕЗУЛЬТАТ ПРОБНОГО ЭКЗАМЕНА",imS:"Подготовка к нацсертификату · Начальные классы",imScore:"баллов (примерно)",imOk:"верных ответов",imLvl:"Примерный уровень",imDate:"Дата",imWm:"ПРОБНЫЙ",
- imNote:"Это не официальный сертификат. Это результат тренировочного (пробного) экзамена в Kasb Pro. Официальный результат и сертификат выдаёт только Агентство по оценке знаний и навыков.",imFoot:"Бесплатная подготовка:",
+ realCert:"⚠️ Это бесплатная подготовка в формате официального экзамена на нацсертификат. Балл и результат здесь — не сертификат. Настоящий нацсертификат выдаёт только Агентство по оценке знаний и навыков после своего официального (платного) экзамена.",imNote:"Это не официальный сертификат. Это результат тренировочного (пробного) экзамена в Kasb Pro. Официальный результат и сертификат выдаёт только Агентство по оценке знаний и навыков.",imFoot:"Бесплатная подготовка:",
  examOrder:"Порядок: язык (30) → математика (30) → педагогическое мастерство (30)."}
 }[lang];
 document.documentElement.lang=lang;
@@ -317,6 +317,7 @@ function home(){
   var ex=ls('cur'), hist=ls('hist')||[], wr=ls('wrong')||[];
   var h=header();
   h+='<div class="wrap">';
+  h+='<div class="realc">'+esc(T.realCert)+'</div>';
   if(hist.length){
     var last=hist[hist.length-1], best=Math.max.apply(null,hist.map(function(x){return x.pct}));
     h+='<div class="card"><div class="stats"><div><b>'+last.pct+'</b><span>'+esc(T.last)+'</span></div><div><b>'+best+'</b><span>'+esc(T.best)+'</span></div><div><b>'+hist.length+'</b><span>'+esc(T.tries)+'</span></div></div>'+
@@ -405,6 +406,7 @@ function result(){
   var h=header(T.res,1)+'<div class="wrap"><div class="card" style="text-align:center">'+(r.timeUp?'<div class="tag">'+esc(T.timeUp)+'</div>':'')+
     '<div class="big">'+r.pct+'</div><div class="muted">'+esc(T.score)+' · '+r.ok+' / '+r.n+'</div><div style="margin:12px 0 8px"><span class="lvl'+(lv?'':' no')+'">'+esc(lv||T.noLevel)+'</span></div>'+
     '<div>'+esc(bonusLvl(lv)?T.bonusYes:T.bonusNo)+'</div>'+(need?'<div class="muted" style="margin-top:6px">'+esc(T.need.replace('{n}',need))+'</div>':'')+'</div>';
+  h+='<div class="realc">'+esc(T.realCert)+'</div>';
   h+='<div class="card">'+BLOCK_ORDER.map(function(b){var x=r.by[b],p=Math.round(x[0]/x[1]*100);return '<div class="blk"><div class="t"><span>'+esc(T.B[b])+'</span><b>'+x[0]+' / '+x[1]+'</b></div><div class="meter"><i style="width:'+p+'%;background:'+(p>=60?'var(--ok)':p>=46?'var(--warn)':'var(--bad)')+'"></i></div></div>'}).join('')+
     '<p class="muted" style="margin-bottom:0">'+esc(T.weak)+' <b>'+esc(T.B[weak])+'</b>. '+esc(T.weakTip)+'</p></div>';
   h+='<button class="btn wide" id="dlr" style="margin-bottom:10px">'+esc(T.dl)+'</button><button class="btn wide" id="rv">'+esc(T.review)+'</button><div class="row"><button class="btn ghost" id="pb">'+esc(T.pracBlock)+'</button><button class="btn ghost" id="ag">'+esc(T.again)+'</button></div></div>';
