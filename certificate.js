@@ -5,17 +5,17 @@
    The name is asked once and kept in localStorage <prefix>_certname. */
 (function(){
 const T={
- ru:{title:'СВИДЕТЕЛЬСТВО',sub:'о прохождении сокращённого курса',conf:'Настоящим подтверждается, что',
-  did:(g,p)=>`прошёл(ла) сокращённый курс подготовки к ${g}-му разряду по профессии «${p}»`,
-  topics:'Изученные темы и сданные тесты',src:'Курс составлен по официальным источникам',
-  note:'Неофициальный документ. Это экспресс-подготовка, а не профессиональное обучение. Официальный разряд присваивает учебный центр или квалификационная комиссия предприятия.',
+ ru:{title:'СВИДЕТЕЛЬСТВО',sub:'о прохождении краткого курса',conf:'Настоящим подтверждается, что',
+  did:(g,p)=>`прошёл(ла) краткий курс подготовки к ${g}-му разряду по профессии «${p}»`,
+  topics:'Изученные темы и сданные тесты',src:'Программа составлена с опорой на',
+  note:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца и не подтверждает разряд. Разряд присваивает учебный центр или квалификационная комиссия предприятия.',
   date:'Дата',num:'№',ask:'Как написать ваше имя на свидетельстве?',ph:'Имя и фамилия',make:'Сделать свидетельство',
   save:'Скачать',share:'Поделиться',close:'Закрыть',edit:'Изменить имя',hold:'Чтобы сохранить на телефоне, нажмите на картинку и подержите.',holdTg:'Нажмите «Получить в чат»: бот Kasb Pro пришлёт свидетельство картинкой, там его легко сохранить в галерею или переслать.',toChat:'📩 Получить в чат',sending:'Отправляем…',sent:'Готово! Свидетельство отправлено в чат с ботом Kasb Pro. Если через минуту не пришло, нажмите ещё раз.',sendErr:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',goChat:'Перейти в чат',cap:'🎓 Ваше свидетельство Kasb Pro. Чтобы сохранить: откройте картинку, нажмите ⋮ и «Сохранить в галерею».',
   shareText:(g,p)=>`Я прошёл(ла) подготовку к ${g}-му разряду по профессии «${p}» в Kasb Pro. Попробуй тоже:`},
- uz:{title:'GUVOHNOMA',sub:'qisqartirilgan kursni o\'tganlik haqida',conf:'Ushbu guvohnoma tasdiqlaydiki,',
-  did:(g,p)=>`«${p}» kasbi bo'yicha ${g}-razryadga tayyorlov qisqartirilgan kursini o'tdi`,
-  topics:'O\'rganilgan mavzular va topshirilgan testlar',src:'Kurs rasmiy manbalar asosida tuzilgan',
-  note:'Norasmiy hujjat. Bu tezkor tayyorgarlik, kasbiy ta\'lim emas. Rasmiy razryadni o\'quv markazi yoki korxonaning malaka komissiyasi beradi.',
+ uz:{title:'GUVOHNOMA',sub:'qisqa kursni o\'tganlik haqida',conf:'Ushbu guvohnoma tasdiqlaydiki,',
+  did:(g,p)=>`«${p}» kasbi bo'yicha ${g}-razryadga tayyorlov qisqa kursini o'tdi`,
+  topics:'O\'rganilgan mavzular va topshirilgan testlar',src:'Dastur quyidagilarga tayangan holda tuzilgan',
+  note:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas va razryadni tasdiqlamaydi. Razryadni o\'quv markazi yoki korxonaning malaka komissiyasi beradi.',
   date:'Sana',num:'№',ask:'Guvohnomaga ismingizni qanday yozaylik?',ph:'Ism va familiya',make:'Guvohnoma yaratish',
   save:'Yuklab olish',share:'Ulashish',close:'Yopish',edit:'Ismni o\'zgartirish',hold:'Telefonga saqlash uchun rasmni bosib turing.',holdTg:'«Chatga olish» tugmasini bosing: Kasb Pro boti guvohnomani rasm qilib yuboradi, uni galereyaga saqlash yoki ulashish oson.',toChat:'📩 Chatga olish',sending:'Yuborilmoqda…',sent:'Tayyor! Guvohnoma Kasb Pro boti bilan chatga yuborildi. Bir daqiqada kelmasa, yana bosing.',sendErr:'Yuborib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.',goChat:'Chatga o\'tish',cap:'🎓 Kasb Pro guvohnomangiz. Saqlash uchun: rasmni oching, ⋮ ni bosing va «Galereyaga saqlash».',
   shareText:(g,p)=>`Men Kasb Pro'da «${p}» kasbi bo'yicha ${g}-razryadga tayyorgarlikdan o'tdim. Sen ham sinab ko'r:`}};
