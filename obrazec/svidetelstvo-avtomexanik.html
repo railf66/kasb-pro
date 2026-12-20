@@ -8,7 +8,8 @@ function openCert(){
   const g=topGrade();if(g<0)return;
   const topics={ru:[],uz:[]};
   LESSONS.filter(x=>x.lv<=g).forEach(x=>{topics.ru.push(`${GRADES[x.lv].n} р. — ${x.t.ru}`);topics.uz.push(`${GRADES[x.lv].n}-r. — ${x.t.uz}`)});
-  if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof:{ru:'Слесарь по ремонту автомобилей (автомеханик)',uz:'Avtomobillarni ta\'mirlash chilangari (avtomexanik)'},grade:GRADES[g].n,topics,sources:SOURCES,url:'kasbpro.uz/avtomexanik/',start:'avtomexanik',
+  const keep=SOURCES.ru.map((s,i)=>/ЕТКС|Касбий|Кабинета Министров|Закон|Трудовой|FMVSS|SAE/.test(s)?i:-1).filter(i=>i>=0);const csrc={ru:keep.map(i=>SOURCES.ru[i]),uz:keep.map(i=>SOURCES.uz[i])};
+  if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof:{ru:'Слесарь по ремонту автомобилей (автомеханик)',uz:'Avtomobillarni ta\'mirlash chilangari (avtomexanik)'},grade:GRADES[g].n,topics,sources:csrc,url:'kasbpro.uz/avtomexanik/',start:'avtomexanik',
     did:{ru:`прошёл(ла) краткий курс подготовки к ${GRADES[g].n}-му разряду по профессии «Слесарь по ремонту автомобилей (автомеханик)»`,uz:`«Avtomobillarni ta'mirlash chilangari (avtomexanik)» kasbi bo'yicha ${GRADES[g].n}-razryadga tayyorlov qisqa kursini o'tdi`},
     srcHead:{ru:'Программа составлена с опорой на',uz:'Dastur quyidagilarga tayangan holda tuzilgan'},
     note:{ru:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца и не подтверждает квалификацию. Разряд присваивает учебный центр или квалификационная комиссия.',uz:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas va malakani tasdiqlamaydi. Razryadni o\'quv markazi yoki malaka komissiyasi beradi.'}});return}

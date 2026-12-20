@@ -63,7 +63,7 @@ function draw(o,name){
     y=maxY+Math.round(hfs*1.2);x.fillStyle=NAVY;x.font=`700 ${hfs-2}px ${F}`;if(paint)x.fillText((o.srcHead?(o.srcHead[lang]||o.srcHead.ru):L.src)+':',110,y);y+=Math.round(hfs*1.25);x.font=`400 ${sfs}px ${F}`;x.fillStyle=INK;
     sources.forEach(s=>{wrap(x,'• '+s,W-220).forEach((l,li)=>{if(paint)x.fillText(li?'   '+l:l,110,y);y+=Math.round(sfs*1.33)})});return y-y0}
   const top=my+110,avail=fy-50-top;let bh=block(top,false);
-  while(bh>avail&&tfs>12){tfs--;if(sfs>13)sfs-=0.6;if(hfs>20)hfs-=0.5;bh=block(top,false)}
+  while(bh>avail&&(tfs>12||sfs>13)){if(tfs>12)tfs--;if(sfs>13)sfs-=0.6;if(hfs>20)hfs-=0.5;bh=block(top,false)}
 block(top+Math.max(0,(avail-bh)/2),true);
   // footer
   const d=new Date();const ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
