@@ -24,6 +24,11 @@
     '#kp-fb p{margin:0;opacity:.8;font-size:14px}'+
     '#kp-fb textarea,#kp-fb input{width:100%;box-sizing:border-box;border:1px solid #cfd8e0;border-radius:12px;padding:12px;font:inherit;background:#f7f9fb;color:inherit}'+
     '#kp-fb textarea{min-height:120px;resize:vertical}'+
+    // некоторые мобильные браузеры красят поле при фокусе в белый, а текст оставляют светлым: задаём цвета жёстко для обеих тем
+    '#kp-fb textarea,#kp-fb input,#kp-fb textarea:focus,#kp-fb input:focus{-webkit-appearance:none;appearance:none;background:#f7f9fb!important;color:#14202b!important;-webkit-text-fill-color:#14202b!important;caret-color:#14202b;color-scheme:light}'+
+    '#kp-fb textarea::placeholder,#kp-fb input::placeholder{color:#6b7a88!important;-webkit-text-fill-color:#6b7a88!important;opacity:1}'+
+    '@media(prefers-color-scheme:dark){#kp-fb textarea,#kp-fb input,#kp-fb textarea:focus,#kp-fb input:focus{background:#263443!important;color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;caret-color:#f1f5f9;color-scheme:dark}#kp-fb textarea::placeholder,#kp-fb input::placeholder{color:#9fb0c0!important;-webkit-text-fill-color:#9fb0c0!important}}'+
+    '#kp-fb textarea:focus,#kp-fb input:focus{outline:2px solid #f5a524;outline-offset:1px}'+
     '#kp-fb .send{border:0;border-radius:12px;padding:14px;background:#f5a524;color:#1b1b1b;font:700 16px system-ui,sans-serif;cursor:pointer}'+
     '#kp-fb .send:disabled{opacity:.6}'+
     '#kp-fb .hint{font-size:13px;opacity:.75;margin:2px 0 -4px}'+
