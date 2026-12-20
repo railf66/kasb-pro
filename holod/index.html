@@ -976,7 +976,7 @@ function bindGrades(){document.querySelectorAll('[data-exam]').forEach(b=>b.oncl
 function openCert(){const t=topGrade();if(t<0||!window.KasbCert)return;
   const topics={ru:[],uz:[]};LESSONS.filter(x=>grades.has(x.lv)&&x.lv<=t).forEach(x=>{topics.ru.push(x.t.ru);topics.uz.push(x.t.uz)});
   const o={prefix:pk('x').replace(/_x$/,''),lang,prof:GCFG.prof,grade:GRADE_NUM[t],topics,sources:GCFG.sources,url:GCFG.url,start:GCFG.start};
-  if(GCFG.level){o.unit={ru:'УРОВЕНЬ',uz:'DARAJA'};o.did={ru:`прошёл(ла) краткий курс «${GCFG.prof.ru}», уровень «${gname(t,'ru')}»`,uz:`«${GCFG.prof.uz}» qisqa kursini o'tdi, daraja: «${gname(t,'uz')}»`};
+  if(GCFG.level){o.unit={ru:'УРОВЕНЬ',uz:'DARAJA'};o.did={ru:`прошёл(ла) сокращённый курс «${GCFG.prof.ru}», уровень «${gname(t,'ru')}»`,uz:`«${GCFG.prof.uz}» qisqartirilgan kursini o'tdi, daraja: «${gname(t,'uz')}»`};
     o.note={ru:'Краткий ознакомительный курс Kasb Pro по уходу и первой помощи. Не является документом государственного образца, медицинским образованием или допуском к работе медсестрой.',uz:'Kasb Pro parvarish va birinchi yordam bo\'yicha qisqa tanishtiruv kursi. Davlat namunasidagi hujjat, tibbiy ta\'lim yoki hamshira bo\'lib ishlashga ruxsat emas.'};
     o.shareText={ru:`Я прошёл(ла) курс «${GCFG.prof.ru}» (уровень «${gname(t,'ru')}») в Kasb Pro. Попробуй тоже:`,uz:`Men Kasb Pro'da «${GCFG.prof.uz}» kursini o'tdim («${gname(t,'uz')}» darajasi). Sen ham sinab ko'r:`}}
   window.KasbCert.open(o)}

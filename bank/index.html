@@ -583,7 +583,7 @@ function openCert(){
   LESSONS.filter(x=>x.lv<=g).forEach(x=>{topics.ru.push(`${GRADES[x.lv].n} ур. — ${x.t.ru}`);topics.uz.push(`${GRADES[x.lv].n}-d. — ${x.t.uz}`)});
   const prof={ru:'Банковский кассир-операционист',uz:'Bank kassir-operatsionisti'};
   if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof,grade:GRADES[g].n,topics,sources:SOURCES,url:'kasbpro.uz/bank/',start:'bank',
-    unit:{ru:'УРОВЕНЬ',uz:'DARAJA'},did:{ru:`прошёл(ла) краткий курс «${prof.ru}», уровень «${gname(n,'ru')}»`,uz:`«${prof.uz}» qisqa kursini o'tdi, daraja: «${gname(n,'uz')}»`},
+    unit:{ru:'УРОВЕНЬ',uz:'DARAJA'},did:{ru:`прошёл(ла) сокращённый курс «${prof.ru}», уровень «${gname(n,'ru')}»`,uz:`«${prof.uz}» qisqartirilgan kursini o'tdi, daraja: «${gname(n,'uz')}»`},
     note:{ru:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца, банковским образованием или допуском к работе. Банки обучают и аттестуют сотрудников сами.',uz:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat, bank ta\'limi yoki ishga ruxsat emas. Banklar xodimlarni o\'zlari o\'qitadi va attestatsiyadan o\'tkazadi.'},
     shareText:{ru:`Я прошёл(ла) курс «${prof.ru}» (уровень «${gname(n,'ru')}») в Kasb Pro. Попробуй тоже:`,uz:`Men Kasb Pro'da «${prof.uz}» kursini o'tdim («${gname(n,'uz')}» darajasi). Sen ham sinab ko'r:`}});return}
   const m=$('#certmsg');if(m)m.textContent=U().certSoon;
