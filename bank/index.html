@@ -186,6 +186,9 @@ td:first-child{font-weight:600;white-space:nowrap}
 td:first-child{white-space:normal;width:40%}
 .dn em{grid-column:1/-1;font-style:normal;font-size:12px;text-align:right;min-height:1em}
 </style>
+<style>
+.srcs summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none}.srcs summary::-webkit-details-marker{display:none}.srcs summary b::after{content:" ›";color:var(--accent)}.srcs[open] summary b::after{content:" ⌄"}.srcs ul{margin:10px 0;padding-left:18px;font-size:14px}.srcs li{margin:4px 0}
+</style>
 </head>
 <body>
 <div class="app" id="app"></div>
@@ -540,6 +543,8 @@ const langSw=()=>`<div class="lang" role="group" aria-label="Til / Язык"><bu
 function header(inner){return `<header class="bar">${inner}</header>`}
 function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
 
+function srcBlock(){const ru=lang==='ru';const L=(SOURCES[lang]||SOURCES.ru);
+  return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца. Не заменяет обучение и аттестацию в банке. Нормы и стандарты обновляются: перед работой сверяйтесь с действующими редакциями.':'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Bankdagi o\'qish va attestatsiyani almashtirmaydi. Me\'yor va standartlar yangilanadi: ishdan oldin amaldagi tahrirlari bilan solishtiring.'}</p></details>`}
 function home(){
   const L=U();const total=LESSONS.length;const d=LESSONS.filter(x=>done.has(x.id)).length;
   let h=header(`${window.KASB_HUB?`<a class="hub" href="${window.KASB_HUB}">‹ Kasb Pro</a>`:''}<div class="row"><div class="brand"><div class="logo">${logo}</div><div><h1>${L.brand}</h1><p>${L.tag}</p></div></div>${langSw()}</div>`)+tabs();
@@ -564,7 +569,7 @@ function home(){
     h+=`<span class="n">★</span><span class="tx"><b>${L.exT(g.n)}</b><span>${passed?L.exDone:can?L.exS(needEx(n),n):L.exLock}</span></span>${passed?'<span class="go">✓</span>':can?'<span class="go">›</span>':lockI()}${can?'</button>':'</div>'}`;
     h+='</div></section>';
   });
-  h+=`<button class="link" id="reset" type="button">${L.reset}</button></main>`;
+  h+=`${srcBlock()}<button class="link" id="reset" type="button">${L.reset}</button></main>`;
   app.innerHTML=h;
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
   document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>startExam(+b.dataset.ex));
@@ -579,7 +584,7 @@ function openCert(){
   const prof={ru:'Банковский кассир-операционист',uz:'Bank kassir-operatsionisti'};
   if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof,grade:GRADES[g].n,topics,sources:SOURCES,url:'kasbpro.uz/bank/',start:'bank',
     unit:{ru:'УРОВЕНЬ',uz:'DARAJA'},did:{ru:`прошёл(ла) сокращённый курс «${prof.ru}», уровень «${gname(n,'ru')}»`,uz:`«${prof.uz}» qisqartirilgan kursini o'tdi, daraja: «${gname(n,'uz')}»`},
-    note:{ru:'Неофициальный документ. Это короткий курс для самообразования, а не банковское образование и не допуск к работе. Банки обучают и аттестуют сотрудников сами.',uz:'Norasmiy hujjat. Bu o\'z-o\'zini o\'qitish uchun qisqa kurs, bank ta\'limi ham, ishga ruxsat ham emas. Banklar xodimlarni o\'zlari o\'qitadi va attestatsiyadan o\'tkazadi.'},
+    note:{ru:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца, банковским образованием или допуском к работе. Банки обучают и аттестуют сотрудников сами.',uz:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat, bank ta\'limi yoki ishga ruxsat emas. Banklar xodimlarni o\'zlari o\'qitadi va attestatsiyadan o\'tkazadi.'},
     shareText:{ru:`Я прошёл(ла) курс «${prof.ru}» (уровень «${gname(n,'ru')}») в Kasb Pro. Попробуй тоже:`,uz:`Men Kasb Pro'da «${prof.uz}» kursini o'tdim («${gname(n,'uz')}» darajasi). Sen ham sinab ko'r:`}});return}
   const m=$('#certmsg');if(m)m.textContent=U().certSoon;
 }
