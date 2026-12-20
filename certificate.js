@@ -1,7 +1,7 @@
 /* Kasb Pro — unofficial certificate («свидетельство») shared by all profession apps.
    Usage: KasbCert.open({prefix:'ep', lang:'ru'|'uz', prof:{ru,uz}, grade:'3',
      topics:{ru:[...],uz:[...]}, sources:{ru:[...],uz:[...]}, url:'kasbpro.uz/elektrik/'})
-   Optional for professions without разряды: did:{ru,uz} (main line), unit:{ru,uz} (word under the medal), shareText:{ru,uz}, note:{ru,uz} (disclaimer at the bottom).
+   Optional for professions without разряды: did:{ru,uz} (main line), unit:{ru,uz} (word under the medal), shareText:{ru,uz}, note:{ru,uz} (disclaimer at the bottom), srcHead:{ru,uz} (heading above the sources list).
    The name is asked once and kept in localStorage <prefix>_certname. */
 (function(){
 const T={
@@ -60,7 +60,7 @@ function draw(o,name){
     x.fillStyle=NAVY;x.font=`700 ${hfs}px ${F}`;if(paint)x.fillText(L.topics,110,y);y+=16;
     x.font=`400 ${tfs}px ${F}`;const cols=[topics.slice(0,half),topics.slice(half)];let maxY=y;
     cols.forEach((col,ci)=>{let yy=y+tfs+14;col.forEach((t,i)=>{const n=ci*half+i+1;wrap(x,`${n}. ${t}`,colW-10).forEach((l,li)=>{x.fillStyle=INK;if(paint)x.fillText(li?'    '+l:l,110+ci*(colW+20),yy);yy+=Math.round(tfs*1.33)});yy+=2});maxY=Math.max(maxY,yy)});
-    y=maxY+Math.round(hfs*1.2);x.fillStyle=NAVY;x.font=`700 ${hfs-2}px ${F}`;if(paint)x.fillText(L.src+':',110,y);y+=Math.round(hfs*1.25);x.font=`400 ${sfs}px ${F}`;x.fillStyle=INK;
+    y=maxY+Math.round(hfs*1.2);x.fillStyle=NAVY;x.font=`700 ${hfs-2}px ${F}`;if(paint)x.fillText((o.srcHead?(o.srcHead[lang]||o.srcHead.ru):L.src)+':',110,y);y+=Math.round(hfs*1.25);x.font=`400 ${sfs}px ${F}`;x.fillStyle=INK;
     sources.forEach(s=>{wrap(x,'• '+s,W-220).forEach((l,li)=>{if(paint)x.fillText(li?'   '+l:l,110,y);y+=Math.round(sfs*1.33)})});return y-y0}
   const top=my+110,avail=fy-50-top;let bh=block(top,false);
   while(bh>avail&&tfs>12){tfs--;if(sfs>13)sfs-=0.6;if(hfs>20)hfs-=0.5;bh=block(top,false)}
