@@ -8,14 +8,16 @@ const T={
  ru:{title:'СВИДЕТЕЛЬСТВО',sub:'о прохождении сокращённого курса',conf:'Настоящим подтверждается, что',
   did:(g,p)=>`прошёл(ла) сокращённый курс подготовки к ${g}-му разряду по профессии «${p}»`,
   topics:'Изученные темы и сданные тесты',src:'Программа составлена с опорой на',
-  note:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца и не подтверждает разряд. Разряд присваивает учебный центр или квалификационная комиссия предприятия.',
+  note:'Бесплатный курс Kasb Pro. Свидетельство подтверждает прохождение курса; это не государственный документ. Официальный разряд присваивает аккредитованный учебный центр или квалификационная комиссия предприятия после официального экзамена.',
+  realH:'Подготовка к официальному экзамену',
   date:'Дата',num:'№',ask:'Как написать ваше имя на свидетельстве?',ph:'Имя и фамилия',make:'Сделать свидетельство',
   save:'Скачать',share:'Поделиться',close:'Закрыть',edit:'Изменить имя',hold:'Чтобы сохранить на телефоне, нажмите на картинку и подержите.',holdTg:'Нажмите «Получить в чат»: бот Kasb Pro пришлёт свидетельство картинкой, там его легко сохранить в галерею или переслать.',toChat:'📩 Получить в чат',sending:'Отправляем…',sent:'Готово! Свидетельство отправлено в чат с ботом Kasb Pro. Если через минуту не пришло, нажмите ещё раз.',sendErr:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.',goChat:'Перейти в чат',cap:'🎓 Ваше свидетельство Kasb Pro. Чтобы сохранить: откройте картинку, нажмите ⋮ и «Сохранить в галерею».',
   shareText:(g,p)=>`Я прошёл(ла) подготовку к ${g}-му разряду по профессии «${p}» в Kasb Pro. Попробуй тоже:`},
  uz:{title:'GUVOHNOMA',sub:'qisqartirilgan kursni o\'tganlik haqida',conf:'Ushbu guvohnoma tasdiqlaydiki,',
   did:(g,p)=>`«${p}» kasbi bo'yicha ${g}-razryadga tayyorlov qisqartirilgan kursini o'tdi`,
   topics:'O\'rganilgan mavzular va topshirilgan testlar',src:'Dastur quyidagilarga tayangan holda tuzilgan',
-  note:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas va razryadni tasdiqlamaydi. Razryadni o\'quv markazi yoki korxonaning malaka komissiyasi beradi.',
+  note:'Kasb Pro bepul kursi. Guvohnoma kurs o\'tilganini tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan o\'quv markazi yoki korxonaning malaka komissiyasi rasmiy imtihondan keyin beradi.',
+  realH:'Rasmiy imtihonga tayyorgarlik',
   date:'Sana',num:'№',ask:'Guvohnomaga ismingizni qanday yozaylik?',ph:'Ism va familiya',make:'Guvohnoma yaratish',
   save:'Yuklab olish',share:'Ulashish',close:'Yopish',edit:'Ismni o\'zgartirish',hold:'Telefonga saqlash uchun rasmni bosib turing.',holdTg:'«Chatga olish» tugmasini bosing: Kasb Pro boti guvohnomani rasm qilib yuboradi, uni galereyaga saqlash yoki ulashish oson.',toChat:'📩 Chatga olish',sending:'Yuborilmoqda…',sent:'Tayyor! Guvohnoma Kasb Pro boti bilan chatga yuborildi. Bir daqiqada kelmasa, yana bosing.',sendErr:'Yuborib bo\'lmadi. Internetni tekshirib, qayta urinib ko\'ring.',goChat:'Chatga o\'tish',cap:'🎓 Kasb Pro guvohnomangiz. Saqlash uchun: rasmni oching, ⋮ ni bosing va «Galereyaga saqlash».',
   shareText:(g,p)=>`Men Kasb Pro'da «${p}» kasbi bo'yicha ${g}-razryadga tayyorgarlikdan o'tdim. Sen ham sinab ko'r:`}};
@@ -32,7 +34,7 @@ function css(){if(document.getElementById('kc-css'))return;const st=document.cre
 .kc-box h3{margin:0 0 10px;font-size:17px}.kc-box input{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1.5px solid #c8cfda;border-radius:10px;margin:0 0 12px}
 .kc-box img{width:100%;height:auto;border-radius:8px;display:block;box-shadow:0 2px 10px rgba(0,0,0,.2)}
 .kc-btn{display:block;width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:13px;font:600 15px system-ui,sans-serif;background:#1d2b45;color:#fff;margin-top:10px;cursor:pointer;text-align:center;text-decoration:none}
-.kc-btn.g{background:#eef1f5;color:#1d2b45}.kc-hint{font-size:13px;color:#5b6577;margin:8px 0 0}`;document.head.appendChild(st)}
+.kc-btn.g{background:#eef1f5;color:#1d2b45}.kc-real{margin:0 0 12px;padding:10px 12px;border-radius:10px;border:1px solid #c9a227;border-left-width:5px;background:#fbf4dc;font-size:13.5px;line-height:1.45}.kc-real b{display:block;margin-bottom:2px}.kc-hint{font-size:13px;color:#5b6577;margin:8px 0 0}`;document.head.appendChild(st)}
 
 function wrap(ctx,text,maxW){const words=String(text).split(' ');const lines=[];let cur='';for(const w of words){const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w}else cur=t}if(cur)lines.push(cur);return lines}
 
@@ -69,24 +71,26 @@ block(top+Math.max(0,(avail-bh)/2),true);
   const d=new Date();const ds=`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
   x.fillStyle=INK;x.font=`500 24px ${F}`;x.fillText(`${L.date}: ${ds}`,110,fy);x.textAlign='right';
   x.fillText(`${L.num} KP-${(o.prefix||'kp').toUpperCase()}${o.grade}-${hash(name+o.grade+(o.prefix||''))}`,W-110,fy);
-  x.textAlign='center';x.fillStyle='#f3efe0';x.fillRect(100,fy+30,W-200,120);x.fillStyle=MUTED;x.font=`400 21px ${F}`;
-  let ny=fy+68;wrap(x,o.note?(o.note[lang]||o.note.ru):L.note,W-260).forEach(l=>{x.fillText(l,W/2,ny);ny+=28});
-  x.fillStyle=MUTED;x.font=`500 20px ${F}`;x.fillText(o.url||'kasbpro.uz',W/2,H-80);
+  x.textAlign='center';x.fillStyle='#f3efe0';x.fillRect(100,fy+22,W-200,150);x.fillStyle=GOLD;x.fillRect(100,fy+22,8,150);
+  x.fillStyle=NAVY;x.font=`700 23px ${F}`;x.fillText(L.realH,W/2,fy+54);x.fillStyle=INK;x.font=`400 19px ${F}`;
+  let ny=fy+84;wrap(x,o.note?(o.note[lang]||o.note.ru):L.note,W-260).slice(0,4).forEach(l=>{x.fillText(l,W/2,ny);ny+=25});
+  x.fillStyle=MUTED;x.font=`500 20px ${F}`;x.fillText(o.url||'kasbpro.uz',W/2,H-66);
   return c;
 }
 
 function open(o){
   css();const L=T[o.lang]||T.ru;const key=(o.prefix||'kp')+'_certname';
+  const real=()=>`<div class="kc-real"><b>🎓 ${esc(L.realH)}</b>${esc(o.note?(o.note[o.lang==='uz'?'uz':'ru']||o.note.ru):L.note)}</div>`;
   const bg=document.createElement('div');bg.className='kc-bg';const box=document.createElement('div');box.className='kc-box';bg.appendChild(box);document.body.appendChild(bg);
   const close=()=>bg.remove();bg.addEventListener('click',e=>{if(e.target===bg)close()});
-  function ask(){box.innerHTML=`<h3>${L.ask}</h3><input id="kc-n" maxlength="48" placeholder="${L.ph}" value="${esc(ls.get(key)||'')}"><button class="kc-btn" id="kc-go" type="button">${L.make}</button><button class="kc-btn g" id="kc-x" type="button">${L.close}</button>`;
+  function ask(){box.innerHTML=`${real()}<h3>${L.ask}</h3><input id="kc-n" maxlength="48" placeholder="${L.ph}" value="${esc(ls.get(key)||'')}"><button class="kc-btn" id="kc-go" type="button">${L.make}</button><button class="kc-btn g" id="kc-x" type="button">${L.close}</button>`;
     const inp=box.querySelector('#kc-n');inp.focus();
     const go=()=>{const v=inp.value.trim().replace(/\s+/g,' ');if(!v){inp.focus();return}ls.set(key,v);show(v)};
     box.querySelector('#kc-go').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};box.querySelector('#kc-x').onclick=close}
   function show(name){
     const c=draw(o,name);const url=c.toDataURL('image/png');const lang=o.lang==='uz'?'uz':'ru';const prof=o.prof[lang]||o.prof.ru;
     const auth=tgAuth();
-    box.innerHTML=`<img src="${url}" alt="${esc(L.title)}"><p class="kc-hint" id="kc-hint">${auth?L.holdTg:L.hold}</p>${auth?`<button class="kc-btn" id="kc-chat" type="button">${L.toChat}</button>`:`<a class="kc-btn" id="kc-dl" href="${url}" download="kasbpro-${o.prefix||'kp'}-${o.grade}.png">${L.save}</a>`}<button class="kc-btn" id="kc-sh" type="button">${L.share}</button><button class="kc-btn g" id="kc-ed" type="button">${L.edit}</button><button class="kc-btn g" id="kc-x" type="button">${L.close}</button>`;
+    box.innerHTML=`${real()}<img src="${url}" alt="${esc(L.title)}"><p class="kc-hint" id="kc-hint">${auth?L.holdTg:L.hold}</p>${auth?`<button class="kc-btn" id="kc-chat" type="button">${L.toChat}</button>`:`<a class="kc-btn" id="kc-dl" href="${url}" download="kasbpro-${o.prefix||'kp'}-${o.grade}.png">${L.save}</a>`}<button class="kc-btn" id="kc-sh" type="button">${L.share}</button><button class="kc-btn g" id="kc-ed" type="button">${L.edit}</button><button class="kc-btn g" id="kc-x" type="button">${L.close}</button>`;
     box.querySelector('#kc-x').onclick=close;box.querySelector('#kc-ed').onclick=ask;
     const cb=box.querySelector('#kc-chat');if(cb)cb.onclick=()=>{const h=box.querySelector('#kc-hint');cb.disabled=true;cb.textContent=L.sending;
       const img=c.toDataURL('image/jpeg',0.88).split(',')[1];

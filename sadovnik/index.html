@@ -7,7 +7,7 @@
 <script>window.KASB_HUB="../"</script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
-<script src="../certificate.js" defer></script>
+<script src="../certificate.js?v=20261221" defer></script>
 <title>Уроки прививки плодовых деревьев: окулировка, копулировка, питомник — Садовник-прививщик Pro</title>
 <meta name="description" content="Бесплатный курс садовника-прививщика для Узбекистана по разрядам (3–6, по образцу ЕТКС): инструмент, как срастается прививка, заготовка черенков, подвои для абрикоса, яблони, черешни, персика, хурмы и ореха, окулировка, копулировка, прививка в расщеп и за кору, уход, ошибки, питомник, интенсивный сад на M9, работа на заказ. Экзамены, значки и свидетельство Kasb Pro. Калькуляторы сроков прививки, питомника, дохода и посадки сада. На русском и узбекском.">
 <link rel="canonical" href="https://kasbpro.uz/sadovnik/">
@@ -185,6 +185,11 @@ td:first-child{font-weight:600;white-space:nowrap}
 <body>
 <div class="app" id="app"></div>
 <script>
+/* Kasb Pro: highlighted note «бесплатная подготовка к официальному экзамену» on home, exam and exam result (21 Dec 2026). */
+const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный учебный центр или квалификационная комиссия предприятия после официального экзамена.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan o'quv markazi yoki korxonaning malaka komissiyasi rasmiy imtihondan keyin beradi."};
+function KRB(){return '<div class="krb">'+(KRB_T[typeof lang!=='undefined'&&lang==='uz'?'uz':'ru'])+'</div>'}
+{const s=document.createElement('style');s.textContent='.krb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent,#c9a227);border-left-width:5px;background:rgba(201,162,39,.14);font-size:14px;line-height:1.45;text-align:left;font-weight:500}';document.head.appendChild(s)}
+
 // Lesson content for Садовник-прививщик Pro (Bog'bon Pro): fruit tree grafting for Uzbekistan climate and varieties.
 // Each text is {ru, uz}. lv = grade index: 0 = 3rd grade, 1 = 4th, 2 = 5th, 3 = 6th (ETKS вып. 69, рабочий зелёного хозяйства). Quiz: a = index of the right option.
 const DEFS='<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="var(--muted)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>';
@@ -575,7 +580,7 @@ function home(){
   if(S.tab===1){app.innerHTML=h+`<main class="wrap">${calcBlock()}</main>`;bindCalc();return}
   const tg_=topGrade();
   h+=`<main class="wrap"><div class="progress"><div class="t"><span>${L.prog}</span><b>${L.of(d,total)}</b></div><div class="meter"><i style="width:${d/total*100}%"></i></div></div>`;
-  h+=`<div class="card lvlcard"><div class="medals">${GRADES.map((g,i)=>medal(g.n,grades.has(i),34)).join('')}</div><div><span class="expl">${L.lvlT}</span><b>${tg_<0?L.lvlNone:L.lvlHas(GRADES[tg_].n)}</b></div>${tg_<0?'':`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg"></p>`}</div>`;
+  h+=`<div class="card lvlcard"><div class="medals">${GRADES.map((g,i)=>medal(g.n,grades.has(i),34)).join('')}</div><div><span class="expl">${L.lvlT}</span><b>${tg_<0?L.lvlNone:L.lvlHas(GRADES[tg_].n)}</b></div>${tg_<0?'':`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg"></p>`}${KRB()}</div>`;
   GRADES.forEach((g,lv)=>{
     const chip=lv===0||!PAYWALL?'':`<span class="chip pro">${L.pro}</span>`;
     h+=`<section class="level"><h2>${medal(g.n,grades.has(lv),24)} ${L.gr(g.n)} ${lv===0&&PAYWALL?`<span class="chip free">${L.free}</span>`:chip}</h2><p class="gdesc">${tr(g.d)}</p><div class="list">`;
@@ -630,7 +635,7 @@ function quiz(){
   const L=U();const ex=S.exam!==null;const x=ex?null:LESSONS.find(y=>y.id===S.id);const QZ=S.qs;const item=QZ[S.qi];const Q=tr(item);const p=S.picked;
   const title=ex?L.exT(GRADES[S.exam].n):`${L.qt}: ${tr(x.t)}`;const sub=ex?L.exS(needEx(QZ.length),QZ.length):L.qsub(need(QZ.length),QZ.length);
   const opts=Q.o.map((o,i)=>{let c='opt';if(p!==null){if(i===item.a)c+=' right';else if(i===p)c+=' wrong'}return `<button class="${c}" data-i="${i}" type="button" ${p!==null?'disabled':''}>${o}</button>`}).join('');
-  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${ex?L.all:L.toL}</button>${langSw()}</div><h1 class="ttl">${title}</h1><p>${sub}</p>`)+`<main class="wrap">
+  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${ex?L.all:L.toL}</button>${langSw()}</div><h1 class="ttl">${title}</h1><p>${sub}</p>`)+`<main class="wrap">${ex&&S.qi===0?KRB():''}
    <div class="progress"><div class="q-top"><span>${L.qn(S.qi+1,QZ.length)}</span><span>${L.ok(S.score)}</span></div><div class="meter"><i style="width:${(S.qi+(p!==null?1:0))/QZ.length*100}%"></i></div></div>
    <p class="q">${Q.q}</p><div class="opts">${opts}</div>
    ${p!==null?`<p class="expl">${p===item.a?`<b class="okc">${L.right}</b> `:`<b class="badc">${L.wrong}</b> `}${Q.e}</p><button class="btn" id="next" type="button">${S.qi<QZ.length-1?L.next:L.res}</button>`:''}
@@ -647,7 +652,7 @@ function result(){
   const L=U();const n=S.qs.length;
   if(S.exam!==null){const g=GRADES[S.exam],pass=S.score>=needEx(n);
     app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${L.exT(g.n)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
-     ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?'':`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
+     ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?KRB():`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
      ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
      <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
     $('#home').onclick=()=>go('home');
@@ -1058,7 +1063,7 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='2026-12-18-trener';
+const TR_BUILD='2026-12-21-real';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD='([^']+)'/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,trq,trr})[S.screen]();bindCommon()}

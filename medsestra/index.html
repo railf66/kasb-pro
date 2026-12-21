@@ -7,7 +7,7 @@
 <script>window.KASB_HUB="../"</script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
-<script src="../certificate.js" defer></script>
+<script src="../certificate.js?v=20261221" defer></script>
 <title>Уроки для медсестры и медбрата: уход и первая помощь — Медсестра Pro</title>
 <meta name="description" content="Бесплатные уроки по уходу и первой помощи: гигиена рук, давление и пульс, пролежни, кормление, реанимация (СЛР), кровотечения, ожоги. 13 уроков с тестами. На русском и узбекском (hamshira darslari).">
 <link rel="canonical" href="https://kasbpro.uz/medsestra/">
@@ -171,6 +171,11 @@ td:first-child{white-space:normal;min-width:6.5em}
 <body>
 <div class="app" id="app"></div>
 <script>
+/* Kasb Pro: highlighted note «бесплатная подготовка к официальному экзамену» on home, exam and exam result (21 Dec 2026). */
+const KRB_T={"ru": "🎓 Бесплатная подготовка по уходу за больными и первой помощи. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ и не допуск к работе. Чтобы работать медсестрой, нужен диплом медицинского колледжа (техникума) и официальный экзамен. Официальные курсы помощника по уходу проводят аккредитованные учебные центры.", "uz": "🎓 Bemorlarni parvarish qilish va birinchi yordam bo'yicha bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati ham, ishga ruxsat ham emas. Hamshira bo'lib ishlash uchun tibbiyot kolleji (texnikumi) diplomi va rasmiy imtihon kerak. Parvarish bo'yicha rasmiy kurslarni akkreditatsiyalangan o'quv markazlari o'tkazadi."};
+function KRB(){return '<div class="krb">'+(KRB_T[typeof lang!=='undefined'&&lang==='uz'?'uz':'ru'])+'</div>'}
+{const s=document.createElement('style');s.textContent='.krb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent,#c9a227);border-left-width:5px;background:rgba(201,162,39,.14);font-size:14px;line-height:1.45;text-align:left;font-weight:500}';document.head.appendChild(s)}
+
 // Lesson content for Медсестра Pro. Each text is {ru, uz}. Quiz: a = index of the right option.
 // Scope: patient care, first aid, hygiene. No medicines and no doses on purpose.
 const W={H:'var(--wH)',C:'var(--wC)',S:'var(--wS)',F:'var(--wF)'};
@@ -974,7 +979,7 @@ function trr(){const L=U(),T=TU();const n=TR.list.length;const pct=TR.score/n*10
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const MS_BUILD='2026-12-11-trener';
+const MS_BUILD='2026-12-21-real';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/MS_BUILD='([^']+)'/);if(!m||m[1]===MS_BUILD)return;try{if(sessionStorage.getItem('ms_rl')===m[1])return;sessionStorage.setItem('ms_rl',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 // start-up moved to grades.js (shared grade layer)
@@ -1047,7 +1052,7 @@ function stepBlock(){const Gx=G(),st=nextStep();if(!st)return '';if(st.all)retur
   const ex=st.d>=st.n;return `<div class="gstep"><b>${ex?Gx.stepE(st.g):Gx.stepL(st.g,st.d,st.n)}</b><div class="meter"><i style="width:${st.d/st.n*100}%"></i></div></div>`+
    (ex?`<button class="btn" type="button" data-exam="${st.g}">${Gx.exam(st.g,examN(st.g))}</button>`:st.x?`<button class="btn" id="gstep" type="button" data-sid="${st.x.id}">${Gx.cont}</button>`:'')}
 function gradeCard(){const Gx=G();const t=topGrade();
-  return `<div class="card lvcard">${t>=0?`<div class="lvrow">${medal(GRADE_NUM[t],52)}<div><span class="s">${Gx.mine}</span><b>${Gx.have(t)}</b></div></div><button class="btn ghost" id="cert" type="button">${Gx.cert}</button>`:`<div class="lvrow">${medal('?',52)}<div><span class="s">${Gx.mine}</span><b>${Gx.none}</b></div></div>`}${stepBlock()}<details class="ghow"><summary>❓ ${Gx.how.split(':')[0]}?</summary><p>${Gx.how.slice(Gx.how.indexOf(':')+1).trim()}</p></details><p class="disc">${Gx.disc}</p></div>`}
+  return `<div class="card lvcard">${t>=0?`<div class="lvrow">${medal(GRADE_NUM[t],52)}<div><span class="s">${Gx.mine}</span><b>${Gx.have(t)}</b></div></div><button class="btn ghost" id="cert" type="button">${Gx.cert}</button>`:`<div class="lvrow">${medal('?',52)}<div><span class="s">${Gx.mine}</span><b>${Gx.none}</b></div></div>`}${stepBlock()}<details class="ghow"><summary>❓ ${Gx.how.split(':')[0]}?</summary><p>${Gx.how.slice(Gx.how.indexOf(':')+1).trim()}</p></details>${KRB()}</div>`}
 function gradeHead(lv){return `${grades.has(lv)?medal(GRADE_NUM[lv],26):''}`}
 function gradeChip(lv){return grades.has(lv)?`<span class="chip free">✓ ${G().passedChip}</span>`:''}
 function examBtn(lv){if(isPaid(byLv(lv)[0]))return '';return gradeDone(lv)?`<button class="btn exam${grades.has(lv)?' ghost':''}" type="button" data-exam="${lv}">${grades.has(lv)?G().exDone:G().exam(lv,examN(lv))}</button>`:`<p class="exlock">🔒 ${G().exLock} · ${G().exLeft(byLv(lv).filter(x=>!done.has(x.id)).length)}</p>`}
@@ -1056,7 +1061,7 @@ function openCert(){const t=topGrade();if(t<0||!window.KasbCert)return;
   const topics={ru:[],uz:[]};LESSONS.filter(x=>grades.has(x.lv)&&x.lv<=t).forEach(x=>{topics.ru.push(x.t.ru);topics.uz.push(x.t.uz)});
   const o={prefix:pk('x').replace(/_x$/,''),lang,prof:GCFG.prof,grade:GRADE_NUM[t],topics,sources:GCFG.sources,url:GCFG.url,start:GCFG.start};
   if(GCFG.level){o.unit={ru:'УРОВЕНЬ',uz:'DARAJA'};o.did={ru:`прошёл(ла) сокращённый курс «${GCFG.prof.ru}», уровень «${gname(t,'ru')}»`,uz:`«${GCFG.prof.uz}» qisqartirilgan kursini o'tdi, daraja: «${gname(t,'uz')}»`};
-    o.note={ru:'Краткий ознакомительный курс Kasb Pro по уходу и первой помощи. Не является документом государственного образца, медицинским образованием или допуском к работе медсестрой.',uz:'Kasb Pro parvarish va birinchi yordam bo\'yicha qisqa tanishtiruv kursi. Davlat namunasidagi hujjat, tibbiy ta\'lim yoki hamshira bo\'lib ishlashga ruxsat emas.'};
+    o.note={ru:'Бесплатный курс Kasb Pro по уходу и первой помощи. Свидетельство подтверждает прохождение курса; это не государственный документ и не допуск к работе. Работать медсестрой можно с дипломом медицинского колледжа (техникума) после официального экзамена.',uz:'Kasb Pro parvarish va birinchi yordam bo\'yicha bepul kursi. Guvohnoma kurs o\'tilganini tasdiqlaydi; bu davlat hujjati ham, ishga ruxsat ham emas. Hamshira bo\'lib ishlash uchun tibbiyot kolleji (texnikumi) diplomi va rasmiy imtihon kerak.'};
     o.shareText={ru:`Я прошёл(ла) курс «${GCFG.prof.ru}» (уровень «${gname(t,'ru')}») в Kasb Pro. Попробуй тоже:`,uz:`Men Kasb Pro'da «${GCFG.prof.uz}» kursini o'tdim («${gname(t,'uz')}» darajasi). Sen ham sinab ko'r:`}}
   window.KasbCert.open(o)}
 
@@ -1068,7 +1073,7 @@ function startExam(g){const qs=[];byLv(g).forEach(x=>shuf(x.quiz.map((_,i)=>i)).
 function exam(){
   const L=U(),Gx=G();const E=S.ex;const it=E.qs[E.qi];const x=LESSONS.find(y=>y.id===it.l);const item=x.quiz[it.i];const Q=tr(item);const p=E.picked;const N=E.qs.length;
   const opts=Q.o.map((o,i)=>{let c='opt';if(p!==null){if(i===item.a)c+=' right';else if(i===p)c+=' wrong'}return `<button class="${c}" data-i="${i}" type="button" ${p!==null?'disabled':''}>${o}</button>`}).join('');
-  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${L.all}</button>${langSw()}</div><h1 class="ttl">${Gx.exT(E.g)}</h1><p>${Gx.exSub(needEx(N),N)}</p>`)+`<main class="wrap">
+  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${L.all}</button>${langSw()}</div><h1 class="ttl">${Gx.exT(E.g)}</h1><p>${Gx.exSub(needEx(N),N)}</p>`)+`<main class="wrap">${E.qi===0?KRB():''}
    <div class="progress"><div class="q-top"><span>${L.qn(E.qi+1,N)}</span><span>${L.ok(E.score)}</span></div><div class="meter"><i style="width:${(E.qi+(p!==null?1:0))/N*100}%"></i></div></div>
    <p class="exfrom">${tr(x.t)}</p><p class="q">${Q.q}</p><div class="opts">${opts}</div>
    ${p!==null?`<p class="expl">${p===item.a?`<b class="okc">${L.right}</b> `:`<b class="badc">${L.wrong}</b> `}${Q.e}</p><button class="btn" id="next" type="button">${E.qi<N-1?L.next:L.res}</button>`:''}
@@ -1082,7 +1087,7 @@ function examRes(){
   const miss=LESSONS.filter(x=>E.miss.has(x.id));
   app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${Gx.exT(E.g)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
    ${pass?`<div class="bigmedal">${medal(num,96)}</div>`:''}<div class="score">${E.score} / ${N}</div><h3>${pass?Gx.exPass(E.g):L.failT}</h3>
-   ${pass?`<p class="expl">${Gx.disc}</p>`:`<p class="expl">${Gx.exFail(needEx(N),N)}</p>`}
+   ${pass?KRB():`<p class="expl">${Gx.exFail(needEx(N),N)}</p>`}
    ${miss.length?`<p class="expl"><b>${Gx.reread}</b></p><div class="list">${miss.map(x=>`<button class="item open" type="button" data-id="${x.id}"><span class="tx"><b>${tr(x.t)}</b></span><span class="go">›</span></button>`).join('')}</div>`:''}</div>
    ${pass?`<button class="btn" id="cert" type="button">${Gx.getCert}</button>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
    ${pass&&ng!==null?`<button class="btn ghost" id="ng" type="button">${Gx.nextG(ng)}</button>`:''}
