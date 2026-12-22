@@ -8,6 +8,9 @@
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
+<script src="../faq/data.js?v=20261222c" defer></script>
+<script src="../faq/data-prof.js?v=20261222c" defer></script>
+<script src="../faq/faq.js?v=20261222c" defer></script>
 <title>Уроки шитья и кроя: мерки, выкройки, пошив — Модельер Pro</title>
 <meta name="description" content="Бесплатный курс для портнихи и модельера: мерки, ткани, швейная машина, швы, чертёж прямой юбки, раскрой, пошив, примерка, перевод вытачки, юбка-солнце, основы дизайна одежды, своё ателье. Калькуляторы размера, выкройки юбки и расхода ткани. На русском и узбекском.">
 <link rel="canonical" href="https://kasbpro.uz/modeler/">
@@ -595,6 +598,8 @@ const swatch={};
 function header(inner){return `<header class="bar">${inner}</header>`}
 function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
 
+/* «Частые вопросы» (работа и учёба): тексты в ../faq/ */
+const faqBtn=()=>window.KasbFAQ?window.KasbFAQ.button('modeler',lang):'';
 function srcBlock(){const ru=lang==='ru';const L=(GCFG.sources[lang]||GCFG.sources.ru);
   return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца. Нормы и стандарты обновляются: перед работой сверяйтесь с действующими редакциями.':'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Me\'yor va standartlar yangilanadi: ishdan oldin amaldagi tahrirlari bilan solishtiring.'}</p></details>`}
 function home(){
@@ -617,7 +622,7 @@ function home(){
     });
     h+='</div>'+examBtn(lv)+'</section>';
   });
-  h+=`${srcBlock()}<button class="link" id="reset" type="button">${L.reset}</button></main>`;
+  h+=`${faqBtn()}${srcBlock()}<button class="link" id="reset" type="button">${L.reset}</button></main>`;
   app.innerHTML=h;
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
   bindGrades();
@@ -1015,7 +1020,7 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='2026-12-21-real';
+const TR_BUILD='2026-12-22-faq';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD='([^']+)'/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,exam,examRes,trq,trr})[S.screen]();bindCommon()}
@@ -1127,7 +1132,7 @@ function examRes(){
    ${pass?`<div class="bigmedal">${medal(num,96)}</div>`:''}<div class="score">${E.score} / ${N}</div><h3>${pass?Gx.exPass(E.g):L.failT}</h3>
    ${pass?KRB():`<p class="expl">${Gx.exFail(needEx(N),N)}</p>`}
    ${miss.length?`<p class="expl"><b>${Gx.reread}</b></p><div class="list">${miss.map(x=>`<button class="item open" type="button" data-id="${x.id}"><span class="tx"><b>${tr(x.t)}</b></span><span class="go">›</span></button>`).join('')}</div>`:''}</div>
-   ${pass?`<button class="btn" id="cert" type="button">${Gx.getCert}</button>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+   ${pass?`<button class="btn" id="cert" type="button">${Gx.getCert}</button>${faqBtn()}`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
    ${pass&&ng!==null?`<button class="btn ghost" id="ng" type="button">${Gx.nextG(ng)}</button>`:''}
    <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
   $('#home').onclick=()=>go('home');
@@ -1138,6 +1143,8 @@ function examRes(){
 }
 document.documentElement.lang=lang;
 go('home');
+// faq.js грузится с defer, после первой отрисовки: дорисовать кнопку
+addEventListener('DOMContentLoaded',()=>{if(S.screen==='home'&&window.KasbFAQ)render()});
 
 </script>
 </body>
