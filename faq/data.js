@@ -181,6 +181,142 @@ window.KASB_FAQ = {
         links: [[{ ru: 'Агентство по миграции', uz: 'Migratsiya agentligi' }, 'https://gov.uz/ru/migration']],
         src: ['https://gov.uz/ru/migration/news/view/235316']
       }
+    ],
+    medsestra: [
+      {
+        q: { ru: 'Я прошёл курс. Что делать дальше?', uz: 'Kursni tugatdim. Endi nima qilaman?' },
+        a: {
+          ru: ['Это зависит от того, есть ли у вас медицинский диплом.',
+            '• Диплома нет: вы можете ухаживать за близкими, искать работу сиделкой или санитаром. Если понравится, поступайте в медицинский техникум.',
+            '• Вы учитесь в техникуме: повторяйте уроки перед практикой и экзаменами.',
+            '• Диплом есть: держите навыки в форме и заранее готовьтесь к государственной регистрации медработников.',
+            'Свидетельство Kasb Pro показывает, что вы прошли курс. Оно не заменяет диплом и не даёт права работать медсестрой.'],
+          uz: ['Bu tibbiy diplomingiz bor-yo\'qligiga bog\'liq.',
+            '• Diplom yo\'q: yaqinlaringizga qarashingiz, bemorga qarovchi yoki sanitar bo\'lib ish izlashingiz mumkin. Yoqsa, tibbiyot texnikumiga kiring.',
+            '• Texnikumda o\'qiyapsiz: amaliyot va imtihonlardan oldin darslarni takrorlang.',
+            '• Diplom bor: ko\'nikmalarni unutmang va tibbiyot xodimlarining davlat ro\'yxatidan o\'tishiga oldindan tayyorlaning.',
+            'Kasb Pro guvohnomasi kursni o\'tganingizni ko\'rsatadi. U diplom o\'rnini bosmaydi va hamshira bo\'lib ishlash huquqini bermaydi.']
+        },
+        src: []
+      },
+      {
+        q: { ru: 'Можно ли работать медсестрой без диплома?', uz: 'Diplomsiz hamshira bo\'lib ishlash mumkinmi?' },
+        a: {
+          ru: ['Нет. Медсестрой работают только с дипломом медицинского техникума, колледжа или вуза. Без диплома можно искать такую работу:',
+            '• Сиделка: помогать пожилому или больному человеку с едой, гигиеной, движением и прогулками.',
+            '• Санитар или санитарка в клинике: чистота, бельё, помощь персоналу. Требования уточняйте в самой клинике.',
+            'Без медицинского образования не делайте уколы и капельницы и не меняйте лекарства, даже если просят родственники больного. Это решает врач.'],
+          uz: ['Yo\'q. Hamshira bo\'lib faqat tibbiyot texnikumi, kolleji yoki oliygohi diplomi bilan ishlanadi. Diplomsiz quyidagi ishlarni izlash mumkin:',
+            '• Bemorga qarovchi: keksa yoki kasal odamga ovqatlanish, gigiyena, harakat va sayrda yordam berish.',
+            '• Klinikada sanitar yoki sanitarka: tozalik, choyshab-kiyim, xodimlarga yordam. Talablarni klinikaning o\'zidan so\'rang.',
+            'Tibbiy ma\'lumotsiz ukol va tomizg\'i qilmang, dorilarni o\'zgartirmang, hatto bemorning yaqinlari so\'rasa ham. Buni shifokor hal qiladi.']
+        },
+        src: ['https://hh.uz/vacancies/medsestra', 'https://hh.uz/vacancies/sidelka']
+      },
+      {
+        q: { ru: 'Где искать работу?', uz: 'Ishni qayerdan izlash kerak?' },
+        a: {
+          ru: ['• hh.uz: частные клиники и стоматологии. Есть вакансии без опыта, чаще всего в стоматологиях.',
+            '• OLX.uz: семьи ищут сиделок, клиники ищут медсестёр и санитаров. Ищите слова «сиделка», «медсестра», «hamshira», «bemorga qarash».',
+            '• Отдел кадров поликлиники или больницы рядом с домом: приходите сами, не все места попадают в интернет.',
+            '• Отдел занятости вашего района.',
+            'Если идёте сиделкой в семью, сначала познакомьтесь с больным и родными, договоритесь об обязанностях, часах и выходных и скажите близким адрес.'],
+          uz: ['• hh.uz: xususiy klinikalar va stomatologiyalar. Tajribasiz vakansiyalar ham bor, ko\'pincha stomatologiyalarda.',
+            '• OLX.uz: oilalar bemorga qarovchi, klinikalar hamshira va sanitar izlaydi. «Hamshira», «bemorga qarash», «сиделка», «медсестра» so\'zlari bilan qidiring.',
+            '• Uyingizga yaqin poliklinika yoki shifoxonaning kadrlar bo\'limi: o\'zingiz boring, hamma bo\'sh o\'rinlar internetga chiqmaydi.',
+            '• Tumaningizdagi bandlik bo\'limi.',
+            'Oilaga qarovchi bo\'lib borsangiz, avval bemor va yaqinlari bilan tanishing, vazifalar, ish soatlari va dam olish kunlarini kelishib oling, manzilni yaqinlaringizga ayting.']
+        },
+        links: [['hh.uz', 'https://hh.uz/vacancies/medsestra'], ['OLX.uz', 'https://www.olx.uz/rabota/']],
+        src: ['https://hh.uz/vacancies/medsestra/bez_opyta_raboty']
+      },
+      {
+        q: { ru: 'Сколько платят?', uz: 'Qancha to\'lashadi?' },
+        a: {
+          ru: ['Ориентиры из объявлений частных клиник и семей на hh.uz, декабрь 2026 года:',
+            '• Медсестра: чаще 3–6 млн сумов в месяц.',
+            '• Санитар или санитарка: 3,5–5 млн сумов в месяц.',
+            '• Сиделка: от 5 млн сумов в месяц, но таких объявлений мало, поэтому цена зависит от договорённости.',
+            'В государственных клиниках с 1 января 2027 года медсёстрам с дипломом бакалавра обещана ежемесячная надбавка в одну минимальную зарплату, с дипломом магистра в две.'],
+          uz: ['Xususiy klinikalar va oilalarning hh.uz saytidagi e\'lonlaridan taxminiy raqamlar, 2026-yil dekabr:',
+            '• Hamshira: ko\'pincha oyiga 3–6 mln so\'m.',
+            '• Sanitar yoki sanitarka: oyiga 3,5–5 mln so\'m.',
+            '• Bemorga qarovchi: oyiga 5 mln so\'mdan, lekin bunday e\'lonlar kam, shuning uchun narx kelishuvga bog\'liq.',
+            'Davlat klinikalarida 2027-yil 1-yanvardan bakalavr diplomli hamshiralarga har oy bitta eng kam ish haqi, magistrlarga ikkita eng kam ish haqi miqdorida ustama va\'da qilingan.']
+        },
+        src: ['https://hh.uz/vacancies/medsestra', 'https://hh.uz/vacancies/sidelka', 'https://www.spot.uz/oz/2026/09/16/medical-workers/', 'https://www.uzdaily.uz/ru/v-uzbekistane-reformiruiut-podgotovku-medkadrov/']
+      },
+      {
+        q: { ru: 'Как стать настоящей медсестрой?', uz: 'Qanday qilib haqiqiy hamshira bo\'lish mumkin?' },
+        a: {
+          ru: ['Нужно окончить медицинский техникум, например имени Абу Али ибн Сино, они есть во многих городах. На сестринское дело обычно учатся 3 года на дневном, есть места по гранту и по контракту.',
+            '• Приём в техникумы проходит летом, заявки подают онлайн на my.edu.uz.',
+            '• С 2027/2028 учебного года специальность «Сестринское дело» в техникумах заменят на «Медицинское сопровождение». Выпускницы получат квалификацию медсестры, выпускники медбрата.',
+            '• Тогда же прекратят приём на двухлетние программы, поэтому не верьте обещаниям «диплом медсестры за несколько месяцев».',
+            'Перед подачей позвоните в техникум и уточните, после какого класса берут, цену контракта и сроки.'],
+          uz: ['Tibbiyot texnikumini tugatish kerak, masalan Abu Ali ibn Sino nomidagi texnikumlar ko\'p shaharlarda bor. Hamshiralik ishi bo\'yicha odatda kunduzgi shaklda 3 yil o\'qiladi, grant va kontrakt o\'rinlari bor.',
+            '• Texnikumlarga qabul yozda bo\'ladi, arizalar my.edu.uz saytida onlayn beriladi.',
+            '• 2027/2028 o\'quv yilidan texnikumlarda «Hamshiralik ishi» mutaxassisligi «Tibbiy hamrohlik ishi» bilan almashtiriladi. Bitiruvchi ayollar hamshira, erkaklar tibbiyot og\'asi malakasini oladi.',
+            '• Shu paytdan ikki yillik dasturlarga qabul ham to\'xtatiladi, shuning uchun «bir necha oyda hamshira diplomi» degan va\'dalarga ishonmang.',
+            'Ariza berishdan oldin texnikumga qo\'ng\'iroq qiling: nechanchi sinfdan keyin olishadi, kontrakt narxi va muddatlarni aniqlang.']
+        },
+        links: [['my.edu.uz', 'https://my.edu.uz/']],
+        src: ['http://urganch-med.uz/bosh-sahifa/582-diqqat-qabul-2026.html', 'https://www.uzdaily.uz/ru/v-uzbekistane-reformiruiut-podgotovku-medkadrov/', 'https://talimxabarlari.uz/ru-uz/77125/']
+      },
+      {
+        q: { ru: 'Я уже медсестра. Что меняется в правилах?', uz: 'Men allaqachon hamshiraman. Qoidalarda nima o\'zgaradi?' },
+        a: {
+          ru: ['В сентябре 2026 года вышли указ № УП-192 и постановление № ПП-319. Главное для медсестёр и медбратьев:',
+            '• Государственная регистрация начнётся поэтапно с 1 июля 2027 года. До 2030 года она добровольная, а с 2030 года без неё нельзя будет работать. Регистрация действует 5 лет.',
+            '• Тем, кто добровольно сдаст специальный экзамен и зарегистрируется, обещана ежемесячная надбавка до 2,5 минимальных зарплат.',
+            '• С 1 июля 2027 года нужно будет набирать не меньше 28 кредитов обучения в год: курсы, семинары, тренинги.',
+            'Сохраняйте все сертификаты об обучении и спросите в отделе кадров, как регистрация пройдёт у вас. Уроки Kasb Pro помогут освежить уход и первую помощь, но кредитов не дают.'],
+          uz: ['2026-yil sentyabrda PF-192-son farmon va PQ-319-son qaror chiqdi. Hamshiralar va tibbiyot og\'alari uchun eng muhimi:',
+            '• Davlat ro\'yxatidan o\'tish 2027-yil 1-iyuldan bosqichma-bosqich boshlanadi. 2030-yilgacha u ixtiyoriy, 2030-yildan esa usiz ishlab bo\'lmaydi. Ro\'yxat 5 yil amal qiladi.',
+            '• Maxsus imtihonni ixtiyoriy topshirib ro\'yxatdan o\'tganlarga har oy eng kam ish haqining 2,5 baravarigacha ustama va\'da qilingan.',
+            '• 2027-yil 1-iyuldan yiliga kamida 28 kredit o\'qish kerak bo\'ladi: kurslar, seminarlar, treninglar.',
+            'O\'qish haqidagi barcha sertifikatlarni saqlang va ro\'yxatdan o\'tish sizda qanday bo\'lishini kadrlar bo\'limidan so\'rang. Kasb Pro darslari parvarish va birinchi yordamni yodga solishga yordam beradi, lekin kredit bermaydi.']
+        },
+        links: [[{ ru: 'Указ № УП-192', uz: 'PF-192-son farmon' }, 'https://lex.uz/ru/docs/8481137'], [{ ru: 'Постановление № ПП-319', uz: 'PQ-319-son qaror' }, 'https://lex.uz/ru/docs/8481125']],
+        src: ['https://lex.uz/ru/docs/8481137', 'https://lex.uz/ru/docs/8481125']
+      },
+      {
+        q: { ru: 'Можно ли ухаживать за больными на дому и работать на себя?', uz: 'Uyda bemorlarga qarab, o\'zim uchun ishlasam bo\'ladimi?' },
+        a: {
+          ru: ['Да, можно стать самозанятым. Присмотр и уход за больными и пожилыми людьми есть в списке разрешённых видов на 2026 год.',
+            '• Регистрация: в приложении Soliq.',
+            '• Налог: 1% с оборота, пока он не больше 1 млрд сумов в год.',
+            '• Социальный взнос: не меньше 1 БРВ в год (сейчас 440 000 сумов), тогда год идёт в пенсионный стаж. 22 декабря 2026 года Сенат одобрил закон, который делает его обязательным.',
+            '• «Медсестринское дело» тоже есть в списке, но это только для людей с медицинским дипломом. Перед тем как делать процедуры на дому, уточните в управлении здравоохранения, нужна ли лицензия.',
+            'Правила часто меняются, поэтому перед регистрацией сверьтесь с приложением Soliq.'],
+          uz: ['Ha, o\'zini o\'zi band qilgan shaxs bo\'lish mumkin. Bemor va keksalarga qarash 2026-yilgi ruxsat etilgan faoliyatlar ro\'yxatida bor.',
+            '• Ro\'yxatdan o\'tish: Soliq ilovasida.',
+            '• Soliq: yillik aylanma 1 mlrd so\'mdan oshmaguncha aylanmaning 1 foizi.',
+            '• Ijtimoiy soliq: yiliga kamida 1 BHM (hozir 440 000 so\'m), shunda yil pensiya stajiga kiradi. 2026-yil 22-dekabrda Senat uni majburiy qiladigan qonunni ma\'qulladi.',
+            '• «Hamshiralik ishi» ham ro\'yxatda bor, lekin bu faqat tibbiy diplomi borlar uchun. Uyda muolaja qilishdan oldin litsenziya kerakligini sog\'liqni saqlash boshqarmasidan aniqlang.',
+            'Qoidalar tez-tez o\'zgaradi, shuning uchun ro\'yxatdan o\'tishdan oldin Soliq ilovasida tekshiring.']
+        },
+        links: [[{ ru: 'Налоговый комитет', uz: 'Soliq qo\'mitasi' }, 'https://gov.uz/ru/soliq']],
+        src: ['https://yaran.uz/samozanyatye-2026/', 'https://www.gazeta.uz/ru/2026/12/22/self-employed-individuals-uzb/']
+      },
+      'dogovor',
+      {
+        q: { ru: 'Можно ли поехать медсестрой за границу?', uz: 'Chet elga hamshira bo\'lib borsa bo\'ladimi?' },
+        a: {
+          ru: ['Да, медсестёр из Узбекистана набирает, например, Германия. Но нужен настоящий диплом, свидетельства Kasb Pro для этого мало.',
+            '• Что просили в наборах осенью 2026 года: диплом после трёхлетней учёбы, опыт от 2 лет, возраст до 36 или 42 лет, немецкий язык. В одной из программ курсы немецкого, визу и билеты оплачивали.',
+            '• Зарплата в этих объявлениях: примерно 1850–2050 евро в месяц на старте.',
+            '• Где следить за новыми наборами: Агентство по миграции, короткий номер 1282, и портал xorijdaish.uz.',
+            'Начните с языка: на него уходит больше всего времени. Не платите посредникам, которые обещают работу без диплома и языка.'],
+          uz: ['Ha, O\'zbekistondan hamshiralarni, masalan, Germaniya ishga oladi. Lekin haqiqiy diplom kerak, buning uchun Kasb Pro guvohnomasi yetarli emas.',
+            '• 2026-yil kuzidagi e\'lonlarda so\'ralgan: uch yillik o\'qishdan keyingi diplom, 2 yildan tajriba, 36 yoki 42 yoshgacha, nemis tili. Dasturlarning birida nemis tili kurslari, viza va chiptalar to\'lab berilgan.',
+            '• Bu e\'lonlardagi maosh: boshida oyiga taxminan 1850–2050 yevro.',
+            '• Yangi e\'lonlarni qayerda kuzatish mumkin: Migratsiya agentligi, qisqa raqam 1282, va xorijdaish.uz portali.',
+            'Tildan boshlang: eng ko\'p vaqt shunga ketadi. Diplomsiz va tilsiz ish va\'da qiladigan vositachilarga pul bermang.']
+        },
+        links: [['xorijdaish.uz', 'https://xorijdaish.uz/'], [{ ru: 'Агентство по миграции', uz: 'Migratsiya agentligi' }, 'https://gov.uz/ru/migration']],
+        src: ['https://www.spot.uz/ru/2026/11/23/nurses', 'https://www.spot.uz/ru/2026/11/17/uzbekistan-nurses']
+      }
     ]
   }
 };
