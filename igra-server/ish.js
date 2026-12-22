@@ -17,6 +17,9 @@ const BOT_ID = '9221781352';
 const TG_KEY = process.env.ISH_TG_KEY || 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const ADMIN = process.env.ISH_ADMIN || '283846387';
 const PAGE = 'https://kasbpro.uz/ish/';
+// Пауза (22.12.2026, решение Раиля): до консультации с юристом о персональных данных ничего не принимаем и не храним.
+// При запуске на паузе файл данных и его копия удаляются. Включить обратно: false и вернуть страницы (см. README).
+const PAUSED = process.env.ISH_PAUSED ? process.env.ISH_PAUSED !== '0' : true;
 // Бета: анкеты мастеров видит только Раиль, посторонним сервер их не отдаёт. Открыть всем: false здесь и BETA=false в ish/app.js.
 const BETA = process.env.ISH_BETA ? process.env.ISH_BETA !== '0' : true;
 const DAY = 864e5;
@@ -38,8 +41,10 @@ const EXP = ['0', '1', '3', '5'];
 
 let db = { workers: {}, jobs: {}, reqs: {}, out: {}, hidden: {} }, dirty = false, saved = 0;
 function load(f) { const x = JSON.parse(fs.readFileSync(f, 'utf8')); if (!x.workers) throw new Error('bad'); return x; }
-try { db = Object.assign(db, load(FILE)); } catch (e) { try { db = Object.assign(db, load(FILE + '.bak')); } catch (e2) {} }
+if (PAUSED) { for (const f of [FILE, FILE + '.bak', FILE + '.tmp']) try { fs.unlinkSync(f); } catch (e) {} }
+else try { db = Object.assign(db, load(FILE)); } catch (e) { try { db = Object.assign(db, load(FILE + '.bak')); } catch (e2) {} }
 function save(force) {
+  if (PAUSED) return;
   if (!dirty && !force) return;
   try {
     const s = JSON.stringify(db);
@@ -256,6 +261,7 @@ function handle(req, res, u, ip) {
   const cmd = u.pathname.slice(5), o = req.headers.origin;
   const send = (code, x) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(o || '') && process.env.ISH_DEV ? o : 'https://kasbpro.uz', Vary: 'Origin' }); res.end(JSON.stringify(x)); };
   if (cmd === 'out') { const m = db.out[String(u.searchParams.get('id'))]; if (!m || !/^[0-9a-f]{32}$/.test(u.searchParams.get('id'))) { send(404, {}); return true; } if (!m.got) { m.got = Date.now(); dirty = true; } send(200, { chat: m.chat, text: m.text, markup: m.markup }); return true; }
+  if (PAUSED) { send(200, cmd === 'list' && req.method === 'GET' ? { workers: [], jobs: [] } : err('paused')); return true; }
   const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); if (c > 90) { send(429, err('limit')); return true; }
   if (cmd === 'list' && req.method === 'GET') { send(200, openList()); return true; }
   if (req.method !== 'POST' || !Object.prototype.hasOwnProperty.call(api, cmd)) { send(404, err('gone')); return true; }
@@ -269,4 +275,4 @@ function handle(req, res, u, ip) {
   });
   return true;
 }
-module.exports = { handle, stats: () => { const l = list(); return { workers: l.workers.length, jobs: l.jobs.length, deals: Object.values(db.reqs).filter(r => r.st === 'yes' && r.kind !== 'rep').length }; } };
+module.exports = { handle, paused: PAUSED, stats: () => { const l = list(); return { workers: l.workers.length, jobs: l.jobs.length, deals: Object.values(db.reqs).filter(r => r.st === 'yes' && r.kind !== 'rep').length }; } };

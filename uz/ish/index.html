@@ -1,36 +1,31 @@
 <!doctype html>
 <html lang="uz">
 <head>
+<!-- Раздел на паузе. Анкеты и вакансии: ish/app.js, как вернуть, написано в README. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ustalar uchun ish: elektrik, santexnik, hamshira | Kasb Pro</title>
-<meta name="description" content="Ish qidiryapsizmi? Anketa qoldiring: elektrik, santexnik, payvandchi, oshpaz, hamshira va parvarishchilar. Beta-versiya, bepul, butun O'zbekiston bo'ylab.">
+<title>«Ish» bo‘limi tayyorlanmoqda | Kasb Pro</title>
+<meta name="description" content="«Ish» bo‘limi tez orada ochiladi. Hozircha kurslarni o‘ting: bilim ish topishda asqotadi.">
+<meta name="robots" content="noindex">
 <link rel="canonical" href="https://kasbpro.uz/uz/ish/">
-<link rel="alternate" hreflang="ru" href="https://kasbpro.uz/ish/">
-<link rel="alternate" hreflang="uz" href="https://kasbpro.uz/uz/ish/">
-<link rel="alternate" hreflang="x-default" href="https://kasbpro.uz/ish/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#123047">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Kasb Pro">
-<meta property="og:title" content="Ustalar uchun ish: elektrik, santexnik, hamshira | Kasb Pro">
-<meta property="og:description" content="Ish qidiryapsizmi? Anketa qoldiring: elektrik, santexnik, payvandchi, oshpaz, hamshira va parvarishchilar. Beta-versiya, bepul, butun O'zbekiston bo'ylab.">
-<meta property="og:url" content="https://kasbpro.uz/uz/ish/">
-<meta property="og:image" content="https://kasbpro.uz/og.png">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700&display=swap">
-<link rel="stylesheet" href="/ish/style.css?v=2">
+<link rel="stylesheet" href="/ish/style.css?v=3">
 <script>window.KASB_NO_FB=1</script>
 </head>
 <body>
 <header><div class="w">
  <div class="top"><a class="logo" href="/uz/"><i>K</i>Kasb Pro</a>
- <div class="lang" role="group" aria-label="Til / Язык"><button type="button" data-l="ru">RU</button><button type="button" data-l="uz">UZ</button></div></div>
- <div id="hero"><h1 id="h1">Ish va ustalar</h1><p id="lead">Ish beruvchilar sizni topishi uchun usta anketasini qoldiring. Bepul, butun O'zbekiston bo'ylab.</p>
- <div class="two one"><button type="button" class="btn" id="bw" data-a="worker">Ish qidiryapman</button><button type="button" class="btn o" id="bj" hidden data-a="job">Usta kerak</button></div></div>
+ <nav class="lang" aria-label="Til / Язык"><a href="/ish/">RU</a><a href="/uz/ish/" aria-current="page">UZ</a></nav></div>
+ <h1>Bo‘lim tayyorlanmoqda</h1><p>«Ish» bo‘limi tez orada ochiladi. Hozircha kurslarni o‘ting: bilim ish topishda asqotadi.</p>
 </div></header>
-<main class="w" id="app"></main>
-<script src="/ish/app.js?v=4"></script>
+<main class="w"><a class="btn" href="/uz/">Kasbni tanlash</a></main>
+<script>
+try{localStorage.removeItem('ish_me')}catch(e){} // черновик с именем и телефоном на устройстве больше не нужен
+try{Telegram.WebApp.ready();Telegram.WebApp.expand()}catch(e){}
+</script>
 <script src="/feedback.js" defer></script>
 </body>
 </html>
