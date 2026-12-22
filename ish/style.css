@@ -11,8 +11,8 @@ header{background:var(--navy);color:var(--navy-fg);padding-block:16px 24px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px;color:inherit;text-decoration:none;min-height:44px}
 .logo i{width:34px;height:34px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font-style:normal;color:var(--accent-ink)}
 .lang{display:flex;border:1.5px solid color-mix(in srgb,var(--navy-fg) 35%,transparent);border-radius:10px;overflow:hidden}
-.lang button{border:0;background:none;color:inherit;font:700 14px var(--body);padding:9px 12px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.lang button,.lang a{border:0;background:none;color:inherit;font:700 14px var(--body);padding:9px 12px;cursor:pointer;text-decoration:none}
+.lang button[aria-pressed=true],.lang a[aria-current]{background:var(--accent);color:var(--accent-ink)}
 h1{font-family:var(--display);font-size:clamp(23px,6vw,34px);line-height:1.2;margin:18px 0 8px;text-wrap:balance}
 header p{margin:0;opacity:.85;max-width:54ch}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}

@@ -209,7 +209,7 @@ function kText() {
     `По приложениям:\n${appLines}\n\nОткуда пришли: ${src}\n\n` +
     `За 7 дней: новых людей ${w.nw}, уроков ${w.lesson}, экзаменов ${w.exam}\n` +
     `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}\n\n` +
-    `🤝 Работа: анкет ${ish.stats().workers}, вакансий ${ish.stats().jobs}, обменялись контактами за 90 дней: ${ish.stats().deals}` + sText();
+    (ish.paused ? '🤝 Работа: раздел на паузе' : `🤝 Работа: анкет ${ish.stats().workers}, вакансий ${ish.stats().jobs}, обменялись контактами за 90 дней: ${ish.stats().deals}`) + sText();
 }
 function kPage() {
   const tk = dayKey(), today = kst.days[tk] || kDay(tk);
