@@ -654,7 +654,7 @@ const swatch={L:'var(--wL)',N:'var(--wN)',PE:'repeating-linear-gradient(90deg,va
 function header(inner){return `<header class="bar">${inner}</header>`}
 function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
 
-/* «Работа и учёба: что дальше?»: тексты в ../faq/data.js */
+/* «Частые вопросы» (работа и учёба): тексты в ../faq/data.js */
 const faqBtn=()=>window.KasbFAQ?window.KasbFAQ.button('elektrik',lang):'';
 function srcBlock(){const ru=lang==='ru';const L=(CERT_SOURCES[lang]||CERT_SOURCES.ru);
   return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца. К работам в электроустановках допускают только после обучения и проверки знаний. Нормы и стандарты обновляются: перед работой сверяйтесь с действующими редакциями.':'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Elektr qurilmalarida ishlashga faqat o\'qish va bilim tekshiruvidan keyin ruxsat beriladi. Me\'yor va standartlar yangilanadi: ishdan oldin amaldagi tahrirlari bilan solishtiring.'}</p></details>`}
