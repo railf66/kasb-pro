@@ -8,6 +8,9 @@
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
+<script src="../faq/data.js?v=20261222c" defer></script>
+<script src="../faq/data-prof.js?v=20261222c" defer></script>
+<script src="../faq/faq.js?v=20261222c" defer></script>
 <title>Курс бухгалтера для Узбекистана: первичка, проводки, зарплата, НДС, отчётность — Бухгалтер Pro (Buxgalter Pro)</title>
 <meta name="description" content="Бесплатный курс бухгалтера для Узбекистана, 3 уровня: помощник бухгалтера, бухгалтер, главный бухгалтер. Первичные документы и электронные счета-фактуры, касса и банк, план счетов НСБУ 21 и проводки, зарплата и НДФЛ, социальный налог, НДС, основные средства и амортизация, 1С, баланс и отчёт о финансовых результатах, налог на прибыль и оборотный налог, отчёты через my.soliq.uz. Экзамены и свидетельство Kasb Pro. На русском и узбекском.">
 <meta name="keywords" content="курс бухгалтера, бухгалтерия Узбекистан, НДС 12%, НДФЛ, проводки НСБУ 21, 1С, my.soliq.uz, buxgalteriya kursi, buxgalter, soliq hisoboti">
@@ -608,6 +611,8 @@ const U=()=>UI[lang];
 const tr=o=>o&&(o[lang]??o.ru);
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
 
+/* «Частые вопросы» (работа и учёба): тексты в ../faq/ */
+const faqBtn=()=>window.KasbFAQ?window.KasbFAQ.button('buhgalter',lang):'';
 function srcBlock(){const ru=lang==='ru';
   return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${tr(SOURCES).map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс. Не является документом государственного образца. Нормы меняются: перед работой сверяйтесь с lex.uz и soliq.uz.':'Qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Me\'yorlar o\'zgaradi: ishdan oldin lex.uz va soliq.uz bilan solishtiring.'}</p></details>`}
 const GN={ru:['Помощник бухгалтера','Бухгалтер','Главный бухгалтер'],uz:['Buxgalter yordamchisi','Buxgalter','Bosh buxgalter']};
@@ -652,7 +657,7 @@ function home(){
     h+=`<span class="n">★</span><span class="tx"><b>${L.exT(g.n)}</b><span>${passed?L.exDone:can?L.exS(needEx(n),n):L.exLock}</span></span>${passed?'<span class="go">✓</span>':can?'<span class="go">›</span>':lockI()}${can?'</button>':'</div>'}`;
     h+='</div></section>';
   });
-  h+=srcBlock();
+  h+=faqBtn()+srcBlock();
   h+=`<button class="link" id="reset" type="button">${L.reset}</button></main>`;
   app.innerHTML=h;
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
@@ -715,7 +720,7 @@ function result(){
   if(S.exam!==null){const g=GRADES[S.exam],pass=S.score>=needEx(n);
     app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${L.exT(g.n)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
      ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?KRB():`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
-     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>${faqBtn()}`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
      <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
     $('#home').onclick=()=>go('home');
     const c=$('#cert');if(c)c.onclick=openCert;
@@ -1092,13 +1097,15 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='2026-12-21-real';
+const TR_BUILD='2026-12-22-faq';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD='([^']+)'/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,trq,trr})[S.screen]();bindCommon()}
 function go(s){S.screen=s;render();window.scrollTo(0,0)}
 document.documentElement.lang=lang;
 go('home');
+// faq.js грузится с defer, после первой отрисовки: дорисовать кнопку
+addEventListener('DOMContentLoaded',()=>{if(S.screen==='home'&&window.KasbFAQ)render()});
 </script>
 </body>
 </html>

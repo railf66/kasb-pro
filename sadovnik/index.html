@@ -8,6 +8,9 @@
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
+<script src="../faq/data.js?v=20261222c" defer></script>
+<script src="../faq/data-prof.js?v=20261222c" defer></script>
+<script src="../faq/faq.js?v=20261222c" defer></script>
 <title>Уроки прививки плодовых деревьев: окулировка, копулировка, питомник — Садовник-прививщик Pro</title>
 <meta name="description" content="Бесплатный курс садовника-прививщика для Узбекистана по разрядам (3–6, по образцу ЕТКС): инструмент, как срастается прививка, заготовка черенков, подвои для абрикоса, яблони, черешни, персика, хурмы и ореха, окулировка, копулировка, прививка в расщеп и за кору, уход, ошибки, питомник, интенсивный сад на M9, работа на заказ. Экзамены, значки и свидетельство Kasb Pro. Калькуляторы сроков прививки, питомника, дохода и посадки сада. На русском и узбекском.">
 <link rel="canonical" href="https://kasbpro.uz/sadovnik/">
@@ -571,6 +574,8 @@ const langSw=()=>`<div class="lang" role="group" aria-label="Til / Язык"><bu
 function header(inner){return `<header class="bar">${inner}</header>`}
 function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.map((t,i)=>`<button type="button" role="tab" aria-selected="${S.tab===i}" data-tab="${i}">${t}</button>`).join('')}</nav>`}
 
+/* «Частые вопросы» (работа и учёба): тексты в ../faq/ */
+const faqBtn=()=>window.KasbFAQ?window.KasbFAQ.button('sadovnik',lang):'';
 function srcBlock(){const ru=lang==='ru';const L=(SOURCES[lang]||SOURCES.ru);
   return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца. Нормы и стандарты обновляются: перед работой сверяйтесь с действующими редакциями.':'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Me\'yor va standartlar yangilanadi: ishdan oldin amaldagi tahrirlari bilan solishtiring.'}</p></details>`}
 function home(){
@@ -597,7 +602,7 @@ function home(){
     h+=`<span class="n">★</span><span class="tx"><b>${L.exT(g.n)}</b><span>${passed?L.exDone:can?L.exS(needEx(n),n):L.exLock}</span></span>${passed?'<span class="go">✓</span>':can?'<span class="go">›</span>':lockI()}${can?'</button>':'</div>'}`;
     h+='</div></section>';
   });
-  h+=`${srcBlock()}<button class="link" id="reset" type="button">${L.reset}</button></main>`;
+  h+=`${faqBtn()}${srcBlock()}<button class="link" id="reset" type="button">${L.reset}</button></main>`;
   app.innerHTML=h;
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
   document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>startExam(+b.dataset.ex));
@@ -653,7 +658,7 @@ function result(){
   if(S.exam!==null){const g=GRADES[S.exam],pass=S.score>=needEx(n);
     app.innerHTML=header(`<div class="row"><div><h1>${L.res}</h1><p>${L.exT(g.n)}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
      ${pass?medal(g.n,true,72):''}<div class="score">${S.score} / ${n}</div><h3>${pass?L.exPass(g.n):L.failT}</h3>${pass?KRB():`<p class="expl">${L.exFail(needEx(n),n)}</p>`}</div>
-     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
+     ${pass?`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg">${L.certNote}</p>${faqBtn()}`:`<button class="btn" id="retry" type="button">${L.retry}</button>`}
      <button class="btn ghost" id="home" type="button">${L.home}</button></main>`;
     $('#home').onclick=()=>go('home');
     const c=$('#cert');if(c)c.onclick=openCert;
@@ -1063,13 +1068,15 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='2026-12-21-real';
+const TR_BUILD='2026-12-22-faq';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD='([^']+)'/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,trq,trr})[S.screen]();bindCommon()}
 function go(s){S.screen=s;render();window.scrollTo(0,0)}
 document.documentElement.lang=lang;
 go('home');
+// faq.js грузится с defer, после первой отрисовки: дорисовать кнопку
+addEventListener('DOMContentLoaded',()=>{if(S.screen==='home'&&window.KasbFAQ)render()});
 
 </script>
 </body>
