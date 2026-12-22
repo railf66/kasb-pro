@@ -17,6 +17,8 @@ const BOT_ID = '9221781352';
 const TG_KEY = process.env.ISH_TG_KEY || 'e7bf03a2fa4602af4580703d88dda5bb59f32ed8b02a56c187fe7d34caed242d';
 const ADMIN = process.env.ISH_ADMIN || '283846387';
 const PAGE = 'https://kasbpro.uz/ish/';
+// Бета: анкеты мастеров видит только Раиль, посторонним сервер их не отдаёт. Открыть всем: false здесь и BETA=false в ish/app.js.
+const BETA = process.env.ISH_BETA ? process.env.ISH_BETA !== '0' : true;
 const DAY = 864e5;
 const WORKER_DAYS = 60, JOB_DAYS = 30, REQ_DAYS = 3;
 
@@ -100,6 +102,7 @@ function list() {
   const by = (a, b) => b.at - a.at;
   return { workers: Object.values(db.workers).filter(w => live(w, WORKER_DAYS)).sort(by).slice(0, 500).map(pubW), jobs: Object.values(db.jobs).filter(j => live(j, JOB_DAYS)).sort(by).slice(0, 500).map(pubJ) };
 }
+const openList = () => BETA ? { workers: [], jobs: list().jobs } : list();
 const jobById = id => Object.prototype.hasOwnProperty.call(db.jobs, String(id)) ? db.jobs[id] : null;
 const reqById = id => Object.prototype.hasOwnProperty.call(db.reqs, String(id)) ? db.reqs[id] : null;
 const workerById = id => Object.values(db.workers).find(w => w.id === id);
@@ -107,7 +110,7 @@ const workerById = id => Object.values(db.workers).find(w => w.id === id);
 function mine(u) {
   const w = db.workers[u.id], reqs = Object.values(db.reqs).sort((a, b) => b.at - a.at);
   return {
-    ok: 1, admin: u.id === ADMIN ? 1 : undefined,
+    ok: 1, admin: u.id === ADMIN ? 1 : undefined, all: u.id === ADMIN ? list().workers : undefined,
     worker: w ? Object.assign(pubW(w), { phone: w.phone, notify: w.notify, live: live(w, WORKER_DAYS) }) : null,
     jobs: Object.values(db.jobs).filter(j => j.tg === u.id && !j.off).map(j => Object.assign(pubJ(j), { live: live(j, JOB_DAYS) })),
     inbox: reqs.filter(r => r.to === u.id && r.kind === 'ask').slice(0, 30).map(r => ({ id: r.id, name: r.name, text: r.text, at: r.at, st: r.st, contact: r.st === 'yes' ? contact(r) : undefined })),
@@ -169,6 +172,7 @@ const api = {
   },
   jobDel(u, b) { const j = jobById(b.id); if (j && j.tg === u.id) { delete db.jobs[j.id]; dirty = true; } return mine(u); },
   ask(u, b) { // работодатель → мастер
+    if (BETA && u.id !== ADMIN) return err('gone');
     if (db.hidden[u.id]) return err('limit');
     const w = workerById(String(b.id)); if (!w || !live(w, WORKER_DAYS)) return err('gone');
     if (w.tg === u.id) return err('self');
@@ -253,7 +257,7 @@ function handle(req, res, u, ip) {
   const send = (code, x) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(o || '') && process.env.ISH_DEV ? o : 'https://kasbpro.uz', Vary: 'Origin' }); res.end(JSON.stringify(x)); };
   if (cmd === 'out') { const m = db.out[String(u.searchParams.get('id'))]; if (!m || !/^[0-9a-f]{32}$/.test(u.searchParams.get('id'))) { send(404, {}); return true; } if (!m.got) { m.got = Date.now(); dirty = true; } send(200, { chat: m.chat, text: m.text, markup: m.markup }); return true; }
   const c = (hits.get(ip) || 0) + 1; hits.set(ip, c); if (c > 90) { send(429, err('limit')); return true; }
-  if (cmd === 'list' && req.method === 'GET') { send(200, list()); return true; }
+  if (cmd === 'list' && req.method === 'GET') { send(200, openList()); return true; }
   if (req.method !== 'POST' || !Object.prototype.hasOwnProperty.call(api, cmd)) { send(404, err('gone')); return true; }
   let size = 0; const parts = [];
   req.on('data', d => { size += d.length; if (size > 16384) { req.destroy(); return; } parts.push(d); });

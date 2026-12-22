@@ -1,8 +1,8 @@
 // Kasb Pro «Работа»: анкеты мастеров и вакансии. Сервер: igra-server/ish.js, сообщения в бот: Make 9343108.
 (function(){
 'use strict';
-// Бета: собираем анкеты мастеров. Кнопка «Ищу мастера» скрыта, вкладка «Вакансии» видна, только если вакансии есть.
-// Когда анкет наберётся 20–30 и зовём работодателей: BETA=false, вернуть кнопку в меню бота (Make 8517556, модуль 4).
+// Бета: собираем анкеты мастеров. Список анкет видит только Раиль (сервер отдаёт его в me.all), остальные видят свою. Кнопка «Ищу мастера» скрыта, вкладка «Вакансии» видна, только если вакансии есть.
+// Когда анкет наберётся 20–30 и зовём работодателей: BETA=false здесь и в igra-server/ish.js, вернуть кнопку в меню бота (Make 8517556, модуль 4).
 var BETA=true;
 var API=window.ISH_API||'https://45-130-148-137.sslip.io/ish/', BOT='https://t.me/kasbpro_uz_bot?start=ish_';
 // код: [рус, узб, приставка прогресса в localStorage, номера разрядов/уровней по порядку, 1 = уровни]
@@ -21,7 +21,7 @@ var GROUPS=[['Стройка и ремонт','Qurilish va ta\'mir',['elektrik',
 var R={tosh:['Ташкент','Toshkent'],toshv:['Ташкентская обл.','Toshkent viloyati'],and:['Андижан','Andijon'],bux:['Бухара','Buxoro'],far:['Фергана','Farg\'ona'],jiz:['Джизак','Jizzax'],nam:['Наманган','Namangan'],nav:['Навои','Navoiy'],qash:['Кашкадарья','Qashqadaryo'],qor:['Каракалпакстан','Qoraqalpog\'iston'],sam:['Самарканд','Samarqand'],sir:['Сырдарья','Sirdaryo'],sur:['Сурхандарья','Surxondaryo'],xor:['Хорезм','Xorazm']};
 var D={bek:['Бектемир','Bektemir'],chil:['Чиланзар','Chilonzor'],mirob:['Мирабад','Mirobod'],mirz:['Мирзо-Улугбек','Mirzo Ulug\'bek'],olm:['Алмазар','Olmazor'],ser:['Сергели','Sergeli'],shay:['Шайхантахур','Shayxontohur'],uch:['Учтепа','Uchtepa'],yak:['Яккасарай','Yakkasaroy'],yan:['Янгихаёт','Yangihayot'],yash:['Яшнабад','Yashnobod'],yangi:['Юнусабад','Yunusobod']};
 var T={
-ru:{h1:'Работа и мастера',lead:'Оставьте анкету мастера, чтобы работодатели могли вас найти. Бесплатно, по всему Узбекистану.',beta:'Бета-версия',betat:'Раздел для тех, кто прошёл курс в Kasb Pro, и для мастеров с опытом. Если вам есть 18 лет, оставьте анкету. Сейчас мы собираем анкеты, потом пригласим работодателей. Если кто-то из них заинтересуется вами, бот напишет вам, и с вашего согласия мы вас свяжем.',iw:'Ищу работу',ij:'Ищу мастера',
+ru:{h1:'Работа и мастера',lead:'Оставьте анкету мастера, чтобы работодатели могли вас найти. Бесплатно, по всему Узбекистану.',beta:'Бета-версия',betat:'Раздел для тех, кто прошёл курс в Kasb Pro, и для мастеров с опытом. Если вам есть 18 лет, оставьте анкету. Сейчас мы собираем анкеты, потом пригласим работодателей. Если кто-то из них заинтересуется вами, бот напишет вам, и с вашего согласия мы вас свяжем. Другие посетители вашу анкету сейчас не видят.',iw:'Ищу работу',ij:'Ищу мастера',
  tw:'Мастера',tj:'Вакансии',tm:'Моё',allp:'Все профессии',allr:'Весь Узбекистан',fp:'Профессия',fr:'Где',
  exp:{0:'без опыта',1:'опыт до 3 лет',3:'опыт 3–5 лет',5:'опыт больше 5 лет'},exam:function(g,l){return 'Сдан экзамен в приложении: '+(l?'уровень ':'подготовка к разряду ')+g},
  dip:'Есть диплом или удостоверение (со слов мастера)',once:'Разовая работа',full:'Постоянная работа',
@@ -34,7 +34,7 @@ ru:{h1:'Работа и мастера',lead:'Оставьте анкету ма
  phone:'Телефон',phonew:'На странице не показывается. Работодатель увидит его, только если вы согласитесь или сами откликнетесь.',phonej:'На странице не показывается. Его получит мастер, который согласится с вами говорить.',
  dipl:'У меня есть диплом или удостоверение по этой профессии',medn:'В клинику берут только с дипломом медколледжа. Без диплома подойдёт уход за больными и пожилыми на дому.',
  exn:'Экзамен по этой профессии на этом телефоне пока не сдан. Анкету можно сохранить и так, но с экзаменом она заметнее.',exgo:'Пройти уроки и экзамен',exy:'Добавим в анкету: ',
- notify:'Присылать мне подходящие вакансии в бот',agw:'Мне есть 18 лет. Согласен(на), что имя, профессия, район, опыт и рассказ о себе будут видны всем на этой странице, а телефон получит работодатель, с которым я соглашусь говорить.',
+ notify:'Присылать мне подходящие вакансии в бот',agw:'Мне есть 18 лет. Сейчас анкету видит только команда Kasb Pro. Согласен(на), что после запуска раздела имя, профессия, район, опыт и рассказ о себе будут видны на этой странице, а телефон получит работодатель, с которым я соглашусь говорить.',
  agj:'Мне есть 18 лет. Согласен(на), что вакансия и имя будут видны всем, а телефон получат мастера, которые согласятся со мной говорить.',aga:'Согласен(на), что мастер увидит моё имя и сообщение, а если согласится говорить, то и телефон.',
  savew:'Сохранить анкету',savej:'Опубликовать вакансию',senda:'Отправить мастеру',wait:'Отправляем…',
  text:'Что нужно сделать',textj:'Опишите работу, график и где это. Телефон здесь не пишите.',textp:'Например: заменить проводку в двухкомнатной квартире',pay:'Оплата',payp:'Например: 300 000 сум в день',kind:'Какая работа',
@@ -45,7 +45,7 @@ ru:{h1:'Работа и мастера',lead:'Оставьте анкету ма
  off:'Скрыта с общей страницы. Сохраните её снова, чтобы показать.',nomy:'Здесь появятся ваша анкета, вакансии и ответы.',nomytg:'Ваша анкета, вакансии и ответы хранятся в Telegram.',
  how:'Как это работает',h:['Телефоны на странице не видны. Контакт передаётся, только когда мастер согласен.','Экзамен в Kasb Pro показывает, что человек прошёл уроки и готовится к официальному экзамену. Это не диплом и не официальный разряд.','Kasb Pro не проверяет анкеты и вакансии и не участвует в расчётах. Спросите об опыте и попросите документы.','Никогда не платите заранее за трудоустройство.'],
  fb:'Сообщить об ошибке или предложить идею',e:{name:'Напишите имя.',prof:'Выберите профессию.',region:'Выберите город или область.',phone:'Проверьте телефон: нужен номер Узбекистана, например 90 123 45 67.',agree:'Поставьте галочку согласия.',text:'Опишите работу чуть подробнее.',contact:'Уберите из текста телефон, ссылку или @имя: контакт передаётся отдельно, после согласия.',limit:'Слишком много обращений за день. Попробуйте завтра.',gone:'Этого объявления уже нет.',self:'Это ваше собственное объявление.',dup:'Вы уже отправляли. Дождитесь ответа в боте.',auth:'Telegram не подтвердил вход. Закройте страницу и откройте её снова из бота.',noworker:'Сначала заполните анкету.',bad:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.'}},
-uz:{h1:'Ish va ustalar',lead:'Ish beruvchilar sizni topishi uchun usta anketasini qoldiring. Bepul, butun O\'zbekiston bo\'ylab.',beta:'Beta-versiya',betat:'Bo\'lim Kasb Pro kursini tugatganlar va tajribali ustalar uchun. 18 yoshga to\'lgan bo\'lsangiz, anketa qoldiring. Hozir anketalarni yig\'yapmiz, keyin ish beruvchilarni taklif qilamiz. Ulardan biri sizga qiziqsa, bot sizga yozadi va roziligingiz bilan sizni bog\'laymiz.',iw:'Ish qidiryapman',ij:'Usta kerak',
+uz:{h1:'Ish va ustalar',lead:'Ish beruvchilar sizni topishi uchun usta anketasini qoldiring. Bepul, butun O\'zbekiston bo\'ylab.',beta:'Beta-versiya',betat:'Bo\'lim Kasb Pro kursini tugatganlar va tajribali ustalar uchun. 18 yoshga to\'lgan bo\'lsangiz, anketa qoldiring. Hozir anketalarni yig\'yapmiz, keyin ish beruvchilarni taklif qilamiz. Ulardan biri sizga qiziqsa, bot sizga yozadi va roziligingiz bilan sizni bog\'laymiz. Hozir boshqa odamlar anketangizni ko\'rmaydi.',iw:'Ish qidiryapman',ij:'Usta kerak',
  tw:'Ustalar',tj:'Vakansiyalar',tm:'Meniki',allp:'Barcha kasblar',allr:'Butun O\'zbekiston',fp:'Kasb',fr:'Qayerda',
  exp:{0:'tajribasiz',1:'3 yilgacha tajriba',3:'3–5 yil tajriba',5:'5 yildan ortiq tajriba'},exam:function(g,l){return 'Ilovada imtihon topshirgan: '+g+(l?'-daraja':'-razryadga tayyorgarlik')},
  dip:'Diplomi yoki guvohnomasi bor (o\'z so\'ziga ko\'ra)',once:'Bir martalik ish',full:'Doimiy ish',
@@ -58,7 +58,7 @@ uz:{h1:'Ish va ustalar',lead:'Ish beruvchilar sizni topishi uchun usta anketasin
  phone:'Telefon',phonew:'Sahifada ko\'rinmaydi. Ish beruvchi uni faqat siz rozi bo\'lsangiz yoki o\'zingiz javob bersangiz ko\'radi.',phonej:'Sahifada ko\'rinmaydi. Uni siz bilan gaplashishga rozi bo\'lgan usta oladi.',
  dipl:'Bu kasb bo\'yicha diplomim yoki guvohnomam bor',medn:'Klinikaga faqat tibbiyot kolleji diplomi bilan olishadi. Diplomsiz uyda bemor va keksalarga qarash ishi mos keladi.',
  exn:'Bu telefonda ushbu kasb bo\'yicha imtihon hali topshirilmagan. Anketani shunday ham saqlash mumkin, lekin imtihon bilan u ko\'proq e\'tibor tortadi.',exgo:'Darslar va imtihonga o\'tish',exy:'Anketaga qo\'shamiz: ',
- notify:'Mos vakansiyalarni botga yuborib turing',agw:'Men 18 yoshga to\'lganman. Ismim, kasbim, tumanim, tajribam va o\'zim haqimdagi matn shu sahifada hammaga ko\'rinishiga, telefonimni esa men gaplashishga rozi bo\'lgan ish beruvchi olishiga roziman.',
+ notify:'Mos vakansiyalarni botga yuborib turing',agw:'Men 18 yoshga to\'lganman. Hozir anketani faqat Kasb Pro jamoasi ko\'radi. Bo\'lim to\'liq ishga tushgach, ismim, kasbim, tumanim, tajribam va o\'zim haqimdagi matn shu sahifada ko\'rinishiga, telefonimni esa men gaplashishga rozi bo\'lgan ish beruvchi olishiga roziman.',
  agj:'Men 18 yoshga to\'lganman. Vakansiya va ismim hammaga ko\'rinishiga, telefonimni esa men bilan gaplashishga rozi bo\'lgan ustalar olishiga roziman.',aga:'Usta ismim va xabarimni, gaplashishga rozi bo\'lsa, telefonimni ham ko\'rishiga roziman.',
  savew:'Anketani saqlash',savej:'Vakansiyani joylash',senda:'Ustaga yuborish',wait:'Yuborilmoqda…',
  text:'Nima qilish kerak',textj:'Ish, ish vaqti va joyini yozing. Bu yerga telefon yozmang.',textp:'Masalan: ikki xonali kvartirada elektr simlarini almashtirish',pay:'To\'lov',payp:'Masalan: kuniga 300 000 so\'m',kind:'Qanday ish',
@@ -95,10 +95,11 @@ function profOpts(sel,first){return '<option value="">'+esc(first)+'</option>'+G
 
 function rowW(w){var L=t(),x=exam(w);return '<button type="button" class="item" data-w="'+esc(w.id)+'"><b>'+esc(pn(w.prof))+'</b><span>'+esc(w.name+' · '+place(w)+' · '+L.exp[w.exp])+'</span>'+(x?'<span class="ex">'+esc(x)+'</span>':'')+(w.about?'<span class="tx">'+esc(w.about)+'</span>':'')+'</button>'}
 function rowJ(j){var L=t();return '<button type="button" class="item" data-j="'+esc(j.id)+'"><b>'+esc(pn(j.prof))+'</b><span>'+esc(place(j)+' · '+L[j.kind]+(j.pay?' · '+j.pay:''))+'</span><span class="tx">'+esc(j.text)+'</span></button>'}
+var seeW=function(){return !BETA||!!(me&&me.admin)}, workers=function(){return me&&me.all||data&&data.workers||[]};
 function listHtml(){
  var L=t();if(!data)return '<p class="empty">'+L.now+'</p>';
  if(data.fail)return '<div class="empty">'+L.neterr+'<button type="button" class="btn o" data-a="reload">'+L.again+'</button></div>';
- var a=(tab==='w'?data.workers:data.jobs).filter(function(x){return (!fp||x.prof===fp)&&(!fr||x.region===fr)});
+ var a=(tab==='w'?workers():data.jobs).filter(function(x){return (!fp||x.prof===fp)&&(!fr||x.region===fr)});
  if(!a.length)return '<div class="empty">'+(tab==='w'?(BETA?L.ewb:L.ew):L.ej)+'<button type="button" class="btn o" data-a="'+(tab==='w'&&!BETA?'job':'worker')+'">'+(tab==='w'&&!BETA?L.ij:L.iw)+'</button></div>';
  return a.map(tab==='w'?rowW:rowJ).join('');
 }
@@ -113,14 +114,15 @@ function mineHtml(){
 }
 function betaBox(){var L=t();return BETA?'<section class="beta"><b>'+L.beta+'</b><p>'+esc(L.betat)+'</p></section>':''}
 function home(){
- var L=t(),n=me?me.inbox.filter(function(r){return r.st==='new'}).length:0,tb=function(k,x){return '<button type="button" role="tab" aria-selected="'+(tab===k)+'" data-tab="'+k+'">'+x+'</button>'};
- return (notice?'<p class="msg ok" role="status">'+esc(notice)+'</p>':'')+betaBox()+'<div class="tabs" role="tablist">'+tb('w',L.tw)+(!BETA||tab==='j'||(data&&data.jobs&&data.jobs.length)?tb('j',L.tj):'')+tb('m',L.tm+(n?'<em>'+n+'</em>':''))+'</div>'+
- (tab==='m'?'<div>'+mineHtml()+'</div>':'<div class="filters"><label>'+L.fp+'<select id="fp">'+profOpts(fp,L.allp)+'</select></label><label>'+L.fr+'<select id="fr">'+opts(R,fr,L.allr)+'</select></label></div><div id="list">'+listHtml()+'</div>')+
+ var cur=tab==='w'&&!seeW()?'m':tab; // не меняем tab: до ответа сервера ещё неизвестно, Раиль ли это
+ var L=t(),n=me?me.inbox.filter(function(r){return r.st==='new'}).length:0,tb=function(k,x){return '<button type="button" role="tab" aria-selected="'+(cur===k)+'" data-tab="'+k+'">'+x+'</button>'};
+ return (notice?'<p class="msg ok" role="status">'+esc(notice)+'</p>':'')+betaBox()+'<div class="tabs" role="tablist">'+(seeW()?tb('w',L.tw):'')+(!BETA||cur==='j'||(data&&data.jobs&&data.jobs.length)?tb('j',L.tj):'')+tb('m',L.tm+(n?'<em>'+n+'</em>':''))+'</div>'+
+ (cur==='m'?'<div>'+mineHtml()+'</div>':'<div class="filters"><label>'+L.fp+'<select id="fp">'+profOpts(fp,L.allp)+'</select></label><label>'+L.fr+'<select id="fr">'+opts(R,fr,L.allr)+'</select></label></div><div id="list">'+listHtml()+'</div>')+
  '<section class="how"><h2>'+L.how+'</h2>'+L.h.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'<button type="button" class="link" data-a="fb">'+L.fb+'</button></section>';
 }
 var back=function(){return '<button type="button" class="link" data-a="home">'+t().back+'</button>'};
 function gate(code){var L=t();return '<div class="box"><p>'+L.needtg+'</p><a class="btn" href="'+BOT+code+'">'+L.opentg+'</a></div>'}
-function find(k,id){return ((data&&data[k])||[]).filter(function(x){return x.id===id})[0]}
+function find(k,id){return (k==='workers'?workers():(data&&data[k])||[]).filter(function(x){return x.id===id})[0]}
 function foot(k,id){return '<button type="button" class="link" data-rep="'+k+id+'">'+t().report+'</button>'+(me&&me.admin?'<button type="button" class="btn d" data-hide="'+k+id+'">'+t().hide+'</button>':'')}
 function viewW(){
  var L=t(),w=find('workers',scr.id);if(!data)return '<p class="empty">'+L.now+'</p>';if(!w)return back()+'<p class="empty">'+(data.fail?L.neterr:L.e.gone)+'</p>';
