@@ -16,6 +16,9 @@ header{background:var(--navy);color:var(--navy-fg);padding-block:16px 24px}
 h1{font-family:var(--display);font-size:clamp(23px,6vw,34px);line-height:1.2;margin:18px 0 8px;text-wrap:balance}
 header p{margin:0;opacity:.85;max-width:54ch}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.two.one{grid-template-columns:1fr}
+.beta{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,var(--surface))}
+.beta b{display:block;margin-bottom:4px}
 main{padding-block:18px 48px;display:flex;flex-direction:column;gap:14px}
 h2{font-family:var(--display);font-size:20px;line-height:1.25;margin:4px 0 0;overflow-wrap:anywhere}
 h3{font-size:16px;margin:18px 0 8px}

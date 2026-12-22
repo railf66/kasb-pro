@@ -1,6 +1,9 @@
 // Kasb Pro «Работа»: анкеты мастеров и вакансии. Сервер: igra-server/ish.js, сообщения в бот: Make 9343108.
 (function(){
 'use strict';
+// Бета: собираем анкеты мастеров. Кнопка «Ищу мастера» скрыта, вкладка «Вакансии» видна, только если вакансии есть.
+// Когда анкет наберётся 20–30 и зовём работодателей: BETA=false, вернуть кнопку в меню бота (Make 8517556, модуль 4).
+var BETA=true;
 var API=window.ISH_API||'https://45-130-148-137.sslip.io/ish/', BOT='https://t.me/kasbpro_uz_bot?start=ish_';
 // код: [рус, узб, приставка прогресса в localStorage, номера разрядов/уровней по порядку, 1 = уровни]
 var P={
@@ -18,12 +21,12 @@ var GROUPS=[['Стройка и ремонт','Qurilish va ta\'mir',['elektrik',
 var R={tosh:['Ташкент','Toshkent'],toshv:['Ташкентская обл.','Toshkent viloyati'],and:['Андижан','Andijon'],bux:['Бухара','Buxoro'],far:['Фергана','Farg\'ona'],jiz:['Джизак','Jizzax'],nam:['Наманган','Namangan'],nav:['Навои','Navoiy'],qash:['Кашкадарья','Qashqadaryo'],qor:['Каракалпакстан','Qoraqalpog\'iston'],sam:['Самарканд','Samarqand'],sir:['Сырдарья','Sirdaryo'],sur:['Сурхандарья','Surxondaryo'],xor:['Хорезм','Xorazm']};
 var D={bek:['Бектемир','Bektemir'],chil:['Чиланзар','Chilonzor'],mirob:['Мирабад','Mirobod'],mirz:['Мирзо-Улугбек','Mirzo Ulug\'bek'],olm:['Алмазар','Olmazor'],ser:['Сергели','Sergeli'],shay:['Шайхантахур','Shayxontohur'],uch:['Учтепа','Uchtepa'],yak:['Яккасарай','Yakkasaroy'],yan:['Янгихаёт','Yangihayot'],yash:['Яшнабад','Yashnobod'],yangi:['Юнусабад','Yunusobod']};
 var T={
-ru:{h1:'Работа и мастера',lead:'Мастера ищут работу, работодатели ищут мастеров. Бесплатно, по всему Узбекистану.',iw:'Ищу работу',ij:'Ищу мастера',
+ru:{h1:'Работа и мастера',lead:'Оставьте анкету мастера, чтобы работодатели могли вас найти. Бесплатно, по всему Узбекистану.',beta:'Бета-версия',betat:'Раздел только запускается. Сейчас мы собираем анкеты мастеров. Когда их станет достаточно, пригласим работодателей, и их предложения будут приходить вам в бот. Анкету можно заполнить уже сейчас.',iw:'Ищу работу',ij:'Ищу мастера',
  tw:'Мастера',tj:'Вакансии',tm:'Моё',allp:'Все профессии',allr:'Весь Узбекистан',fp:'Профессия',fr:'Где',
  exp:{0:'без опыта',1:'опыт до 3 лет',3:'опыт 3–5 лет',5:'опыт больше 5 лет'},exam:function(g,l){return 'Сдан экзамен в приложении: '+(l?'уровень ':'подготовка к разряду ')+g},
  dip:'Есть диплом или удостоверение (со слов мастера)',once:'Разовая работа',full:'Постоянная работа',
  now:'Загружаем…',neterr:'Не получилось загрузить. Проверьте интернет.',again:'Попробовать ещё раз',
- ew:'Здесь пока нет анкет. Оставьте вакансию: когда появится подходящий мастер, он её увидит.',ej:'Здесь пока нет вакансий. Заполните анкету, и бот пришлёт подходящую вакансию.',
+ ewb:'Анкет здесь пока нет. Ваша может стать первой.',ew:'Здесь пока нет анкет. Оставьте вакансию: когда появится подходящий мастер, он её увидит.',ej:'Здесь пока нет вакансий. Заполните анкету, и бот пришлёт подходящую вакансию.',
  back:'‹ Назад',callw:'Предложить работу',apply:'Откликнуться',report:'Пожаловаться',repq:'Что не так? Напишите коротко.',repok:'Спасибо, проверим.',hide:'Скрыть этого человека (админ)',hideq:'Скрыть анкету и все вакансии этого человека?',
  needtg:'Продолжение откроется в Telegram, в боте Kasb Pro. Так мы знаем, что пишет настоящий человек, и ответ придёт туда же.',opentg:'Открыть в Telegram',
  fw:'Анкета мастера',fj:'Новая вакансия',fa:'Предложить работу',name:'Имя',namej:'Ваше имя или название фирмы',prof:'Профессия',profj:'Кто нужен',region:'Город или область',dist:'Район',distany:'Любой район',expl:'Опыт работы',
@@ -35,19 +38,19 @@ ru:{h1:'Работа и мастера',lead:'Мастера ищут работ
  agj:'Мне есть 18 лет. Согласен(на), что вакансия и имя будут видны всем, а телефон получат мастера, которые согласятся со мной говорить.',aga:'Согласен(на), что мастер увидит моё имя и сообщение, а если согласится говорить, то и телефон.',
  savew:'Сохранить анкету',savej:'Опубликовать вакансию',senda:'Отправить мастеру',wait:'Отправляем…',
  text:'Что нужно сделать',textj:'Опишите работу, график и где это. Телефон здесь не пишите.',textp:'Например: заменить проводку в двухкомнатной квартире',pay:'Оплата',payp:'Например: 300 000 сум в день',kind:'Какая работа',
- okw:'Анкета сохранена. Когда вам предложат работу, бот пришлёт сообщение.',okj:'Вакансия опубликована. Отклики придут в бот.',oka:'Отправлено. Если мастер согласится, бот пришлёт его телефон.',okap:'Отклик отправлен. Работодатель получил вашу анкету и телефон.',
+ okw:'Анкета сохранена. Сейчас бета-версия: собираем анкеты и потом пригласим работодателей. Когда вам предложат работу, бот пришлёт сообщение.',okj:'Вакансия опубликована. Отклики придут в бот.',oka:'Отправлено. Если мастер согласится, бот пришлёт его телефон.',okap:'Отклик отправлен. Работодатель получил вашу анкету и телефон.',
  apq:'Работодатель получит вашу анкету и телефон. Отправить отклик?',needw:'Сначала заполните анкету: её увидит работодатель.',
  myw:'Моя анкета',edit:'Изменить',del:'Удалить анкету',delq:'Удалить анкету вместе с телефоном?',myj:'Мои вакансии',delj:'Закрыть вакансию',deljq:'Закрыть вакансию?',inb:'Вам предлагают работу',snt:'Кому я писал(а)',
  yes:'Согласиться и обменяться телефонами',no:'Не могу',st:{new:'Ждём ответа',yes:'Мастер согласен',no:'Мастер отказался',late:'Мастер не ответил'},sti:{yes:'Вы согласились',no:'Вы отказались',late:'Срок ответа прошёл'},
  off:'Скрыта с общей страницы. Сохраните её снова, чтобы показать.',nomy:'Здесь появятся ваша анкета, вакансии и ответы.',nomytg:'Ваша анкета, вакансии и ответы хранятся в Telegram.',
  how:'Как это работает',h:['Телефоны на странице не видны. Контакт передаётся, только когда мастер согласен.','Экзамен в Kasb Pro показывает, что человек прошёл уроки и готовится к официальному экзамену. Это не диплом и не официальный разряд.','Kasb Pro не проверяет анкеты и вакансии и не участвует в расчётах. Спросите об опыте и попросите документы.','Никогда не платите заранее за трудоустройство.'],
  fb:'Сообщить об ошибке или предложить идею',e:{name:'Напишите имя.',prof:'Выберите профессию.',region:'Выберите город или область.',phone:'Проверьте телефон: нужен номер Узбекистана, например 90 123 45 67.',agree:'Поставьте галочку согласия.',text:'Опишите работу чуть подробнее.',contact:'Уберите из текста телефон, ссылку или @имя: контакт передаётся отдельно, после согласия.',limit:'Слишком много обращений за день. Попробуйте завтра.',gone:'Этого объявления уже нет.',self:'Это ваше собственное объявление.',dup:'Вы уже отправляли. Дождитесь ответа в боте.',auth:'Telegram не подтвердил вход. Закройте страницу и откройте её снова из бота.',noworker:'Сначала заполните анкету.',bad:'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.'}},
-uz:{h1:'Ish va ustalar',lead:'Ustalar ish qidiradi, ish beruvchilar usta qidiradi. Bepul, butun O\'zbekiston bo\'ylab.',iw:'Ish qidiryapman',ij:'Usta kerak',
+uz:{h1:'Ish va ustalar',lead:'Ish beruvchilar sizni topishi uchun usta anketasini qoldiring. Bepul, butun O\'zbekiston bo\'ylab.',beta:'Beta-versiya',betat:'Bo\'lim endi ishga tushmoqda. Hozir ustalar anketalarini yig\'yapmiz. Ular yetarli bo\'lganda ish beruvchilarni taklif qilamiz, ularning takliflari sizga botda keladi. Anketani hoziroq to\'ldirish mumkin.',iw:'Ish qidiryapman',ij:'Usta kerak',
  tw:'Ustalar',tj:'Vakansiyalar',tm:'Meniki',allp:'Barcha kasblar',allr:'Butun O\'zbekiston',fp:'Kasb',fr:'Qayerda',
  exp:{0:'tajribasiz',1:'3 yilgacha tajriba',3:'3–5 yil tajriba',5:'5 yildan ortiq tajriba'},exam:function(g,l){return 'Ilovada imtihon topshirgan: '+g+(l?'-daraja':'-razryadga tayyorgarlik')},
  dip:'Diplomi yoki guvohnomasi bor (o\'z so\'ziga ko\'ra)',once:'Bir martalik ish',full:'Doimiy ish',
  now:'Yuklanmoqda…',neterr:'Yuklab bo\'lmadi. Internetni tekshiring.',again:'Qayta urinish',
- ew:'Bu yerda hali anketa yo\'q. Vakansiya qoldiring: mos usta paydo bo\'lsa, uni ko\'radi.',ej:'Bu yerda hali vakansiya yo\'q. Anketani to\'ldiring, bot mos vakansiyani yuboradi.',
+ ewb:'Bu yerda hali anketa yo\'q. Sizniki birinchi bo\'lishi mumkin.',ew:'Bu yerda hali anketa yo\'q. Vakansiya qoldiring: mos usta paydo bo\'lsa, uni ko\'radi.',ej:'Bu yerda hali vakansiya yo\'q. Anketani to\'ldiring, bot mos vakansiyani yuboradi.',
  back:'‹ Orqaga',callw:'Ish taklif qilish',apply:'Javob berish',report:'Shikoyat qilish',repq:'Nima noto\'g\'ri? Qisqacha yozing.',repok:'Rahmat, tekshiramiz.',hide:'Bu odamni yashirish (admin)',hideq:'Bu odamning anketasi va barcha vakansiyalari yashirilsinmi?',
  needtg:'Davomi Telegramda, Kasb Pro botida ochiladi. Shunda haqiqiy odam yozayotganini bilamiz, javob ham o\'sha yerga keladi.',opentg:'Telegramda ochish',
  fw:'Usta anketasi',fj:'Yangi vakansiya',fa:'Ish taklif qilish',name:'Ism',namej:'Ismingiz yoki firma nomi',prof:'Kasb',profj:'Kim kerak',region:'Shahar yoki viloyat',dist:'Tuman',distany:'Istalgan tuman',expl:'Ish tajribasi',
@@ -59,7 +62,7 @@ uz:{h1:'Ish va ustalar',lead:'Ustalar ish qidiradi, ish beruvchilar usta qidirad
  agj:'Men 18 yoshga to\'lganman. Vakansiya va ismim hammaga ko\'rinishiga, telefonimni esa men bilan gaplashishga rozi bo\'lgan ustalar olishiga roziman.',aga:'Usta ismim va xabarimni, gaplashishga rozi bo\'lsa, telefonimni ham ko\'rishiga roziman.',
  savew:'Anketani saqlash',savej:'Vakansiyani joylash',senda:'Ustaga yuborish',wait:'Yuborilmoqda…',
  text:'Nima qilish kerak',textj:'Ish, ish vaqti va joyini yozing. Bu yerga telefon yozmang.',textp:'Masalan: ikki xonali kvartirada elektr simlarini almashtirish',pay:'To\'lov',payp:'Masalan: kuniga 300 000 so\'m',kind:'Qanday ish',
- okw:'Anketa saqlandi. Sizga ish taklif qilishsa, bot xabar yuboradi.',okj:'Vakansiya joylandi. Javoblar botga keladi.',oka:'Yuborildi. Usta rozi bo\'lsa, bot uning telefonini yuboradi.',okap:'Javobingiz yuborildi. Ish beruvchi anketangiz va telefoningizni oldi.',
+ okw:'Anketa saqlandi. Hozir beta-versiya: anketalarni yig\'yapmiz, keyin ish beruvchilarni taklif qilamiz. Sizga ish taklif qilishsa, bot xabar yuboradi.',okj:'Vakansiya joylandi. Javoblar botga keladi.',oka:'Yuborildi. Usta rozi bo\'lsa, bot uning telefonini yuboradi.',okap:'Javobingiz yuborildi. Ish beruvchi anketangiz va telefoningizni oldi.',
  apq:'Ish beruvchi anketangiz va telefoningizni oladi. Yuborilsinmi?',needw:'Avval anketani to\'ldiring: uni ish beruvchi ko\'radi.',
  myw:'Mening anketam',edit:'O\'zgartirish',del:'Anketani o\'chirish',delq:'Anketa telefon bilan birga o\'chirilsinmi?',myj:'Mening vakansiyalarim',delj:'Vakansiyani yopish',deljq:'Vakansiya yopilsinmi?',inb:'Sizga ish taklif qilishmoqda',snt:'Men yozgan ustalar',
  yes:'Rozi bo\'lish va telefon almashish',no:'Qila olmayman',st:{new:'Javob kutilmoqda',yes:'Usta rozi',no:'Usta rad etdi',late:'Usta javob bermadi'},sti:{yes:'Siz rozi bo\'ldingiz',no:'Siz rad etdingiz',late:'Javob muddati o\'tdi'},
@@ -96,7 +99,7 @@ function listHtml(){
  var L=t();if(!data)return '<p class="empty">'+L.now+'</p>';
  if(data.fail)return '<div class="empty">'+L.neterr+'<button type="button" class="btn o" data-a="reload">'+L.again+'</button></div>';
  var a=(tab==='w'?data.workers:data.jobs).filter(function(x){return (!fp||x.prof===fp)&&(!fr||x.region===fr)});
- if(!a.length)return '<div class="empty">'+(tab==='w'?L.ew:L.ej)+'<button type="button" class="btn o" data-a="'+(tab==='w'?'job':'worker')+'">'+(tab==='w'?L.ij:L.iw)+'</button></div>';
+ if(!a.length)return '<div class="empty">'+(tab==='w'?(BETA?L.ewb:L.ew):L.ej)+'<button type="button" class="btn o" data-a="'+(tab==='w'&&!BETA?'job':'worker')+'">'+(tab==='w'&&!BETA?L.ij:L.iw)+'</button></div>';
  return a.map(tab==='w'?rowW:rowJ).join('');
 }
 function mineHtml(){
@@ -108,9 +111,10 @@ function mineHtml(){
  if(me.sent.length)h+='<h3>'+L.snt+'</h3>'+me.sent.map(function(r){return '<div class="item"><b>'+esc(r.name+', '+pn(r.prof))+'</b><span>'+L.st[r.st]+'</span>'+(r.contact?'<span class="contact">'+esc(r.contact)+'</span>':'')+'</div>'}).join('');
  return h||'<p class="empty">'+L.nomy+'</p>';
 }
+function betaBox(){var L=t();return BETA?'<section class="beta"><b>'+L.beta+'</b><p>'+esc(L.betat)+'</p></section>':''}
 function home(){
  var L=t(),n=me?me.inbox.filter(function(r){return r.st==='new'}).length:0,tb=function(k,x){return '<button type="button" role="tab" aria-selected="'+(tab===k)+'" data-tab="'+k+'">'+x+'</button>'};
- return (notice?'<p class="msg ok" role="status">'+esc(notice)+'</p>':'')+'<div class="tabs" role="tablist">'+tb('w',L.tw)+tb('j',L.tj)+tb('m',L.tm+(n?'<em>'+n+'</em>':''))+'</div>'+
+ return (notice?'<p class="msg ok" role="status">'+esc(notice)+'</p>':'')+betaBox()+'<div class="tabs" role="tablist">'+tb('w',L.tw)+(!BETA||tab==='j'||(data&&data.jobs&&data.jobs.length)?tb('j',L.tj):'')+tb('m',L.tm+(n?'<em>'+n+'</em>':''))+'</div>'+
  (tab==='m'?'<div>'+mineHtml()+'</div>':'<div class="filters"><label>'+L.fp+'<select id="fp">'+profOpts(fp,L.allp)+'</select></label><label>'+L.fr+'<select id="fr">'+opts(R,fr,L.allr)+'</select></label></div><div id="list">'+listHtml()+'</div>')+
  '<section class="how"><h2>'+L.how+'</h2>'+L.h.map(function(x){return '<p>'+esc(x)+'</p>'}).join('')+'<button type="button" class="link" data-a="fb">'+L.fb+'</button></section>';
 }
@@ -138,10 +142,10 @@ function askForm(){var L=t(),d=draft();return '<form data-f="ask" novalidate><la
 function exHtml(p){var L=t(),g=p?grades(p):[];return !p?'':(p==='medsestra'?'<p class="hint">'+L.medn+'</p>':'')+(g.length?'<p class="ex">'+L.exy+esc(exam({prof:p,grades:g}))+'</p>':'<p class="hint">'+L.exn+'</p><a class="link" href="/'+p+'/">'+L.exgo+'</a>')}
 function grades(p){var g=myGrades(p),o=me&&me.worker&&me.worker.prof===p?me.worker.grades:[];return g.concat(o.filter(function(x){return g.indexOf(x)<0})).sort()}
 function formW(){
- var L=t();if(!init)return back()+'<h2>'+L.fw+'</h2>'+gate('me'+(scr.p||''));
+ var L=t();if(!init)return back()+'<h2>'+L.fw+'</h2>'+betaBox()+gate('me'+(scr.p||''));
  if(!me)return '<p class="empty">'+L.now+'</p>';
  var o=me.worker||Object.assign({prof:scr.p||fp,exp:'0',notify:true},draft()),e={};Object.keys(L.exp).forEach(function(k){e[k]=[T.ru.exp[k],T.uz.exp[k]]});
- return back()+'<h2>'+L.fw+'</h2><form data-f="worker" novalidate><label>'+L.prof+'<select name="prof">'+profOpts(o.prof,'—')+'</select></label><div id="ex">'+exHtml(o.prof)+'</div>'+where(o)+'<label>'+L.expl+'<select name="exp">'+opts(e,String(o.exp))+'</select></label>'+chk('dip',L.dipl,o.dip)+
+ return back()+'<h2>'+L.fw+'</h2>'+betaBox()+'<form data-f="worker" novalidate><label>'+L.prof+'<select name="prof">'+profOpts(o.prof,'—')+'</select></label><div id="ex">'+exHtml(o.prof)+'</div>'+where(o)+'<label>'+L.expl+'<select name="exp">'+opts(e,String(o.exp))+'</select></label>'+chk('dip',L.dipl,o.dip)+
  '<label>'+L.about+'<textarea name="about" maxlength="400" placeholder="'+esc(L.aboutp)+'">'+esc(o.about)+'</textarea><small>'+L.abouth+'</small></label>'+who(o,L.phonew,L.name)+chk('notify',L.notify,o.notify!==false)+chk('agree',L.agw)+end(L.savew);
 }
 function formJ(){
@@ -151,7 +155,7 @@ function formJ(){
 }
 function render(keep){
  var L=t();document.documentElement.lang=lang;$('header').classList.toggle('small',scr.n!=='home');
- $('#h1').textContent=L.h1;$('#lead').textContent=L.lead;$('#bw').textContent=L.iw;$('#bj').textContent=L.ij;$('#hero').hidden=scr.n!=='home';
+ $('#h1').textContent=L.h1;$('#lead').textContent=L.lead;$('#bw').textContent=L.iw;$('#bj').textContent=L.ij;$('#hero').hidden=scr.n!=='home';$('#bj').hidden=BETA;$('.two').classList.toggle('one',BETA);
  document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===lang)});
  main.innerHTML={home:home,w:viewW,j:viewJ,worker:formW,job:formJ}[scr.n]();
  if(!keep)window.scrollTo(0,0);
