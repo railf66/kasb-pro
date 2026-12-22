@@ -3,6 +3,7 @@
 'use strict';
 const http = require('http');
 const crypto = require('crypto');
+const ish = require('./ish.js'); // «Работа»: анкеты и вакансии kasbpro.uz/ish/
 
 const PORT = +process.env.PORT || 8090;
 const MAPS = ['sklad', 'gorod', 'zavod'];
@@ -100,14 +101,14 @@ if (!KTOKEN) { KTOKEN = crypto.randomBytes(18).toString('base64url'); try { fs.w
 const KPUSH_HOOK = process.env.KPUSH_HOOK || 'https://hook.eu1.make.com/fgdywe3qdmb0xxrha71tbrihlvp5iy92'; // Make: «Kasb Pro — сводка счётчика» → Rail in Telegram
 const KPUSH_HOUR = 21; // daily summary at 21:00 Tashkent
 const KHOST = process.env.KHOST || '45-130-148-137.sslip.io';
-const KAPP = { hub: 'Главная', elektrik: 'Электрик', santehnik: 'Сантехник', medsestra: 'Медсестра', optik: 'Оптик', svarshik: 'Сварщик', holod: 'Холод', avtoelektrik: 'Автоэлектрик', videonablyudenie: 'Видеонаблюдение', povar: 'Повар', slabotochnik: 'Слаботочник', konditer: 'Кондитер', modeler: 'Модельер', kafel: 'Кафельщик', mebel: 'Мебельщик', sadovnik: 'Садовник', bank: 'Банк. кассир', qassob: 'Обвальщик мяса', oqituvchi: "O'qituvchi", hunar: 'Hunar', prorab: 'Прораб', sputnik: 'Спутники', tortik: 'Тортик-студия' };
+const KAPP = { hub: 'Главная', ish: 'Работа', elektrik: 'Электрик', santehnik: 'Сантехник', medsestra: 'Медсестра', optik: 'Оптик', svarshik: 'Сварщик', holod: 'Холод', avtoelektrik: 'Автоэлектрик', videonablyudenie: 'Видеонаблюдение', povar: 'Повар', slabotochnik: 'Слаботочник', konditer: 'Кондитер', modeler: 'Модельер', kafel: 'Кафельщик', mebel: 'Мебельщик', sadovnik: 'Садовник', bank: 'Банк. кассир', qassob: 'Обвальщик мяса', oqituvchi: "O'qituvchi", hunar: 'Hunar', prorab: 'Прораб', sputnik: 'Спутники', tortik: 'Тортик-студия' };
 const KSRC = { tg: 'Telegram', search: 'Поиск Google/Яндекс', ig: 'Instagram', fb: 'Facebook', yt: 'YouTube', web: 'Другие сайты', direct: 'Прямой заход/закладка', kp: 'Внутри сайта' };
 const kName = a => KAPP[a] || (a.endsWith('-igra') ? 'Игра ' + (KAPP[a.slice(0, -5)] || a.slice(0, -5)) : a);
 let kst = { days: {} }, kstDirty = false;
 try { kst = JSON.parse(fs.readFileSync(KSTATS_FILE, 'utf8')); if (!kst.days) kst.days = {}; } catch (e) {}
 function saveKst() { if (!kstDirty) return; kstDirty = false; try { fs.writeFileSync(KSTATS_FILE + '.tmp', JSON.stringify(kst)); fs.renameSync(KSTATS_FILE + '.tmp', KSTATS_FILE); } catch (e) {} }
 setInterval(saveKst, 20000);
-process.on('SIGTERM', () => { saveKst(); saveStats(); process.exit(0); });
+process.on('SIGTERM', () => { saveKst(); saveStats(); process.exit(0); }); // ish.js сохраняет своё раньше: его обработчик подключён первым
 const kIpHits = new Map();
 setInterval(() => kIpHits.clear(), 60000);
 const kDay = k => kst.days[k] || (kst.days[k] = { all: { uniq: 0, nw: 0 }, apps: {}, src: {}, me: { open: 0, lesson: 0, exam: 0 } });
@@ -207,7 +208,8 @@ function kText() {
     `Пройдено уроков: ${td.lesson}, сдано экзаменов: ${td.exam}\n\n` +
     `По приложениям:\n${appLines}\n\nОткуда пришли: ${src}\n\n` +
     `За 7 дней: новых людей ${w.nw}, уроков ${w.lesson}, экзаменов ${w.exam}\n` +
-    `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}` + sText();
+    `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}\n\n` +
+    `🤝 Работа: анкет ${ish.stats().workers}, вакансий ${ish.stats().jobs}, обменялись контактами за 90 дней: ${ish.stats().deals}` + sText();
 }
 function kPage() {
   const tk = dayKey(), today = kst.days[tk] || kDay(tk);
@@ -254,6 +256,7 @@ setInterval(() => { // daily push once per Tashkent day, at or after KPUSH_HOUR
 const server = http.createServer((req, res) => {
   let n = 0; for (const r of rooms.values()) n += r.players.size;
   const u = new URL(req.url, 'http://x');
+  if (ish.handle(req, res, u, String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim())) return;
   if (u.pathname === '/khit') {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
     countKHit(u.searchParams, ip);
