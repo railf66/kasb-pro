@@ -10,6 +10,9 @@
 <link rel="alternate" hreflang="uz" href="https://kasbpro.uz/uz/">
 <link rel="alternate" hreflang="x-default" href="https://kasbpro.uz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Kasb Pro">
 <meta name="theme-color" content="#123047">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kasb Pro">
@@ -73,7 +76,7 @@ a.card:focus-visible,.lang button:focus-visible,.bot:focus-visible{outline:3px s
 .soon .ico{background:var(--bg)}
 .soon{opacity:.75}
 .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--muted)}
-.fb{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--fg);font:inherit;font-weight:700;cursor:pointer}.fb::before{content:'💬'}
+.fb{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--fg);font:inherit;font-weight:700;cursor:pointer}.fb::before{content:'💬'}.inst::before{content:'📲'}
 .bot{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
 .note{font-size:13px;color:var(--muted);text-align:center;margin:0}
 .sbase{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--fg);font-size:14px;font-weight:600;text-decoration:none}.sbase svg{flex:none}.sbase:hover{border-color:var(--accent)}.sbase:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -114,6 +117,7 @@ a.card:focus-visible,.lang button:focus-visible,.bot:focus-visible{outline:3px s
  </div>
  <section class="src"><h2 data-t="sh">На чём основаны уроки</h2><ul><li data-t="s1">Разряды — по ЕТКС (Единый тарифно-квалификационный справочник работ и профессий рабочих).</li><li data-t="s2">Стройка и монтаж — по СНиП/ШНК и ГОСТ, электрика — по ПУЭ.</li><li data-t="s3">Повар и медсестра — санитарные нормы (СанПиН) и рекомендации ВОЗ по гигиене и первой помощи.</li><li data-t="s4">После каждого разряда — экзамен и свидетельство Kasb Pro, где перечислены темы и источники.</li></ul><p class="sn" data-t="sn">Это самостоятельная подготовка. Свидетельство Kasb Pro — не государственный документ: разряд присваивает учебный центр или предприятие.</p></section>
  <a class="bot" href="https://t.me/kasbpro_uz_bot?start=site" data-t="bot">Открыть в Telegram</a>
+ <button type="button" class="fb inst" data-kp-install hidden>Добавить на главный экран</button>
  <button type="button" class="fb" data-kp-fb data-t="fb">Написать пожелание</button>
  <a class="sbase" href="https://startupbase.uz/ru/startups/2892" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="m7.5 12.3 3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="sbase">Kasb Pro в каталоге стартапов StartupBase.uz ›</span></a>
  <p class="note" data-t="note">Kasb Pro — от новичка до мастера. Уроки не заменяют обучение и допуск к работе.</p>
@@ -146,7 +150,8 @@ uz:{h1:'Ishchi kasblar bo\'yicha bepul darslar',lead:'Sxemalar, bosqichma-bosqic
  sh:'Darslar nimaga asoslangan',s1:'Razryadlar — YeTKS (ishchi kasblar va ishlarning yagona tarif-malaka ma\'lumotnomasi) bo\'yicha.',s2:'Qurilish va montaj — SNiP/ShNQ va GOST, elektr — PUE (elektr qurilmalarini o\'rnatish qoidalari) bo\'yicha.',s3:'Oshpaz va hamshira — sanitariya qoidalari (SanPiN) hamda gigiyena va birinchi yordam bo\'yicha JSST tavsiyalari.',s4:'Har bir razryaddan keyin — imtihon va mavzular hamda manbalar yozilgan Kasb Pro guvohnomasi.',sn:'Bu mustaqil tayyorgarlik. Kasb Pro guvohnomasi davlat hujjati emas: razryadni o\'quv markazi yoki korxona beradi.',
  bot:'Telegramda ochish',sbase:'Kasb Pro StartupBase.uz startaplar katalogida ›',fb:'Taklif yozish',note:'Kasb Pro — yangi boshlovchidan ustagacha. Darslar o\'qish va ishga ruxsatni almashtirmaydi.'}};
 const PAGE='ru',HREF={uz:'uz/'};let lang=PAGE;
-try{const v=JSON.parse(localStorage.getItem('ep_lang')||'null');if(v==='uz'&&!/[?&]lang=ru/.test(location.search)){location.replace(HREF.uz)}}catch(e){}
+// ?start=uz: значок на главном экране, добавленный с узбекской версии; выбранный потом язык важнее
+try{let v=JSON.parse(localStorage.getItem('ep_lang')||'null');if(!v&&/[?&]start=uz/.test(location.search))v='uz';if(v==='uz'&&!/[?&]lang=ru/.test(location.search)){location.replace(HREF.uz)}}catch(e){}
 function render(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[lang][e.dataset.t]);document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang))}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{const l=b.dataset.l;try{localStorage.setItem('ep_lang',JSON.stringify(l))}catch(e){}if(l!==PAGE)location.href=HREF[l]});
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
@@ -154,5 +159,6 @@ if(/[?&]lang=ru/.test(location.search)){try{localStorage.setItem('ep_lang',JSON.
 render();
 </script>
 <script src="feedback.js" defer></script>
+<script src="tg.js" defer></script>
 </body>
 </html>

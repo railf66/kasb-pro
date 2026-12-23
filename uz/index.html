@@ -10,6 +10,9 @@
 <link rel="alternate" hreflang="uz" href="https://kasbpro.uz/uz/">
 <link rel="alternate" hreflang="x-default" href="https://kasbpro.uz/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest-uz.webmanifest">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Kasb Pro">
 <meta name="theme-color" content="#123047">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kasb Pro">
@@ -73,7 +76,7 @@ a.card:focus-visible,.lang button:focus-visible,.bot:focus-visible{outline:3px s
 .soon .ico{background:var(--bg)}
 .soon{opacity:.75}
 .tag{align-self:flex-start;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--muted)}
-.fb{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--fg);font:inherit;font-weight:700;cursor:pointer}.fb::before{content:'💬'}
+.fb{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:12px;border:2px solid var(--accent);background:transparent;color:var(--fg);font:inherit;font-weight:700;cursor:pointer}.fb::before{content:'💬'}.inst::before{content:'📲'}
 .bot{display:flex;align-items:center;justify-content:center;gap:8px;padding:15px;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none}
 .note{font-size:13px;color:var(--muted);text-align:center;margin:0}
 .sbase{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--fg);font-size:14px;font-weight:600;text-decoration:none}.sbase svg{flex:none}.sbase:hover{border-color:var(--accent)}.sbase:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -114,6 +117,7 @@ a.card:focus-visible,.lang button:focus-visible,.bot:focus-visible{outline:3px s
  </div>
  <section class="src"><h2 data-t="sh">Darslar nimaga asoslangan</h2><ul><li data-t="s1">Razryadlar — YeTKS (ishchi kasblar va ishlarning yagona tarif-malaka ma&#x27;lumotnomasi) bo&#x27;yicha.</li><li data-t="s2">Qurilish va montaj — SNiP/ShNQ va GOST, elektr — PUE (elektr qurilmalarini o&#x27;rnatish qoidalari) bo&#x27;yicha.</li><li data-t="s3">Oshpaz va hamshira — sanitariya qoidalari (SanPiN) hamda gigiyena va birinchi yordam bo&#x27;yicha JSST tavsiyalari.</li><li data-t="s4">Har bir razryaddan keyin — imtihon va mavzular hamda manbalar yozilgan Kasb Pro guvohnomasi.</li></ul><p class="sn" data-t="sn">Bu mustaqil tayyorgarlik. Kasb Pro guvohnomasi davlat hujjati emas: razryadni o&#x27;quv markazi yoki korxona beradi.</p></section>
  <a class="bot" href="https://t.me/kasbpro_uz_bot?start=site_uz" data-t="bot">Telegramda ochish</a>
+ <button type="button" class="fb inst" data-kp-install hidden>Asosiy ekranga qo'shish</button>
  <button type="button" class="fb" data-kp-fb data-t="fb">Taklif yozish</button>
  <a class="sbase" href="https://startupbase.uz/ru/startups/2892" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="m7.5 12.3 3 3 6-6.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="sbase">Kasb Pro StartupBase.uz startaplar katalogida ›</span></a>
  <p class="note" data-t="note">Kasb Pro — yangi boshlovchidan ustagacha. Darslar o&#x27;qish va ishga ruxsatni almashtirmaydi.</p>
@@ -153,5 +157,6 @@ const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand
 render();
 </script>
 <script src="../feedback.js" defer></script>
+<script src="../tg.js" defer></script>
 </body>
 </html>

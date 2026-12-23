@@ -109,7 +109,7 @@
       var fb=document.createElement('button');fb.type='button';fb.id='kp-fb-btn';fb.textContent='💬';
       fb.setAttribute('aria-label',T[L()].btn);fb.title=T[L()].btn;fb.onclick=open;
       document.body.appendChild(fb);
-      // поднять кнопку, если внизу показана плашка «Удобнее в Telegram»
+      // поднять кнопку, если внизу показана полоса «Добавьте на главный экран» (tg.js)
       setTimeout(function(){if(document.getElementById('kp-tg'))document.body.classList.add('kp-has-tg')},50);
       new MutationObserver(function(){document.body.classList.toggle('kp-has-tg',!!document.getElementById('kp-tg'))}).observe(document.body,{childList:true});
     }
