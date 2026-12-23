@@ -173,7 +173,7 @@ function ustaArt(mood,o){
 </script>
 <script>
 // «Первая помощь» — game for nurses/caregivers (Медсестра Pro). Facts follow the app lessons:
-// CPR 30:2, 5–6 cm, 100–120/min, breathing check ≤10 s, ambulance 103; choking 5 back blows + 5 abdominal thrusts;
+// CPR (ERC 2025): no response -> call 103 at once, then breathing check ≤10 s; 30:2, 5–6 cm, 100–120/min; choking 5 back blows + 5 abdominal thrusts;
 // bleeding: direct pressure, add layers, tourniquet time; burns 20 min cool water; fainting legs up; recovery position. No medicines, no doses.
 const GAME={
 id:'medsestra',start:'igra_medsestra',bestKey:'kp_igra_medsestra_best',icon:'💚',lifeIcon:'💚',
@@ -204,12 +204,12 @@ SCENES:[
   e:{ru:'Если пострадает спасатель, помогать будет некому. Сначала оглядеться.',uz:"Agar qutqaruvchi jabrlansa, yordam beradigan odam qolmaydi. Avval atrofga qarash kerak."}},
  {lab:{ru:'Окликнуть',uz:"Chaqirish"},fx:'oops',q:{ru:'Подошли. Как проверить сознание?',uz:"Yaqinlashdik. Hushini qanday tekshiramiz?"},
   o:[{ru:'Громко окликнуть и потрясти за плечи',uz:"Baland ovozda chaqirish va yelkasidan silkitish"},{ru:'Плеснуть в лицо водой',uz:"Yuziga suv sepish"},{ru:'Бить по щекам',uz:"Yuziga urish"},{ru:'Ждать, пока очнётся сам',uz:"O'zi o'ziga kelguncha kutish"}],
-  e:{ru:'Окликаем и аккуратно трясём за плечи. Не отвечает — зовём людей на помощь.',uz:"Chaqiramiz va yelkasidan ehtiyotkorlik bilan silkitamiz. Javob bermasa — odamlarni yordamga chaqiramiz."}},
- {lab:{ru:'Дыхание ≤10 с',uz:'Nafas ≤10 s'},fx:'worse',q:{ru:'Не отвечает. Сколько времени проверяем дыхание?',uz:"Javob bermayapti. Nafasni qancha vaqt tekshiramiz?"},
+  e:{ru:'Окликаем и аккуратно трясём за плечи. Не отвечает — сразу звоним 103 на громкой связи.',uz:"Chaqiramiz va yelkasidan ehtiyotkorlik bilan silkitamiz. Javob bermasa — darhol 103 ga baland aloqada qo'ng'iroq qilamiz."}},
+ {lab:{ru:'Дыхание ≤10 с',uz:'Nafas ≤10 s'},fx:'worse',q:{ru:'103 уже набираем на громкой связи. Сколько времени проверяем дыхание?',uz:"103 ga baland aloqada qo'ng'iroq qilyapmiz. Nafasni qancha vaqt tekshiramiz?"},
   o:[{ru:'Не больше 10 секунд',uz:"10 soniyadan ko'p emas"},{ru:'1 минуту',uz:'1 daqiqa'},{ru:'3 минуты',uz:'3 daqiqa'},{ru:'Пока не приедет скорая',uz:'Tez yordam kelguncha'}],
   e:{ru:'Запрокинуть голову, поднять подбородок, смотреть-слушать-чувствовать до 10 секунд. Каждая лишняя секунда снижает шансы.',uz:"Boshini orqaga egish, iyagini ko'tarish, 10 soniyagacha qarash-eshitish-sezish. Har ortiqcha soniya imkoniyatni kamaytiradi."}},
- {lab:{ru:'103',uz:'103'},fx:'worse',q:{ru:'Он редко «всхлипывает» ртом. Это…',uz:"U og'zi bilan kamdan-kam «xo'rsinyapti». Bu…"},
-  o:[{ru:'Не нормальное дыхание: звонить 103 и начинать реанимацию',uz:"Normal nafas emas: 103 ga qo'ng'iroq va reanimatsiyani boshlash"},{ru:'Нормальное дыхание: ждать',uz:"Normal nafas: kutish"},{ru:'Он спит, не трогать',uz:"U uxlayapti, tegmaslik"},{ru:'Нужно дать воды',uz:"Suv berish kerak"}],
+ {lab:{ru:'Не дышит',uz:'Nafas yo\'q'},fx:'worse',q:{ru:'Он редко «всхлипывает» ртом. Это…',uz:"U og'zi bilan kamdan-kam «xo'rsinyapti». Bu…"},
+  o:[{ru:'Не нормальное дыхание: сказать диспетчеру 103 и начинать реанимацию',uz:"Normal nafas emas: 103 dispetcheriga aytish va reanimatsiyani boshlash"},{ru:'Нормальное дыхание: ждать',uz:"Normal nafas: kutish"},{ru:'Он спит, не трогать',uz:"U uxlayapti, tegmaslik"},{ru:'Нужно дать воды',uz:"Suv berish kerak"}],
   e:{ru:'Судорожные редкие вдохи бывают при остановке сердца. Громкая связь на телефоне — и сразу к груди.',uz:"Kamdan-kam talvasali nafas yurak to'xtaganda bo'ladi. Telefonni baland ovozga qo'yib — darhol ko'krakka."}},
  {lab:{ru:'Центр груди',uz:"Ko'krak o'rtasi"},fx:'worse',q:{ru:'Куда ставим руки для нажатий?',uz:"Bosish uchun qo'llarni qayerga qo'yamiz?"},
   o:[{ru:'В центр груди, на нижнюю половину грудины',uz:"Ko'krak o'rtasiga, to'sh suyagining pastki yarmiga"},{ru:'На живот',uz:'Qoringa'},{ru:'Под левый сосок',uz:"Chap ko'krak uchi ostiga"},{ru:'На шею',uz:"Bo'yinga"}],
@@ -253,7 +253,7 @@ SCENES:[
   e:{ru:'Перчатки защищают и вас, и пострадавшего. Нет перчаток — подойдёт чистый пакет.',uz:"Qo'lqop sizni ham, jabrlanuvchini ham himoya qiladi. Qo'lqop yo'q bo'lsa — toza paket ham bo'ladi."}},
  {lab:{ru:'Прижать',uz:'Bosish'},fx:'worse',q:{ru:'Кровь течёт сильно. Первое действие?',uz:"Qon qattiq oqyapti. Birinchi harakat?"},
   o:[{ru:'Сильно прижать рану чистой салфеткой',uz:"Yarani toza salfetka bilan qattiq bosish"},{ru:'Сразу наложить жгут',uz:"Darhol jgut qo'yish"},{ru:'Промыть и ждать',uz:"Yuvib kutish"},{ru:'Присыпать мукой',uz:"Un sepish"}],
-  e:{ru:'Прямое давление останавливает большинство кровотечений. Руку можно поднять выше сердца.',uz:"To'g'ridan-to'g'ri bosish ko'pchilik qon ketishni to'xtatadi. Qo'lni yurakdan yuqori ko'tarish mumkin."}},
+  e:{ru:'Прямое давление останавливает большинство кровотечений. Одновременно звоним 103 на громкой связи.',uz:"To'g'ridan-to'g'ri bosish ko'pchilik qon ketishni to'xtatadi. Shu vaqtda 103 ga baland aloqada qo'ng'iroq qilamiz."}},
  {lab:{ru:'Слой сверху',uz:"Ustidan qatlam"},fx:'worse',q:{ru:'Повязка промокла кровью. Что делаем?',uz:"Bog'lam qonga to'ldi. Nima qilamiz?"},
   o:[{ru:'Не снимая, кладём сверху ещё и давим сильнее',uz:"Yechmasdan, ustidan yana qo'yamiz va kuchliroq bosamiz"},{ru:'Снимаем и кладём новую',uz:"Yechib, yangisini qo'yamiz"},{ru:'Оставляем и не трогаем',uz:"Qoldiramiz va tegmaymiz"},{ru:'Поливаем водой',uz:"Suv quyamiz"}],
   e:{ru:'Снимая повязку, вы срываете сгусток, и кровь пойдёт снова.',uz:"Bog'lamni yechsangiz, laxtani uzasiz va qon yana oqadi."}},
