@@ -202,7 +202,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="screen">
   <div class="card">
     <div class="logo">СТАЛЬНОЙ<br>ДВОР<span>3 ЭТАПА · БОССЫ · МАГАЗИН</span></div>
-    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 24.12 · r27</div>
+    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 24.12 · r28</div>
     <p class="sub">Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.<br>Или выберите «Схватку»: 3 минуты боя на счёт.</p>
     <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="trek">🌲 Вылазка</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
     <div id="netBox" class="hidden"><label class="help" style="display:block;margin:4px 0">Ваше имя в игре</label><input id="nick" maxlength="16" autocomplete="off"></div>
@@ -298,7 +298,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-12-24-r27';
+window.GAME_BUILD = '2026-12-24-r28';
 // if the game cannot start (old browser, weak video card), show why right on the screen instead of a black page
 (function () {
   function show(t) {
@@ -359,7 +359,7 @@ const LANG = (() => { let l = null;
   if (l !== 'en' && l !== 'ru') { const ls = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'ru']).join(',').toLowerCase(); l = /(^|,)(ru|uz|kk|ky|tg|tk|be|uk|az)/.test(ls) ? 'ru' : 'en'; }
   return l; })();
 const EN = LANG === 'en';
-const EN_DICT = {" (стоит ": " (placed ", " МБ · ": " MB · ", " ПРОЙДЕН": " COMPLETE", " в кампании": " in the campaign", " вошёл в игру": " joined", " врагов": " enemies", " вышел": " left", " м": " m", " монет за вылазку (в кошельке ": " coins for the raid (wallet: ", " монет за раунд (в кошельке ": " coins for the round (wallet: ", " монет за этап (в кошельке ": " coins for the stage (wallet: ", " осталось)": " left)", " подбил": " hit", " сек · ": " s · ", " 🪙</span> · за дрона ": " 🪙</span> · per drone ", " 🪙</span><br><small>Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.</small>": " 🪙</span><br><small>You get coins for every drone you shoot down and at the end of a round. More on Hard.</small>", "+40 здоровья": "+40 health", ". Ваше место: ": ". Your place: ", "3 ЭТАПА · БОССЫ · МАГАЗИН": "3 STAGES · BOSSES · SHOP", "3 мины на каждую жизнь. Ставите на землю, отходите и взрываете все разом с пульта. Сами не стойте рядом!": "3 mines per life. Place them on the ground, step back and blow them all up with the remote. Don’t stand close yourself!", "4 дрона, медленные и мажут. У вас 150 здоровья.": "4 drones, slow and they miss. You have 150 health.", "6 дронов. Обычная перестрелка.": "6 drones. A normal firefight.", "9 быстрых дронов, стреляют часто и метко.": "9 fast drones that shoot often and accurately.", ": сбейте ": ": shoot down ", "</span> погиб": "</span> died", "<b>Защита и снаряжение</b> — работает во всех режимах и онлайн": "<b>Protection & gear</b> — works in all modes and online", "<span class=\"blue\">Вы</span>": "<span class=\"blue\">You</span>", "<span class=\"rust\">Босс</span> подбил вас": "The <span class=\"rust\">boss</span> got you", "<span class=\"rust\">Ржавый</span> подбил вас": "A <span class=\"rust\">Rusty drone</span> got you", "<span class=\"rust\">Штурмовик</span> подбил вас": "A <span class=\"rust\">stormtrooper</span> got you", "<span class=\"rust\">вас</span>": "<span class=\"rust\">you</span>", "<span style=\"color:#3ddc84\">+40 здоровья</span>": "<span style=\"color:#3ddc84\">+40 health</span>", "<span style=\"color:#ff6b6b\">⏺ Запись пошла</span>": "<span style=\"color:#ff6b6b\">⏺ Recording</span>", "WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)": "WASD — move, mouse — look, left click — shoot<br>R — reload, 1/2 or wheel — weapon, Shift — run, Esc — pause<br>C — crouch, Z — prone, Space — stand up, 6 — bow (hold left click and release)<br>N — night vision (if bought)<br>G — place a mine, F — detonate mines (if bought)", "Авто": "Auto", "Автомат «Шквал»": "Rifle “Squall”", "БОСС": "BOSS", "БОСС: ": "BOSS: ", "Базука «Таран»": "Bazooka “Ram”", "Бой с живыми игроками, до 8 человек. Матч 5 минут, потом следующая карта. За каждого подбитого игрока +20 🪙.": "Battle real players, up to 8 people. 5-minute matches, then the next map. +20 🪙 for every player you hit.", "Босс повержен! <span class=\"gold\">+": "Boss defeated! <span class=\"gold\">+", "Бронежилет «Щит»": "Vest “Shield”", "В МЕНЮ": "TO MENU", "В кошельке: <span class=\"gold\">": "Wallet: <span class=\"gold\">", "ВЗРЫВ": "BLAST", "ВИДЕО ГОТОВО": "VIDEO READY", "ВСТАТЬ": "STAND", "ВЫЛАЗКА ПРОЙДЕНА": "RAID COMPLETE", "Вас подбил ": "You were hit by ", "Вас подбили!": "You were hit!", "Вас сбил <span class=\"rust\">кабан</span>": "A <span class=\"rust\">boar</span> knocked you down", "Ваше имя в игре": "Your name in the game", "Видео вертикальное, как раз для YouTube Shorts. В описании оставьте ссылку: ": "The video is vertical, just right for YouTube Shorts. Put this link in the description: ", "Вкл": "On", "Ворота открыты! Идите через поле и лес к складу": "The gate is open! Go through the field and forest to the depot", "Время этапа: ": "Stage time: ", "Время: ": "Time: ", "Вы": "You", "Вы погибли": "You died", "Вы попали под свой взрыв": "You were caught in your own blast", "Вы уничтожили <span class=\"rust\">": "You destroyed <span class=\"rust\">", "Выкл": "Off", "Высокая": "High", "Гибели": "Deaths", "Город": "City", "Гранатомёт «Гром»": "Grenade launcher “Thunder”", "Гранаты летят дугой и взрываются. Достаёт за укрытием.": "Grenades fly in an arc and explode. Reaches enemies behind cover.", "Графика": "Graphics", "ДАЛЬШЕ: ": "NEXT: ", "ДВОР": "YARD", "Да": "Yes", "Двор: ": "Yard: ", "До склада ": "To the depot ", "Добыча: <span class=\"rust\">": "Hunted <span class=\"rust\">", "ЕЩЁ ВЫЛАЗКА": "ANOTHER RAID", "ЕЩЁ РАУНД": "ONE MORE ROUND", "ЗАПИСЬ": "REC", "Завод": "Factory", "Зачистите двор цеха — тогда откроются ворота": "Clear the workshop yard and the gate will open", "Зачистите двор цеха, выйдите за ворота, пройдите поле и лес (там звери, удобно охотиться с луком «Сокол») и отбейте склад за лесом.": "Clear the workshop yard, go out the gate, cross the field and forest (there are animals, good for hunting with the “Falcon” bow) and take back the depot behind the forest.", "Защита и снаряжение": "Protection & gear", "Защищает голову: выстрел в голову наносит в 2 раза меньше урона. От ботов: −15% урона.": "Protects your head: headshots do half the damage. Against bots: −15% damage.", "Защищает тело: −40% урона от пуль и стрел, −25% от взрывов.": "Protects your body: −40% damage from bullets and arrows, −25% from blasts.", "ИГРАТЬ": "PLAY", "ИГРАТЬ ТАК": "PLAY ANYWAY", "Играй бесплатно: https://": "Play free: https://", "Игрок": "Player", "Или выберите «Схватку»: 3 минуты боя на счёт.": "Or pick “Skirmish”: a 3-minute fight for score.", "Кампания": "Campaign", "Кампания · ": "Campaign · ", "Каска «Купол»": "Helmet “Dome”", "Кнопки на экране": "On-screen buttons", "Крупные": "Large", "ЛЕЧЬ": "PRONE", "Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.": "Left thumb — move, right thumb — look.<br>FIRE — shoot (you can drag to aim), R — reload, ⇄ — switch weapon.<br>CROUCH / PRONE — duck behind cover (tap again to stand up).<br>Bow: hold FIRE to draw, release to shoot.<br>💣 — place a mine, BLAST — detonate (if you bought mines).<br>Best played with the phone sideways.", "Лес": "Forest", "Лёгкий": "Easy", "Лёжа": "Prone", "МАГАЗИН": "SHOP", "Матч окончен! Лучший: ": "Match over! Top player: ", "Мины «Капкан» с пультом": "Remote mines “Trap”", "Мины кончились. Новые будут после возрождения.": "Out of mines. You get new ones after respawn.", "Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.": "You get coins for every drone you shoot down and at the end of a round. More on Hard.", "НАЗАД": "BACK", "НАСТРОЙКИ": "SETTINGS", "Нажмите, чтобы продолжить": "Tap to continue", "Не получилось начать запись": "Could not start recording", "Не удалось подключиться к серверу игры.": "Could not connect to the game server.", "Нет": "No", "Низкая": "Low", "Новый матч: ": "New match: ", "Ночью всё видно как днём, в зелёном цвете. Включаются кнопкой 🥽 (на ПК — клавиша N). Удобно, если яркость телефона низкая.": "See at night like in daytime, in green. Turn on with the 🥽 button (N key on PC). Handy if your phone brightness is low.", "ОГОНЬ": "FIRE", "Обычные": "Normal", "Онлайн-бой! Игроков в комнате: ": "Online battle! Players in the room: ", "Охотничий лук «Сокол»": "Hunting bow “Falcon”", "Очки ночного видения «Сова»": "Night-vision goggles “Owl”", "ПАУЗА": "PAUSE", "ПЕРЕРЫВ": "BREAK", "ПОБЕДА! ЗАВОД ВАШ": "VICTORY! THE FACTORY IS YOURS", "ПРИЦЕЛ": "SCOPE", "ПРОДОЛЖИТЬ": "CONTINUE", "ПРОДОЛЖИТЬ ИГРУ": "BACK TO GAME", "ПРОЙТИ ЕЩЁ РАЗ": "PLAY AGAIN", "Перезарядка…": "Reloading…", "Пистолет «Искра»": "Pistol “Spark”", "Поверните телефон горизонтально, так удобнее играть.": "Turn your phone sideways, it’s easier to play.", "Подключаюсь к серверу…": "Connecting to the server…", "Пока никого нет: тренируйтесь на дронах": "Nobody here yet: practice on drones", "Показывать скорость (FPS)": "Show speed (FPS)", "Помощь в прицеливании": "Aim assist", "Появился босс: ": "The boss is here: ", "Присел": "Crouching", "РАУНД ОКОНЧЕН": "ROUND OVER", "Разрушитель": "Destroyer", "Ракета летит прямо. Самый мощный взрыв.": "The rocket flies straight. The biggest blast.", "Рекорд (": "Best (", "Рекорд: ": "Best: ", "Ржавого": "a Rusty drone", "Ржавые": "Rusties", "Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.": "Rusty robots have taken over the depot, the city and the factory. Clear three stages and beat the boss at the end of each.", "Ржавый лесник": "Rusty Ranger", "Ржавый страж": "Rusty Guard", "Робот «Молот»": "Robot “Hammer”", "СЕСТЬ": "CROUCH", "СКЛАД": "DEPOT", "СТАЛЬНОЙ": "STEEL", "СТАЛЬНОЙ ДВОР": "STEEL YARD", "Сбивает дрона одним выстрелом. Есть оптический прицел.": "Takes down a drone in one shot. Has a scope.", "Сбито: ": "Kills: ", "Связь с сервером потеряна": "Lost connection to the server", "Связь с сервером потеряна. Нажмите «ИГРАТЬ», чтобы зайти снова.": "Lost connection to the server. Tap “PLAY” to join again.", "Сервер игры сейчас не отвечает. Попробуйте позже или сыграйте в «Кампанию».": "The game server is not responding. Try later or play the “Campaign”.", "Склад": "Depot", "Склад зачищен!": "Depot cleared!", "Склад! Зачистите его: ": "The depot! Clear it: ", "Склад: ": "Depot: ", "Следующая карта: ": "Next map: ", "Сложный": "Hard", "Снайперка «Игла»": "Sniper rifle “Needle”", "Сначала пройдите этап ": "First complete stage ", "Средний": "Normal", "Средняя": "Medium", "Стальной двор": "Steel Yard", "Стальной двор — бесплатная 3D-стрелялка в браузере · Kasb Pro": "Steel Yard — free 3D shooter in your browser · Kasb Pro", "Схватка": "Skirmish", "Схватка · ": "Skirmish · ", "Тихий выстрел. Держите кнопку — тетива натягивается сильнее, стрела летит дальше и бьёт больнее. Стрела летит дугой — цельтесь чуть выше.": "Silent shot. Hold the button to draw harder: the arrow flies farther and hits harder. Arrows fly in an arc, so aim a little higher.", "Уничтожьте ржавых!": "Destroy the Rusties!", "Уровень: ": "Level: ", "Учебный дрон сбит": "Training drone down", "Цель ": "Goal ", "Чувствительность обзора": "Look sensitivity", "ЭТАП ": "STAGE ", "Этап ": "Stage ", "Этап пройден!": "Stage complete!", "Этот браузер не умеет записывать видео. Откройте игру в Chrome.": "This browser can’t record video. Open the game in Chrome.", "босса": "the boss", "гибелей": "deaths", "кабана": "a boar", "оленя": "a deer", "точность": "accuracy", "уничтожено": "destroyed", "штурмовика": "a stormtrooper", "← двигаться": "← move", "⏹ ОСТАНОВИТЬ ЗАПИСЬ": "⏹ STOP RECORDING", "⏺ ЗАПИСАТЬ ВИДЕО": "⏺ RECORD VIDEO", "⏺ Запись пошла": "⏺ Recording", "▶ Играй: ": "▶ Play: ", "⚙️ НАСТРОЙКИ": "⚙️ SETTINGS", "✓ Есть": "✓ Owned", "🌐 Онлайн": "🌐 Online", "🌐 Онлайн-бой · ": "🌐 Online battle · ", "🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо": "🌲 Animals in the forest: deer run away, boars attack. The “Falcon” bow is silent", "🌲 Вылазка": "🌲 Raid", "🌲 Вылазка · ": "🌲 Raid · ", "🏆 Новый рекорд!": "🏆 New record!", "👑 Режим владельца: всё оружие бесплатно<br>": "👑 Owner mode: all weapons free<br>", "👑 Режим владельца: всё оружие уже ваше": "👑 Owner mode: all weapons are yours", "💣 Мина установлена (": "💣 Mine placed (", "💾 СОХРАНИТЬ": "💾 SAVE", "📤 ПОДЕЛИТЬСЯ (YouTube, Telegram)": "📤 SHARE (YouTube, Telegram)", "🔇 Звук выкл": "🔇 Sound off", "🔊 Звук вкл": "🔊 Sound on", "🛒 МАГАЗИН: ОРУЖИЕ И БРОНЯ": "🛒 SHOP: WEAPONS & ARMOR", "🛒 МЕНЮ И МАГАЗИН": "🛒 MENU & SHOP", "WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 25 секунд (для YouTube Shorts), N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)": "WASD — move, mouse — look, left click — shoot<br>R — reload, 1/2 or wheel — weapon, Shift — run, Esc — pause<br>C — crouch, Z — prone, Space — stand up, 6 — bow (hold left click and release)<br>V — record a video up to 25 seconds (for YouTube Shorts), N — night vision (if bought)<br>G — place a mine, F — detonate mines (if bought)", "Видео вертикальное, как раз для YouTube Shorts. В описании оставьте ссылку: kasbpro.uz/play": "The video is vertical, just right for YouTube Shorts. Put this link in the description: kasbpro.uz/play", "Играй бесплатно: https://kasbpro.uz/play": "Play free: https://kasbpro.uz/play", "Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>⏺ — записать видео до 25 секунд для YouTube.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.": "Left thumb — move, right thumb — look.<br>FIRE — shoot (you can drag to aim), R — reload, ⇄ — switch weapon.<br>CROUCH / PRONE — duck behind cover (tap again to stand up).<br>Bow: hold FIRE to draw, release to shoot.<br>⏺ — record a video up to 25 seconds for YouTube.<br>💣 — place a mine, BLAST — detonate (if you bought mines).<br>Best played with the phone sideways.", "▶ Играй: kasbpro.uz/play": "▶ Play: kasbpro.uz/play"};
+const EN_DICT = {" (стоит ": " (placed ", " МБ · ": " MB · ", " ПРОЙДЕН": " COMPLETE", " в кампании": " in the campaign", " вошёл в игру": " joined", " врагов": " enemies", " вышел": " left", " м": " m", " монет за вылазку (в кошельке ": " coins for the raid (wallet: ", " монет за раунд (в кошельке ": " coins for the round (wallet: ", " монет за этап (в кошельке ": " coins for the stage (wallet: ", " осталось)": " left)", " подбил": " hit", " сек · ": " s · ", " 🪙</span> · за дрона ": " 🪙</span> · per drone ", " 🪙</span><br><small>Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.</small>": " 🪙</span><br><small>You get coins for every drone you shoot down and at the end of a round. More on Hard.</small>", "+40 здоровья": "+40 health", ". Ваше место: ": ". Your place: ", "3 ЭТАПА · БОССЫ · МАГАЗИН": "3 STAGES · BOSSES · SHOP", "3 мины на каждую жизнь. Ставите на землю, отходите и взрываете все разом с пульта. Сами не стойте рядом!": "3 mines per life. Place them on the ground, step back and blow them all up with the remote. Don’t stand close yourself!", ": сбейте ": ": shoot down ", "</span> погиб": "</span> died", "<b>Защита и снаряжение</b> — работает во всех режимах и онлайн": "<b>Protection & gear</b> — works in all modes and online", "<span class=\"blue\">Вы</span>": "<span class=\"blue\">You</span>", "<span class=\"rust\">Босс</span> подбил вас": "The <span class=\"rust\">boss</span> got you", "<span class=\"rust\">Ржавый</span> подбил вас": "A <span class=\"rust\">Rusty drone</span> got you", "<span class=\"rust\">вас</span>": "<span class=\"rust\">you</span>", "<span style=\"color:#3ddc84\">+40 здоровья</span>": "<span style=\"color:#3ddc84\">+40 health</span>", "<span style=\"color:#ff6b6b\">⏺ Запись пошла</span>": "<span style=\"color:#ff6b6b\">⏺ Recording</span>", "WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)": "WASD — move, mouse — look, left click — shoot<br>R — reload, 1/2 or wheel — weapon, Shift — run, Esc — pause<br>C — crouch, Z — prone, Space — stand up, 6 — bow (hold left click and release)<br>N — night vision (if bought)<br>G — place a mine, F — detonate mines (if bought)", "Авто": "Auto", "Автомат «Шквал»": "Rifle “Squall”", "БОСС": "BOSS", "БОСС: ": "BOSS: ", "Базука «Таран»": "Bazooka “Ram”", "Бой с живыми игроками, до 8 человек. Матч 5 минут, потом следующая карта. За каждого подбитого игрока +20 🪙.": "Battle real players, up to 8 people. 5-minute matches, then the next map. +20 🪙 for every player you hit.", "Босс повержен! <span class=\"gold\">+": "Boss defeated! <span class=\"gold\">+", "Бронежилет «Щит»": "Vest “Shield”", "В МЕНЮ": "TO MENU", "В кошельке: <span class=\"gold\">": "Wallet: <span class=\"gold\">", "ВЗРЫВ": "BLAST", "ВИДЕО ГОТОВО": "VIDEO READY", "ВСТАТЬ": "STAND", "ВЫЛАЗКА ПРОЙДЕНА": "RAID COMPLETE", "Вас подбил ": "You were hit by ", "Вас подбили!": "You were hit!", "Вас сбил <span class=\"rust\">кабан</span>": "A <span class=\"rust\">boar</span> knocked you down", "Ваше имя в игре": "Your name in the game", "Видео вертикальное, как раз для YouTube Shorts. В описании оставьте ссылку: ": "The video is vertical, just right for YouTube Shorts. Put this link in the description: ", "Вкл": "On", "Ворота открыты! Идите через поле и лес к складу": "The gate is open! Go through the field and forest to the depot", "Время этапа: ": "Stage time: ", "Время: ": "Time: ", "Вы": "You", "Вы погибли": "You died", "Вы попали под свой взрыв": "You were caught in your own blast", "Вы уничтожили <span class=\"rust\">": "You destroyed <span class=\"rust\">", "Выкл": "Off", "Высокая": "High", "Гибели": "Deaths", "Город": "City", "Гранатомёт «Гром»": "Grenade launcher “Thunder”", "Гранаты летят дугой и взрываются. Достаёт за укрытием.": "Grenades fly in an arc and explode. Reaches enemies behind cover.", "Графика": "Graphics", "ДАЛЬШЕ: ": "NEXT: ", "ДВОР": "YARD", "Да": "Yes", "Двор: ": "Yard: ", "До склада ": "To the depot ", "Добыча: <span class=\"rust\">": "Hunted <span class=\"rust\">", "ЕЩЁ ВЫЛАЗКА": "ANOTHER RAID", "ЕЩЁ РАУНД": "ONE MORE ROUND", "ЗАПИСЬ": "REC", "Завод": "Factory", "Зачистите двор цеха — тогда откроются ворота": "Clear the workshop yard and the gate will open", "Зачистите двор цеха, выйдите за ворота, пройдите поле и лес (там звери, удобно охотиться с луком «Сокол») и отбейте склад за лесом.": "Clear the workshop yard, go out the gate, cross the field and forest (there are animals, good for hunting with the “Falcon” bow) and take back the depot behind the forest.", "Защита и снаряжение": "Protection & gear", "Защищает голову: выстрел в голову наносит в 2 раза меньше урона. От ботов: −15% урона.": "Protects your head: headshots do half the damage. Against bots: −15% damage.", "Защищает тело: −40% урона от пуль и стрел, −25% от взрывов.": "Protects your body: −40% damage from bullets and arrows, −25% from blasts.", "ИГРАТЬ": "PLAY", "ИГРАТЬ ТАК": "PLAY ANYWAY", "Играй бесплатно: https://": "Play free: https://", "Игрок": "Player", "Или выберите «Схватку»: 3 минуты боя на счёт.": "Or pick “Skirmish”: a 3-minute fight for score.", "Кампания": "Campaign", "Кампания · ": "Campaign · ", "Каска «Купол»": "Helmet “Dome”", "Кнопки на экране": "On-screen buttons", "Крупные": "Large", "ЛЕЧЬ": "PRONE", "Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.": "Left thumb — move, right thumb — look.<br>FIRE — shoot (you can drag to aim), R — reload, ⇄ — switch weapon.<br>CROUCH / PRONE — duck behind cover (tap again to stand up).<br>Bow: hold FIRE to draw, release to shoot.<br>💣 — place a mine, BLAST — detonate (if you bought mines).<br>Best played with the phone sideways.", "Лес": "Forest", "Лёгкий": "Easy", "Лёжа": "Prone", "МАГАЗИН": "SHOP", "Матч окончен! Лучший: ": "Match over! Top player: ", "Мины «Капкан» с пультом": "Remote mines “Trap”", "Мины кончились. Новые будут после возрождения.": "Out of mines. You get new ones after respawn.", "Монеты дают за каждого сбитого дрона и за конец раунда. На сложном уровне больше.": "You get coins for every drone you shoot down and at the end of a round. More on Hard.", "НАЗАД": "BACK", "НАСТРОЙКИ": "SETTINGS", "Нажмите, чтобы продолжить": "Tap to continue", "Не получилось начать запись": "Could not start recording", "Не удалось подключиться к серверу игры.": "Could not connect to the game server.", "Нет": "No", "Низкая": "Low", "Новый матч: ": "New match: ", "Ночью всё видно как днём, в зелёном цвете. Включаются кнопкой 🥽 (на ПК — клавиша N). Удобно, если яркость телефона низкая.": "See at night like in daytime, in green. Turn on with the 🥽 button (N key on PC). Handy if your phone brightness is low.", "ОГОНЬ": "FIRE", "Обычные": "Normal", "Онлайн-бой! Игроков в комнате: ": "Online battle! Players in the room: ", "Охотничий лук «Сокол»": "Hunting bow “Falcon”", "Очки ночного видения «Сова»": "Night-vision goggles “Owl”", "ПАУЗА": "PAUSE", "ПЕРЕРЫВ": "BREAK", "ПОБЕДА! ЗАВОД ВАШ": "VICTORY! THE FACTORY IS YOURS", "ПРИЦЕЛ": "SCOPE", "ПРОДОЛЖИТЬ": "CONTINUE", "ПРОДОЛЖИТЬ ИГРУ": "BACK TO GAME", "ПРОЙТИ ЕЩЁ РАЗ": "PLAY AGAIN", "Перезарядка…": "Reloading…", "Пистолет «Искра»": "Pistol “Spark”", "Поверните телефон горизонтально, так удобнее играть.": "Turn your phone sideways, it’s easier to play.", "Подключаюсь к серверу…": "Connecting to the server…", "Пока никого нет: тренируйтесь на дронах": "Nobody here yet: practice on drones", "Показывать скорость (FPS)": "Show speed (FPS)", "Помощь в прицеливании": "Aim assist", "Появился босс: ": "The boss is here: ", "Присел": "Crouching", "РАУНД ОКОНЧЕН": "ROUND OVER", "Разрушитель": "Destroyer", "Ракета летит прямо. Самый мощный взрыв.": "The rocket flies straight. The biggest blast.", "Рекорд (": "Best (", "Рекорд: ": "Best: ", "Ржавого": "a Rusty drone", "Ржавые": "Rusties", "Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.": "Rusty robots have taken over the depot, the city and the factory. Clear three stages and beat the boss at the end of each.", "Ржавый лесник": "Rusty Ranger", "Ржавый страж": "Rusty Guard", "Робот «Молот»": "Robot “Hammer”", "СЕСТЬ": "CROUCH", "СКЛАД": "DEPOT", "СТАЛЬНОЙ": "STEEL", "СТАЛЬНОЙ ДВОР": "STEEL YARD", "Сбивает дрона одним выстрелом. Есть оптический прицел.": "Takes down a drone in one shot. Has a scope.", "Сбито: ": "Kills: ", "Связь с сервером потеряна": "Lost connection to the server", "Связь с сервером потеряна. Нажмите «ИГРАТЬ», чтобы зайти снова.": "Lost connection to the server. Tap “PLAY” to join again.", "Сервер игры сейчас не отвечает. Попробуйте позже или сыграйте в «Кампанию».": "The game server is not responding. Try later or play the “Campaign”.", "Склад": "Depot", "Склад зачищен!": "Depot cleared!", "Склад! Зачистите его: ": "The depot! Clear it: ", "Склад: ": "Depot: ", "Следующая карта: ": "Next map: ", "Сложный": "Hard", "Снайперка «Игла»": "Sniper rifle “Needle”", "Сначала пройдите этап ": "First complete stage ", "Средний": "Normal", "Средняя": "Medium", "Стальной двор": "Steel Yard", "Стальной двор — бесплатная 3D-стрелялка в браузере · Kasb Pro": "Steel Yard — free 3D shooter in your browser · Kasb Pro", "Схватка": "Skirmish", "Схватка · ": "Skirmish · ", "Тихий выстрел. Держите кнопку — тетива натягивается сильнее, стрела летит дальше и бьёт больнее. Стрела летит дугой — цельтесь чуть выше.": "Silent shot. Hold the button to draw harder: the arrow flies farther and hits harder. Arrows fly in an arc, so aim a little higher.", "Уничтожьте ржавых!": "Destroy the Rusties!", "Уровень: ": "Level: ", "Учебный дрон сбит": "Training drone down", "Цель ": "Goal ", "Чувствительность обзора": "Look sensitivity", "ЭТАП ": "STAGE ", "Этап ": "Stage ", "Этап пройден!": "Stage complete!", "Этот браузер не умеет записывать видео. Откройте игру в Chrome.": "This browser can’t record video. Open the game in Chrome.", "босса": "the boss", "гибелей": "deaths", "кабана": "a boar", "оленя": "a deer", "точность": "accuracy", "уничтожено": "destroyed", "← двигаться": "← move", "⏹ ОСТАНОВИТЬ ЗАПИСЬ": "⏹ STOP RECORDING", "⏺ ЗАПИСАТЬ ВИДЕО": "⏺ RECORD VIDEO", "⏺ Запись пошла": "⏺ Recording", "▶ Играй: ": "▶ Play: ", "⚙️ НАСТРОЙКИ": "⚙️ SETTINGS", "✓ Есть": "✓ Owned", "🌐 Онлайн": "🌐 Online", "🌐 Онлайн-бой · ": "🌐 Online battle · ", "🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо": "🌲 Animals in the forest: deer run away, boars attack. The “Falcon” bow is silent", "🌲 Вылазка": "🌲 Raid", "🌲 Вылазка · ": "🌲 Raid · ", "🏆 Новый рекорд!": "🏆 New record!", "👑 Режим владельца: всё оружие бесплатно<br>": "👑 Owner mode: all weapons free<br>", "👑 Режим владельца: всё оружие уже ваше": "👑 Owner mode: all weapons are yours", "💣 Мина установлена (": "💣 Mine placed (", "💾 СОХРАНИТЬ": "💾 SAVE", "📤 ПОДЕЛИТЬСЯ (YouTube, Telegram)": "📤 SHARE (YouTube, Telegram)", "🔇 Звук выкл": "🔇 Sound off", "🔊 Звук вкл": "🔊 Sound on", "🛒 МАГАЗИН: ОРУЖИЕ И БРОНЯ": "🛒 SHOP: WEAPONS & ARMOR", "🛒 МЕНЮ И МАГАЗИН": "🛒 MENU & SHOP", "4 врага, медленные и мажут. У вас 150 здоровья.": "4 enemies, slow and they miss. You have 150 health.", "6 врагов. Обычная перестрелка.": "6 enemies. A normal firefight.", "9 быстрых врагов, стреляют часто и метко.": "9 fast enemies that shoot often and accurately.", "робота-штурмовика": "an assault robot", "робособаку": "a robodog", "летающий дрон": "a flying drone", "<span class=\"rust\">Робособака</span> подбила вас": "A <span class=\"rust\">robodog</span> got you", "<span class=\"rust\">Летающий дрон</span> подбил вас": "A <span class=\"rust\">flying drone</span> got you", "<span class=\"rust\">Робот-штурмовик</span> подбил вас": "An <span class=\"rust\">assault robot</span> got you", "4 дрона, медленные и мажут. У вас 150 здоровья.": "4 drones, slow and they miss. You have 150 health.", "6 дронов. Обычная перестрелка.": "6 drones. A normal firefight.", "9 быстрых дронов, стреляют часто и метко.": "9 fast drones that shoot often and accurately.", "<span class=\"rust\">Штурмовик</span> подбил вас": "A <span class=\"rust\">stormtrooper</span> got you", "штурмовика": "a stormtrooper", "WASD — ходить, мышь — смотреть, ЛКМ — стрелять<br>R — перезарядка, 1/2 или колесо — оружие, Shift — бег, Esc — пауза<br>C — присесть, Z — лечь, Пробел — встать, 6 — лук (держите ЛКМ и отпустите)<br>V — записать видео до 25 секунд (для YouTube Shorts), N — очки ночного видения (если купили)<br>G — поставить мину, F — взорвать мины (если купили)": "WASD — move, mouse — look, left click — shoot<br>R — reload, 1/2 or wheel — weapon, Shift — run, Esc — pause<br>C — crouch, Z — prone, Space — stand up, 6 — bow (hold left click and release)<br>V — record a video up to 25 seconds (for YouTube Shorts), N — night vision (if bought)<br>G — place a mine, F — detonate mines (if bought)", "Видео вертикальное, как раз для YouTube Shorts. В описании оставьте ссылку: kasbpro.uz/play": "The video is vertical, just right for YouTube Shorts. Put this link in the description: kasbpro.uz/play", "Играй бесплатно: https://kasbpro.uz/play": "Play free: https://kasbpro.uz/play", "Левый палец — ходить, правый — смотреть.<br>ОГОНЬ — стрелять (можно вести пальцем), R — перезарядка, ⇄ — сменить оружие.<br>СЕСТЬ / ЛЕЧЬ — пригнуться за укрытием (нажмите ещё раз, чтобы встать).<br>Лук: держите ОГОНЬ — тетива натягивается, отпустите — выстрел.<br>⏺ — записать видео до 25 секунд для YouTube.<br>💣 — поставить мину, ВЗРЫВ — взорвать (если купили мины).<br>Лучше держать телефон горизонтально.": "Left thumb — move, right thumb — look.<br>FIRE — shoot (you can drag to aim), R — reload, ⇄ — switch weapon.<br>CROUCH / PRONE — duck behind cover (tap again to stand up).<br>Bow: hold FIRE to draw, release to shoot.<br>⏺ — record a video up to 25 seconds for YouTube.<br>💣 — place a mine, BLAST — detonate (if you bought mines).<br>Best played with the phone sideways.", "▶ Играй: kasbpro.uz/play": "▶ Play: kasbpro.uz/play"};
 const _ = t => EN && EN_DICT[t] !== undefined ? EN_DICT[t] : t;
 function trDom(root) {
   if (!EN) return;
@@ -379,9 +379,9 @@ function saveSet() { try { localStorage.setItem('sd_set', JSON.stringify(SET)); 
 const QPR = { low: .6, mid: .85, high: Math.min(devicePixelRatio, 1.6) };
 let autoPR = Math.min(devicePixelRatio, isTouch ? 1.1 : 1.5);
 const DIFF = {
-  easy:   { name: _('Лёгкий'),  note: _('4 дрона, медленные и мажут. У вас 150 здоровья.'), bots: 4, speed: .75, fire: [1.1, 1.9], react: 1.2, dmg: [4, 7],  acc: .7,  hp: 150 },
-  normal: { name: _('Средний'), note: _('6 дронов. Обычная перестрелка.'),                    bots: 6, speed: 1,   fire: [.55, 1.1], react: .7, dmg: [7, 11], acc: 1,   hp: 100 },
-  hard:   { name: _('Сложный'), note: _('9 быстрых дронов, стреляют часто и метко.'),          bots: 9, speed: 1.25, fire: [.4, .8],  react: .45, dmg: [9, 13], acc: 1.15, hp: 100 },
+  easy:   { name: _('Лёгкий'),  note: _('4 врага, медленные и мажут. У вас 150 здоровья.'), bots: 4, speed: .75, fire: [1.1, 1.9], react: 1.2, dmg: [4, 7],  acc: .7,  hp: 150 },
+  normal: { name: _('Средний'), note: _('6 врагов. Обычная перестрелка.'),                    bots: 6, speed: 1,   fire: [.55, 1.1], react: .7, dmg: [7, 11], acc: 1,   hp: 100 },
+  hard:   { name: _('Сложный'), note: _('9 быстрых врагов, стреляют часто и метко.'),          bots: 9, speed: 1.25, fire: [.4, .8],  react: .45, dmg: [9, 13], acc: 1.15, hp: 100 },
 };
 let diff = 'normal';
 try { const d = localStorage.getItem('sd_diff'); if (DIFF[d]) diff = d; } catch (e) {}
@@ -1606,7 +1606,7 @@ function raidTick(dt) {
   const h = houses.length && P.alive && mode !== 'online' ? houseOf(P.pos.x, P.pos.z) : null;
   if (!h) { raid.t = Math.max(0, raid.t - dt * .5); return; }
   raid.t += dt; if (raid.b || raid.t < { easy: 22, normal: 14, hard: 9 }[diff]) return;
-  let best = null, bd = 45; for (const b of bots) { if (!b.active || !b.alive || b.type === 'boss' || b.raid) continue; const d = Math.hypot(b.p.x - h.x, b.p.z - h.z); if (d < bd) { bd = d; best = b; } }
+  let best = null, bd = 45; for (const b of bots) { if (!b.active || !b.alive || b.type === 'boss' || b.type === 'fly' || b.raid) continue; const d = Math.hypot(b.p.x - h.x, b.p.z - h.z); if (d < bd) { bd = d; best = b; } }
   if (!best) return;
   const [lx, lz] = h.inv(best.p.x, best.p.z); let dr = h.doors[0], dd = 1e9; for (const q of h.doors) { const d = Math.hypot(q[0][0] - lx, q[0][1] - lz); if (d < dd) { dd = d; dr = q; } }
   best.raid = { h, dr, out: false, t: 0, told: false, stuck: 0 }; raid.b = best; raid.t = 0;
@@ -1786,7 +1786,7 @@ function vehDrive(dt, mx, mz) {
   v.bumpT -= dt;
   // ram the robots
   if (Math.abs(v.v) > 2.2) for (const b of bots) {
-    if (!b.active || !b.alive) continue;
+    if (!b.active || !b.alive || b.fy > 1.5) continue;
     const fx = v.x + sa * (v.v > 0 ? 1.4 : -1.2), fz = v.z + ca * (v.v > 0 ? 1.4 : -1.2), d = Math.hypot(b.p.x - fx, b.p.z - fz);
     if (d < b.rad + .75 && !(b.ramT > v.t)) {
       b.ramT = v.t + .7; const dmg = 45 + Math.abs(v.v) * 11; sfx('thunk', 1); shakeA = Math.max(shakeA, .2);
@@ -1808,6 +1808,13 @@ function vehSound(on) {
   if (on && !veh.snd) { const o = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain(); o.type = 'sawtooth'; o.frequency.value = 70; f.type = 'lowpass'; f.frequency.value = 800; g.gain.value = 0; o.connect(f).connect(g).connect(master); o.start(); veh.snd = { o, g }; }
   else if (!on && veh.snd) { const s = veh.snd; s.g.gain.setTargetAtTime(0, AC.currentTime, .04); s.o.stop(AC.currentTime + .3); veh.snd = null; }
 }
+let hum = null; // rotors of the nearest flying drone
+function humTick() {
+  let b = null, bd = 32; if (state === 'play' && !paused && P.alive) for (const q of flyers) if (q.active && q.alive) { const d = Math.hypot(q.p.x - P.pos.x, q.fy - P.fy, q.p.z - P.pos.z); if (d < bd) { bd = d; b = q; } }
+  if (!hum) { if (!b || !AC || !master) return; const f = AC.createBiquadFilter(), g = AC.createGain(), pn = AC.createStereoPanner ? AC.createStereoPanner() : null, os = [172, 181].map(v => { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = v; o.connect(f); o.start(); return o; }); f.type = 'bandpass'; f.frequency.value = 620; f.Q.value = .8; g.gain.value = 0; f.connect(g); if (pn) { g.connect(pn); pn.connect(master); } else g.connect(master); hum = { g, pn, os }; }
+  const t = AC.currentTime; hum.g.gain.setTargetAtTime(b ? .05 * (1 - bd / 32) ** 2 : 0, t, .08); if (b && hum.pn) hum.pn.pan.setTargetAtTime(panTo(b.p), t, .08);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && hum) hum.g.gain.setTargetAtTime(0, AC.currentTime, .02); });
 function vehHorn() { if (!AC || !master) return; const t = AC.currentTime; tone(t, 440, 440, .32, .07, master, 'square'); tone(t, 554, 554, .32, .05, master, 'square'); }
 let vehHintS = '';
 function vehHintTick() {
@@ -2135,7 +2142,7 @@ const debris = [], debGeo = new THREE.BoxGeometry(.18, .18, .18);
 let shakeA = 0;
 function shake(a) { shakeA = Math.max(shakeA, a); }
 function deathFx(b) {
-  const c = new THREE.Vector3(b.p.x, (b.fy || 0) + 1.1 * b.scale, b.p.z), mat = b.torso.material;
+  const c = new THREE.Vector3(b.p.x, (b.fy || 0) + b.midY, b.p.z), mat = b.torso.material;
   const n = b.type === 'boss' ? 16 : 7;
   for (let k = 0; k < n; k++) {
     const m = new THREE.Mesh(debGeo, k % 2 ? mat : botMat.dark); m.scale.setScalar(b.scale * rand(.6, 1.4)); m.position.copy(c); scene.add(m);
@@ -2470,10 +2477,13 @@ const botHz = Lam({ color: 0xffffff });
 botHz.map = canvasTex(128, 32, (g, w, h) => { g.fillStyle = '#d9a417'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b1b1b'; for (let i = -h; i < w; i += 24) { g.beginPath(); g.moveTo(i, h); g.lineTo(i + 12, h); g.lineTo(i + 12 + h, 0); g.lineTo(i + h, 0); g.fill(); } for (let i = 0; i < 25; i++) { g.fillStyle = 'rgba(90,35,10,.5)'; g.fillRect(Math.random() * w, Math.random() * h, 3 + Math.random() * 6, 2 + Math.random() * 5); } });
 const botGlowM = {};
 function botGlow(bot) { // soft glow around the visor and the chest light, so the robots' eyes shine in the dark
-  const col = bot.type === 'boss' ? 0xffc21a : 0xff3a1c;
+  const col = bot.type === 'boss' ? 0xffc21a : bot.type === 'soldier' ? 0x35d8ff : 0xff3a1c;
   const m = botGlowM[col] || (botGlowM[col] = new THREE.MeshBasicMaterial({ map: lampGlowTex(), color: col, transparent: true, opacity: HQ ? .22 : .6, blending: THREE.AdditiveBlending, depthWrite: false }));
-  const a = new THREE.Mesh(PLANE, m); a.scale.set(.75, .34, 1); a.position.set(0, .025, .215); bot.hd.add(a);
-  const b = new THREE.Mesh(PLANE, m); b.scale.set(.3, .3, 1); b.position.set(0, 1.36, .25); bot.g.add(b);
+  const add = (w, h, x, y, z, par, ry = 0) => { const a = new THREE.Mesh(PLANE, m); a.scale.set(w, h, 1); a.position.set(x, y, z); a.rotation.y = ry; par.add(a); };
+  if (bot.type === 'dog') { add(.5, .24, 0, .012, .1, bot.hd); add(.34, .2, 0, .635, -.54, bot.g, Math.PI); }
+  else if (bot.type === 'fly') { add(.42, .42, 0, 0, .1, bot.hd); add(.4, .22, 0, 0, -.36, bot.g, Math.PI); }
+  else if (bot.type === 'soldier') { add(.42, .34, 0, .02, .16, bot.hd); add(.14, .42, 0, 1.38, .16, bot.g); }
+  else { add(.75, .34, 0, .025, .215, bot.hd); add(.3, .3, 0, 1.36, .25, bot.g); }
 }
 const STAGES = [
   { map: 'sklad', name: _('Склад'), goal: 10, soldiers: 0, boss: { name: _('Ржавый страж'), hp: 1100 } },
@@ -2486,7 +2496,7 @@ let mode = 'campaign', stage = 0, unlocked = 0, stageKills = 0, bossPhase = fals
 try { mode = localStorage.getItem('sd_mode'); if (!['skirmish', 'online', 'trek'].includes(mode)) mode = 'campaign'; unlocked = Math.min(2, +localStorage.getItem('sd_stage') || 0); stage = Math.min(unlocked, +localStorage.getItem('sd_sel') || 0); } catch (e) {}
 const HPMAX = () => mode === 'online' ? 100 : D.hp;
 const stageOpen = i => admin || i <= unlocked;
-const ENEMY_NAME = { drone: _('Ржавого'), soldier: _('штурмовика'), boss: _('босса'), deer: _('оленя'), boar: _('кабана') };
+const ENEMY_NAME = { drone: _('Ржавого'), soldier: _('робота-штурмовика'), dog: _('робособаку'), fly: _('летающий дрон'), boss: _('босса'), deer: _('оленя'), boar: _('кабана') };
 
 // ---------- figures: armoured robots and soldiers built from bevelled plates; parts of one joint and one material are merged (few draw calls) ----------
 const FG = {};
@@ -2581,15 +2591,123 @@ function mergeFigure(root, kind, o) {
     }
   }
 }
+// ---------- newer enemies: a smooth humanoid robot, a four-legged robot with a machine gun on its back, a flying drone (own designs) ----------
+const shellMat = Lam({ color: HQ ? 0xc3cbd1 : 0xd3dade }, { r: .3, m: .18, e: 1.25 }), graphMat = Lam({ color: HQ ? 0x20252b : 0x2b3137 }, { r: .38, m: .5, e: 1.1 }), glassMat = Lam({ color: 0x07090c }, { r: .08, m: .35, e: 2.4 });
+const steelMat = Lam({ color: 0xffffff }, { r: .46, m: .5, e: 1.15 });
+{ const t = rustTex('#75828d', 51, .28); steelMat.map = t; if (HQ) { steelMat.bumpMap = t; steelMat.bumpScale = 1.6; } }
+const bladeMat = new THREE.MeshBasicMaterial({ color: 0x9fb0bf, transparent: true, opacity: .16, depthWrite: false, side: THREE.DoubleSide });
+const FS = HQ ? 14 : 8, FP = { // part shapes, shared between robots of a kind; fewer facets on weak devices
+  cap: (r, l) => fgeo('2c' + r + '_' + l, () => new THREE.CapsuleGeometry(r, l, HQ ? 4 : 2, HQ ? 12 : 8)), sph: r => fgeo('2s' + r, () => new THREE.SphereGeometry(r, HQ ? 16 : 10, HQ ? 12 : 7)),
+  cyl: (r, h, r2 = r) => fgeo(['2y', r, h, r2].join('_'), () => new THREE.CylinderGeometry(r2, r, h, r < .03 ? FS >> 1 : FS)), tor: (r, t, a = 6.2832) => fgeo(['2t', r, t, a].join('_'), () => new THREE.TorusGeometry(r, t, HQ ? 6 : 4, HQ ? 18 : 12, a)),
+};
+const figAdd = (geo, m, x, y, z, parent, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.set(rx, ry, rz); o.scale.set(sx, sy, sz); parent.add(o); return o; };
+const figJoint = (x, y, z, par) => { const q = new THREE.Group(); q.position.set(x, y, z); par.add(q); return q; };
+// humanoid: slim light shells over dark joints, a glass face with a thin arc of light; joints sit where the old figure had them, so the walk is the same
+function buildHumanoid(g, M) {
+  const add = figAdd, joint = figJoint, { cap, sph, cyl, tor } = FP, pl = plateG, HP = Math.PI / 2, S = M.body, K = M.dark, o = {}, hd = joint(0, 1.8, 0, g);
+  // hips and waist
+  add(cap(.095, .12), K, 0, .9, 0, g, 0, 0, HP); add(pl(.2, .15, .1, .035), S, 0, .9, .075, g, .12); add(pl(.24, .13, .08, .03), S, 0, .92, -.075, g, -.1);
+  add(cyl(.105, .2, .125), K, 0, 1.06, 0, g); for (const y of [1.01, 1.06, 1.11]) add(tor(.118, .011), metalMat, 0, y, 0, g, HP);
+  // chest: two smooth shells with a dark seam, a light on the seam, a flat battery on the back
+  add(cap(.155, .16), K, 0, 1.36, -.005, g, 0, 0, 0, 1.18, 1, .8);
+  for (const s of [-1, 1]) { add(cap(.1, .14), S, s * .095, 1.38, .055, g, -.06, 0, s * .1, 1, 1, .82); add(cap(.075, .1), S, s * .1, 1.23, .055, g, .1, 0, -s * .16, 1, 1, .8); add(cap(.095, .16), S, s * .095, 1.38, -.06, g, .04, 0, s * .1, 1, 1, .7); }
+  add(pl(.016, .2, .02, .004), M.visor, 0, 1.38, .137, g); add(pl(.24, .3, .1, .03), K, 0, 1.36, -.15, g); add(pl(.13, .012, .02, .003), M.visor, 0, 1.45, -.2, g); add(pl(.13, .012, .02, .003), M.visor, 0, 1.41, -.2, g);
+  add(cap(.05, .2), S, 0, 1.515, -.01, g, 0, 0, HP, 1, 1, .9);
+  // neck and head
+  add(cyl(.05, .12), K, 0, 1.61, 0, g); add(tor(.055, .011), metalMat, 0, 1.6, 0, g, HP);
+  o.head = add(sph(.125), S, 0, 0, -.012, hd, 0, 0, 0, .92, 1.22, 1.02); add(sph(.118), glassMat, 0, -.012, .022, hd, 0, 0, 0, .86, 1.08, 1);
+  add(tor(.082, .0065, Math.PI), M.visor, 0, .012, .118, hd, -.2, 0, 0, 1, .92, 1); add(pl(.03, .008, .01, .002), M.visor, 0, -.075, .122, hd, .3);
+  for (const s of [-1, 1]) add(cyl(.034, .03), K, s * .112, -.01, -.015, hd, 0, 0, HP);
+  hd.traverse(q => { if (q.isMesh) q.userData.head = true; });
+  o.arms = [];
+  for (const s of [-1, 1]) {
+    const sh = joint(s * .285, 1.48, 0, g), el = joint(0, -.3, 0, sh);
+    add(sph(.075), K, -s * .03, 0, 0, sh); add(sph(.088), S, s * .012, .012, 0, sh, 0, 0, 0, .95, 1, 1.05); add(cap(.052, .15), S, s * .008, -.15, 0, sh); add(tor(.055, .007), M.visor, s * .008, -.075, 0, sh, HP);
+    add(cyl(.045, .085), K, 0, 0, 0, el, 0, 0, HP); add(cap(.045, .13), S, 0, -.13, 0, el, 0, 0, 0, 1, 1, 1.08); add(cyl(.034, .05), K, 0, -.235, 0, el);
+    add(pl(.075, .09, .05, .016), K, 0, -.29, .005, el); for (const f of [-.027, 0, .027]) add(cap(.009, .05), metalMat, f, -.33, .03, el, .55);
+    sh.rotation.x = -.7; sh.rotation.z = s * .06; el.rotation.x = -.95; el.rotation.z = -s * (s < 0 ? .95 : .5); o.arms.push(sh);
+  }
+  // short carbine
+  const gun = joint(.12, 1.22, .32, g);
+  add(pl(.06, .11, .4, .015), graphMat, 0, 0, 0, gun); add(pl(.066, .05, .22, .012), shellMat, 0, .035, .02, gun); add(cyl(.022, .28), metalMat, 0, .02, .32, gun, HP); add(cyl(.032, .09), graphMat, 0, .02, .47, gun, HP);
+  add(pl(.042, .18, .07, .012), graphMat, 0, -.12, .08, gun, .2); add(pl(.042, .12, .055, .012), graphMat, 0, -.1, -.12, gun, -.25); add(pl(.05, .1, .15, .02), graphMat, 0, -.02, -.25, gun); add(pl(.03, .045, .1, .008), graphMat, 0, .085, 0, gun); add(cyl(.013, .01), M.visor, 0, .088, .055, gun, HP);
+  o.muzzle = new THREE.Object3D(); o.muzzle.position.set(.12, 1.24, .85); g.add(o.muzzle); o.gun = gun;
+  o.knees = [];
+  o.legs = [-1, 1].map(s => {
+    const piv = joint(s * .115, .86, 0, g), kn = joint(0, -.42, 0, piv);
+    add(sph(.08), K, 0, 0, 0, piv); add(cap(.075, .21), S, s * .006, -.2, .008, piv, 0, 0, 0, .95, 1, 1.08); add(cap(.05, .24), K, -s * .025, -.21, -.015, piv);
+    add(cyl(.052, .11), K, 0, 0, 0, kn, 0, 0, HP); add(sph(.056), S, 0, .005, .025, kn, 0, 0, 0, .9, 1, .9);
+    add(cap(.055, .2), S, 0, -.19, .008, kn, 0, 0, 0, .95, 1, 1.05); add(cap(.042, .2), K, 0, -.2, -.022, kn); add(cyl(.032, .07), metalMat, 0, -.345, -.005, kn);
+    add(pl(.095, .06, .25, .025), K, 0, -.405, .045, kn); add(pl(.085, .045, .13, .018), S, 0, -.375, .085, kn, .16);
+    o.knees.push(kn); return piv;
+  });
+  o.pod = new THREE.Object3D(); g.add(o.pod); o.torso = { material: S }; mergeFigure(g, 'humanoid', o); hd.userData.hd = true; o.hd = hd;
+  return o;
+}
+// robot dog: legs FL, FR, RL, RR; knees point back; the turret on its back turns by itself
+const DOG_HIP = .6, DOG_KNEE = -1.15;
+function buildDog(g, M) {
+  const add = figAdd, joint = figJoint, { cap, sph, cyl, tor } = FP, pl = plateG, HP = Math.PI / 2, S = M.body, K = M.dark, o = {}, Y = .6;
+  add(pl(.26, .17, .8, .05), S, 0, Y + .02, -.02, g); add(pl(.21, .1, .66, .03), K, 0, Y - .08, -.02, g);
+  add(pl(.23, .13, .14, .035), S, 0, Y + .03, .42, g, .35); add(pl(.2, .1, .1, .03), K, 0, Y + .02, -.46, g, -.2);
+  for (const s of [-1, 1]) { add(pl(.03, .12, .36, .01), S, s * .145, Y + .015, -.02, g, 0, 0, s * .12); add(pl(.012, .045, .34, .003), botHz, s * .163, Y + .02, -.02, g, 0, 0, s * .12); add(pl(.05, .02, .012, .004), M.visor, s * .06, Y + .035, -.515, g); }
+  for (let k = 0; k < 4; k++) add(pl(.15, .014, .02, .004), metalMat, 0, Y + .11, -.3 - k * .035, g); // cooling fins
+  add(cyl(.007, .2), metalMat, -.09, Y + .2, -.36, g, -.25);
+  // sensor head low at the front
+  const hd = joint(0, Y + .06, .5, g); o.head = add(pl(.2, .12, .15, .03), K, 0, 0, 0, hd, .12); add(pl(.22, .03, .14, .01), S, 0, .068, -.005, hd, .12); add(pl(.165, .03, .02, .006), M.visor, 0, .012, .076, hd, .12);
+  for (const s of [-1, 1]) { add(cyl(.02, .03), metalMat, s * .055, -.032, .07, hd, HP); add(cyl(.028, .04), metalMat, s * .108, 0, -.01, hd, 0, 0, HP); }
+  hd.traverse(q => { if (q.isMesh) q.userData.head = true; });
+  // turret with a machine gun
+  add(cyl(.1, .04), metalMat, 0, Y + .125, -.05, g); const gun = joint(0, Y + .2, -.05, g); gun.rotation.order = 'YXZ';
+  add(cyl(.045, .1), K, 0, -.04, 0, gun); for (const s of [-1, 1]) add(pl(.02, .13, .12, .006), S, s * .062, .03, 0, gun);
+  add(pl(.085, .1, .4, .018), K, 0, .07, .02, gun); add(cyl(.034, .2), K, 0, .078, .3, gun, HP); for (const z of [.24, .3, .36]) add(tor(.036, .006), metalMat, 0, .078, z, gun);
+  add(cyl(.017, .3), metalMat, 0, .078, .5, gun, HP); add(cyl(.028, .08), K, 0, .078, .64, gun, HP);
+  add(pl(.12, .13, .18, .02), S, -.125, .05, -.02, gun); add(pl(.124, .03, .182, .006), botHz, -.125, .07, -.02, gun); add(pl(.06, .025, .09, .008), metalMat, -.05, .13, 0, gun, 0, 0, .3); // ammunition box and feed
+  add(pl(.045, .05, .1, .01), K, .035, .15, .03, gun); add(cyl(.016, .012), M.visor, .035, .15, .086, gun, HP);
+  o.muzzle = new THREE.Object3D(); o.muzzle.position.set(0, .078, .7); gun.add(o.muzzle); o.gun = gun;
+  o.knees = []; o.arms = [];
+  o.legs = [[-1, .3], [1, .3], [-1, -.32], [1, -.32]].map(([s, z]) => {
+    add(cyl(.075, .1), K, s * .16, Y - .03, z, g, 0, 0, HP);
+    const piv = joint(s * .225, Y - .03, z, g), kn = joint(0, -.3, 0, piv);
+    add(cyl(.066, .06), S, 0, 0, 0, piv, 0, 0, HP); add(cyl(.032, .07), metalMat, s * .004, 0, 0, piv, 0, 0, HP); add(pl(.06, .27, .095, .02), S, 0, -.14, 0, piv); add(pl(.066, .14, .04, .01), K, 0, -.17, .035, piv);
+    add(cyl(.038, .075), metalMat, 0, 0, 0, kn, 0, 0, HP); add(cyl(.018, .3, .03), K, 0, -.16, 0, kn); add(pl(.046, .16, .05, .012), S, 0, -.12, .012, kn); add(sph(.034), K, 0, -.32, 0, kn);
+    piv.rotation.x = DOG_HIP; kn.rotation.x = DOG_KNEE; o.knees.push(kn); return piv;
+  });
+  o.pod = new THREE.Object3D(); g.add(o.pod); o.torso = { material: S }; mergeFigure(g, 'dog', o); hd.userData.hd = true; o.hd = hd;
+  return o;
+}
+// flying drone: four ducted rotors, a gun and a camera under the body
+function buildFlyer(g, M) {
+  const add = figAdd, joint = figJoint, { cap, sph, cyl, tor } = FP, pl = plateG, HP = Math.PI / 2, S = M.body, K = M.dark, o = { legs: [], knees: [], arms: [] };
+  add(pl(.3, .13, .5, .045), S, 0, 0, 0, g); add(pl(.2, .07, .3, .025), K, 0, .085, -.03, g); add(pl(.304, .03, .2, .006), botHz, 0, .012, -.08, g); add(pl(.18, .06, .1, .02), K, 0, -.01, -.28, g);
+  for (const s of [-1, 1]) { add(pl(.05, .022, .012, .004), M.visor, s * .05, 0, -.335, g); add(cyl(.006, .16), metalMat, s * .06, .18, -.12, g, -.2, 0, -s * .2); add(pl(.018, .15, .02, .005), K, s * .17, -.14, 0, g, 0, 0, s * .35); add(pl(.02, .02, .42, .006), K, s * .2, -.215, 0, g); }
+  o.rotors = [];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const x = sx * .4, z = sz * .36; add(pl(.05, .035, .5, .01), K, x * .55, .02, z * .55, g, 0, Math.atan2(x, z)); add(cyl(.045, .1), K, x, .03, z, g); add(tor(.235, .014), S, x, .06, z, g, HP); add(cyl(.02, .02), M.visor, x, -.03, z, g);
+    const r = joint(x, .085, z, g); add(pl(.42, .008, .035, .003), metalMat, 0, 0, 0, r); add(cyl(.02, .03), metalMat, 0, .005, 0, r); o.rotors.push(r);
+  }
+  o.discs = [-1, 1].flatMap(a => [-1, 1].map(b => add(fgeo('disc', () => new THREE.CircleGeometry(.215, 16)), bladeMat, a * .4, .09, b * .36, g, -HP)));
+  const hd = joint(0, -.02, .28, g); o.head = add(sph(.072), K, 0, 0, 0, hd); add(cyl(.045, .04, .05), metalMat, 0, 0, .055, hd, HP); add(cyl(.03, .02), M.visor, 0, 0, .075, hd, HP);
+  hd.traverse(q => { if (q.isMesh) q.userData.head = true; });
+  const gun = joint(0, -.13, .04, g); gun.rotation.order = 'YXZ'; add(cyl(.05, .06), metalMat, 0, .03, 0, gun); add(pl(.07, .08, .3, .015), K, 0, -.03, .02, gun); add(cyl(.016, .3), metalMat, 0, -.025, .3, gun, HP); add(cyl(.026, .07), K, 0, -.025, .43, gun, HP); add(cyl(.06, .07), S, .06, -.04, -.03, gun, 0, 0, HP);
+  o.muzzle = new THREE.Object3D(); o.muzzle.position.set(0, -.025, .48); gun.add(o.muzzle); o.gun = gun;
+  o.pod = new THREE.Object3D(); g.add(o.pod); o.torso = { material: S }; mergeFigure(g, 'fly', o); hd.userData.hd = true; o.hd = hd;
+  o.discs = g.children.filter(m => m.material === bladeMat);
+  return o;
+}
+// what is right under a flying drone (roofs of containers, crates): it never sinks into them
+function flyFloor(p, y) { let f = 0; for (const b of boxes) { if (b.big || p.x < b.x0 - .85 || p.x > b.x1 + .85 || p.z < b.z0 - .85 || p.z > b.z1 + .85) continue; const h = b.y1 !== undefined ? b.y1 : b.h; if (h <= y - .3 && h > f) f = h; } return f; }
 class Bot {
   constructor(i, type = 'drone') {
     this.i = i; this.type = type; this.fy = 0; this.raid = null; const g = this.g = new THREE.Group();
-    const soldier = type === 'soldier', boss = type === 'boss';
-    const M = soldier ? { body: botMat.sBody, dark: botMat.sDark, visor: botMat.sVisor, skin: botMat.skin } : boss ? { body: botMat.bBody, dark: botMat.dark, visor: botMat.bVisor } : { body: botMat.body, dark: botMat.dark, visor: botMat.visor };
-    Object.assign(this, buildFigure(g, type, M));
-    this.scale = boss ? 2.3 : 1; g.scale.setScalar(this.scale); this.rad = boss ? 1.1 : .45;
-    g.traverse(o => { if (o.isMesh) { o.userData.bot = this; botMeshes.push(o); if (SHADOWS && !o.material.isMeshBasicMaterial) { o.castShadow = HQ; o.receiveShadow = true; } } });
-    if (!soldier) botGlow(this);
+    const soldier = type === 'soldier', boss = type === 'boss', dog = type === 'dog', fly = type === 'fly';
+    const M = soldier ? { body: shellMat, dark: graphMat, visor: botMat.sVisor } : dog || fly ? { body: steelMat, dark: graphMat, visor: botMat.visor } : boss ? { body: botMat.bBody, dark: botMat.dark, visor: botMat.bVisor } : { body: botMat.body, dark: botMat.dark, visor: botMat.visor };
+    Object.assign(this, soldier ? buildHumanoid(g, M) : dog ? buildDog(g, M) : fly ? buildFlyer(g, M) : buildFigure(g, type, M));
+    this.scale = boss ? 2.3 : 1; g.scale.setScalar(this.scale); this.rad = boss ? 1.1 : fly ? .75 : dog ? .5 : .45;
+    this.eyeY = fly ? -.05 : dog ? .85 : 1.75 * this.scale; this.midY = fly ? 0 : dog ? .6 : 1.1 * this.scale; this.aimY = fly ? 0 : dog ? .62 : 1.2 * this.scale; this.blastY = fly ? 0 : dog ? .6 : 1;
+    if (dog || fly) g.rotation.order = 'YXZ';
+    g.traverse(o => { if (o.isMesh && o.material !== bladeMat) { o.userData.bot = this; botMeshes.push(o); if (SHADOWS && !o.material.isMeshBasicMaterial) { o.castShadow = HQ; o.receiveShadow = true; } } });
+    botGlow(this);
     const sh = this.shadow = new THREE.Mesh(new THREE.CircleGeometry(.55, 16), shadowMat); sh.rotation.x = -Math.PI / 2; sh.position.y = .03; g.add(sh);
     this.flashT = 0;
     this.active = false; this.alive = false; g.visible = false; this.p = new THREE.Vector3();
@@ -2600,15 +2718,17 @@ class Bot {
     if (wp) {} else if (this.type === 'boss') { let bd = -1; for (const w of waypoints) { const d = Math.hypot(w.x - P.pos.x, w.y - P.pos.z) + Math.random() * 4; if (d > bd) { bd = d; wp = w; } } }
     else for (let k = 0; k < 40; k++) { wp = waypoints[Math.random() * waypoints.length | 0]; if (Math.hypot(wp.x - P.pos.x, wp.y - P.pos.z) > 24) break; }
     this.p = new THREE.Vector3(wp.x, 0, wp.y); this.fy = 0; this.raid = null; this.alive = true; this.deadT = 0;
-    this.maxHp = this.type === 'boss' ? Math.round((mode === 'trek' ? TREK_BOSS.hp : STAGES[stage].boss.hp) * BOSS_MULT[diff]) : this.type === 'soldier' ? 140 : 100; this.hp = this.maxHp;
+    this.maxHp = this.type === 'boss' ? Math.round((mode === 'trek' ? TREK_BOSS.hp : STAGES[stage].boss.hp) * BOSS_MULT[diff]) : { soldier: 140, dog: 80, fly: 60 }[this.type] || 100; this.hp = this.maxHp;
     this.g.rotation.set(0, rand(0, 6.28), 0); this.g.position.copy(this.p); this.g.visible = true;
     clearMarks(this); if (this.lost) { this.lost.forEach(o => o.visible = true); this.lost = null; }
     this.target = null; this.seeT = 0; this.alertT = 0; this.fireCD = rand(.5, 1.2); this.strafe = 1; this.strafeT = 0;
     this.stuckT = 0; this.last = this.p.clone(); this.walk = 0; this.lastSeen = null;
-    this.speed = (this.type === 'boss' ? 1.7 : this.type === 'soldier' ? rand(2.8, 3.4) : rand(2.6, 3.4)) * D.speed;
+    this.speed = (this.type === 'boss' ? 1.7 : this.type === 'soldier' ? rand(2.8, 3.4) : this.type === 'dog' ? rand(4.6, 5.4) : this.type === 'fly' ? rand(3.6, 4.4) : rand(2.6, 3.4)) * D.speed;
+    this.ph = 'run'; this.phT = rand(.3, 1.2); this.blk = 0; this.vx = this.vz = this.vy = this.upT = this.tilt = this.amp = 0; this.gun.rotation.x = 0;
+    if (this.type === 'fly') { this.cruise = rand(3.5, 4.5); this.fy = Math.max(this.cruise, flyFloor(this.p, 20) + .8); this.g.position.y = this.fy; this.discs.forEach(d => d.visible = true); }
     this.losT = 0; this.seesC = false; this.mode = 'fight'; this.bursts = 0; this.burstN = 0; this.hurtT = 0; this.lostT = 0; this.shotsLeft = 8; this.rocketsLeft = 0;
   }
-  eye(out) { return out.set(this.p.x, this.fy + 1.75 * this.scale, this.p.z); }
+  eye(out) { return out.set(this.p.x, this.fy + this.eyeY, this.p.z); }
   damage(d, head) {
     if (!this.alive) return false;
     this.hp -= d; this.alertT = 6; this.hurtT = 1; this.lastSeen = P.pos.clone();
@@ -2620,9 +2740,9 @@ class Bot {
     const dx = tx - this.p.x, dz = tz - this.p.z, d = Math.hypot(dx, dz); if (d < .05) return d;
     const s = Math.min(d, speed * dt); this.p.x += dx / d * s; this.p.z += dz / d * s; return d;
   }
-  patrol(dt) {
+  patrol(dt, k = 1) {
     if (!this.target || Math.random() < .002) this.target = this.zone && mode === 'trek' ? zonePick(this.zone) : waypoints[Math.random() * waypoints.length | 0];
-    const d = this.moveTo(this.target.x, this.target.y, dt, this.speed);
+    const d = this.moveTo(this.target.x, this.target.y, dt, this.speed * k);
     if (d < .6) this.target = null;
     return { face: this.target ? { x: this.target.x, z: this.target.y } : null, moving: true };
   }
@@ -2699,6 +2819,79 @@ class Bot {
     let best = null, bd = 1e9; for (const w of waypoints) { const e = Math.hypot(w.x - tx, w.y - tz); if (e < bd) { bd = e; best = w; } }
     return best;
   }
+  // robot dog: runs round you, stops for a moment, fires a short burst, runs on
+  updDog(dt, sees, dist) {
+    if (sees) {
+      this.seeT += dt; this.alertT = 6; this.lastSeen = P.pos.clone(); this.phT -= dt;
+      if (this.ph === 'aim') {
+        this.fireCD -= dt; if (this.fireCD <= 0) { this.fire(dist); this.fireCD = .13; if (--this.burstN <= 0) { this.ph = 'run'; this.phT = rand(1.3, 2.3) * D.fire[1] / 1.1; this.strafe = Math.random() < .5 ? -1 : 1; } }
+        return { face: P.pos, moving: false };
+      }
+      if (this.phT <= 0 && this.seeT > D.react && dist < 26) { this.ph = 'aim'; this.burstN = 4; this.fireCD = .4; return { face: P.pos, moving: false }; }
+      if (this.blk > .3) { this.strafe *= -1; this.blk = 0; }
+      const dx = (P.pos.x - this.p.x) / dist, dz = (P.pos.z - this.p.z) / dist, r = dist > 11 ? 1 : dist < 6 ? -1 : 0, t = dist > 16 ? .35 : 1;
+      const mx = dx * r - dz * this.strafe * t, mz = dz * r + dx * this.strafe * t, l = Math.hypot(mx, mz) || 1, s = this.speed * dt;
+      this.p.x += mx / l * s; this.p.z += mz / l * s;
+      return { face: { x: this.p.x + mx, z: this.p.z + mz }, moving: true };
+    }
+    this.ph = 'run'; this.seeT = Math.max(0, this.seeT - dt * 2);
+    if (this.alertT > 0 && this.lastSeen) { this.alertT -= dt; const d = this.moveTo(this.lastSeen.x, this.lastSeen.z, dt, this.speed); if (d < 1) this.alertT = 0; return { face: this.lastSeen, moving: true }; }
+    return this.patrol(dt, .6);
+  }
+  // flying drone: circles above, climbs over containers, never goes into a house
+  updFly(dt, sees, dist) {
+    let alt = this.cruise, out = null; const ox = this.p.x, oz = this.p.z;
+    if (sees) {
+      this.seeT += dt; this.alertT = 7; this.lastSeen = P.pos.clone(); if (P.fy > 1.6) alt += 1.1;
+      this.strafeT -= dt; if (this.strafeT <= 0) { this.strafe = Math.random() < .5 ? -1 : 1; this.strafeT = rand(2.5, 5); }
+      const dx = (P.pos.x - this.p.x) / (dist || 1), dz = (P.pos.z - this.p.z) / (dist || 1), r = dist > 15 ? 1 : dist < 9 ? -1 : 0;
+      const mx = dx * r - dz * this.strafe * .7, mz = dz * r + dx * this.strafe * .7, l = Math.hypot(mx, mz) || 1, s = this.speed * .75 * dt;
+      this.p.x += mx / l * s; this.p.z += mz / l * s;
+      this.fireCD -= dt; if (this.fireCD <= 0 && this.seeT > D.react * 1.4) { this.fire(dist); if (++this.burstN < 3) this.fireCD = .15; else { this.burstN = 0; this.fireCD = rand(D.fire[0], D.fire[1]) * 2.4; } }
+      out = { face: P.pos, moving: true };
+    } else {
+      this.seeT = Math.max(0, this.seeT - dt * 2); this.burstN = 0;
+      if (this.alertT > 0 && this.lastSeen) { this.alertT -= dt; if (Math.hypot(this.lastSeen.x - this.p.x, this.lastSeen.z - this.p.z) > 7) this.moveTo(this.lastSeen.x, this.lastSeen.z, dt, this.speed); else this.alertT -= dt * 2; out = { face: this.lastSeen, moving: true }; }
+      else out = this.patrol(dt);
+    }
+    if (this.blk > .2) this.upT = 2.2; this.upT = Math.max(0, this.upT - dt); if (this.upT > 0) alt = 6.7; // something in the way: go over it
+    alt = Math.max(alt, flyFloor(this.p, this.fy) + .75) + Math.sin(this.walk * .13 + this.i * 2) * .18;
+    this.fy += clamp(alt - this.fy, -1.7 * dt, 2.6 * dt);
+    if (this.zone && mode === 'trek') { this.p.x = clamp(this.p.x, this.zone.x0, this.zone.x1); this.p.z = clamp(this.p.z, this.zone.z0, this.zone.z1); } // stays over its zone, so it can always be reached
+    if (indoor.length && isIndoor(this.p.x, this.p.z, .8)) { this.p.x = ox; this.p.z = oz; this.blk += dt; this.strafe *= -1; this.target = null; }
+    this.vx = (this.vx || 0) + ((this.p.x - ox) / dt - (this.vx || 0)) * Math.min(1, dt * 5); this.vz = (this.vz || 0) + ((this.p.z - oz) / dt - (this.vz || 0)) * Math.min(1, dt * 5);
+    return out;
+  }
+  aimGun(dt, sees, lim) { // the turret follows you by itself
+    let ty = Math.sin(this.walk * .11 + this.i) * .5, tp = 0;
+    if (sees) { const gy = this.fy + (this.type === 'dog' ? .85 : -.15); ty = Math.atan2(P.pos.x - this.p.x, P.pos.z - this.p.z) - this.g.rotation.y; tp = -Math.atan2(P.fy + P.eyeH - .2 - gy, Math.max(.5, Math.hypot(P.pos.x - this.p.x, P.pos.z - this.p.z))); }
+    const r = this.gun.rotation, k = Math.min(1, dt * 12); let d = ty - r.y; d = Math.atan2(Math.sin(d), Math.cos(d)); r.y += d * k; r.x += (clamp(tp, -lim, lim) - r.x) * k;
+  }
+  pose(w, a = 1) { if (this.type !== 'dog') return; for (let i = 0; i < 4; i++) { const f = w + (i === 0 || i === 3 ? 0 : Math.PI); this.legs[i].rotation.x = DOG_HIP + Math.sin(f) * .42 * a; this.knees[i].rotation.x = DOG_KNEE - Math.max(0, Math.cos(f)) * .6 * a; } }
+  animDog(dt, sees, moving) {
+    this.walk += moving ? dt * (this.ph === 'run' && (sees || this.alertT > 0) ? 15 : 10) : 0; this.amp = (this.amp || 0) + ((moving ? 1 : 0) - (this.amp || 0)) * Math.min(1, dt * 9);
+    this.pose(this.walk, this.amp); this.aimGun(dt, sees, .7); this.hd.rotation.y = sees ? 0 : Math.sin(this.walk * .15 + this.i) * .4;
+    let px = 0; if (this.fy > .05 && houses.length) { const s = Math.sin(this.g.rotation.y) * .35, c = Math.cos(this.g.rotation.y) * .35; px = -Math.atan2(floorAt(this.p.x + s, this.p.z + c, this.fy) - floorAt(this.p.x - s, this.p.z - c, this.fy), .7); } // lies along the stairs
+    this.tilt = (this.tilt || 0) + (clamp(px, -.8, .8) - (this.tilt || 0)) * Math.min(1, dt * 10);
+    this.kick = Math.max(0, (this.kick || 0) - dt * 5); this.g.rotation.x = this.tilt - this.kick * .12; this.g.rotation.z = Math.sin(this.kick * 9) * this.kick * .1;
+    this.g.position.set(this.p.x, this.fy + Math.abs(Math.sin(this.walk)) * .03 * this.amp, this.p.z);
+  }
+  animFly(dt, sees) {
+    this.walk += dt * 9; this.rotors.forEach((r, i) => r.rotation.y += dt * (i % 3 ? 31 : -31)); this.aimGun(dt, sees, 1.2);
+    const y = this.g.rotation.y, s = Math.sin(y), c = Math.cos(y), f = this.vx * s + this.vz * c, q = this.vx * c - this.vz * s; this.kick = Math.max(0, (this.kick || 0) - dt * 4);
+    this.g.rotation.x = clamp(f * .07, -.3, .3) - this.kick * .2; this.g.rotation.z = clamp(-q * .07, -.3, .3) + Math.sin(this.kick * 11) * this.kick * .25;
+    this.g.position.set(this.p.x, this.fy, this.p.z); this.shadow.position.y = .04 + flyFloor(this.p, this.fy) - this.fy;
+  }
+  fall(dt) { // wrecks: the dog tips over on its side, the drone spins down to the ground
+    const g = this.g;
+    if (this.type === 'dog') { const k = Math.min(1, this.deadT * 4); g.rotation.z = k * 1.45; g.rotation.x = this.tilt || 0; g.position.set(this.p.x, this.fy + k * .2, this.p.z); for (let i = 0; i < 4; i++) { this.legs[i].rotation.x += (.25 + i * .22 - this.legs[i].rotation.x) * Math.min(1, dt * 6); this.knees[i].rotation.x += (-1.7 - this.knees[i].rotation.x) * Math.min(1, dt * 6); } this.gun.rotation.x += (.35 - this.gun.rotation.x) * Math.min(1, dt * 5); return; }
+    const fl = flyFloor(this.p, this.fy + .3) + .17; for (const d of this.discs) d.visible = false;
+    if (this.fy > fl) {
+      this.vy = (this.vy || 0) - 13 * dt; this.fy = Math.max(fl, this.fy + this.vy * dt); g.rotation.y += dt * 7; g.rotation.x += dt * 1.3; g.rotation.z = Math.sin(this.deadT * 9) * .5; this.smk = (this.smk || 0) - dt; if (this.smk <= 0) { this.smk = .07; puff(g.position.clone(), new THREE.Vector3(0, .5, 0), 0x4a4a4c, .4, .6); }
+      if (this.fy === fl) { sfx('clang', clamp(1.4 - Math.hypot(P.pos.x - this.p.x, P.pos.z - this.p.z) / 30, .2, 1.2), panTo(this.p)); for (let k = 0; k < 5; k++) spark(new THREE.Vector3(this.p.x + rand(-.4, .4), fl + rand(0, .3), this.p.z + rand(-.4, .4)), 0xffb04a); g.rotation.x = .16; g.rotation.z = .24; }
+    }
+    g.position.set(this.p.x, this.fy, this.p.z);
+  }
   // storm the house: nearest door, stairs, then the player's floor; h.inv gives local coordinates (front door on +z)
   updRaid(dt, sees, dist) {
     const q = this.raid, h = q.h, [lx, lz] = h.inv(this.p.x, this.p.z), inB = Math.abs(lx) < HW - .1 && Math.abs(lz) < HD - .1;
@@ -2706,7 +2899,7 @@ class Bot {
     q.t += dt; if ((!pin && this.fy < .3 && (!inB || q.out)) || q.t > 40 && this.fy < .3) { this.raid = null; return this.patrol(dt); }
     if (!inB) { const n = q.dr[q.out ? 1 : 0]; [gx, gz] = n; if (!q.out && Math.hypot(lx - gx, lz - gz) < .9) q.out = true; }
     else {
-      q.out = true; if (!q.told && pin) { q.told = true; feed(EN ? '<span class="rust">A robot is in the house!</span>' : '<span class="rust">Робот зашёл в дом!</span>'); sfx('clang', .5, panTo(this.p)); }
+      q.out = true; if (!q.told && pin) { q.told = true; feed('<span class="rust">' + (this.type === 'dog' ? (EN ? 'A robodog ran into the house!' : 'Робособака забежала в дом!') : EN ? 'A robot is in the house!' : 'Робот зашёл в дом!') + '</span>'); sfx('clang', .5, panTo(this.p)); }
       if (Math.abs(lx) < 1.05 && lz < 2.4 && lz > -3.3 && this.fy < 3.2) gz = up ? -4 : 3.6;                                    // on the stairs
       else if (this.fy > 2) {
         const hole = Math.abs(lx) < 1.5 && lz > -3.62 && lz < 2.4;                                                              // between the railings at the top of the stairs
@@ -2716,11 +2909,11 @@ class Bot {
         else if (lz > -3.5 && lx * px < 0 && lz < 2.6 && pz < 2.6) { gx = lx; gz = -4.1; }
         else { gx = px; gz = pz; stop = dist < 3.2; }
       }
-      else if (up) { if (Math.abs(lx) > .4) { gz = 3.4; gx = lz < 2.8 ? lx : 0; } else gz = lz < 2.4 ? 3.4 : -4; }
+      else if (up) { if (lz < -3.3 && lx < 1.5) { gx = 2; gz = -3.95; } else if (Math.abs(lx) > .4) { gz = 3.4; gx = lz < 2.8 ? lx : 0; } else gz = lz < 2.4 ? 3.4 : -4; }
       else if (lx * px < 0 && Math.abs(lx) > .9 && lz < 2.9 && pz < 2.9) { gx = lx; gz = 3.4; }                                    // round the foot of the stairs
       else { gx = px; gz = pz; stop = dist < 3.2; }
     }
-    const w = h.tp(gx, gz), mv = !(sees && stop); if (mv) this.moveTo(w[0], w[1], dt, this.speed * (sees ? .55 : 1.05));
+    const w = h.tp(gx, gz), mv = !(sees && stop); if (mv) this.moveTo(w[0], w[1], dt, Math.min(this.speed, 3.8) * (sees ? .55 : 1.05));
     if (sees) { this.seeT += dt; this.fireCD -= dt; if (this.fireCD <= 0 && this.seeT > D.react) { this.fire(dist); this.fireCD = rand(D.fire[0], D.fire[1]) * 1.2; } } else this.seeT = Math.max(0, this.seeT - dt * 2);
     return { face: sees ? P.pos : { x: w[0], z: w[1] }, moving: mv };
   }
@@ -2744,7 +2937,7 @@ class Bot {
     if (!this.active) return;
     if (!this.alive) {
       this.shadow.visible = false; // the round shadow would tip up with the falling body and look like a toy soldier's stand
-      this.deadT += dt; this.g.rotation.x = -Math.min(this.deadT * 4, Math.PI / 2); this.g.position.y = this.fy + Math.min(this.deadT, .3) * this.scale;
+      this.deadT += dt; if (this.midY < 1) this.fall(dt); else { this.g.rotation.x = -Math.min(this.deadT * 4, Math.PI / 2); this.g.position.y = this.fy + Math.min(this.deadT, .3) * this.scale; }
       if (this.deadT > 3.5) { leaveBody(this); if (this.type === 'boss' || (this.noResp && mode === 'trek')) { this.active = false; this.g.visible = false; } else this.spawn(); }
       return;
     }
@@ -2753,13 +2946,16 @@ class Bot {
     this.losT -= dt;
     if (this.losT <= 0) { this.seesC = P.alive && dist < (this.type === 'boss' ? 60 : 38) && los(eye, pe); this.losT = .1 + Math.random() * .05; }
     const sees = P.alive && this.seesC;
-    const { face, moving } = this.raid ? this.updRaid(dt, sees, dist) : this.type === 'soldier' ? this.updSoldier(dt, sees, dist) : this.type === 'boss' ? this.updBoss(dt, sees, dist) : this.updDrone(dt, sees, dist);
-    for (const o of bots) if (o !== this && o.active && o.alive) { const dx = this.p.x - o.p.x, dz = this.p.z - o.p.z, d = Math.hypot(dx, dz), m = this.rad + o.rad; if (d < m && d > 0) { this.p.x += dx / d * (m - d) * .5; this.p.z += dz / d * (m - d) * .5; } }
-    if (this.raid || this.fy > .05) collide(this.p, .34, this.fy); else collide(this.p, this.rad);
-    if (houses.length && this.type !== 'boss') { const gf = houseOf(this.p.x, this.p.z) ? floorAt(this.p.x, this.p.z, this.fy) : 0; this.fy = this.fy - gf > .4 ? Math.max(gf, this.fy - 7 * dt) : gf; }
+    const { face, moving } = this.raid ? this.updRaid(dt, sees, dist) : this.type === 'soldier' ? this.updSoldier(dt, sees, dist) : this.type === 'boss' ? this.updBoss(dt, sees, dist) : this.type === 'dog' ? this.updDog(dt, sees, dist) : this.type === 'fly' ? this.updFly(dt, sees, dist) : this.updDrone(dt, sees, dist);
+    const fly = this.type === 'fly', wx = this.p.x, wz = this.p.z;
+    for (const o of bots) if (o !== this && o.active && o.alive && (o.type === 'fly') === fly) { const dx = this.p.x - o.p.x, dz = this.p.z - o.p.z, d = Math.hypot(dx, dz), m = this.rad + o.rad; if (d < m && d > 0) { this.p.x += dx / d * (m - d) * .5; this.p.z += dz / d * (m - d) * .5; } }
+    if (fly) collide(this.p, this.rad, this.fy - .65); else if (this.raid || this.fy > .05) collide(this.p, .34, this.fy); else collide(this.p, this.rad);
+    this.blk = Math.hypot(this.p.x - wx, this.p.z - wz) > .012 ? this.blk + dt : Math.max(0, this.blk - dt * .5);
+    if (houses.length && this.type !== 'boss' && !fly) { const gf = houseOf(this.p.x, this.p.z) ? floorAt(this.p.x, this.p.z, this.fy) : 0; this.fy = this.fy - gf > .4 ? Math.max(gf, this.fy - 7 * dt) : gf; }
     this.stuckT += dt;
     if (this.stuckT > 1.2) { if (this.p.distanceTo(this.last) < .5 && !sees) { if (this.type === 'boss') { const c = waypoints.filter(w => { const d = Math.hypot(w.x - this.p.x, w.y - this.p.z); return d > 5 && d < 15; }); if (c.length) { this.dw = c[Math.random() * c.length | 0]; this.det = 3.5; } } if (this.raid && this.fy < .3 && ++this.raid.stuck > 4) this.raid = null; if (this.raid) { const a = rand(0, 6.28); this.p.x += Math.cos(a) * .25; this.p.z += Math.sin(a) * .25; } this.target = this.zone && mode === 'trek' ? zonePick(this.zone) : waypoints[Math.random() * waypoints.length | 0]; this.alertT = 0; this.mode = 'fight'; } this.last.copy(this.p); this.stuckT = 0; }
     if (face) { const want = Math.atan2(face.x - this.p.x, face.z - this.p.z); let df = want - this.g.rotation.y; df = Math.atan2(Math.sin(df), Math.cos(df)); this.g.rotation.y += df * Math.min(1, dt * 8); }
+    if (this.midY < 1) { if (fly) this.animFly(dt, sees); else this.animDog(dt, sees, moving); if (this.flashT > 0) { this.flashT -= dt; this.g.scale.setScalar(1 + Math.max(0, this.flashT) * .8); } this.shadow.visible = true; return; }
     this.walk += moving ? dt * (this.type === 'boss' ? 4 : 9) : 0;
     this.legs[0].rotation.x = Math.sin(this.walk) * .5; this.legs[1].rotation.x = -Math.sin(this.walk) * .5;
     { const c = Math.cos(this.walk), k = moving ? 1 : .15; this.knees[0].rotation.x = Math.max(0, c) * .85 * k + .06; this.knees[1].rotation.x = Math.max(0, -c) * .85 * k + .06; this.hd.rotation.y = sees ? 0 : Math.sin(this.walk * .23 + this.i) * .35; }
@@ -2769,8 +2965,8 @@ class Bot {
     if (this.kick > 0) { this.kick = Math.max(0, this.kick - dt * 5); this.g.rotation.x = -this.kick * .22; this.g.rotation.z = Math.sin(this.kick * 9) * this.kick * .06; } else if (this.g.rotation.x || this.g.rotation.z) { this.g.rotation.x = 0; this.g.rotation.z = 0; }
   }
   fire(dist) {
-    const from = this.muzzle.getWorldPosition(new THREE.Vector3());
-    const chance = clamp((.72 - dist * .016 - (P.moving ? .2 : 0)) * D.acc * (this.type === 'boss' ? .75 : 1) * STANCE[P.stance].hit * (P.fy > 2 && this.fy < 1 ? .75 : 1), .05, .85); // a window sill covers half of the player
+    const from = this.muzzle.getWorldPosition(new THREE.Vector3()); { const e = this.eye(new THREE.Vector3()); if (!los(e, from)) from.copy(e); } // a barrel poking through a wall does not shoot through it
+    const chance = clamp((.72 - dist * .016 - (P.moving ? .2 : 0)) * D.acc * (this.type === 'boss' ? .75 : 1) * STANCE[P.stance].hit * (P.fy > 2 && (this.fy < 1 || this.type === 'fly') ? .75 : 1) * (this.midY < 1 ? .85 : 1), .05, .85); // a window sill covers half of the player
     const hit = Math.random() < chance;
     const to = new THREE.Vector3(P.pos.x, P.fy + Math.max(.25, P.eyeH - .15), P.pos.z);
     if (!hit) to.add(new THREE.Vector3(rand(-1, 1), rand(-.5, .8), rand(-1, 1)));
@@ -2782,18 +2978,19 @@ class Bot {
     if (hs.length && (!hit || hs[0].distance < dl - .25)) { end = hs[0].point; blocked = hit; bulletImpact(hs[0], dir); }
     tracer(from, end, this.type === 'soldier' ? 0x6fe8ff : 0xff6a3d);
     sfx('enemy', clamp(1 - dist / 40, .1, .7), panTo(this.p));
-    if (hit && !blocked) hurt(rand(D.dmg[0], D.dmg[1]) * (this.type === 'boss' ? .8 : 1), this);
+    if (hit && !blocked) hurt(rand(D.dmg[0], D.dmg[1]) * ({ boss: .8, dog: .55, fly: .55 }[this.type] || 1), this);
   }
 }
-const drones = [], soldiers = [];
+const drones = [], soldiers = [], dogs = [0, 1, 2].map(i => new Bot(i, 'dog')), flyers = [0, 1].map(i => new Bot(i, 'fly')); bots.push(...dogs, ...flyers);
 for (let i = 0; i < BOTS + 2; i++) { const d = new Bot(i, 'drone'), s = new Bot(i, 'soldier'); drones.push(d); soldiers.push(s); bots.push(d, s); }
 const boss = new Bot(0, 'boss'); bots.push(boss);
 function activateBots() {
-  const st = STAGES[stage], n = D.bots + (mode === 'campaign' ? stage : 0), ns = Math.round(n * st.soldiers), nd = n - ns;
+  const st = STAGES[stage], n = D.bots + (mode === 'campaign' ? stage : 0), ng = Math.min(3, (stage ? 2 : 1) + (n > 8 ? 1 : 0)), nf = stage > 1 && n > 6 ? 2 : 1, rest = n - ng - nf, ns = stage ? Math.round(rest * st.soldiers) : Math.max(1, Math.floor(rest * .25)), nd = rest - ns; // the total stays as it was
   for (const b of bots) { b.active = false; b.alive = false; b.g.visible = false; b.zone = null; b.noResp = false; }
   if (mode === 'trek' && curMap === 'les') return; // the trek puts its enemies itself, zone by zone
   drones.forEach((b, i) => { if (i < nd) { b.active = true; b.spawn(); } });
   soldiers.forEach((b, i) => { if (i < ns) { b.active = true; b.spawn(); } });
+  dogs.forEach((b, i) => { if (i < ng) { b.active = true; b.spawn(); } }); flyers.forEach((b, i) => { if (i < nf) { b.active = true; b.spawn(); } });
 }
 activateBots();
 if (STAGES[stage].map !== curMap) buildMap(STAGES[stage].map);
@@ -2810,7 +3007,7 @@ function hurt(d, bot) {
   if (mode === 'online') { netHit(myId, d); if (bot && bot.p) showDir(bot.p); return; }
   P.hp -= d; sfx('hurt', .5); vibrate(35); shake(.12); if (bot && bot.p) showDir(bot.p);
   $('dmg').style.transition = 'none'; $('dmg').style.opacity = .85; requestAnimationFrame(() => { $('dmg').style.transition = 'opacity .5s'; $('dmg').style.opacity = 0; });
-  if (P.hp <= 0) { P.hp = 0; P.alive = false; P.deaths++; P.respT = 2.5; center(_('Вас подбили!'), 2.5); feed(bot === 'self' ? _('Вы попали под свой взрыв') : bot && bot.animal ? _('Вас сбил <span class="rust">кабан</span>') : bot && bot.type === 'boss' ? _('<span class="rust">Босс</span> подбил вас') : bot && bot.type === 'soldier' ? _('<span class="rust">Штурмовик</span> подбил вас') : _('<span class="rust">Ржавый</span> подбил вас')); }
+  if (P.hp <= 0) { P.hp = 0; P.alive = false; P.deaths++; P.respT = 2.5; center(_('Вас подбили!'), 2.5); feed(bot === 'self' ? _('Вы попали под свой взрыв') : bot && bot.animal ? _('Вас сбил <span class="rust">кабан</span>') : bot && bot.type === 'boss' ? _('<span class="rust">Босс</span> подбил вас') : bot && bot.type === 'dog' ? _('<span class="rust">Робособака</span> подбила вас') : bot && bot.type === 'fly' ? _('<span class="rust">Летающий дрон</span> подбил вас') : bot && bot.type === 'soldier' ? _('<span class="rust">Робот-штурмовик</span> подбил вас') : _('<span class="rust">Ржавый</span> подбил вас')); }
   hud();
 }
 function spawnPlayer(first) {
@@ -3048,7 +3245,7 @@ function buildAnimal(kind) {
 class Animal {
   constructor(kind) {
     this.type = kind; this.animal = true; this.scale = 1; this.rad = kind === 'deer' ? .5 : .55;
-    Object.assign(this, buildAnimal(kind));
+    this.midY = 1.1; Object.assign(this, buildAnimal(kind));
     this.g.traverse(o => { if (o.isMesh) { o.userData.bot = this; botMeshes.push(o); } });
     this.head.userData.head = true;
     this.alive = false; this.g.visible = false; this.p = new THREE.Vector3(); this.walk = 0; this.respT = 0; scene.add(this.g);
@@ -3111,7 +3308,7 @@ function trekBegin() {
   buildMap('les'); // fresh map: gate closed again, bots switched off by activateBots
   trek.phase = 'yard'; bossPhase = false;
   playerSpawns = [[1, 84], [3, 84], [1, 82]]; spawnPlayer();
-  trekGroup(drones.slice(0, TN[diff][0]), TZ.yard);
+  trekGroup(drones.slice(0, TN[diff][0] - 1), TZ.yard); trekGroup(flyers.slice(0, 1), TZ.yard);
   animals.forEach(a => { const w = animalSpot(25); if (w) a.spawn(w.x, w.y); });
 }
 function trekTick(dt) {
@@ -3122,12 +3319,12 @@ function trekTick(dt) {
     const i = boxes.indexOf(trek.gateBox); if (i >= 0) boxes.splice(i, 1);
     const j = solids.indexOf(trek.gate); if (j >= 0) solids.splice(j, 1);
     sfx('clang', 3); sfx('reload', .8); playerSpawns = [[0, 56], [-3, 55], [3, 55]];
-    trekGroup(drones.slice(0, TN[diff][1]), TZ.forest);
+    { const g = TN[diff][1] > 2 ? 2 : 1; trekGroup(dogs.slice(0, g), TZ.forest); trekGroup(drones.slice(0, TN[diff][1] - g), TZ.forest); }
     center(_('Ворота открыты! Идите через поле и лес к складу'), 4); feed(_('🌲 В лесу звери: олени убегают, кабаны нападают. Лук «Сокол» бьёт тихо'));
   } else if (trek.phase === 'wild' && P.alive && P.pos.z < -57.5 && Math.abs(P.pos.x) < 21.5) {
     trek.phase = 'base'; playerSpawns = [[0, -59.5], [-2.5, -59.5], [2.5, -59.5]];
     const n = TN[diff][2], ns = Math.floor(n / 2);
-    trekGroup(soldiers.slice(0, ns), TZ.base); trekGroup(drones.slice(TN[diff][1], TN[diff][1] + n - ns), TZ.base);
+    trekGroup(soldiers.slice(0, ns), TZ.base); trekGroup(drones.slice(TN[diff][1], TN[diff][1] + n - ns - 2), TZ.base); trekGroup([dogs[2], flyers[1]], TZ.base);
     center(_('Склад! Зачистите его: ') + n + _(' врагов'), 3.5); sfx('boom', .3);
   } else if (trek.phase === 'base' && !bossPhase && trekLeft(TZ.base) === 0) {
     bossPhase = true; boss.zone = TZ.base; boss.active = true; boss.spawn(); shake(.4);
@@ -3171,7 +3368,7 @@ function zoomBtn() { $('bZoom').classList.toggle('hidden', !(W[wi].zoom || canAd
 function onKill(head, how) {
   if (mode === 'online') { sfx('kill', 1); feed(_('Учебный дрон сбит') + (head ? ' 🎯' : '')); return; }
   vibrate([15, 30, 15]);
-  P.kills++; const c = COIN[diff] + (head ? 5 : 0) + (lastKill && lastKill.type === 'soldier' ? 5 : 0) + (lastKill && lastKill.animal && how === ' 🏹' ? 10 : 0); roundCoins += c; bank += c; saveWallet(); sfx('kill', 1);
+  P.kills++; const c = COIN[diff] + (head ? 5 : 0) + (lastKill && ['soldier', 'dog', 'fly'].includes(lastKill.type) ? 5 : 0) + (lastKill && lastKill.animal && how === ' 🏹' ? 10 : 0); roundCoins += c; bank += c; saveWallet(); sfx('kill', 1);
   feed((lastKill && lastKill.animal ? _('Добыча: <span class="rust">') : _('Вы уничтожили <span class="rust">')) + ENEMY_NAME[lastKill ? lastKill.type : 'drone'] + '</span>' + (head ? ' 🎯' : '') + (how || '') + ' <span class="gold">+' + c + ' 🪙</span>');
   if (mode === 'campaign' && !bossPhase && lastKill && lastKill.type !== 'boss') { stageKills++; if (stageKills >= STAGES[stage].goal) startBoss(); }
   hud();
@@ -3261,7 +3458,7 @@ function explode(p, w, enemy, ghost) {
   }
   for (const b of bots) {
     if (!b.active || !b.alive) continue;
-    const d = Math.hypot(p.x - b.p.x, (p.y - (b.fy || 0) - 1) * .7, p.z - b.p.z);
+    const d = Math.hypot(p.x - b.p.x, (p.y - (b.fy || 0) - b.blastY) * .7, p.z - b.p.z);
     if (d < r) { any = true; b.boomHit = true; blastMark(b, p); if (b.damage(w.proj.dmg * (1 - d / r * .6))) onKill(false, ' 💥'); b.boomHit = false; }
   }
   for (const a of animals) {
@@ -3508,7 +3705,7 @@ function bulletImpact(h, dir) {
 }
 // bullet hits an enemy: bright burst of sparks + metal bits fly out, enemy flinches back
 function enemyHitFx(b, p, dir, head) {
-  const lo = lowFx(), robot = b && b.type !== 'soldier' && !b.animal;
+  const lo = lowFx(), robot = b && !b.animal;
   const back = dir ? dir.clone().negate() : new THREE.Vector3(0, 0, 1);
   const n = lo ? 4 : head ? 10 : 7;
   for (let k = 0; k < n; k++) fly(p, back.clone().multiplyScalar(rand(2, 6)).add(new THREE.Vector3(rand(-3, 3), rand(-1, 4), rand(-3, 3))), robot ? streakMat.hot : streakMat.blue, rand(.1, .22));
@@ -3551,16 +3748,16 @@ function addMark(b, p, big = 1) {
 // soot mark from a blast: put it on the robot's surface facing the blast (before it floated in the air next to the enemy)
 const _mr = new THREE.Raycaster();
 function blastMark(b, p) {
-  const c = new THREE.Vector3(b.p.x, (b.fy || 0) + 1.1 * b.scale, b.p.z), from = new THREE.Vector3(p.x, c.y, p.z);
+  const c = new THREE.Vector3(b.p.x, (b.fy || 0) + b.midY, b.p.z), from = new THREE.Vector3(p.x, c.y, p.z);
   const dir = c.clone().sub(from); const len = dir.length(); if (len < .05) return;
   _mr.set(from, dir.normalize()); _mr.far = len + 1; _mr.camera = camera;
   const h = _mr.intersectObject(b.g, true).find(o => o.object.visible && !b.marks?.includes(o.object) && o.object.material !== markRim && o.object.material !== markMat);
   if (h) addMark(b, h.point, 1.4);
 }
 function clearMarks(b) { if (b.marks) b.marks.forEach(o => o.parent && o.parent.remove(o)); b.marks = []; }
-// robots (drones, boss) lose the head unit on a head shot or explosion; soldiers only drop the helmet look-alike? no: soldiers stay whole
+// robots lose the head unit on a head shot or explosion; the flying drone stays in one piece
 function knockOff(b) {
-  if (b.type === 'soldier') return;
+  if (b.type === 'fly') return; // the drone falls as one piece
   if (!b.hd.visible) return; const lost = [b.hd];
   const part = new THREE.Group(), k0 = cloneVis(b.hd); k0.position.set(0, 0, 0); k0.rotation.set(0, 0, 0); part.add(k0); b.hd.visible = false;
   part.scale.setScalar(b.scale);
@@ -3724,7 +3921,7 @@ function assistDir() {
   let best = null, bestA = 1;
   for (const b of bots) {
     if (!b.active || !b.alive) continue;
-    const c = new THREE.Vector3(b.p.x, (b.fy || 0) + 1.2 * b.scale, b.p.z), d = c.clone().sub(camera.position), dist = d.length(); d.normalize();
+    const c = new THREE.Vector3(b.p.x, (b.fy || 0) + b.aimY, b.p.z), d = c.clone().sub(camera.position), dist = d.length(); d.normalize();
     const a = Math.acos(clamp(fwd.dot(d), -1, 1)), lim = clamp(1.1 / dist, .03, .09) * (zoom ? .4 : 1);
     if (a < lim && a < bestA && los(camera.position.clone(), c)) { bestA = a; best = d; }
   }
@@ -4262,7 +4459,7 @@ function drawMap() {
   for (const h of houses) { mm.fillStyle = 'rgba(255,196,110,.45)'; const a = h.tp(-6, -5), b = h.tp(6, 5); mm.fillRect((Math.min(a[0], b[0]) + H) * sc, (Math.min(a[1], b[1]) + H) * sc, Math.abs(a[0] - b[0]) * sc, Math.abs(a[1] - b[1]) * sc); }
   if (veh) { const x = (veh.x + H) * sc, y = (veh.z + H) * sc; mm.fillStyle = '#fff'; mm.beginPath(); mm.arc(x, y, 8, 0, 7); mm.fill(); mm.fillStyle = '#ff8a1f'; mm.beginPath(); mm.arc(x, y, 6.5, 0, 7); mm.fill(); mm.font = '9px sans-serif'; mm.textAlign = 'center'; mm.textBaseline = 'middle'; mm.fillText('🚜', x, y + .5); }
   mm.fillStyle = '#3ddc84'; for (const p of packs) if (p.g.visible) mm.fillRect((p.x + H) * sc - 3, (p.z + H) * sc - 3, 6, 6);
-  for (const b of bots) if (b.active && b.alive) { mm.fillStyle = b.type === 'boss' ? '#ffcc00' : b.type === 'soldier' ? '#6fe8ff' : b.seeT > 0 ? '#ff3b3b' : '#ff8a3d'; mm.beginPath(); mm.arc((b.p.x + H) * sc, (b.p.z + H) * sc, b.type === 'boss' ? 9 : 5, 0, 7); mm.fill(); }
+  for (const b of bots) if (b.active && b.alive) { mm.fillStyle = b.type === 'boss' ? '#ffcc00' : b.type === 'soldier' ? '#6fe8ff' : b.type === 'fly' ? '#d9a0ff' : b.type === 'dog' ? '#ffffff' : b.seeT > 0 ? '#ff3b3b' : '#ff8a3d'; mm.beginPath(); mm.arc((b.p.x + H) * sc, (b.p.z + H) * sc, b.type === 'boss' ? 9 : 5, 0, 7); mm.fill(); }
   if (mode === 'trek' && curMap === 'les') trekMap();
   if (P.alive) {
     mm.save(); mm.translate((P.pos.x + H) * sc, (P.pos.z + H) * sc); mm.rotate(-P.yaw);
@@ -4355,7 +4552,7 @@ function frame() {
   // the barrel points at what the crosshair is on: measure the distance to it a few times a second
   aimT -= dt; if (aimT <= 0 && state === 'play') {
     aimT = .1; ray.setFromCamera(new THREE.Vector2(0, 0), camera); ray.far = 60;
-    const ah = ray.intersectObjects([...solids, ...botMeshes, ...remoteMeshes, ground], false).find(x => !(x.object.userData.bot && !x.object.userData.bot.alive));
+    const ah = ray.intersectObjects([...solids, ...botMeshes.filter(m => m.userData.bot.alive), ...remoteMeshes, ground], false)[0];
     aimD += ((ah ? clamp(ah.distance, 2.5, 60) : 60) - aimD) * .5;
   }
   adsT += ((ads && reloadT <= 0 ? 1 : 0) - adsT) * Math.min(1, dt * 12);
@@ -4373,7 +4570,7 @@ function frame() {
   flashLight.intensity = flashT > 0 ? 6 : 0;
   updateFx(dt); updateProjs(dt); updateArrows(dt); updateBodies(dt); updateMines();
   const fov = zoom ? 24 : 75 - (drawing ? 12 * drawT / BOW_FULL : 0) - adsT * 13; if (Math.abs(camera.fov - fov) > .1) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 14); camera.updateProjectionMatrix(); }
-  mmT -= dt; if (mmT <= 0) { drawMap(); mmT = .1; }
+  mmT -= dt; if (mmT <= 0) { drawMap(); humTick(); mmT = .1; }
   drawScene();
   recTick(dt);
 }
