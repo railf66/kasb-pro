@@ -202,7 +202,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 <div id="menu" class="screen">
   <div class="card">
     <div class="logo">СТАЛЬНОЙ<br>ДВОР<span>3 ЭТАПА · БОССЫ · МАГАЗИН</span></div>
-    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 24.12 · r26</div>
+    <div id="verLbl" style="font-size:11px;opacity:.55;margin:-4px 0 6px">версия 24.12 · r27</div>
     <p class="sub">Ржавые роботы захватили склад, город и завод. Пройдите три этапа и победите босса в конце каждого.<br>Или выберите «Схватку»: 3 минуты боя на счёт.</p>
     <div class="diff" id="modeSel"><button data-m="campaign">Кампания</button><button data-m="trek">🌲 Вылазка</button><button data-m="skirmish">Схватка</button><button data-m="online">🌐 Онлайн</button></div>
     <div id="netBox" class="hidden"><label class="help" style="display:block;margin:4px 0">Ваше имя в игре</label><input id="nick" maxlength="16" autocomplete="off"></div>
@@ -242,6 +242,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
       <input type="range" id="sens" min="0.4" max="2.2" step="0.1">
       <label>Графика</label>
       <div class="diff" id="qSel"><button data-q="auto">Авто</button><button data-q="low">Низкая</button><button data-q="mid">Средняя</button><button data-q="high">Высокая</button></div>
+      <p class="help hidden" id="softNote" style="margin:4px 0 8px"></p>
       <label>Кнопки на экране</label>
       <div class="diff" id="bSel"><button data-b="0">Обычные</button><button data-b="1">Крупные</button></div>
       <label>Помощь в прицеливании</label>
@@ -297,7 +298,7 @@ canvas#gl{display:block;position:fixed;inset:0;width:100%;height:100%}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.GAME_BUILD = '2026-12-24-r26';
+window.GAME_BUILD = '2026-12-24-r27';
 // if the game cannot start (old browser, weak video card), show why right on the screen instead of a black page
 (function () {
   function show(t) {
@@ -408,7 +409,7 @@ setDiff(diff);
 // ---------- renderer ----------
 // SOFT: the browser draws without a graphics card (no driver, or hardware acceleration is off): start with the light picture at once
 const SOFT = (() => { try { const g = document.createElement('canvas').getContext('webgl2'), e = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(e ? e.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return /basic render|swiftshader|llvmpipe|softpipe|software/i.test(n); } catch (e) { return false; } })();
-if (SOFT) autoPR = Math.min(autoPR, .7);
+if (SOFT) { autoPR = Math.min(autoPR, .7); if (SET.q !== 'low') SET.q = 'auto'; } // a saved High would crawl here
 const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: !isTouch && !(SOFT && SET.q === 'auto'), powerPreference: 'high-performance' });
 renderer.setPixelRatio(SET.q === 'auto' ? autoPR : QPR[SET.q]);
 renderer.setSize(innerWidth, innerHeight);
@@ -4000,6 +4001,7 @@ $('resume').onclick = () => { paused = false; window.kpGP && kpGP(1); $('pause')
 function pauseGame() { if (state !== 'play' || paused) return; paused = true; window.kpGP && kpGP(0); mouseDown = false; firing = false; $('pause').classList.remove('hidden'); }
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pauseGame(); look.id = null; joy.id = null; joy.x = joy.y = 0; if (AC && AC.state === 'running') AC.suspend(); } else if (AC) AC.resume(); });
 function applySettings() {
+  if (SOFT) { $('softNote').classList.remove('hidden'); $('softNote').textContent = EN ? 'This browser draws without a graphics card, so the game uses the light picture. For the full one, turn on graphics acceleration: browser settings, System.' : 'Браузер рисует без видеокарты, поэтому картинка лёгкая. Для полной включите ускорение графики: настройки браузера, раздел «Система».'; }
   renderer.setPixelRatio(SET.q === 'auto' ? autoPR : QPR[SET.q]); renderer.setSize(innerWidth, innerHeight);
   wGeo.setDrawRange(0, SET.q === 'low' ? 300 : SET.q === 'mid' ? 600 : WN);
   $('touch').classList.toggle('big', !!SET.big); $('fps').classList.toggle('hidden', !SET.fps);
@@ -4277,12 +4279,12 @@ function frame() {
   requestAnimationFrame(frame);
   const rd = clock.getDelta(), dt = Math.min(rd, .05);
   // the menu already draws the map: if even that crawls right after loading, reload once with the light picture (HQ is then off, so it cannot repeat)
-  if (HQ && SET.q === 'auto' && state === 'menu' && !document.hidden && performance.now() < 25000 && !$('menu').classList.contains('hidden')) {
-    if (rd > .12) { if (++menuJam === 6) { let ok = false; try { localStorage.setItem('sd_slow', '1'); ok = localStorage.getItem('sd_slow') === '1'; } catch (e) {} if (ok) { location.reload(); return; } } } else menuJam = 0;
+  if (HQ && state === 'menu' && !document.hidden && performance.now() < 25000 && !$('menu').classList.contains('hidden')) {
+    if (rd > .12) { if (++menuJam === 6) { let ok = false; try { localStorage.setItem('sd_slow', '1'); ok = localStorage.getItem('sd_slow') === '1'; } catch (e) {} if (ok) { if (SET.q !== 'auto') { SET.q = 'auto'; saveSet(); } location.reload(); return; } } } else menuJam = 0;
   }
   // very slow frames in a row: drop straight to the light picture instead of stepping down for a minute
-  if (rd > .18 && SET.q === 'auto' && state === 'play' && !paused && !document.hidden) {
-    if (++jam === 4) { if (HQ && slowStep < 2) { slowStep = 2; slowN = 0; try { localStorage.setItem('sd_slow', '1'); } catch (e) {} } if (autoPR > .6) { autoPR = .6; renderer.setPixelRatio(autoPR); renderer.setSize(innerWidth, innerHeight); wGeo.setDrawRange(0, 400); } }
+  if (rd > .18 && (SET.q === 'auto' || HQ) && state === 'play' && !paused && !document.hidden) {
+    if (++jam === 4) { if (SET.q !== 'auto') { SET.q = 'auto'; saveSet(); autoPR = Math.min(autoPR, renderer.getPixelRatio()); applySettings(); } if (HQ && slowStep < 2) { slowStep = 2; slowN = 0; try { localStorage.setItem('sd_slow', '1'); } catch (e) {} } if (autoPR > .6) { autoPR = .6; renderer.setPixelRatio(autoPR); renderer.setSize(innerWidth, innerHeight); wGeo.setDrawRange(0, 400); } }
   } else jam = 0;
   fpsN++; fpsT += clock.elapsedTime - fpsLast; fpsLast = clock.elapsedTime;
   if (fpsT >= 2) {
