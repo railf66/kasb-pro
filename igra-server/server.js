@@ -134,16 +134,17 @@ function countKHit(q, ip) {
   kstDirty = true;
 }
 // ---------- Other sites (getyordamchi.uz, relax-mind.uz): /shit from count.js on each site; shown in the same summary ----------
-const KSITE = { gy: 'getyordamchi.uz', rm: 'relax-mind.uz' };
+const KSITE = { gy: 'getyordamchi.uz', rm: 'relax-mind.uz', cs: 'creastudio.uz' }; // cs also sends lesson / cert (finished lessons and whole courses)
 const SPAGE = { '/': 'Главная', '/uz/': 'Главная UZ', '/taro/': 'Таро', '/privacy': 'Политика', '/privacy.html': 'Политика' };
 function countSHit(q, ip) {
   const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 60) return; // flood guard per IP per minute
   const site = String(q.get('site') || ''); if (!KSITE[site]) return;
-  const e = ['open', 'click'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
+  const e = ['open', 'click', 'lesson', 'cert'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
   const d = kDay(dayKey()), ss = d.sites || (d.sites = {});
   const x = ss[site] || (ss[site] = { uniq: 0, nw: 0, views: 0, clicks: 0, pages: {}, src: {}, me: 0 });
   if (q.get('me') === '1') { x.me++; kstDirty = true; return; } // owner's own devices: kept apart
   if (e === 'click') { x.clicks++; kstDirty = true; return; }
+  if (e === 'lesson' || e === 'cert') { x.les = (x.les || 0) + 1; if (e === 'cert') x.cert = (x.cert || 0) + 1; kstDirty = true; return; } // the last lesson of a course comes as cert
   x.views++;
   let pg = String(q.get('p') || '/').toLowerCase().replace(/[^a-z0-9/._-]/g, '').slice(0, 48) || '/';
   if (!x.pages[pg] && Object.keys(x.pages).length >= 40) pg = 'другие';
@@ -154,8 +155,9 @@ function countSHit(q, ip) {
 }
 const sName = p => SPAGE[p] || p.replace(/^\/|\/$/g, '');
 function sSum(site, keys) {
-  const t = { uniq: 0, nw: 0, views: 0, clicks: 0, pages: {}, src: {} };
+  const t = { uniq: 0, nw: 0, views: 0, clicks: 0, les: 0, cert: 0, pages: {}, src: {} };
   for (const k of keys) { const x = kst.days[k] && kst.days[k].sites && kst.days[k].sites[site]; if (!x) continue;
+    t.les += x.les || 0; t.cert += x.cert || 0;
     t.uniq += x.uniq; t.nw += x.nw; t.views += x.views; t.clicks += x.clicks;
     for (const p in x.pages) t.pages[p] = (t.pages[p] || 0) + x.pages[p];
     for (const s in x.src) t.src[s] = (t.src[s] || 0) + x.src[s]; }
@@ -165,11 +167,11 @@ const topList = (o, nm, n) => Object.keys(o).sort((a, b) => o[b] - o[a]).slice(0
 function sText() {
   const tk = dayKey(), w7 = lastDays(7);
   return Object.keys(KSITE).map(site => {
-    const t = sSum(site, [tk]), w = sSum(site, w7), gy = site === 'gy';
+    const t = sSum(site, [tk]), w = sSum(site, w7), gy = site === 'gy', cs = site === 'cs';
     return `\n\n🌐 ${KSITE[site]} за ${ddmm(tk)}\n` +
-      `Людей: ${t.uniq} (новых ${t.nw}), просмотров страниц: ${t.views}` + (gy ? `, нажали на бота/контакт: ${t.clicks}` : '') + '\n' +
+      `Людей: ${t.uniq} (новых ${t.nw}), просмотров страниц: ${t.views}` + (gy ? `, нажали на бота/контакт: ${t.clicks}` : '') + '\n' + (cs ? `Пройдено уроков: ${t.les}, курсов целиком: ${t.cert}\n` : '') +
       (t.views ? `Страницы: ${topList(t.pages, sName, 6)}\nОткуда: ${topList(t.src, s => KSRC[s], 6) || 'нет данных'}\n` : '') +
-      `За 7 дней: людей ${w.uniq}, новых ${w.nw}` + (gy ? `, нажали на бота ${w.clicks}` : '');
+      `За 7 дней: людей ${w.uniq}, новых ${w.nw}` + (gy ? `, нажали на бота ${w.clicks}` : '') + (cs ? `, уроков ${w.les}, курсов ${w.cert}` : '');
   }).join('');
 }
 function sPage() {
@@ -180,7 +182,7 @@ function sPage() {
     const dayRows = days.map(k => { const x = sSum(site, [k]); return `<tr><td>${ddmm(k)}</td><td>${x.uniq}</td><td>${x.nw}</td><td>${x.views}</td><td>${x.clicks}</td></tr>`; }).join('');
     return `<h1 style="margin-top:28px">${KSITE[site]}</h1>
 <div class="cards"><div class="c"><b>${t.uniq}</b><span>человек сегодня</span></div><div class="c"><b>${t.nw}</b><span>из них новых</span></div>
-<div class="c"><b>${t.views}</b><span>просмотров страниц</span></div><div class="c"><b>${t.clicks}</b><span>нажали на бота/контакт</span></div></div>
+<div class="c"><b>${t.views}</b><span>просмотров страниц</span></div><div class="c"><b>${t.clicks}</b><span>нажали на бота/контакт</span></div>${site === 'cs' ? `<div class="c"><b>${t.les}</b><span>уроков пройдено (за 7 дней ${w.les})</span></div><div class="c"><b>${t.cert}</b><span>курсов целиком (за 7 дней ${w.cert})</span></div>` : ''}</div>
 <div class="me">Ваши заходы сегодня: <b>${me ? me.me : 0}</b> (не входят в цифры).<br><a href="https://${KSITE[site]}/?me=1">Это мой телефон — не считать меня</a></div>
 <h2>Сегодня: страницы</h2><table><tr><th>Страница</th><th>Просм.</th></tr>${rows(t.pages, sName)}</table>
 <h2>Сегодня: откуда пришли</h2><table><tr><th>Откуда</th><th>Людей</th></tr>${rows(t.src, s => KSRC[s])}</table>
