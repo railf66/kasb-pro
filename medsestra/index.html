@@ -145,6 +145,13 @@ td:first-child{font-weight:600;white-space:nowrap}
 .out .wide{grid-column:1/-1;background:var(--surface);border:1px solid var(--line)}
 .tip b{color:var(--fg)}
 .upd{border-left:5px solid var(--accent);font-size:14px;line-height:1.45}.upd h3{margin:0 0 6px}.upd p{margin:6px 0}.upd ul{margin:6px 0 10px;padding-left:18px}.upd li{margin:8px 0}.updl{appearance:none;background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--fg);text-decoration:underline;text-align:left;cursor:pointer}
+.trlen button{padding:10px 6px;line-height:1.25}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--surface));font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.exrules{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.exrules li{margin:6px 0}
+.extime{font-variant-numeric:tabular-nums}.extime.low{color:#ff9b91}
+.exby{display:flex;flex-direction:column;gap:6px}
+.exerr summary{cursor:pointer;font-weight:700}.exe{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:14px;line-height:1.45}.exe p{margin:6px 0 0}
 .hub{display:inline-block;color:var(--navy-fg);opacity:.8;font-size:13px;text-decoration:none;margin-bottom:10px}
 .hub:hover{opacity:1}
 .metro{display:grid;place-items:center;padding:6px 0}
@@ -542,11 +549,13 @@ function srcBlock(){const ru=lang==='ru';const L=(GCFG.sources[lang]||GCFG.sourc
   return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца. Не заменяет медицинское образование и не даёт допуска к работе медсестрой. Нормы и стандарты обновляются: перед работой сверяйтесь с действующими редакциями.':'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Tibbiy ta\'limni almashtirmaydi va hamshira bo\'lib ishlashga ruxsat bermaydi. Me\'yor va standartlar yangilanadi: ishdan oldin amaldagi tahrirlari bilan solishtiring.'}</p></details>`}
 /* «Курс обновлён»: карточка на главной, пока человек не нажмёт «Понятно» (ms_updSeen). Прогресс не трогает.
    Изменённые уроки помечены полем upd в lessons.js. При следующем обновлении поменять id и тексты. */
-const UPD={id:'2026-12-23',
-ru:{h:'🔄 Курс обновлён 23 декабря 2026',p:'Мы заменили источники: теперь это санитарные нормы Узбекистана и международные правила реанимации и первой помощи 2025 года.',ask:'Перечитайте изменённые уроки, даже если уже прошли их:',keep:'Ваш прогресс, экзамены и свидетельство сохранились.',ok:'Понятно',les:'🔄 Обновлено 23.12.2026:'},
-uz:{h:'🔄 Kurs 2026-yil 23-dekabrda yangilandi',p:"Manbalarni almashtirdik: endi bular O'zbekiston sanitariya normalari hamda reanimatsiya va birinchi yordamning 2025-yilgi xalqaro qoidalari.",ask:"O'zgargan darslarni, avval o'tgan bo'lsangiz ham, qayta o'qing:",keep:"Natijangiz, imtihonlaringiz va guvohnomangiz saqlanib qoldi.",ok:'Tushunarli',les:'🔄 23.12.2026 yangilandi:'}};
-function updCard(){if(store.get('updSeen','')===UPD.id)return '';const T=UPD[lang];
-  return `<div class="card upd"><h3>${T.h}</h3><p>${T.p}</p><p>${T.ask}</p><ul>${LESSONS.filter(x=>x.upd).map(x=>`<li><button class="updl" type="button" data-upd="${x.id}">${tr(x.t)}</button><br>${tr(x.upd)}</li>`).join('')}</ul>${done.size||grades.size?`<p>${T.keep}</p>`:''}<button class="btn ghost" id="updOk" type="button">${T.ok}</button></div>`}
+const UPD={id:'2026-12-24',
+ru:{h:'🔄 Курс обновлён 24 декабря 2026',nw:'Новое в «Тренажёре»: выбирайте 10 вопросов, 30 вопросов или пробный экзамен по всем уровням. Вопросов стало больше: было 131, теперь 200.',nwB:'Открыть «Тренажёр»',p:'23 декабря мы заменили источники: теперь это санитарные нормы Узбекистана и международные правила реанимации и первой помощи 2025 года.',ask:'Перечитайте изменённые уроки, даже если уже прошли их:',keep:'Ваш прогресс, экзамены и свидетельство сохранились.',ok:'Понятно',les:'🔄 Обновлено 23.12.2026:'},
+uz:{h:'🔄 Kurs 2026-yil 24-dekabrda yangilandi',nw:"«Mashq» bo'limida yangilik: 10 ta savol, 30 ta savol yoki barcha darajalar bo'yicha sinov imtihonini tanlang. Savollar ko'paydi: 131 ta edi, endi 200 ta.",nwB:"«Mashq»ni ochish",p:"23-dekabrda manbalarni almashtirdik: endi bular O'zbekiston sanitariya normalari hamda reanimatsiya va birinchi yordamning 2025-yilgi xalqaro qoidalari.",ask:"O'zgargan darslarni, avval o'tgan bo'lsangiz ham, qayta o'qing:",keep:"Natijangiz, imtihonlaringiz va guvohnomangiz saqlanib qoldi.",ok:'Tushunarli',les:'🔄 23.12.2026 yangilandi:'}};
+const UPD_PREV='2026-12-23'; // кто уже нажал «Понятно» на карточке 23 декабря, список уроков второй раз не видит
+function updCard(){const seen=store.get('updSeen','');if(seen===UPD.id)return '';const T=UPD[lang];
+  const les=seen===UPD_PREV?'':`<p>${T.p}</p><p>${T.ask}</p><ul>${LESSONS.filter(x=>x.upd).map(x=>`<li><button class="updl" type="button" data-upd="${x.id}">${tr(x.t)}</button><br>${tr(x.upd)}</li>`).join('')}</ul>`;
+  return `<div class="card upd"><h3>${T.h}</h3><p>${T.nw}</p><p><button class="updl" id="updTr" type="button">${T.nwB}</button></p>${les}${done.size||grades.size?`<p>${T.keep}</p>`:''}<button class="btn ghost" id="updOk" type="button">${T.ok}</button></div>`}
 
 function home(){
   const L=U();const total=LESSONS.length;const d=LESSONS.filter(x=>done.has(x.id)).length;
@@ -574,6 +583,7 @@ function home(){
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{S.id=b.dataset.id;go('lesson')});
   bindGrades();
   const uo=$('#updOk');if(uo)uo.onclick=()=>{store.set('updSeen',UPD.id);render()};
+  const ut=$('#updTr');if(ut)ut.onclick=()=>{S.tab=2;go('home')};
   document.querySelectorAll('[data-upd]').forEach(b=>b.onclick=()=>{S.id=b.dataset.upd;go('lesson')});
   const r=$('#reset');r.onclick=()=>{if(r.dataset.c){done=new Set();store.set('done',[]);grades=new Set();store.set('grades',[]);render()}else{r.dataset.c=1;r.textContent=lang==='ru'?'Нажмите ещё раз, чтобы сбросить':'Tozalash uchun yana bosing'}};
 }
@@ -664,7 +674,7 @@ function bindCommon(){
   document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;store.set('lang',lang);document.documentElement.lang=lang;render()});
   document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=+b.dataset.tab;if(S.tab!==1)mtStop();render()});
 }
-function render(){({home,lesson,quiz,result,exam,examRes,trq,trr})[S.screen]();bindCommon()}
+function render(){({home,lesson,quiz,result,exam,examRes,trq,trr,tre,trer})[S.screen]();bindCommon()}
 function go(s){if(s!=='home')mtStop();S.screen=s;render();window.scrollTo(0,0)}
 // Тренажёр: банк вопросов. Формат: [уровень, RU [вопрос, [верный, ...неверные], пояснение], UZ [...]]
 // Верный ответ всегда первый — варианты перемешиваются при показе. Без лекарств и доз.
@@ -934,44 +944,208 @@ const TRQ=[
  ["Jabrlanuvchi sovqotyapti va shokda (rangpar, sovuq ter). Tez yordam kelguncha nima yordam beradi?",["Yotqizish, ustini yopish, tinchlantirish, ovqat bermaslik","Isinish uchun spirtli ichimlik berish","Yurishga majburlash","Suv quyish"],"Issiqlik va tinchlik shok rivojlanishini sekinlashtiradi. Spirtli ichimlik xavfli."]],
 [2,["Человек тонул, его вытащили, он не дышит. Что делать?",["Вызвать 103 и начать СЛР","Выливать воду, держа вниз головой","Ждать, пока откашляется","Растирать полотенцем"],"Не тратьте время на «выливание воды». Утонувшему не хватает воздуха, поэтому обученный спасатель начинает с 5 вдохов (ERC 2025), дальше 30 нажатий : 2 вдоха. Не умеете делать вдохи — давите на грудь."],
  ["Odam cho'kayotgan edi, uni chiqarib olishdi, nafas olmayapti. Nima qilish kerak?",["103 ni chaqirib, YO'Rni boshlash","Boshini pastga qilib suvini to'kish","Yo'talishini kutish","Sochiq bilan ishqalash"],"«Suvini to'kish»ga vaqt sarflamang. Cho'kkan odamga havo yetishmaydi, shuning uchun o'rgatilgan qutqaruvchi 5 ta nafasdan boshlaydi (ERC 2025), keyin 30 bosish : 2 nafas. Nafas berishni bilmasangiz — ko'krakni bosing."]],
+// ===== Добавлено 24.12.2026 (номера 131–199). Новые вопросы — только в конец списка =====
+[0,["Сколько всего длится мытьё рук водой с мылом (вместе с ополаскиванием и сушкой)?",["40–60 секунд","5–10 секунд","10–15 секунд","Не меньше 5 минут"],"ВОЗ рекомендует 40–60 секунд на всю процедуру: за меньшее время не успеть обработать пальцы, ногти и запястья."],
+ ["Qo'lni sovun va suv bilan yuvish (chayish va quritish bilan birga) jami qancha davom etadi?",["40–60 soniya","5–10 soniya","10–15 soniya","Kamida 5 daqiqa"],"JSST butun jarayon uchun 40–60 soniya tavsiya qiladi: bundan kam vaqtda barmoqlar, tirnoqlar va bilaklarni ishlab ulgurib bo'lmaydi."]],
+[0,["Вы подошли, чтобы помочь пациенту сесть. Когда обработать руки?",["До того, как коснётесь пациента, и после","Только после","Только если руки грязные","Не нужно, это не процедура"],"«До контакта с пациентом» и «после контакта» — два из пяти моментов гигиены рук."],
+ ["Bemorga o'tirishga yordam bermoqchisiz. Qo'lni qachon ishlaysiz?",["Bemorga tegishdan oldin va keyin","Faqat keyin","Faqat qo'l iflos bo'lsa","Kerak emas, bu muolaja emas"],"«Bemorga tegishdan oldin» va «tekkandan keyin» — qo'l gigiyenasining besh lahzasidan ikkitasi."]],
+[0,["Как закрыть обычный кран после мытья рук?",["Одноразовым полотенцем, которым вытерли руки","Чистой ладонью","Кончиками пальцев","Полой халата"],"До крана дотрагивались грязными руками. Полотенце не даст снова их загрязнить."],
+ ["Qo'l yuvilgandan keyin oddiy kran qanday yopiladi?",["Qo'l artilgan bir martalik sochiq bilan","Toza kaft bilan","Barmoq uchlari bilan","Xalat etagi bilan"],"Kranga iflos qo'l bilan tegilgan. Sochiq qo'lni qayta ifloslanishdan saqlaydi."]],
+[0,["Во время ухода порвалась перчатка. Что делать?",["Снять обе, обработать руки, надеть новые","Надеть вторую перчатку сверху","Закончить работу и потом сменить","Заклеить пластырем"],"Через разрыв микробы попадают на кожу. Меняют сразу обе перчатки и обрабатывают руки."],
+ ["Parvarish paytida qo'lqop yirtildi. Nima qilasiz?",["Ikkalasini yechib, qo'lni ishlab, yangisini kiyaman","Ustidan ikkinchi qo'lqop kiyaman","Ishni tugatib, keyin almashtiraman","Plastir yopishtiraman"],"Yirtiqdan mikroblar teriga o'tadi. Darhol ikkala qo'lqop almashtiriladi va qo'l ishlanadi."]],
+[0,["Как маска должна сидеть на лице?",["Закрывает нос, рот и подбородок, прижата на переносице","Закрывает только рот","Спущена на подбородок, пока рядом нет врача","Свободно, с зазорами по бокам"],"Если нос открыт или есть зазоры, воздух идёт мимо маски и она не защищает."],
+ ["Niqob yuzda qanday turishi kerak?",["Burun, og'iz va iyakni yopadi, burun ustida qisilgan","Faqat og'izni yopadi","Yonida shifokor bo'lmasa, iyakka tushirilgan","Bo'sh, yonlarida tirqish bilan"],"Burun ochiq yoki tirqish bo'lsa, havo niqobdan tashqari o'tadi va u himoya qilmaydi."]],
+[0,["Вы в перчатках после ухода за пациентом, и звонит телефон. Как правильно?",["Снять перчатки, обработать руки, потом взять телефон","Ответить в перчатках","Протереть перчатки салфеткой и ответить","Взять телефон двумя пальцами"],"В грязных перчатках микробы переносятся на телефон, ручки дверей и документы."],
+ ["Bemor parvarishidan keyin qo'lqopdasiz, telefon jiringladi. Qanday to'g'ri?",["Qo'lqopni yechib, qo'lni ishlab, keyin telefonni olish","Qo'lqopda javob berish","Qo'lqopni salfetka bilan artib javob berish","Telefonni ikki barmoq bilan olish"],"Iflos qo'lqop bilan mikroblar telefon, eshik tutqichi va hujjatlarga o'tadi."]],
+[0,["Пульс неровный: удары идут с разными промежутками. Как считать?",["Полную минуту","10 секунд и умножить на 6","15 секунд и умножить на 4","Неровный пульс считать не нужно"],"При неровном ритме короткий подсчёт даёт большую ошибку. О неровном пульсе сообщите врачу."],
+ ["Puls notekis: zarbalar orasi har xil. Qanday sanaladi?",["To'liq bir daqiqa","10 soniya sanab, 6 ga ko'paytirib","15 soniya sanab, 4 ga ko'paytirib","Notekis pulsni sanash shart emas"],"Ritm notekis bo'lsa, qisqa sanash katta xato beradi. Notekis puls haqida shifokorga ayting."]],
+[0,["Что считают за одно дыхание?",["Вдох и выдох вместе","Только вдох и отдельно выдох — это два","Два подъёма груди","Паузу между вдохами"],"Один подъём и опускание груди — одно дыхание. Если считать отдельно, получится вдвое больше."],
+ ["Bitta nafas deb nima sanaladi?",["Nafas olish va chiqarish birga","Olish alohida, chiqarish alohida — bu ikkita","Ko'krakning ikki marta ko'tarilishi","Nafaslar orasidagi tanaffus"],"Ko'krakning bir ko'tarilib tushishi — bitta nafas. Alohida sanalsa, ikki baravar ko'p chiqadi."]],
+[0,["За 30 секунд взрослый пациент в покое сделал 14 вдохов. Что это значит?",["28 в минуту — дыхание частое, сообщить врачу","14 в минуту — норма","28 в минуту — норма","7 в минуту — дыхание редкое"],"14 × 2 = 28. Норма для взрослого 12–20, поэтому о таком дыхании сразу сообщают врачу."],
+ ["Katta yoshli bemor tinch holatda 30 soniyada 14 marta nafas oldi. Bu nimani bildiradi?",["Daqiqada 28 — nafas tez, shifokorga aytish kerak","Daqiqada 14 — me'yor","Daqiqada 28 — me'yor","Daqiqada 7 — nafas siyrak"],"14 × 2 = 28. Katta yoshlida me'yor 12–20, shuning uchun bunday nafas haqida darhol shifokorga aytiladi."]],
+[0,["Сатурация у пациента 88 %, обычно 97 %. Ваши действия?",["Проверить датчик и пальцы, сразу сообщить врачу","Записать и перемерить вечером","Ничего: выше 80 % — норма","Переставить датчик и никому не говорить"],"Датчик мог сместиться, но низкая сатурация опасна. Проверяют быстро и сразу зовут врача."],
+ ["Bemorning saturatsiyasi 88 %, odatda 97 %. Nima qilasiz?",["Datchik va barmoqni tekshirib, darhol shifokorga aytaman","Yozib qo'yib, kechqurun qayta o'lchayman","Hech narsa: 80 % dan yuqori — me'yor","Datchikni almashtirib, hech kimga aytmayman"],"Datchik siljigan bo'lishi mumkin, lekin past saturatsiya xavfli. Tez tekshirib, darhol shifokor chaqiriladi."]],
+[0,["Сколько держат ртутный термометр в подмышке?",["7–10 минут","1 минуту","2–3 минуты","Не меньше 30 минут"],"Ртутному термометру нужно 7–10 минут, электронный держат до сигнала."],
+ ["Simobli termometr qo'ltiqda qancha ushlab turiladi?",["7–10 daqiqa","1 daqiqa","2–3 daqiqa","Kamida 30 daqiqa"],"Simobli termometrga 7–10 daqiqa kerak, elektron termometr signalgacha ushlanadi."]],
+[0,["В палате разбился ртутный термометр. Что нельзя делать?",["Собирать ртуть пылесосом или веником","Открыть окно","Вывести людей из комнаты","Сообщить старшей медсестре"],"Пылесос и веник разносят ртуть и её пары по помещению. Людей выводят, комнату проветривают и сообщают старшей."],
+ ["Palatada simobli termometr sindi. Nima qilish mumkin emas?",["Simobni changyutgich yoki supurgi bilan yig'ish","Derazani ochish","Odamlarni xonadan chiqarish","Katta hamshiraga aytish"],"Changyutgich va supurgi simob va uning bug'ini xonaga tarqatadi. Odamlar chiqariladi, xona shamollatiladi va katta hamshiraga aytiladi."]],
+[0,["Что показывает верхнее (систолическое) давление?",["Давление в артериях, когда сердце сжимается","Давление, когда сердце расслаблено","Частоту пульса","Количество кислорода в крови"],"Верхнее — в момент сжатия сердца, нижнее — когда оно расслабляется между ударами."],
+ ["Yuqori (sistolik) bosim nimani ko'rsatadi?",["Yurak qisqargandagi arteriyalar bosimini","Yurak bo'shashgandagi bosimni","Puls tezligini","Qondagi kislorod miqdorini"],"Yuqorisi — yurak qisqargan payt, pastkisi — zarbalar orasida bo'shashgan payt."]],
+[0,["Манжета тонометра слишком узкая для полной руки. Что будет с результатом?",["Давление покажет выше настоящего","Давление покажет ниже настоящего","Ничего не изменится","Тонометр не включится"],"Узкая манжета завышает цифры. Для полной руки берут манжету большего размера."],
+ ["Tonometr manjeti to'la qo'l uchun juda tor. Natija qanday bo'ladi?",["Bosim haqiqiydan yuqori ko'rsatiladi","Bosim haqiqiydan past ko'rsatiladi","Hech narsa o'zgarmaydi","Tonometr yoqilmaydi"],"Tor manjet raqamlarni oshirib ko'rsatadi. To'la qo'l uchun kattaroq manjet olinadi."]],
+[0,["Пациент только что выпил кофе и покурил. Когда измерять давление?",["Через 30 минут","Сразу","Через 5 минут","Только на следующий день"],"Кофе и курение временно повышают давление. Ждут 30 минут, из них последние 5 пациент спокойно сидит."],
+ ["Bemor hozirgina kofe ichdi va chekdi. Bosim qachon o'lchanadi?",["30 daqiqadan keyin","Darhol","5 daqiqadan keyin","Faqat ertasi kuni"],"Kofe va chekish bosimni vaqtincha oshiradi. 30 daqiqa kutiladi, oxirgi 5 daqiqada bemor tinch o'tiradi."]],
+[0,["Давление 190/115, у пациента сильная головная боль. Что делать?",["Сразу сообщить врачу и не оставлять пациента","Перемерить через час","Дать таблетку от соседа по палате","Предложить пройтись"],"Такое давление с плохим самочувствием опасно. Лекарство выбирает только врач."],
+ ["Bosim 190/115, bemorning boshi qattiq og'riyapti. Nima qilasiz?",["Darhol shifokorga aytaman va bemorni yolg'iz qoldirmayman","Bir soatdan keyin qayta o'lchayman","Palatadagi qo'shnisining tabletkasini beraman","Biroz yurib kelishni taklif qilaman"],"Ahvoli yomon bo'lsa, bunday bosim xavfli. Dorini faqat shifokor tanlaydi."]],
+[0,["Зачем лежачему кладут подушку под голени?",["Чтобы пятки были на весу и на них не было давления","Чтобы ноги не мёрзли","Чтобы пациент не вставал","Чтобы было удобнее менять бельё"],"Пятки — одно из самых частых мест пролежней. Давление с них нужно полностью убрать."],
+ ["Yotgan bemorning boldiri ostiga nega yostiq qo'yiladi?",["Tovonlar havoda turib, ularga bosim tushmasligi uchun","Oyoqlar sovqotmasligi uchun","Bemor turib ketmasligi uchun","Choyshab almashtirish qulay bo'lishi uchun"],"Tovon — yotoq yarasi eng ko'p chiqadigan joylardan biri. Undan bosimni butunlay olish kerak."]],
+[0,["Почему нельзя тянуть пациента по простыне?",["Кожа трётся и сдвигается, появляются повреждения","Простыня быстро изнашивается","Пациент может проснуться","Это слишком медленно"],"Трение и сдвиг повреждают кожу и ускоряют пролежни. Используют скользящую простыню и помощника."],
+ ["Nega bemorni choyshab ustida sudrash mumkin emas?",["Teri ishqalanib siljiydi va shikastlanadi","Choyshab tez yirtiladi","Bemor uyg'onib ketishi mumkin","Bu juda sekin"],"Ishqalanish va siljish terini shikastlab, yotoq yarasini tezlashtiradi. Sirpanuvchi choyshab va yordamchidan foydalaniladi."]],
+[0,["На крестце пациента покраснение, при нажатии пальцем оно не бледнеет. Что сделать?",["Убрать давление с этого места и сообщить врачу","Растереть спиртом","Подождать неделю","Приложить грелку"],"Это первая стадия пролежня. Чем раньше убрать давление, тем больше шансов, что рана не появится."],
+ ["Bemorning dumg'azasida qizarish bor, barmoq bilan bosganda oqarmaydi. Nima qilasiz?",["Shu joydan bosimni olib, shifokorga aytaman","Spirt bilan ishqalayman","Bir hafta kutaman","Issiq grelka qo'yaman"],"Bu yotoq yarasining birinchi bosqichi. Bosim qancha erta olinsa, yara chiqmasligi ehtimoli shuncha katta."]],
+[0,["У кого самый высокий риск пролежней?",["Не двигается, плохо ест, недержание","Ходит сам, но любит полежать днём","Молодой пациент с переломом пальца","Пациент с насморком"],"Неподвижность, плохое питание и влажная кожа вместе сильно повышают риск."],
+ ["Yotoq yarasi xavfi kimda eng yuqori?",["Qimirlamaydigan, yomon ovqatlanadigan, siydigini tutolmaydigan","O'zi yuradigan, lekin kunduzi yotishni yaxshi ko'radigan","Barmog'i singan yosh bemor","Tumov bo'lgan bemor"],"Harakatsizlik, yomon ovqatlanish va nam teri birga xavfni juda oshiradi."]],
+[0,["Вы ошиблись, записывая температуру в лист. Как исправить?",["Зачеркнуть одной чертой, написать верно, поставить подпись","Замазать корректором","Вырвать лист","Оставить как есть"],"Прежняя запись должна читаться: лист — это документ. Замазывать и вырывать нельзя."],
+ ["Haroratni varaqqa yozishda xato qildingiz. Qanday tuzatiladi?",["Bitta chiziq bilan o'chirib, to'g'risini yozib, imzo qo'yiladi","Korrektor bilan bo'yaladi","Varaq yirtib tashlanadi","Shundayligicha qoldiriladi"],"Avvalgi yozuv o'qilib turishi kerak: varaq — hujjat. Bo'yash va yirtish mumkin emas."]],
+[0,["У вас на пальце порез, а нужно ухаживать за пациентом. Что сделать?",["Закрыть порез водостойким пластырем и надеть перчатки","Работать как обычно","Оставить открытым, чтобы подсыхал","Надеть только маску"],"Через ранку легко заразиться. Её закрывают, и при контакте с выделениями работают в перчатках."],
+ ["Barmog'ingiz kesilgan, bemorga qarashingiz kerak. Nima qilasiz?",["Kesikni suv o'tkazmaydigan plastir bilan yopib, qo'lqop kiyaman","Odatdagidek ishlayman","Qurishi uchun ochiq qoldiraman","Faqat niqob taqaman"],"Yara orqali infeksiya oson yuqadi. U yopiladi va ajralmalar bilan ishlaganda qo'lqop kiyiladi."]],
+[0,["Что главное передать сменщице в конце смены?",["Состояние пациента, что изменилось и что осталось сделать","Только имя пациента","Только то, что было хорошо","Ничего, она прочитает сама"],"Устная передача вместе с записями помогает ничего не упустить, особенно изменения состояния."],
+ ["Smena oxirida almashuvchi hamshiraga eng muhimi nimani aytish kerak?",["Bemor ahvoli, nima o'zgargani va nima qilinishi kerakligini","Faqat bemorning ismini","Faqat yaxshi bo'lgan narsalarni","Hech narsa, o'zi o'qib oladi"],"Yozuvlar bilan birga og'zaki aytish hech narsani, ayniqsa ahvoldagi o'zgarishni o'tkazib yubormaslikka yordam beradi."]],
+[0,["Пациент в плотном, тугом свитере. Как правильно измерить?",["Освободить плечо: манжета — на голую кожу","Закатать рукав тугим валиком","Надеть манжету поверх свитера","Измерить на пальце через ткань"],"Толстая ткань и тугой валик над манжетой искажают результат."],
+ ["Bemor qalin, tor sviterda. Bosim qanday to'g'ri o'lchanadi?",["Yelka ochiladi: manjet yalang'och teriga qo'yiladi","Yeng qattiq o'ralib shimariladi","Manjet sviter ustidan taqiladi","Mato ustidan barmoqda o'lchanadi"],"Qalin mato va manjet ustidagi qattiq o'ralgan yeng natijani buzadi."]],
+[1,["Почему пациента нельзя поднимать, потянув за руки или под мышки?",["Можно вывихнуть ему плечо","Ему будет щекотно","Так дольше","Можно, если он лёгкий"],"Плечевой сустав легко повредить, особенно у пожилых и после инсульта. Поддерживают за корпус или берут вспомогательные средства."],
+ ["Nega bemorni qo'lidan yoki qo'ltig'idan tortib ko'tarish mumkin emas?",["Yelkasi chiqib ketishi mumkin","Qitig'i keladi","Bu ko'proq vaqt oladi","Yengil bo'lsa, mumkin"],"Yelka bo'g'imi oson shikastlanadi, ayniqsa keksalarda va insultdan keyin. Tanasidan ushlanadi yoki yordamchi vositalar olinadi."]],
+[1,["Вы посадили пациента на край кровати, у него закружилась голова. Что делать?",["Не поднимать, уложить обратно, измерить давление и сообщить","Быстрее поставить на ноги","Выйти за водой и оставить его сидеть","Попросить потерпеть и идти"],"После долгого лежания давление при подъёме может упасть. Если встать сейчас, пациент упадёт."],
+ ["Bemorni karavot chetiga o'tqazdingiz, boshi aylandi. Nima qilasiz?",["Turg'izmayman, qayta yotqizib, bosimini o'lchab, xabar beraman","Tezroq oyoqqa turg'izaman","Uni o'tirgan holda qoldirib, suvga ketaman","Chidab, yurishini so'rayman"],"Uzoq yotgandan keyin turganda bosim tushishi mumkin. Hozir tursa, bemor yiqiladi."]],
+[1,["После инсульта у пациента слабая правая сторона. С какой стороны ставят кресло для пересадки?",["Со здоровой — слева","Со слабой — справа","Не важно","Сзади кровати"],"Пациент опирается на сильные руку и ногу, поэтому пересаживаться в здоровую сторону легче и безопаснее."],
+ ["Insultdan keyin bemorning o'ng tomoni zaif. O'tqazish uchun kreslo qaysi tomonga qo'yiladi?",["Sog'lom tomonga — chapga","Zaif tomonga — o'ngga","Farqi yo'q","Karavot orqasiga"],"Bemor kuchli qo'l va oyog'iga tayanadi, shuning uchun sog'lom tomonga o'tish oson va xavfsizroq."]],
+[1,["Вы ведёте пациента, у которого слабая левая нога. Где вам идти?",["Слева, со стороны слабой ноги","Справа, со здоровой стороны","Впереди, спиной к нему","Далеко позади"],"Чаще всего падают в слабую сторону. Стоя там, вы успеете поддержать."],
+ ["Chap oyog'i zaif bemorni yurgizyapsiz. Siz qayerda yurasiz?",["Chapda, zaif oyoq tomonida","O'ngda, sog'lom tomonda","Oldinda, unga orqa o'girib","Ancha orqada"],"Bemor ko'pincha zaif tomonga yiqiladi. Shu tomonda tursangiz, ushlab qolishga ulgurasiz."]],
+[1,["На какой высоте должна быть кровать, когда вы долго ухаживаете за лежачим пациентом?",["На уровне вашего пояса, а потом снова опустить","Как можно ниже всё время","Выше груди","Высота не важна"],"Так вы не наклоняетесь и бережёте спину. После ухода кровать опускают, чтобы снизить риск падения."],
+ ["Yotgan bemorga uzoq qarayotganda karavot qanday balandlikda bo'lishi kerak?",["Belingiz balandligida, keyin yana pastga tushiriladi","Doim iloji boricha past","Ko'krakdan baland","Balandlik muhim emas"],"Shunda egilmaysiz va belni asraysiz. Parvarishdan keyin yiqilish xavfini kamaytirish uchun karavot tushiriladi."]],
+[1,["Чем проверить воду перед мытьём пациента, если нет термометра?",["Локтем или внутренней стороной запястья","Руками в перчатках","По пару над тазом","Спросить соседа по палате"],"Кожа локтя и запястья хорошо чувствует тепло. У пациента чувствительность может быть снижена, и он не заметит ожога."],
+ ["Termometr bo'lmasa, bemorni yuvishdan oldin suv nima bilan tekshiriladi?",["Tirsak yoki bilakning ichki tomoni bilan","Qo'lqopdagi qo'l bilan","Tog'ora ustidagi bug'ga qarab","Palatadagi qo'shnidan so'rab"],"Tirsak va bilak terisi issiqni yaxshi sezadi. Bemorning sezgisi pasaygan bo'lishi va kuyganini sezmasligi mumkin."]],
+[1,["С чего начинают обтирание лежачего пациента?",["С лица","С ног","С промежности","Со спины"],"Моют от чистого к грязному: лицо, руки, грудь, живот, ноги, спина, в конце промежность."],
+ ["Yotgan bemorni artish nimadan boshlanadi?",["Yuzdan","Oyoqdan","Chov sohasidan","Orqadan"],"Tozadan iflosga qarab yuviladi: yuz, qo'l, ko'krak, qorin, oyoq, orqa, oxirida chov sohasi."]],
+[1,["Как ухаживать за ртом пациента без сознания?",["Голову на бок, протирать влажным тампоном","Налить воды и дать прополоскать","Чистить лёжа на спине с большим количеством воды","Не ухаживать, пока не очнётся"],"Он не может глотать: вода попадёт в дыхательные пути. Поэтому только влажный тампон и голова на бок."],
+ ["Hushsiz bemorning og'zi qanday parvarish qilinadi?",["Boshi yonga buriladi, nam tampon bilan artiladi","Suv quyib, chayqashga beriladi","Chalqancha yotgan holda ko'p suv bilan tozalanadi","O'ziga kelguncha parvarish qilinmaydi"],"U yuta olmaydi: suv nafas yo'liga ketadi. Shuning uchun faqat nam tampon va bosh yonga burilgan holat."]],
+[1,["Что делать со съёмными зубными протезами на ночь?",["Снять, очистить и хранить в чистой воде","Оставить во рту","Завернуть в салфетку и положить на тумбочку","Вымыть кипятком"],"Дёснам нужен отдых. В салфетке протез высыхает и его часто выбрасывают по ошибке, а кипяток его деформирует."],
+ ["Olinadigan tish protezlari kechasi nima qilinadi?",["Yechib, tozalab, toza suvda saqlanadi","Og'izda qoldiriladi","Salfetkaga o'rab, tumbochkaga qo'yiladi","Qaynoq suvda yuviladi"],"Milklarga dam kerak. Salfetkada protez quriydi va adashib tashlab yuboriladi, qaynoq suv esa shaklini buzadi."]],
+[1,["Как вытирать кожу лежачего пациента после мытья?",["Промокать мягким полотенцем, особенно складки","Сильно растирать","Не вытирать, сама высохнет","Сушить горячим феном"],"Трение травмирует тонкую кожу, а влага в складках вызывает опрелости."],
+ ["Yuvilgandan keyin yotgan bemorning terisi qanday artiladi?",["Yumshoq sochiq bilan bosib, ayniqsa burmalarni","Kuchli ishqalab","Artilmaydi, o'zi quriydi","Issiq fen bilan quritiladi"],"Ishqalash yupqa terini shikastlaydi, burmalardagi namlik esa bichilishga olib keladi."]],
+[1,["Где вам лучше находиться, когда вы кормите пациента?",["Сидеть рядом на уровне его глаз","Стоять над ним","Стоять за спинкой кровати","Сидеть у него в ногах"],"Если вы стоите, пациент запрокидывает голову, и глотать становится опаснее."],
+ ["Bemorni ovqatlantirayotganda qayerda bo'lganingiz yaxshi?",["Yonida, ko'zi balandligida o'tirib","Tepasida tik turib","Karavot boshi orqasida turib","Oyoq tomonida o'tirib"],"Tik tursangiz, bemor boshini orqaga tashlaydi va yutish xavfliroq bo'ladi."]],
+[1,["После инсульта врач разрешил кормить пациента, у него слабая левая половина лица. Куда класть еду?",["На правую, здоровую сторону рта","На левую сторону","Глубоко на корень языка","За нижнюю губу"],"На слабой стороне еда не чувствуется и застревает за щекой. После еды проверьте, что рот пуст."],
+ ["Insultdan keyin shifokor ovqatlantirishga ruxsat berdi, bemor yuzining chap tomoni zaif. Ovqat qayerga qo'yiladi?",["Og'izning o'ng, sog'lom tomoniga","Chap tomonga","Til ildiziga, chuqurroq","Pastki lab orqasiga"],"Zaif tomonda ovqat sezilmaydi va lunj orqasida qoladi. Ovqatdan keyin og'iz bo'shligini tekshiring."]],
+[1,["Что проверить перед тем, как кормить пожилого пациента?",["Проснулся, сидит, протезы и очки на месте, руки чистые","Только температуру в палате","Что он лежит ровно на спине","Что телевизор включён"],"Бодрый пациент, который сидит, видит еду и может жевать, ест безопаснее и больше."],
+ ["Keksa bemorni ovqatlantirishdan oldin nima tekshiriladi?",["Uyg'oq, o'tiribdi, protez va ko'zoynagi joyida, qo'li toza","Faqat palatadagi harorat","Chalqancha tekis yotgani","Televizor yoniqligi"],"Tetik, o'tirgan, ovqatni ko'radigan va chaynay oladigan bemor xavfsizroq va ko'proq yeydi."]],
+[1,["К какому классу отходов в Узбекистане относят бинты и перчатки в крови?",["Класс Б, жёлтый мешок","Класс А, белый мешок","Класс Д","Обычный мусор"],"По СанПиН № 0317-15 это опасные отходы, класс Б."],
+ ["O'zbekistonda qonli bint va qo'lqoplar qaysi chiqindi sinfiga kiradi?",["«Б» sinfi, sariq xalta","«А» sinfi, oq xalta","«Д» sinfi","Oddiy axlat"],"SanPiN № 0317-15 bo'yicha bu xavfli chiqindi, «Б» sinfi."]],
+[1,["Куда выбросить чистую бумажную упаковку от бинта?",["Класс А, белый мешок","Класс Б, жёлтый мешок","Контейнер для острого","Класс Г"],"Упаковка, которая не касалась крови и выделений, — неопасные отходы класса А."],
+ ["Bintning toza qog'oz o'rami qayerga tashlanadi?",["«А» sinfi, oq xalta","«Б» sinfi, sariq xalta","O'tkir buyumlar konteyneri","«Г» sinfi"],"Qon va ajralmalarga tegmagan o'ram — xavfsiz chiqindi, «А» sinfi."]],
+[1,["Мешок с медицинскими отходами заполнен. Можно ли примять его руками, чтобы влезло ещё?",["Нет, внутри может быть игла","Да, в перчатках","Да, если мешок жёлтый","Да, ногой"],"Отходы не утрамбовывают и не перекладывают: можно уколоться и порвать мешок. Берут новый."],
+ ["Tibbiy chiqindi xaltasi to'ldi. Yana sig'ishi uchun qo'l bilan bosish mumkinmi?",["Yo'q, ichida igna bo'lishi mumkin","Ha, qo'lqopda","Ha, xalta sariq bo'lsa","Ha, oyoq bilan"],"Chiqindi bosilmaydi va boshqa xaltaga solinmaydi: igna sanchilishi va xalta yirtilishi mumkin. Yangi xalta olinadi."]],
+[1,["Почему поверхность нельзя вытирать сразу после нанесения дезсредства?",["Средству нужно время, чтобы убить микробы","Поверхность может поцарапаться","Останется запах","Сразу и нужно вытирать"],"Время выдержки указано в инструкции. Если вытереть раньше, часть микробов останется."],
+ ["Dezinfeksiya vositasi surtilgach, nega yuzani darhol artish mumkin emas?",["Vosita mikroblarni o'ldirishi uchun vaqt kerak","Yuza tirnalishi mumkin","Hidi qoladi","Aynan darhol artish kerak"],"Kutish vaqti yo'riqnomada yozilgan. Ertaroq artilsa, mikroblarning bir qismi qoladi."]],
+[1,["Можно ли смешать два разных дезсредства, чтобы было сильнее?",["Нет, может выделиться ядовитый газ","Да, если поровну","Да, в тёплой воде","Да, при открытой двери"],"Например, хлорное средство с кислотой выделяет хлор. Каждое средство используют отдельно и по инструкции."],
+ ["Kuchliroq bo'lishi uchun ikki xil dezinfeksiya vositasini aralashtirish mumkinmi?",["Yo'q, zaharli gaz chiqishi mumkin","Ha, teng miqdorda","Ha, iliq suvda","Ha, eshik ochiq bo'lsa"],"Masalan, xlorli vosita kislota bilan xlor gazi chiqaradi. Har bir vosita alohida va yo'riqnoma bo'yicha ishlatiladi."]],
+[1,["Пациент долго кашляет, врач подозревает туберкулёз. Что нужно при уходе?",["Отдельная палата, проветривание, респиратор у вас и маска у пациента","Только перчатки","Закрыть все окна","Ничего, если стоять в метре"],"Туберкулёз передаётся по воздуху. Обычной маски для сотрудника мало, нужен респиратор."],
+ ["Bemor uzoq yo'talyapti, shifokor sil deb gumon qilyapti. Parvarishda nima kerak?",["Alohida palata, shamollatish, sizda respirator, bemorda niqob","Faqat qo'lqop","Hamma derazani yopish","Bir metr narida tursangiz, hech narsa"],"Sil havo orqali yuqadi. Xodimga oddiy niqob yetarli emas, respirator kerak."]],
+[1,["В мочеприёмнике катетера два часа нет мочи. Что проверить первым?",["Не перегнута ли трубка и не лежит ли на ней пациент","Не пора ли вынуть катетер самостоятельно","Не поднять ли мешок выше кровати","Ничего, так бывает"],"Часто трубка просто пережата. Если она свободна, а мочи нет, сразу сообщите врачу."],
+ ["Kateter siydik qopida ikki soatdan beri siydik yo'q. Avval nima tekshiriladi?",["Naycha bukilmaganmi va bemor uni bosib yotmaganmi","Kateterni o'zim chiqarib olsam bo'ladimi","Qopni karavotdan baland ko'tarsam bo'ladimi","Hech narsa, shunday bo'lib turadi"],"Ko'pincha naycha shunchaki qisilgan bo'ladi. Naycha ochiq, siydik esa yo'q bo'lsa, darhol shifokorga ayting."]],
+[1,["У лежачего пациента одна голень опухла, горячая и болит. Что делать?",["Не массировать и срочно сообщить врачу","Хорошо размять ногу","Поставить пациента походить","Подождать пару дней"],"Это может быть тромб в вене. Массаж и нагрузка могут его сдвинуть, и это опасно для жизни."],
+ ["Yotgan bemorning bir boldiri shishgan, issiq va og'riyapti. Nima qilasiz?",["Uqalamayman, zudlik bilan shifokorga aytaman","Oyog'ini yaxshilab uqalayman","Turg'izib yurgizaman","Bir-ikki kun kutaman"],"Bu venadagi tromb bo'lishi mumkin. Uqalash va yuklama uni siljitishi mumkin, bu hayot uchun xavfli."]],
+[1,["Пациент говорит, что не хочет жить. Что делать?",["Выслушать, не оставлять одного и сразу сообщить врачу","Сменить тему и уйти","Пристыдить его","Никому не говорить, чтобы не обидеть"],"Такие слова всегда принимают всерьёз. Пациент не должен оставаться один, пока не пришёл врач."],
+ ["Bemor yashashni xohlamasligini aytdi. Nima qilasiz?",["Tinglayman, yolg'iz qoldirmayman va darhol shifokorga aytaman","Mavzuni o'zgartirib, chiqib ketaman","Uyaltiraman","Xafa bo'lmasin deb hech kimga aytmayman"],"Bunday so'zlar doim jiddiy qabul qilinadi. Shifokor kelguncha bemor yolg'iz qolmasligi kerak."]],
+[1,["Как подойти к незрячему пациенту?",["Назвать себя и говорить, что будете делать","Молча взять за руку","Говорить только с его родственником","Говорить очень громко"],"Он не видит, кто вошёл и что происходит. Слова перед каждым действием убирают испуг."],
+ ["Ko'zi ojiz bemorga qanday yaqinlashiladi?",["O'zimni tanishtirib, nima qilishimni aytib turaman","Indamay qo'lidan ushlayman","Faqat qarindoshi bilan gaplashaman","Juda baland ovozda gapiraman"],"U kim kirganini va nima bo'layotganini ko'rmaydi. Har bir harakatdan oldin aytish qo'rquvni ketkazadi."]],
+[1,["Зачем каждый день осматривать стопы пациента с диабетом?",["Он может не чувствовать ранку, а заживает она плохо","Чтобы проверить рост ногтей","Чтобы посчитать пульс","Это делают только летом"],"При диабете снижается чувствительность ног. О любой ранке, пузыре или потемнении сообщите врачу."],
+ ["Diabetli bemorning oyoq kafti nega har kuni ko'riladi?",["U yarani sezmasligi mumkin, yara esa yomon bitadi","Tirnoq o'sishini tekshirish uchun","Pulsni sanash uchun","Bu faqat yozda qilinadi"],"Diabetda oyoq sezgisi pasayadi. Har qanday yara, pufak yoki qorayish haqida shifokorga ayting."]],
+[1,["Родственники принесли пациенту домашнюю еду. Что сделать сначала?",["Уточнить, какая диета назначена и можно ли ему это","Сразу накормить","Выбросить, не говоря им","Отдать соседу по палате"],"После операции, при диабете или нарушении глотания обычная еда может навредить."],
+ ["Qarindoshlari bemorga uydan ovqat olib kelishdi. Avval nima qilinadi?",["Qanday parhez buyurilgani va bu ovqat mumkinligi aniqlanadi","Darhol yediriladi","Ularga aytmay tashlab yuboriladi","Palatadagi qo'shnisiga beriladi"],"Operatsiyadan keyin, diabetda yoki yutish buzilganda oddiy ovqat zarar qilishi mumkin."]],
+[2,["Сколько длится один вдох «рот ко рту» при СЛР?",["Около 1 секунды, пока грудь не поднимется","5 секунд, как можно сильнее","10 секунд","Не важно, лишь бы сильно"],"Слишком сильный и долгий вдох гонит воздух в желудок и вызывает рвоту."],
+ ["Reanimatsiyada «og'izdan og'izga» bitta nafas qancha davom etadi?",["Taxminan 1 soniya, ko'krak ko'tarilguncha","5 soniya, iloji boricha kuchli","10 soniya","Farqi yo'q, kuchli bo'lsa bas"],"Juda kuchli va uzoq nafas havoni oshqozonga haydaydi va qustiradi."]],
+[2,["Взрослый не дышит, а делать вдохи вы не умеете. Как поступить?",["Давить на грудь без остановки до приезда скорой","Ничего не делать, ждать 103","Посадить его и дать воды","Давить на живот"],"Одни нажатия тоже гонят кровь к мозгу. Это намного лучше, чем не делать ничего."],
+ ["Katta yoshli odam nafas olmayapti, siz esa nafas berishni bilmaysiz. Nima qilasiz?",["Tez yordam kelguncha ko'krakni to'xtovsiz bosaman","Hech narsa qilmay, 103 ni kutaman","O'tqazib, suv beraman","Qornini bosaman"],"Faqat bosishning o'zi ham qonni miyaga haydaydi. Bu hech narsa qilmaslikdan ancha yaxshi."]],
+[2,["Почему после каждого нажатия грудь должна полностью подняться?",["Чтобы сердце снова наполнилось кровью","Чтобы не сломать рёбра","Чтобы вы отдохнули","Чтобы был слышен пульс"],"Если опираться на грудь между нажатиями, сердце не наполняется и крови прокачивается мало."],
+ ["Nega har bosishdan keyin ko'krak to'liq ko'tarilishi kerak?",["Yurak yana qonga to'lishi uchun","Qovurg'a sinmasligi uchun","Siz dam olishingiz uchun","Puls eshitilishi uchun"],"Bosishlar orasida ko'krakka suyanib turilsa, yurak to'lmaydi va qon kam haydaladi."]],
+[2,["Вас двое на СЛР. Как часто меняться тому, кто давит?",["Каждые 2 минуты","Каждые 10 минут","Только когда упадёт без сил","Каждые 10 секунд"],"Уже через 2 минуты нажатия слабеют, даже если вы не чувствуете усталости. Меняйтесь быстро, без паузы."],
+ ["Reanimatsiyani ikki kishi qilyapsiz. Bosayotgan odam qanchada almashadi?",["Har 2 daqiqada","Har 10 daqiqada","Faqat holdan toyib yiqilganda","Har 10 soniyada"],"2 daqiqadan keyin charchoq sezilmasa ham bosish kuchsizlanadi. Tez, tanaffussiz almashing."]],
+[2,["Перед наклеиванием электродов АНД вы видите, что грудь мокрая. Что сделать?",["Быстро вытереть насухо и наклеить","Наклеить на мокрую","Отказаться от АНД","Ждать, пока высохнет сама"],"На мокрой коже электроды не держатся, а ток уходит по воде."],
+ ["AND elektrodlarini yopishtirishdan oldin ko'krak ho'l ekanini ko'rdingiz. Nima qilasiz?",["Tez quruq artib, yopishtiraman","Ho'l teriga yopishtiraman","AND ishlatmayman","O'zi qurishini kutaman"],"Ho'l terida elektrod yopishmaydi, tok esa suv orqali ketadi."]],
+[2,["Куда клеят электроды АНД взрослому?",["Один под правую ключицу, другой на левый бок ниже подмышки","Оба на живот","Оба на спину рядом","Один на лоб, другой на грудь"],"Так ток проходит через сердце. На самих электродах есть рисунок."],
+ ["Katta yoshli odamga AND elektrodlari qayerga yopishtiriladi?",["Biri o'ng o'mrov ostiga, biri chap yonga, qo'ltiqdan pastroqqa","Ikkalasi qoringa","Ikkalasi orqaga yonma-yon","Biri peshonaga, biri ko'krakka"],"Shunda tok yurak orqali o'tadi. Elektrodlarning o'zida rasm bor."]],
+[2,["Женщина на большом сроке беременности подавилась, удары по спине не помогли. Что дальше?",["Толчки в грудь вместо толчков в живот","Толчки в живот, как обычно","Дать воды","Уложить на живот"],"На живот беременной давить нельзя. Толкают в центр груди, стоя сзади, и вызывают 103."],
+ ["Homiladorligi katta ayolning tomog'iga ovqat tiqildi, orqaga urish yordam bermadi. Keyin nima?",["Qoringa emas, ko'krakka turtish","Odatdagidek qoringa turtish","Suv berish","Qorniga yotqizish"],"Homilador ayolning qornini bosish mumkin emas. Orqada turib ko'krak markaziga turtiladi va 103 chaqiriladi."]],
+[2,["Из бедра торчит осколок стекла. Что правильно?",["Не вынимать, закрепить бинтом вокруг и вызвать 103","Быстро вытащить","Вдавить глубже","Вытащить и залить водой"],"Предмет сдерживает кровь. Если его вынуть, кровотечение может резко усилиться."],
+ ["Sondan shisha bo'lagi chiqib turibdi. Qanday to'g'ri?",["Chiqarmasdan, atrofini bint bilan mahkamlab, 103 chaqirish","Tez sug'urib olish","Chuqurroq bosish","Sug'urib, suv quyish"],"Buyum qonni to'sib turadi. Chiqarib olinsa, qon ketishi keskin kuchayishi mumkin."]],
+[2,["Повязка на ране промокла кровью. Что делать?",["Не снимать, положить ещё слой сверху и давить сильнее","Снять и посмотреть на рану","Снять и промыть водой","Ослабить, чтобы рана дышала"],"Если снять повязку, сорвётся начавший образовываться сгусток."],
+ ["Yaradagi bog'lam qondan ho'l bo'lib ketdi. Nima qilasiz?",["Yechmayman, ustidan yana qo'yib, kuchliroq bosaman","Yechib, yarani ko'raman","Yechib, suv bilan yuvaman","Yara nafas olsin deb bo'shataman"],"Bog'lam yechilsa, hosil bo'layotgan qon laxtasi ko'chib ketadi."]],
+[2,["Человеку отрезало палец. Как сохранить его до больницы?",["Завернуть в чистую ткань, в пакет, а пакет положить в холод","Положить прямо на лёд","Опустить в спирт","Оставить в тёплой воде"],"Прямой контакт со льдом и спирт убивают ткани. Сначала остановите кровь и вызовите 103."],
+ ["Odamning barmog'i uzilib ketdi. Uni kasalxonagacha qanday saqlash kerak?",["Toza matoga o'rab, paketga solib, paketni sovuqqa qo'yish","To'g'ridan-to'g'ri muz ustiga qo'yish","Spirtga solish","Iliq suvda qoldirish"],"Muzga bevosita tegish va spirt to'qimani o'ldiradi. Avval qonni to'xtating va 103 chaqiring."]],
+[2,["На месте ожога появились пузыри. Что с ними делать?",["Не трогать, закрыть чистой повязкой","Проколоть чистой иглой","Срезать ножницами","Смазать маслом"],"Целый пузырь защищает рану от микробов. Масло удерживает тепло и мешает врачу."],
+ ["Kuygan joyda pufaklar paydo bo'ldi. Ularni nima qilish kerak?",["Tegmasdan, toza bog'lam bilan yopish","Toza igna bilan teshish","Qaychi bilan kesish","Yog' surtish"],"Butun pufak yarani mikroblardan himoya qiladi. Yog' issiqni ushlab turadi va shifokorga xalaqit beradi."]],
+[2,["Одежда прилипла к ожогу. Как поступить?",["Не отрывать, охлаждать водой прямо через неё","Быстро сорвать","Отмочить маслом и снять","Срезать вместе с кожей"],"Отрывая ткань, вы снимете кожу. Свободную одежду вокруг можно снять или обрезать."],
+ ["Kiyim kuygan joyga yopishib qoldi. Nima qilasiz?",["Yulmayman, ustidan suv bilan sovutaman","Tez yulib olaman","Yog' bilan ivitib yechaman","Teri bilan birga kesaman"],"Matoni yulsangiz, teri ham ko'chadi. Atrofdagi yopishmagan kiyimni yechish yoki kesish mumkin."]],
+[2,["В доме с печкой у всех болит голова и тошнит, один сонный. О чём думать и что делать?",["Угарный газ: всех на свежий воздух и звонить 103","Простуда: уложить спать","Отравились едой: дать чай","Усталость: закрыть окна и отдохнуть"],"Угарный газ не пахнет, но убивает. Не задерживайтесь внутри сами и не возвращайтесь в дом."],
+ ["Pechkali uyda hammaning boshi og'riyapti, ko'ngli aynayapti, bittasi uyquchan. Bu nima va nima qilasiz?",["Is gazi: hammani toza havoga chiqarib, 103 ga qo'ng'iroq qilaman","Shamollash: uxlatib qo'yaman","Ovqatdan zaharlanish: choy beraman","Charchoq: derazani yopib, dam oldiraman"],"Is gazining hidi yo'q, lekin u o'ldiradi. O'zingiz ham ichkarida qolmang va uyga qaytmang."]],
+[2,["Человека укусила змея в ногу. Что правильно?",["Уложить, не двигать ногой, вызвать 103","Высосать яд","Разрезать место укуса","Идти до больницы пешком"],"Движение ускоряет распространение яда. Отсасывание и разрезы не помогают, а только вредят."],
+ ["Odamning oyog'ini ilon chaqdi. Qanday to'g'ri?",["Yotqizib, oyog'ini qimirlatmay, 103 chaqirish","Zaharni so'rib olish","Chaqqan joyni kesish","Kasalxonagacha piyoda borish"],"Harakat zaharning tarqalishini tezlashtiradi. So'rish va kesish foyda bermaydi, faqat zarar qiladi."]],
+[2,["Как удалить присосавшегося клеща?",["Захватить пинцетом у самой кожи и ровно вытянуть","Капнуть маслом и ждать","Прижечь спичкой","Раздавить пальцами"],"Масло, огонь и сдавливание повышают риск заражения. После обработайте место и обратитесь к врачу."],
+ ["Yopishgan kana qanday olinadi?",["Pinset bilan teriga yaqin joyidan ushlab, tekis tortib","Yog' tomizib kutib","Gugurt bilan kuydirib","Barmoq bilan ezib"],"Yog', olov va ezish yuqish xavfini oshiradi. Keyin joyini ishlang va shifokorga murojaat qiling."]],
+[2,["Взрослому выбили постоянный зуб. В чём везти зуб к стоматологу?",["В молоке","В сухой салфетке","В спирте","В горячей воде"],"Берите зуб за коронку, не за корень, и не скребите его. В сухости клетки корня быстро погибают, поэтому торопитесь."],
+ ["Katta yoshli odamning doimiy tishi urib tushirildi. Tishni stomatologga nimada olib borish kerak?",["Sutda","Quruq salfetkada","Spirtda","Issiq suvda"],"Tishni ildizidan emas, toj qismidan ushlang va qirmang. Quruq joyda ildiz hujayralari tez nobud bo'ladi, shoshiling."]],
+[2,["Человек долго был на морозе, дрожит, но в сознании. Как согреть?",["Снять мокрое, укутать, дать тёплое сладкое питьё","Дать алкоголь","Растереть кожу снегом","Сразу в горячую ванну"],"Алкоголь усиливает потерю тепла, а резкий нагрев опасен. Если он перестал дрожать и стал вялым — срочно 103."],
+ ["Odam uzoq sovuqda qoldi, qaltirayapti, lekin hushida. Qanday isitiladi?",["Ho'l kiyimni yechib, o'rab, iliq shirin ichimlik berib","Spirtli ichimlik berib","Terisini qor bilan ishqalab","Darhol issiq vannaga solib"],"Alkogol issiqlik yo'qotishni kuchaytiradi, keskin isitish esa xavfli. Qaltirash to'xtab, bo'shashib qolsa — zudlik bilan 103."]],
+[2,["После удара в живот человек бледный, в холодном поту, живот твёрдый и болит. Что делать?",["Подозревать внутреннее кровотечение: 103, лежать, не есть и не пить","Дать поесть","Приложить грелку к животу","Отправить домой отдыхать"],"Крови не видно, но потеря может быть большой. Тепло усиливает кровотечение, а еда мешает операции."],
+ ["Qorniga zarba tekkan odam oqargan, sovuq ter bosgan, qorni qattiq va og'riyapti. Nima qilasiz?",["Ichki qon ketishi deb gumon qilaman: 103, yotsin, yemasin, ichmasin","Ovqat beraman","Qorniga issiq grelka qo'yaman","Uyiga dam olishga yuboraman"],"Qon ko'rinmaydi, lekin yo'qotish katta bo'lishi mumkin. Issiq qon ketishini kuchaytiradi, ovqat operatsiyaga xalaqit beradi."]],
+[2,["На человеке загорелась одежда. Что сделать первым?",["Остановить, уложить и потушить водой или плотной тканью","Велеть ему бежать","Сорвать горящую одежду руками","Накрыть синтетическим пледом"],"При беге огонь разгорается сильнее, а синтетика плавится. После тушения охлаждайте ожог 20 минут и звоните 103."],
+ ["Odamning kiyimi yonib ketdi. Avval nima qilinadi?",["To'xtatib, yotqizib, suv yoki qalin mato bilan o'chiriladi","Yugurishi aytiladi","Yonayotgan kiyim qo'l bilan yulib olinadi","Sintetik pled yopiladi"],"Yugurganda olov kuchayadi, sintetika esa eriydi. O'chirgach, kuygan joyni 20 daqiqa sovuting va 103 ga qo'ng'iroq qiling."]],
+[2,["После падения плечо изменило форму, рука не двигается. Что нельзя делать?",["Пытаться вправить самому","Зафиксировать руку в этом положении","Приложить холод через ткань","Отвезти в травмпункт"],"Вправляя без снимка, можно повредить нервы и сосуды или сместить перелом."],
+ ["Yiqilgandan keyin yelka shakli o'zgardi, qo'l qimirlamayapti. Nima qilish mumkin emas?",["O'zi joyiga solishga urinish","Qo'lni shu holatda mahkamlash","Mato orqali sovuq qo'yish","Travmpunktga olib borish"],"Rentgensiz solishda asab va tomirlar shikastlanishi yoki singan suyak siljishi mumkin."]]
 ];
 
-/* Тренажёр (вкладка 3): 10 случайных вопросов из банка TRQ (trainer-q.js), пояснение после ответа,
-   «Работа над ошибками» — повтор вопросов, на которые ответили неверно. Ключи: ms_trWrong, ms_trBest.
+/* Тренажёр (вкладка 3). Сначала ученик выбирает: 10 вопросов, 30 вопросов или пробный экзамен.
+   10 и 30 — случайные вопросы из банка TRQ (trainer-q.js) по теме, пояснение сразу после ответа.
+   Пробный экзамен — по 15 вопросов каждого уровня на время, ответы и пояснения только в конце, зачёт 80 %.
+   «Работа над ошибками» — повтор вопросов, на которые ответили неверно (в том числе на экзамене).
+   Ключи: ms_trWrong, ms_trBest, ms_trLen (выбор), ms_trExam (незаконченный экзамен).
    Номер вопроса = его место в TRQ: новые вопросы добавлять только в конец. */
-const TR_N=10;
+const TR_LENS=[10,30];
+const EX_PER=15,EX_MIN=45,EX_PASS=0.8;
 const TUI={
-ru:{tab:'Тренажёр',h:'Тренажёр',sub:'10 случайных вопросов. После каждого ответа — объяснение. Каждый раз вопросы новые.',
+ru:{tab:'Тренажёр',h:'Сколько вопросов?',lens:n=>`${n} вопросов`,lenEx:'Пробный экзамен',
+ sub:n=>`${n} случайных вопросов по выбранной теме. После каждого ответа — объяснение.`,
+ ex:{t:'Пробный экзамен',d:(n,m)=>`${n} вопросов по всем трём уровням, ${m} минут.`,r:k=>`Чтобы сдать, нужно ${k} верных ответов (80 %).`,a:'Правильные ответы и объяснения покажем в конце. Можно вернуться к вопросу и поменять ответ.',
+  s:'Ответы сохраняются: можно закрыть страницу и продолжить, но время идёт.',off:'Это бесплатная тренировка Kasb Pro, а не официальный экзамен.',go:'Начать экзамен',cont:(i,n)=>`Продолжить экзамен · вопрос ${i} из ${n}`,anew:'Начать заново',sure:'Нажмите ещё раз: прежние ответы удалятся',
+  left:'Осталось',ans:(a,n)=>`Отвечено: ${a} из ${n}`,prev:'Назад',skip:'Пропустить',fin:'Завершить экзамен',finSure:k=>`Без ответа: ${k}. Нажмите ещё раз, чтобы завершить`,toSkip:'К вопросу без ответа',
+  ok:'Экзамен сдан!',no:'Пока не сдан',okP:'Отличная подготовка.',noP:k=>`Нужно ${k} верных. Разберите ошибки и попробуйте ещё раз.`,time:'Время вышло.',by:'По уровням',errs:k=>`Ошибки: ${k}`,yours:'Ваш ответ',none:'нет ответа',right:'Правильно',again:'Сдать ещё раз'},
  all:'Все темы вперемешку',cnt:n=>`${n} вопросов в банке`,best:(b,n)=>`лучший результат: ${b} из ${n}`,
  mis:'Работа над ошибками',misSub:n=>n?`${n} вопр. — повторите, пока не ответите верно`:'Ошибок нет — отлично!',
  q:(i,n)=>`Вопрос ${i} из ${n}`,ok:s=>`Верно: ${s}`,next:'Дальше',res:'Результат',back:'‹ Тренажёр',
  r:[[10,'Отлично! Вы хорошо знаете тему.'],[8,'Хороший результат. Ошибки — в «Работе над ошибками».'],[5,'Неплохо, но стоит повторить уроки.'],[0,'Перечитайте уроки этого уровня и попробуйте снова.']],
- again:'Ещё 10 вопросов',toMis:'Разобрать ошибки',toList:'К тренажёру',fixed:n=>`Исправлено ошибок: ${n}`},
-uz:{tab:'Mashq',h:'Mashq',sub:'10 ta tasodifiy savol. Har javobdan keyin — izoh. Har safar savollar yangi.',
- all:'Barcha mavzular aralash',cnt:n=>`Bankda ${n} ta savol`,best:(b,n)=>`eng yaxshi natija: ${n} tadan ${b}`,
+ again:n=>`Ещё ${n} вопросов`,toMis:'Разобрать ошибки',toList:'К тренажёру',fixed:n=>`Исправлено ошибок: ${n}`},
+uz:{tab:'Mashq',h:'Nechta savol?',lens:n=>`${n} ta savol`,lenEx:'Sinov imtihoni',
+ sub:n=>`Tanlangan mavzu bo'yicha ${n} ta tasodifiy savol. Har javobdan keyin — izoh.`,
+ ex:{t:'Sinov imtihoni',d:(n,m)=>`Uchala daraja bo'yicha ${n} ta savol, ${m} daqiqa.`,r:k=>`O'tish uchun ${k} ta to'g'ri javob kerak (80 %).`,a:"To'g'ri javoblar va izohlar oxirida ko'rsatiladi. Savolga qaytib, javobni o'zgartirish mumkin.",
+  s:"Javoblar saqlanadi: sahifani yopib, keyin davom ettirish mumkin, lekin vaqt to'xtamaydi.",off:'Bu Kasb Pro ning bepul mashqi, rasmiy imtihon emas.',go:'Imtihonni boshlash',cont:(i,n)=>`Imtihonni davom ettirish · savol ${i} / ${n}`,anew:'Qaytadan boshlash',sure:"Yana bir marta bosing: avvalgi javoblar o'chadi",
+  left:'Qoldi',ans:(a,n)=>`Javob berildi: ${a} / ${n}`,prev:'Orqaga',skip:"O'tkazib yuborish",fin:'Imtihonni yakunlash',finSure:k=>`Javobsiz: ${k} ta. Yakunlash uchun yana bosing`,toSkip:'Javobsiz savolga',
+  ok:"Imtihondan o'tdingiz!",no:"Hozircha o'tmadingiz",okP:"Tayyorgarligingiz a'lo.",noP:k=>`${k} ta to'g'ri javob kerak. Xatolarni ko'rib chiqing va yana urinib ko'ring.`,time:'Vaqt tugadi.',by:"Darajalar bo'yicha",errs:k=>`Xatolar: ${k} ta`,yours:'Sizning javobingiz',none:"javob yo'q",right:"To'g'ri javob",again:'Qayta topshirish'},
+ all:'Barcha mavzular aralash',cnt:n=>`Bankda ${n} ta savol`,best:(b,n)=>`eng yaxshi natija: ${b} / ${n}`,
  mis:'Xatolar ustida ishlash',misSub:n=>n?`${n} ta savol — to'g'ri javob berguncha takrorlang`:'Xato yo\'q — a\'lo!',
  q:(i,n)=>`Savol ${i} / ${n}`,ok:s=>`To'g'ri: ${s}`,next:'Keyingisi',res:'Natija',back:'‹ Mashq',
  r:[[10,'A\'lo! Mavzuni yaxshi bilasiz.'],[8,'Yaxshi natija. Xatolar — «Xatolar ustida ishlash»da.'],[5,'Yomon emas, lekin darslarni takrorlash kerak.'],[0,'Bu darajadagi darslarni qayta o\'qing va yana urinib ko\'ring.']],
- again:'Yana 10 ta savol',toMis:'Xatolarni ko\'rish',toList:'Mashqqa',fixed:n=>`Tuzatilgan xatolar: ${n}`}};
+ again:n=>`Yana ${n} ta savol`,toMis:'Xatolarni ko\'rish',toList:'Mashqqa',fixed:n=>`Tuzatilgan xatolar: ${n}`}};
 const TU=()=>TUI[lang];
 let trWrong=new Set(store.get('trWrong',[]).filter(i=>TRQ[i]));
 const trBest=store.get('trBest',{});
-const TR={mode:null,list:[],i:0,score:0,picked:null,order:[],fixed:0};
+let trLen=store.get('trLen',10);if(trLen!=='ex'&&!TR_LENS.includes(trLen))trLen=10;
+// лучшие результаты: для 10 вопросов ключ — тема (как раньше), для 30 — «30_тема», для экзамена — «exam»
+const trKey=(mode,n)=>(n===10?'':n+'_')+mode;
+const TR={n:10,mode:null,list:[],i:0,score:0,picked:null,order:[],fixed:0};
 function trShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function trSave(){store.set('trWrong',[...trWrong]);store.set('trBest',trBest)}
-function trHome(){const L=U(),T=TU();
-  const row=(mode,n,title,sub,icon)=>`<button class="item open" type="button" data-tr="${mode}"><span class="n">${icon}</span><span class="tx"><b>${title}</b><span>${sub}</span></span><span class="go">›</span></button>`;
-  let h=`<main class="wrap"><div class="card"><h3>${T.h}</h3><p class="expl">${T.sub}</p></div><div class="list">`;
-  L.lv.forEach((name,lv)=>{const n=TRQ.filter(x=>x[0]===lv).length;const b=trBest[lv];h+=row(lv,n,name,T.cnt(n)+(b!=null?' · '+T.best(b,TR_N):''),lv+1)});
-  const b=trBest.all;h+=row('all',TRQ.length,T.all,T.cnt(TRQ.length)+(b!=null?' · '+T.best(b,TR_N):''),'★');
-  h+='</div><div class="list" style="margin-top:14px">';
-  h+=trWrong.size?row('mis',trWrong.size,T.mis,T.misSub(trWrong.size),'↺'):`<div class="item done"><span class="n">↺</span><span class="tx"><b>${T.mis}</b><span>${T.misSub(0)}</span></span></div>`;
+const exN=()=>EX_PER*UI.ru.lv.length;
+const exNeed=n=>Math.ceil(n*EX_PASS);
+function trHome(){const L=U(),T=TU();const isEx=trLen==='ex';
+  const row=(mode,title,sub,icon)=>`<button class="item open" type="button" data-tr="${mode}"><span class="n">${icon}</span><span class="tx"><b>${title}</b><span>${sub}</span></span><span class="go">›</span></button>`;
+  const cnt=(mode,n)=>{const b=trBest[trKey(mode,trLen)];return T.cnt(n)+(b!=null?' · '+T.best(b,trLen):'')};
+  const seg=(v,t)=>`<button type="button" data-trl="${v}" aria-pressed="${trLen===v}">${t}</button>`;
+  let h=`<main class="wrap"><div class="card stack"><h3>${T.h}</h3><div class="seg trlen" role="group" aria-label="${T.h}">${TR_LENS.map(n=>seg(n,T.lens(n))).join('')}${seg('ex',T.lenEx)}</div>${isEx?'':`<p class="expl">${T.sub(trLen)}</p>`}</div>`;
+  if(isEx)h+=exIntro();
+  else h+='<div class="list">'+L.lv.map((name,lv)=>row(lv,name,cnt(lv,TRQ.filter(x=>x[0]===lv).length),lv+1)).join('')+row('all',T.all,cnt('all',TRQ.length),'★')+'</div>';
+  h+='<div class="list" style="margin-top:14px">';
+  h+=trWrong.size?row('mis',T.mis,T.misSub(trWrong.size),'↺'):`<div class="item done"><span class="n">↺</span><span class="tx"><b>${T.mis}</b><span>${T.misSub(0)}</span></span></div>`;
   return h+`</div><p class="note">${L.disc}</p></main>`}
-function trBind(){document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>trStart(b.dataset.tr))}
+function trBind(){document.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>trStart(b.dataset.tr));
+  document.querySelectorAll('[data-trl]').forEach(b=>b.onclick=()=>{trLen=b.dataset.trl==='ex'?'ex':+b.dataset.trl;store.set('trLen',trLen);render()});
+  const g=$('#exGo');if(g)g.onclick=exStart;
+  const c=$('#exCont');if(c)c.onclick=()=>go('tre');
+  const n=$('#exNew');if(n)n.onclick=()=>{if(n.dataset.c)exStart();else{n.dataset.c=1;n.textContent=TU().ex.sure}}}
 function trStart(mode){
   let pool=TRQ.map((x,i)=>i);
   if(mode==='mis')pool=[...trWrong];else if(mode!=='all')pool=pool.filter(i=>TRQ[i][0]===+mode);
-  TR.mode=mode;TR.list=trShuffle(pool).slice(0,TR_N);TR.i=0;TR.score=0;TR.fixed=0;TR.picked=null;trOrder();go('trq')}
+  TR.n=trLen==='ex'?10:trLen;TR.mode=mode;TR.list=trShuffle(pool).slice(0,TR.n);TR.i=0;TR.score=0;TR.fixed=0;TR.picked=null;trOrder();go('trq')}
 function trOrder(){const k=TRQ[TR.list[TR.i]][1][1].length;TR.order=trShuffle([...Array(k).keys()])}
 function trq(){const L=U(),T=TU();const qi=TR.list[TR.i];const item=TRQ[qi];const Q=item[lang==='uz'?2:1];const p=TR.picked;const n=TR.list.length;
   const opts=TR.order.map(k=>{let c='opt';if(p!==null){if(k===0)c+=' right';else if(k===p)c+=' wrong'}return `<button class="${c}" data-k="${k}" type="button" ${p!==null?'disabled':''}>${Q[1][k]}</button>`}).join('');
@@ -986,20 +1160,72 @@ function trq(){const L=U(),T=TU();const qi=TR.list[TR.i];const item=TRQ[qi];cons
     if(TR.picked===0){TR.score++;if(trWrong.delete(qi))TR.fixed++}else trWrong.add(qi);
     trSave();try{if(tg&&tg.HapticFeedback)tg.HapticFeedback.notificationOccurred(TR.picked===0?'success':'error')}catch(e){}render()});
   const nx=$('#next');if(nx)nx.onclick=()=>{if(TR.i<n-1){TR.i++;TR.picked=null;trOrder();go('trq')}else{
-    if(TR.mode!=='mis'&&n===TR_N){const k=TR.mode==='all'?'all':+TR.mode;trBest[k]=Math.max(trBest[k]||0,TR.score);trSave()}go('trr')}};
+    if(TR.mode!=='mis'){const k=trKey(TR.mode,TR.n);trBest[k]=Math.max(trBest[k]||0,TR.score);trSave()}go('trr')}};
 }
 function trr(){const L=U(),T=TU();const n=TR.list.length;const pct=TR.score/n*10;const msg=T.r.find(r=>pct>=r[0])[1];
   app.innerHTML=header(`<div class="row"><div><h1>${T.res}</h1><p>${TR.mode==='mis'?T.mis:TR.mode==='all'?T.all:L.lv[+TR.mode]}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
    <div class="score">${TR.score} / ${n}</div><p class="expl">${msg}${TR.fixed?'<br>'+T.fixed(TR.fixed):''}</p></div>
-   ${TR.mode==='mis'&&!trWrong.size?'':`<button class="btn" id="again" type="button">${TR.mode==='mis'?T.toMis:T.again}</button>`}
+   ${TR.mode==='mis'&&!trWrong.size?'':`<button class="btn" id="again" type="button">${TR.mode==='mis'?T.toMis:T.again(TR.n)}</button>`}
    ${TR.mode!=='mis'&&trWrong.size?`<button class="btn ghost" id="toMis" type="button">${T.toMis} (${trWrong.size})</button>`:''}
    <button class="btn ghost" id="toList" type="button">${T.toList}</button></main>`;
   const a=$('#again');if(a)a.onclick=()=>trStart(TR.mode);
   const m=$('#toMis');if(m)m.onclick=()=>trStart('mis');
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
+/* ---------- Пробный экзамен ---------- */
+// EX: {list:[номера в TRQ], ord:[порядок вариантов], ans:[выбранный вариант или null], i, start}; сохраняется после каждого шага
+let EX=store.get('trExam',null);
+if(EX&&!(Array.isArray(EX.list)&&EX.list.length&&EX.list.every(i=>TRQ[i])))EX=null;
+let exRes=null,exTimer=null;
+const exLeft=()=>Math.max(0,EX.start+EX_MIN*60000-Date.now());
+const exClock=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const exSave=()=>store.set('trExam',EX);
+const exDone=()=>EX.ans.filter(a=>a!==null).length;
+function exIntro(){const T=TU(),X=T.ex;const n=exN();const b=trBest.exam;
+  return `<div class="card stack"><h3>${X.t}</h3><ul class="exrules"><li>${X.d(n,EX_MIN)}</li><li>${X.r(exNeed(n))}</li><li>${X.a}</li><li>${X.s}</li></ul>${b!=null?`<p class="expl">${T.best(b,n)}</p>`:''}${EX?`<button class="btn" id="exCont" type="button">${X.cont(EX.i+1,EX.list.length)}</button><button class="btn ghost" id="exNew" type="button">${X.anew}</button>`:`<button class="btn" id="exGo" type="button">${X.go}</button>`}<p class="disc">${X.off}</p></div>`}
+function exStart(){let list=[];
+  UI.ru.lv.forEach((_,lv)=>{list=list.concat(trShuffle(TRQ.map((x,i)=>i).filter(i=>TRQ[i][0]===lv)).slice(0,EX_PER))});
+  list=trShuffle(list);
+  EX={list,ord:list.map(i=>trShuffle([...TRQ[i][1][1].keys()])),ans:list.map(()=>null),i:0,start:Date.now()};exSave();go('tre')}
+function exTick(){if(S.screen!=='tre'||!EX){clearInterval(exTimer);exTimer=null;return}
+  const l=exLeft();if(l<=0){exFinish(true);return}
+  const e=$('#exT');if(e){e.textContent=exClock(l);e.classList.toggle('low',l<5*60000)}}
+function tre(){if(!EX){S.tab=2;S.screen='home';home();return}
+  if(exLeft()<=0){exFinish(true);return}
+  const T=TU(),X=T.ex;const n=EX.list.length,i=EX.i,last=i===n-1;const Q=TRQ[EX.list[i]][lang==='uz'?2:1];const a=EX.ans[i];
+  const opts=EX.ord[i].map(k=>`<button class="opt${a===k?' sel':''}" data-k="${k}" aria-pressed="${a===k}" type="button">${Q[1][k]}</button>`).join('');
+  app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${T.back}</button>${langSw()}</div><h1 class="ttl">${X.t}</h1><p>${X.left}: <b class="extime" id="exT"></b></p>`)+`<main class="wrap">
+   <div class="progress"><div class="q-top"><span>${T.q(i+1,n)}</span><span id="exA">${X.ans(exDone(),n)}</span></div><div class="meter"><i style="width:${(i+1)/n*100}%"></i></div></div>
+   <p class="q">${Q[0]}</p><div class="opts">${opts}</div>
+   <div class="pair"><button class="btn ghost" id="exP" type="button" ${i?'':'disabled'}>${X.prev}</button>${last?'':`<button class="btn" id="exN" type="button">${a===null?X.skip:T.next}</button>`}</div>
+   ${last?`<button class="btn" id="exF" type="button">${X.fin}</button><button class="btn ghost" id="exS" type="button" hidden>${X.toSkip}</button>`:''}
+  </main>`;
+  exTick();if(!exTimer)exTimer=setInterval(exTick,1000);
+  const to=j=>{EX.i=j;exSave();go('tre')};
+  $('#back').onclick=()=>{S.tab=2;go('home')};
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{EX.ans[i]=+b.dataset.k;exSave();render()});
+  $('#exP').onclick=()=>to(i-1);
+  const nx=$('#exN');if(nx)nx.onclick=()=>to(i+1);
+  const f=$('#exF');if(f)f.onclick=()=>{const un=n-exDone();if(un&&!f.dataset.c){f.dataset.c=1;f.textContent=X.finSure(un);const s=$('#exS');s.hidden=false;s.onclick=()=>to(EX.ans.indexOf(null))}else exFinish(false)}}
+function exFinish(timeUp){const e=EX;const ok=e.list.map((q,j)=>e.ans[j]===0);const score=ok.filter(Boolean).length;
+  e.list.forEach((q,j)=>{if(ok[j])trWrong.delete(q);else trWrong.add(q)});
+  trBest.exam=Math.max(trBest.exam||0,score);trSave();
+  exRes={list:e.list,ans:e.ans,ok,score,timeUp};EX=null;exSave();go('trer')}
+function trer(){const L=U(),T=TU(),X=T.ex,R=exRes;const n=R.list.length,k=exNeed(n),pass=R.score>=k;
+  const by=L.lv.map((name,lv)=>{const js=R.list.map((q,j)=>j).filter(j=>TRQ[R.list[j]][0]===lv);const g=js.filter(j=>R.ok[j]).length;
+    return `<div class="exby"><div class="q-top"><span>${name}</span><span>${g} / ${js.length}</span></div><div class="meter"><i style="width:${g/js.length*100}%"></i></div></div>`}).join('');
+  const bad=R.list.map((q,j)=>j).filter(j=>!R.ok[j]);
+  app.innerHTML=header(`<div class="row"><div><h1>${T.res}</h1><p>${X.t}</p></div>${langSw()}</div>`)+`<main class="wrap"><div class="card result">
+   <div class="score">${R.score} / ${n}</div><h3>${pass?X.ok:X.no}</h3><p class="expl">${R.timeUp?X.time+' ':''}${pass?X.okP:X.noP(k)}</p><p class="disc">${X.off}</p></div>
+   <div class="card stack"><h3>${X.by}</h3>${by}</div>
+   ${bad.length?`<button class="btn" id="toMis" type="button">${T.toMis} (${trWrong.size})</button>`:''}
+   <button class="btn ghost" id="again" type="button">${X.again}</button><button class="btn ghost" id="toList" type="button">${T.toList}</button>
+   ${bad.length?`<details class="card exerr"><summary>${X.errs(bad.length)}</summary>${bad.map(j=>{const Q=TRQ[R.list[j]][lang==='uz'?2:1];const a=R.ans[j];return `<div class="exe"><b>${Q[0]}</b><p><span class="badc">${X.yours}:</span> ${a===null?X.none:Q[1][a]}</p><p><span class="okc">${X.right}:</span> ${Q[1][0]}</p><p class="expl">${Q[2]}</p></div>`}).join('')}</details>`:''}</main>`;
+  const m=$('#toMis');if(m)m.onclick=()=>trStart('mis');
+  $('#again').onclick=exStart;
+  $('#toList').onclick=()=>{S.tab=2;go('home')}}
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const MS_BUILD='2026-12-23-istochniki';
+const MS_BUILD='2026-12-24-vybor-testa';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/MS_BUILD='([^']+)'/);if(!m||m[1]===MS_BUILD)return;try{if(sessionStorage.getItem('ms_rl')===m[1])return;sessionStorage.setItem('ms_rl',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 // start-up moved to grades.js (shared grade layer)
