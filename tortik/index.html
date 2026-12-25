@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <title>Тортик-студия</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@600;800;900&display=swap">
 <style>
 :root{--bg:#fde7ef;--bg2:#fff6f9;--ink:#4a2a3a;--muted:#9a7486;--pink:#ff6f9f;--pink2:#ffb3cb;--mint:#7fd8b5;--gold:#ffb938;--card:#ffffff;--line:#f3c9d8}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -127,6 +127,14 @@ body{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.75) 0 7%,tran
 .twk{position:absolute;pointer-events:none;font-size:16px;opacity:0;animation:twk 2.6s infinite;will-change:transform,opacity}
 @keyframes twk{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(25deg)}}
 #cake{will-change:transform}
+.flm{transform-box:fill-box;transform-origin:50% 100%;animation:flm .5s infinite alternate ease-in-out}
+@keyframes flm{0%{transform:scale(1,1) skewX(-5deg)}100%{transform:scale(.86,1.14) skewX(6deg)}}
+.flg{transform-box:fill-box;transform-origin:50% 50%;animation:flg 1.2s infinite alternate ease-in-out}
+@keyframes flg{0%{opacity:.65;transform:scale(.9)}100%{opacity:1;transform:scale(1.2)}}
+.glint{transform-box:fill-box;transform-origin:50% 50%;animation:glint 2.8s infinite ease-in-out;opacity:0}
+@keyframes glint{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}60%{opacity:0;transform:scale(.4) rotate(70deg)}}
+.fblink{transform-box:fill-box;transform-origin:50% 50%;animation:blink 3.9s infinite}
+@media (prefers-reduced-motion:reduce){.flm,.flg,.glint,.fblink{animation:none}.glint{opacity:.8}}
 #cake.bop{animation:bop .28s ease-out}
 @keyframes bop{40%{transform:scale(1.06,.95)}75%{transform:scale(.98,1.03)}}
 .spk{position:fixed;pointer-events:none;z-index:6;font-size:18px;animation:spk .8s ease-out forwards;will-change:transform,opacity}
@@ -193,33 +201,81 @@ body.lite #scene .cld,body.lite #scene .bulb,body.lite #scene .flag{animation:no
 #menu .panel:before,#over .panel:before{content:"";position:absolute;left:0;right:0;top:0;height:28px;background:repeating-linear-gradient(90deg,#ff5f9e 0 26px,#fff 26px 52px);box-shadow:inset 0 -3px 0 rgba(160,30,90,.18)}
 #menu .panel:after,#over .panel:after{content:"";position:absolute;left:0;right:0;top:27px;height:14px;background:radial-gradient(circle at 13px 0,#ff5f9e 12.5px,transparent 13px) 0 0/52px 14px repeat-x,radial-gradient(circle at 39px 0,#fff 12.5px,transparent 13px) 0 0/52px 14px repeat-x;filter:drop-shadow(0 3px 1px rgba(160,30,90,.2))}
 #musicBtn{top:48px}
+/* ===== 25 Dec: decorate with a finger, free mode, cake picture ===== */
+#cake{max-height:520px}
+#deco,#flames{position:absolute;left:0;top:0;will-change:transform}
+#deco{touch-action:none;cursor:crosshair;z-index:1}
+#flames{pointer-events:none;z-index:2}
+#deco.bop{animation:bop .28s ease-out}
+#float,#combo{z-index:4}
+#combo{left:10px;right:auto;bottom:auto;top:10px}
+#tools{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;flex-direction:column;gap:7px}
+#tools button{width:42px;height:42px;border-radius:50%;border:3px solid #fff;background:linear-gradient(180deg,#fff,#ffe3ef);box-shadow:0 3px 0 #f07db5,0 5px 12px rgba(150,40,130,.25);font:900 20px/1 Nunito,sans-serif;color:#b0418a;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+#tools button:active{transform:translateY(2px)}
+#tools button.on{background:linear-gradient(180deg,#ff8cc0,#ff4f93);color:#fff}
+#tools button svg{width:24px;height:24px;pointer-events:none}
+#szBtn i{display:block;border-radius:50%;background:#ff4f93;width:14px;height:14px}
+#szBtn[data-s="0"] i{width:8px;height:8px}#szBtn[data-s="2"] i{width:22px;height:22px}
+#tip{position:absolute;left:50%;top:9px;transform:translateX(-50%);z-index:4;max-width:92%;width:max-content;background:rgba(255,255,255,.94);color:#8a2a6a;border-radius:14px;padding:6px 12px;font-weight:900;font-size:14px;line-height:1.25;text-align:center;box-shadow:0 3px 10px rgba(150,40,130,.25);pointer-events:none;opacity:0;transition:opacity .25s}
+#tip.on{opacity:1}
+#tabs{display:flex;gap:6px}
+#tabs button{flex:1;border:2px solid #ffc4de;background:linear-gradient(180deg,#fff,#ffeef7);color:#b0418a;border-radius:14px;padding:9px 4px;font:900 14px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+#tabs button.on{background:linear-gradient(180deg,#c98bff,#a45cf5);border-color:#fff;color:#fff;box-shadow:0 3px 0 #8142cc}
+body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
+.opt{position:relative}
+.opt .cnt{position:absolute;right:-2px;top:-3px;min-width:18px;height:18px;border-radius:9px;background:#ff4f93;color:#fff;font:900 11px/18px Nunito,sans-serif;text-align:center;padding:0 4px;pointer-events:none}
+.opt .cnt.ok{background:#22b07d}
+.opts{padding-top:3px}
+.opt.lock{opacity:.5}
+.opt.lock:after{content:"🔒";position:absolute;right:-1px;bottom:-1px;font-size:13px}
+#txtIn{flex:1;min-width:0;border:2px solid #ffc4de;border-radius:14px;padding:10px 12px;font:800 16px Nunito,sans-serif;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text;outline:none}
+#txtIn:focus{border-color:var(--pink)}
+.chip{flex:none;border:2px solid #ffd3e6;background:linear-gradient(180deg,#fff,#ffeaf4);color:var(--ink);border-radius:999px;padding:9px 13px;font:800 14px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.chip.on{border-color:var(--pink);background:#ffc9e2}
+#done{flex:1;position:relative;overflow:hidden;background:linear-gradient(180deg,#ff8cc0 0%,#ff4f93 55%,#f2367f 100%);color:#fff;box-shadow:0 4px 0 #c42466;text-shadow:0 2px 0 rgba(160,20,80,.35)}
+#freeBtn{position:relative;width:100%;margin-top:10px;border:0;border-radius:16px;padding:11px;font:900 18px Nunito,sans-serif;color:#fff;background:linear-gradient(180deg,#c98bff,#a45cf5);box-shadow:0 4px 0 #8142cc,0 6px 14px rgba(129,66,204,.3);text-shadow:0 2px 0 rgba(90,30,150,.35);cursor:pointer}
+#freeBtn small{display:block;font-size:12px;font-weight:800;opacity:.95}
+#picImg{display:block;margin:10px auto;max-width:100%;max-height:52vh;border-radius:18px;box-shadow:0 4px 0 #f7a8cb,0 8px 20px rgba(150,40,130,.25);-webkit-touch-callout:default}
+#pic .btn2{margin-top:9px}
+#pic .two{display:flex;gap:8px}
+#picImg{max-height:46vh}
+@media (max-height:740px){#customer{min-height:84px}#face{width:64px;height:64px}.bubble{padding:7px 10px}#say{font-size:14px;line-height:1.22}#want{width:58px;height:58px}#controls{padding:7px 9px;gap:6px}#tabs button{padding:6px 4px}#controls .btn{padding-top:10px;padding-bottom:10px}#freeBtn{padding:8px}}
+@media (max-width:360px){#tabs button{font-size:13px}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
 <body>
 <div id="app">
   <div class="bar">
-    <div class="pill" id="timer">⏱ 2:00</div>
-    <div class="pill" id="coins">🪙 0</div>
-    <div class="pill" id="hearts">♥♥♥</div>
+    <button class="lang freeOnly" id="homeBtn" data-t="homeB"></button>
+    <div class="pill freeOnly" data-t="freeT"></div>
+    <div class="pill playOnly" id="timer">⏱ 2:00</div>
+    <div class="pill playOnly" id="coins">🪙 0</div>
+    <div class="pill playOnly" id="hearts">♥♥♥</div>
     <div class="sp"></div>
     <button id="recBtn">⏺</button>
     <button class="lang" id="langBtn">UZ</button>
   </div>
-  <div id="customer">
+  <div id="customer" class="playOnly">
     <svg id="face" viewBox="0 0 80 80"></svg>
     <div style="flex:1">
       <div class="bubble"><div id="say"></div><svg id="want" viewBox="0 0 200 200"></svg></div>
       <div id="patience"><i></i></div>
     </div>
   </div>
-  <div id="stage"><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="cake" viewBox="0 0 200 200"></svg><div id="float"></div><div id="combo"></div></div>
+  <div id="stage"><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="cake" viewBox="0 0 200 200"></svg><canvas id="deco" width="300" height="300"></canvas><svg id="flames" viewBox="0 0 200 200"></svg>
+    <div id="tools" class="hidden"><button id="szBtn" data-s="1" aria-label="size"><i></i></button><button id="eraBtn" aria-label="eraser"><svg viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="2" y="7.5" width="20" height="9.5" rx="2.6" fill="#ff9cc6" stroke="#8a2a6a" stroke-width="1.6"/><path d="M9.5 7.5h10a2.6 2.6 0 0 1 2.6 2.6v4.3a2.6 2.6 0 0 1-2.6 2.6h-10z" fill="#8fd0ff" stroke="#8a2a6a" stroke-width="1.6"/></g></svg></button><button id="undoBtn" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3.5 8.5 8 13"/><path d="M4 8.5h10a5.5 5.5 0 0 1 0 11H9"/></svg></button></div><div id="tip"></div><div id="float"></div><div id="combo"></div></div>
   <div id="controls">
-    <div class="row"><b data-t="shape"></b><div class="opts" id="o-shape"></div></div>
-    <div class="row"><b data-t="tiers"></b><div class="opts" id="o-tiers"></div></div>
-    <div class="row"><b data-t="cream"></b><div class="opts" id="o-cream"></div></div>
-    <div class="row"><b data-t="top"></b><div class="opts" id="o-top"></div></div>
-    <div class="acts"><button class="btn" id="clear" data-t="clear"></button><button class="btn" id="serve" data-t="serve"></button></div>
+    <div id="tabs"><button data-tab="base" data-t="tabBase"></button><button data-tab="deco" data-t="tabDeco"></button><button data-tab="text" class="freeOnly" data-t="tabText"></button></div>
+    <div class="row" data-tab="base"><b data-t="shape"></b><div class="opts" id="o-shape"></div></div>
+    <div class="row" data-tab="base"><b data-t="tiers"></b><div class="opts" id="o-tiers"></div></div>
+    <div class="row" data-tab="base"><b data-t="cream"></b><div class="opts" id="o-cream"></div></div>
+    <div class="row" data-tab="deco"><b data-t="top"></b><div class="opts" id="o-top"></div></div>
+    <div class="row" data-tab="deco"><b data-t="pipe"></b><div class="opts" id="o-pipe"></div></div>
+    <div class="row" data-tab="text"><input id="txtIn" type="text" maxlength="36" autocomplete="off" enterkeyhint="done"><button class="chip" id="plaBtn" data-t="plaque"></button></div>
+    <div class="row" data-tab="text"><b data-t="txtRow"></b><div class="opts" id="o-idea"></div></div>
+    <div class="row" data-tab="text"><b data-t="txtCol"></b><div class="opts" id="o-tcol"></div></div>
+    <div class="acts"><button class="btn" id="clear" data-t="clear"></button><button class="btn playOnly" id="serve" data-t="serve"></button><button class="btn freeOnly" id="done" data-t="done"></button></div>
   </div>
 </div>
 
@@ -232,6 +288,7 @@ body.lite #scene .cld,body.lite #scene .bulb,body.lite #scene .flag{animation:no
     <div id="days"></div>
     <p id="dayNote"></p>
     <button class="btn big" id="play" data-t="play"></button>
+    <button id="freeBtn"><span data-t="freeB"></span><small data-t="freeS"></small></button>
     <button id="giftBtn" class="hidden" data-t="giftB"></button>
     <button class="btn2" id="shopBtn" data-t="shop"></button>
     <p id="bank"></p>
@@ -268,6 +325,17 @@ body.lite #scene .cld,body.lite #scene .bulb,body.lite #scene .flag{animation:no
   </div>
 </div>
 
+<div id="pic" class="screen hidden" style="z-index:12">
+  <div class="panel">
+    <div class="title" style="font-size:28px" data-t="picT"></div>
+    <img id="picImg" alt="">
+    <button class="btn big" id="picShare" data-t="picShare"></button>
+    <button class="btn2" id="picSave" data-t="picSave"></button>
+    <div class="two"><button class="btn2" id="picMore" data-t="picMore"></button><button class="btn2" id="picNew" data-t="picNew"></button></div>
+    <p class="muted" data-t="picHelp" style="margin:10px 0 0"></p>
+  </div>
+</div>
+
 <div id="gift" class="screen hidden" style="z-index:15">
   <div class="panel">
     <div class="title" style="font-size:28px" data-t="giftT"></div>
@@ -291,7 +359,7 @@ body.lite #scene .cld,body.lite #scene .bulb,body.lite #scene .flag{animation:no
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-14-r1';
+window.TORT_BUILD = '2026-12-25-r2';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -458,8 +526,9 @@ function drawTopping(g, kind, x, y, sc = 1, i = 0) {
     drop(g, x, y + 1 * sc, 4 * sc, 1.4 * sc);
     el('rect', { x: x - 2.6 * sc, y: y - 14 * sc, width: 5.2 * sc, height: 14 * sc, rx: 1.3 * sc, fill: bar(g, c) }, g);
     for (let k = 0; k < 3; k++) el('path', { d: `M${x - 2.6 * sc},${y - (3 + k * 4.4) * sc} l${5.2 * sc},${-2.2 * sc}`, stroke: 'rgba(255,255,255,.75)', 'stroke-width': 1.1 * sc }, g);
-    el('circle', { cx: x, cy: y - 18 * sc, r: 6 * sc, fill: grad(defsOf(g), 'radialGradient', [[0, '#fff3a0', .9], [1, '#ffcf40', 0]]) }, g);
-    el('path', { d: `M${x},${y - 23 * sc} q${3.8 * sc},${4.5 * sc} 0,${7.5 * sc} q${-3.8 * sc},${-3 * sc} 0,${-7.5 * sc}Z`, fill: grad(defsOf(g), 'linearGradient', [[0, '#ff7a00'], [.6, '#ffc21e'], [1, '#fff6c2']], { x1: 0, y1: 0, x2: 0, y2: 1 }) }, g);
+    const dl = `animation-delay:${-(i * .37) % 1.2}s`;
+    el('circle', { cx: x, cy: y - 18 * sc, r: 6 * sc, fill: grad(defsOf(g), 'radialGradient', [[0, '#fff3a0', .9], [1, '#ffcf40', 0]]), class: 'flg', style: dl }, g);
+    el('path', { d: `M${x},${y - 23 * sc} q${3.8 * sc},${4.5 * sc} 0,${7.5 * sc} q${-3.8 * sc},${-3 * sc} 0,${-7.5 * sc}Z`, fill: grad(defsOf(g), 'linearGradient', [[0, '#ff7a00'], [.6, '#ffc21e'], [1, '#fff6c2']], { x1: 0, y1: 0, x2: 0, y2: 1 }), class: 'flm', style: dl }, g);
     el('circle', { cx: x, cy: y - 17.5 * sc, r: 1.3 * sc, fill: '#fffbe6' }, g);
   } else if (kind === 'macaron') {
     const cols = ['#ff9cc0', '#8fe0b0', '#c2a4f5', '#ffd75e'], c = cols[i % 4];
@@ -567,6 +636,10 @@ function drawCake(svg, c, opts = {}) {
     el('path', { d: shapePath(c.shape, 101, cy + side + 4, s * 1.04), fill: 'rgba(90,30,50,.22)' }, g);
     // side wall: stacked slices, with a light cream filling band in the middle
     for (let k = side; k > 0; k -= 2) el('path', { d: shapePath(c.shape, 100, cy + k, s), fill: k > side * .44 && k < side * .58 ? fillBand : sideFill }, g);
+    // satin sheen down the front-left of the side wall, and a darker glaze line just under the rim
+    { const sh = grad(defs, 'linearGradient', [[0, '#fff', 0], [.5, '#fff', .42], [1, '#fff', 0]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+      const cid = 'cl' + (++gid), cp = el('clipPath', { id: cid }, defs); for (let k = side; k >= 0; k -= 3) el('path', { d: shapePath(c.shape, 100, cy + k, s) }, cp);
+      el('rect', { x: 100 - s * .62, y: cy - s, width: s * .2, height: side + s * 2, fill: sh, opacity: .7, 'clip-path': `url(#${cid})` }, g); }
     // sugar-pearl swags draped along the front of the side wall
     { const sy = cy + side * .42, rp = ringPts(c.shape, 100, sy, s * 1.4, li ? 12 : 14), sw = mix(col, .72);
       rp.forEach(([x, y], k) => { const [x2, y2] = rp[(k + 1) % rp.length]; if (y > sy + 1 && y2 > sy + 1) el('path', { d: `M${x.toFixed(1)},${y.toFixed(1)} Q${((x + x2) / 2).toFixed(1)},${((y + y2) / 2 + 6).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`, stroke: sw, 'stroke-width': 1.8, fill: 'none', 'stroke-linecap': 'round' }, g); });
@@ -577,6 +650,9 @@ function drawCake(svg, c, opts = {}) {
     el('path', { d: shapePath(c.shape, 100, cy, s), fill: topFill, stroke: shade(col, .78), 'stroke-width': 1.3 }, g);
     // glossy highlight on the top surface
     el('path', { d: shapePath(c.shape, 94, cy - 3, s * .62), fill: grad(defs, 'radialGradient', [[0, '#fff', .55], [1, '#fff', 0]], { cx: .4, cy: .4, r: .6 }) }, g);
+    // sugar glints that twinkle on the glaze
+    if (!opts.still) for (let k = 0; k < (li ? 2 : 3); k++) { const gx = 100 + Math.cos(k * 2.3 + li) * s * .42, gy = cy - 4 + Math.sin(k * 2.3 + li) * s * .26 * YS, r = 3.2;
+      el('path', { d: `M${gx},${gy - r * 1.8} L${gx + r * .35},${gy - r * .35} L${gx + r * 1.8},${gy} L${gx + r * .35},${gy + r * .35} L${gx},${gy + r * 1.8} L${gx - r * .35},${gy + r * .35} L${gx - r * 1.8},${gy} L${gx - r * .35},${gy - r * .35}Z`, fill: '#fff', class: 'glint', style: `animation-delay:${-(k * 1.1 + li * .6)}s` }, g); }
     // drips on the front edge
     ringPts(c.shape, 100, cy, s * 1.38, 16).forEach(([x, y], k) => { if (y > cy + 2) { const h = 6 + (k * 7) % 9; el('path', { d: `M${x - 4},${y - 1} q0,${h} 4,${h} q4,0 4,${-h}Z`, fill: mix(col, .1), stroke: shade(col, .8), 'stroke-width': .5 }, g); el('ellipse', { cx: x - 1.4, cy: y + h * .45, rx: .9, ry: 2, fill: 'rgba(255,255,255,.7)' }, g); } });
     // piped cream rosettes all around the top rim
@@ -598,7 +674,8 @@ function icon(kind, val) {
   const s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 40 40');
   if (kind === 'shape') { el('path', { d: shapePath(val, 20, 23, 15), fill: '#e04f86' }, s); el('path', { d: shapePath(val, 20, 21, 15), fill: ball(s, '#ff8dbb'), stroke: '#d9437c', 'stroke-width': 1.6 }, s); }
   else if (kind === 'tiers') { const f = bar(s, '#ff8dbb'); if (val === 2) { el('rect', { x: 6, y: 22, width: 28, height: 12, rx: 3, fill: f, stroke: '#d9437c', 'stroke-width': 1.6 }, s); el('rect', { x: 12, y: 10, width: 16, height: 12, rx: 3, fill: bar(s, '#ffb3d0'), stroke: '#d9437c', 'stroke-width': 1.6 }, s); } else el('rect', { x: 6, y: 18, width: 28, height: 14, rx: 3, fill: f, stroke: '#d9437c', 'stroke-width': 1.6 }, s); }
-  else if (kind === 'cream') { el('ellipse', { cx: 21, cy: 34, rx: 11, ry: 2.5, fill: 'rgba(90,30,50,.2)' }, s); el('circle', { cx: 20, cy: 19, r: 14, fill: ball(s, CREAMS[val]), stroke: shade(CREAMS[val], .7), 'stroke-width': 1.2 }, s); el('ellipse', { cx: 14.5, cy: 13.5, rx: 3.6, ry: 2.4, fill: 'rgba(255,255,255,.8)', transform: 'rotate(-35 14.5 13.5)' }, s); }
+  else if (kind === 'cream') { el('ellipse', { cx: 21, cy: 34, rx: 11, ry: 2.5, fill: 'rgba(90,30,50,.2)' }, s); el('circle', { cx: 20, cy: 19, r: 14, fill: ball(s, pipeCol(val)), stroke: shade(pipeCol(val), .7), 'stroke-width': 1.2 }, s); el('ellipse', { cx: 14.5, cy: 13.5, rx: 3.6, ry: 2.4, fill: 'rgba(255,255,255,.8)', transform: 'rotate(-35 14.5 13.5)' }, s); }
+  else if (kind === 'pipe') { el('ellipse', { cx: 21, cy: 33, rx: 13, ry: 3, fill: 'rgba(90,30,50,.2)' }, s); const pc = pipeCol(val), f = ball(s, pc), f2 = ball(s, mix(pc, .25)); for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2; el('circle', { cx: 20 + Math.cos(a) * 9.5, cy: 22 + Math.sin(a) * 8.2, r: 5.4, fill: f }, s); } for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + .4; el('circle', { cx: 20 + Math.cos(a) * 4.8, cy: 19 + Math.sin(a) * 4, r: 4.4, fill: f2 }, s); } el('circle', { cx: 20, cy: 15.5, r: 4, fill: f2 }, s); el('path', { d: 'M15,21 q5,4 9,0 q3,-5 -3,-6', stroke: shade(pc, .72), 'stroke-width': 1.2, fill: 'none', 'stroke-linecap': 'round', opacity: .6 }, s); }
   else if (kind === 'stand') { const c = STANDS[val]; el('path', { d: 'M17,24 L15,35 Q20,37 25,35 L23,24Z', fill: c[2] }, s); el('ellipse', { cx: 20, cy: 24, rx: 17, ry: 6, fill: c[3] }, s); el('ellipse', { cx: 20, cy: 22.5, rx: 17, ry: 6, fill: c[0] }, s); el('ellipse', { cx: 14, cy: 21, rx: 6, ry: 1.6, fill: 'rgba(255,255,255,.8)' }, s); }
   else drawTopping(s, val, 20, val === 'candle' ? 33 : val === 'lollipop' ? 35 : val === 'unicorn' ? 30 : 22, val === 'candle' ? 1.2 : val === 'crown' ? 1.4 : val === 'lollipop' ? 1.5 : val === 'unicorn' ? 1.45 : 1.7, 1);
   return s;
@@ -638,7 +715,8 @@ function drawFace(svg, who, mood) {
     [32, 48].forEach(x => el('path', { d: `M${x - 4.5},${ey + 1} Q${x},${ey - 4.5} ${x + 4.5},${ey + 1}`, stroke: '#3b2530', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round' }, g));
   } else {
     const iris = grad(D, 'radialGradient', [[0, '#b0703a'], [.6, '#6a3b1c'], [1, '#2e1608']], { cx: .5, cy: .65, r: .6 });
-    [32, 48].forEach((x, k) => {
+    const eg = el('g', { class: 'fblink' }, g);
+    [32, 48].forEach((x, k) => { const g = eg;
       el('ellipse', { cx: x, cy: ey, rx: 4.6, ry: 5.4, fill: '#fff' }, g);
       el('circle', { cx: x + (k ? -.4 : .4), cy: ey + .6, r: 3.6, fill: iris }, g);
       el('circle', { cx: x + (k ? -.4 : .4), cy: ey + .8, r: 1.7, fill: '#1a0d06' }, g);
@@ -671,11 +749,11 @@ function drawFace(svg, who, mood) {
 // ---------- game state ----------
 const ROUND = 120;
 const DAYS = [
-  { time: 90, goal: 220, tiers: 0, two: 0, pat: 28, noBerry: 1, reward: 50 },
-  { time: 100, goal: 300, tiers: .5, two: 0, pat: 25, noBerry: 1, reward: 80 },
-  { time: 110, goal: 380, tiers: .5, two: .5, pat: 22, noBerry: 0, reward: 120 },
-  { time: 110, goal: 440, tiers: .6, two: .6, pat: 17, noBerry: 0, reward: 160 },
-  { time: 120, goal: 500, tiers: .75, two: .8, pat: 14, noBerry: 0, reward: 250 },
+  { time: 100, goal: 220, tiers: 0, two: 0, pat: 28, noBerry: 1, reward: 50 },
+  { time: 112, goal: 300, tiers: .5, two: 0, pat: 25, noBerry: 1, reward: 80 },
+  { time: 124, goal: 380, tiers: .5, two: .5, pat: 22, noBerry: 0, reward: 120 },
+  { time: 126, goal: 440, tiers: .6, two: .6, pat: 17, noBerry: 0, reward: 160 },
+  { time: 136, goal: 500, tiers: .75, two: .8, pat: 14, noBerry: 0, reward: 250 },
 ];
 let day = 0, dayOpen = 0;
 try { dayOpen = Math.min(4, +localStorage.getItem('kp_tortik_day') || 0); day = Math.min(dayOpen, +localStorage.getItem('kp_tortik_sel') || 0); } catch (e) {}
@@ -695,10 +773,10 @@ function newOrder() {
   const i = Math.random() * NAMES.length | 0;
   const boy = i >= 10;
   who = { i, boy, skin: pick(['#f6d2b8', '#eec19f', '#d9a37f', '#f9dcc6']), hair: pick(['#3a2418', '#5b3622', '#1f1a17', '#8a5a2b']), bg: pick(['#ffe3ee', '#e3f4ff', '#fff2cc', '#e6f7ec', '#efe6ff']), shirt: pick(['#7cc7ff', '#ff8fb8', '#9be38c', '#ffd25e', '#b9a2ff']), bow: !boy && Math.random() < .6 ? pick(['#ff6f9f', '#7cc7ff', '#ffb938']) : null };
-  patienceMax = Math.max(10, DAYS[day].pat - served * .6); patience = patienceMax;
-  cur = { shape: null, cream: null, tiers: 1, tops: [] };
+  patienceMax = Math.max(10, DAYS[day].pat - served * .6) + 3 + 3 * o.tops.length; patience = patienceMax;
+  cur = { shape: null, cream: null, tiers: 1, tops: [] }; deco = { items: [], text: null }; hist = []; act = null;
   $('face').classList.remove('pop'); void $('face').offsetWidth; $('face').classList.add('pop');
-  render();
+  render(); setTab('base');
 }
 function phrase(o) {
   const w = W[lang];
@@ -729,10 +807,10 @@ function render() {
     $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + phrase(order);
     if (wantFor !== order) { wantFor = order; drawCake($('want'), order); }
   }
-  drawCake($('cake'), cur, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow() });
+  drawGame();
   const nx = SHOP.filter(it => !has(it.v)).sort((a, b) => a.price - b.price)[0];
   $('nextBuy').textContent = nx ? (bank >= nx.price ? '🛍 ' + ITEMN[lang][nx.v] + ' — ' + L3('уже можно купить!', 'sotib olsa bo‘ladi!', 'you can buy it now!') : t('need') + ITEMN[lang][nx.v] + t('needE') + (nx.price - bank) + ' 🪙') : '';
-  buildOpts();
+  buildOpts(); buildText(); syncText();
   hud();
 }
 // the option rows are rebuilt only when their set of items changes (purchase, admin mode);
@@ -740,30 +818,46 @@ function render() {
 const optKey = {};
 let wantFor = null;
 function buildOpts() {
-  const groups = { shape: shapesOpen(), tiers: [1, 2], cream: creamsOpen(), top: topsOpen() };
+  const free = state === 'free', lock = (all, open) => free ? all.filter(v => !open.includes(v)) : [];
+  const groups = { shape: shapesOpen(), tiers: [1, 2], cream: creamsOpen(), top: topsOpen(), pipe: ['white', ...creamsOpen()], tcol: ['white', ...creamsOpen()] };
+  const locked = { shape: lock(SHAPES, groups.shape), cream: lock(Object.keys(CREAMS), groups.cream), top: lock(TOPS, groups.top) };
+  const n = counts();
   for (const g in groups) {
-    const box = $('o-' + g), key = groups[g].join();
+    const box = $('o-' + g), lk = locked[g] || [], key = groups[g].join() + '|' + lk.join();
     if (optKey[g] !== key) {
       optKey[g] = key; const sl = box.scrollLeft; box.textContent = '';
-      groups[g].forEach(v => {
-        const b = document.createElement('div'); b.className = 'opt'; b.dataset.v = v; b.appendChild(icon(g, v));
-        b.onclick = () => choose(g, g === 'tiers' ? +v : v);
+      groups[g].concat(lk).forEach(v => {
+        const b = document.createElement('div'); b.className = 'opt'; b.dataset.v = v; b.appendChild(icon(g === 'tcol' ? 'cream' : g, v));
+        if (lk.includes(v)) { b.classList.add('lock'); b.onclick = () => lockTip(v); }
+        else b.onclick = () => choose(g, g === 'tiers' ? +v : v);
+        if (g === 'top') { const c = document.createElement('i'); c.className = 'cnt hidden'; b.appendChild(c); }
         box.appendChild(b);
       });
       box.scrollLeft = sl;
     }
-    for (const b of box.children) { const v = g === 'tiers' ? +b.dataset.v : b.dataset.v; b.classList.toggle('on', g === 'top' ? cur.tops.includes(v) : cur[g] === v); }
+    for (const b of box.children) {
+      const v = g === 'tiers' ? +b.dataset.v : b.dataset.v;
+      b.classList.toggle('on', g === 'top' ? tool.k === 't' && tool.v === v : g === 'pipe' ? tool.k === 'c' && tool.v === v : g === 'tcol' ? !!deco.text && deco.text.c === v : cur[g] === v);
+      if (g === 'top') { const c = b.querySelector('.cnt'), m = n[v] || 0, ok = m >= need(v); c.classList.toggle('hidden', !m); c.classList.toggle('ok', ok); c.textContent = free ? m : ok ? '✓' : m + '/' + need(v); }
+    }
   }
+  $('eraBtn').classList.toggle('on', tool.k === 'e'); $('undoBtn').style.opacity = hist.length ? 1 : .5;
 }
 function choose(g, v) {
-  if (state !== 'play' || busy) return;
+  if (!canDraw()) return;
   click(g === 'top' ? 660 : 520);
-  if (g === 'top') { const i = cur.tops.indexOf(v); if (i >= 0) cur.tops.splice(i, 1); else { cur.tops.push(v); if (cur.tops.length > 2) cur.tops.shift(); } }
-  else cur[g] = v;
-  if (!cur.shape && g !== 'shape') cur.shape = 'round';
-  drawCake($('cake'), cur, { stand: standNow() }); buildOpts();
-  const ck = $('cake'); ck.classList.remove('bop'); void ck.offsetWidth; ck.classList.add('bop');
-  sparkle(g === 'top' ? (LITE ? 3 : 6) : (LITE ? 2 : 4));
+  if (g === 'top') { pickTool('t', v); return; }
+  if (g === 'pipe') { pickTool('c', v); return; }
+  remember();
+  if (g === 'tcol') { if (!deco.text) deco.text = newText(); deco.text.c = v; redraw(); syncText(); saveFree(); return; }
+  const had = cur.shape, first = !cur.cream, was = { shape: cur.shape, tiers: cur.tiers };
+  cur[g] = v; if (!cur.shape && g !== 'shape') cur.shape = 'round';
+  if (g !== 'cream' && deco.items.length) refit(was);
+  drawGame(); buildOpts(); saveFree();
+  [$('cake'), $('deco')].forEach(ck => { ck.classList.remove('bop'); void ck.getBoundingClientRect(); ck.classList.add('bop'); });
+  sparkle(LITE ? 2 : 4);
+  // shape and cream are chosen: go on to decorating
+  if (state === 'play' && g === 'cream' && first && had) { const r0 = round, o0 = order; setTimeout(() => { if (state === 'play' && round === r0 && order === o0 && tab === 'base' && !busy) setTab('deco'); }, 380); }
 }
 // hud() runs every frame: write to the page only when a value really changed,
 // otherwise the phone re-lays out the whole screen 60 times a second and touch scrolling stalls
@@ -784,6 +878,7 @@ function serve(timeout) {
   busy = true; busySince = performance.now();
   const myRound = round;
   setTimeout(() => { if (round === myRound) nextCustomer(); }, 1100);
+  act = null; cur.tops = topsOn();
   let score = 0, total = 4;
   if (!timeout) {
     if (cur.shape === order.shape) score++;
@@ -798,8 +893,8 @@ function serve(timeout) {
   else if (score === total) {
     mood = 'happy'; perfect++; served++; streak++;
     const pf = patience / patienceMax, fast = Math.round(pf * 25), st = Math.min(25, (streak - 1) * 5), tip = pf > .5 ? 5 + (Math.random() * 11 | 0) : 0;
-    gain = 25 + fast + st + tip;
-    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : ''].filter(Boolean).join('\n');
+    const art = artBonus(); gain = 25 + fast + st + tip + art;
+    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : ''].filter(Boolean).join('\n');
     floatText(t('perfect') + ' +' + gain, '#ff4f93', extra); tone([660, 880, 1320], .09); confetti(); coinSound(Math.min(6, 2 + (gain / 20 | 0))); loveHearts();
   }
   else if (score >= 3) { mood = 'ok'; streak = 0; const fast = Math.round(patience / patienceMax * 10); gain = 10 + fast; served++; floatText(t('good') + ' +' + gain, '#f39c12', fast ? t('fast') + ' +' + fast : ''); tone([520, 660], .1); }
@@ -818,13 +913,14 @@ function nextCustomer() {
 }
 let round = 0;
 function start() {
-  audio(); round++; busySince = 0;
+  document.body.classList.remove('free'); audio(); round++; busySince = 0;
+  window.kpGP && kpGP(1);
   state = 'play'; time = DAYS[day].time; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
   $('menu').classList.add('hidden'); $('over').classList.add('hidden');
   newOrder(); drawFace($('face'), who, 'wait');
 }
 function end(timeUp) {
-  state = 'over';
+  state = 'over'; act = null; window.kpGP && kpGP(0); window.kpAd && kpAd();
   const D = DAYS[day], pass = coins >= D.goal;
   let extra = 0;
   const st = pass ? (coins >= D.goal * 1.5 ? 3 : coins >= D.goal * 1.2 ? 2 : 1) : 0;
@@ -1043,7 +1139,7 @@ const BASS = [0, -3, -7, -5];
 let mNext = 0, mStep = 0;
 function mNote(freq, t0, dur, vol, type) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur); o.connect(g).connect(OUT); o.start(t0); o.stop(t0 + dur + .02); }
 function musicTick() {
-  if (!AC || !musicOn || state !== 'play' || recPaused || document.hidden || AC.state !== 'running') { mNext = 0; return; }
+  if (!AC || !musicOn || (state !== 'play' && state !== 'free') || recPaused || document.hidden || AC.state !== 'running') { mNext = 0; return; }
   const step = 60 / 116 / 2;
   if (mNext < AC.currentTime) mNext = AC.currentTime + .06;
   while (mNext < AC.currentTime + .35) {
@@ -1055,8 +1151,366 @@ function musicTick() {
 setInterval(musicTick, 120);
 $('musicBtn').onclick = () => { audio(); musicOn = !musicOn; try { localStorage.setItem('kp_tortik_music', musicOn ? '1' : '0'); } catch (e) {} $('musicBtn').classList.toggle('off', !musicOn); if (musicOn) tone([660, 880], .08); };
 
+let recPaused = false;
+// ---------- 25 Dec: the player decorates the cake with a finger or the mouse; free mode; cake picture ----------
+// Everything is kept in cake units (the 200x200 box of drawCake) in deco.items, so it looks the same on any screen, in the video and in the picture.
+// The decorations live on one canvas above the cake: a stroke only stamps small ready pictures, so old computers keep up.
+Object.assign(T.ru, { tabBase: 'Основа', tabDeco: 'Украшение', tabText: 'Надпись', pipe: 'Крем', done: '📸 Готово!', homeB: '‹ Меню', freeB: '🎨 Свободный режим', freeS: 'без времени и клиентов', freeT: 'Мой торт',
+  intro: 'Соберите торт, как на картинке клиента, украсьте его пальцем и нажмите «Подать торт». Каждого украшения нужно хотя бы 3 штуки, а где они лежат, решаете вы!',
+  tipDraw: 'Ведите пальцем по торту 🍓', tipCream: 'Нажмите: розочка. Ведите: полоска крема', tipOff: 'Украшайте сам торт или тарелку', tipFull: 'Торт уже полный! Сотрите лишнее', tipShape: 'Сначала выберите форму', tipErase: 'Ластик: проведите по лишнему', tipText: 'Надпись можно двигать пальцем', tipMove: 'Такое украшение на торте одно, я его передвину', tipPic: 'Делаю картинку…',
+  inShop: ' есть в магазине: ', art: '🎨 красиво', txtPh: 'Напишите на торте…', txtRow: 'Идеи', txtCol: 'Цвет', plaque: '🍫 Табличка', presets: ['С днём рождения!', 'Маме', 'Люблю тебя', 'С Новым годом!', 'Лучшей подруге', 'Поздравляю!'],
+  picT: 'Ваш торт готов!', picShare: '📤 Отправить', picSave: '💾 Сохранить', picMore: '🎨 Украшать дальше', picNew: '🎂 Новый торт', picHelp: 'Не сохраняется? Нажмите на картинку и подержите.', picText: 'Смотри, какой торт у меня получился! ', picBy: 'Мой торт' });
+Object.assign(T.uz, { tabBase: 'Asos', tabDeco: 'Bezatish', tabText: 'Yozuv', pipe: 'Krem', done: '📸 Tayyor!', homeB: '‹ Menyu', freeB: '🎨 Erkin rejim', freeS: 'vaqtsiz va mijozlarsiz', freeT: 'Mening tortim',
+  intro: 'Mijoz rasmidagidek tort yig‘ing, uni barmog‘ingiz bilan bezang va «Tortni berish» tugmasini bosing. Har bir bezakdan kamida 3 ta kerak, qayerga qo‘yishni esa o‘zingiz tanlaysiz!',
+  tipDraw: 'Barmog‘ingizni tort ustida yurgizing 🍓', tipCream: 'Bosing: gulcha. Yurgizing: krem chizig‘i', tipOff: 'Tortning o‘zini yoki likopchani bezang', tipFull: 'Tort to‘lib ketdi! Ortiqchasini o‘chiring', tipShape: 'Avval shaklni tanlang', tipErase: 'O‘chirg‘ich: ortiqcha joydan yurgizing', tipText: 'Yozuvni barmoq bilan surish mumkin', tipMove: 'Bu bezak tortda bitta bo‘ladi, uni suraman', tipPic: 'Rasm tayyorlanmoqda…',
+  inShop: ' do‘konda bor: ', art: '🎨 chiroyli', txtPh: 'Tortga yozing…', txtRow: 'G‘oyalar', txtCol: 'Rang', plaque: '🍫 Taxtacha', presets: ['Tug‘ilgan kuning bilan!', 'Onamga', 'Seni sevaman', 'Yangi yil bilan!', 'Dugonamga', 'Tabriklayman!'],
+  picT: 'Tortingiz tayyor!', picShare: '📤 Yuborish', picSave: '💾 Saqlash', picMore: '🎨 Yana bezash', picNew: '🎂 Yangi tort', picHelp: 'Saqlanmayaptimi? Rasmni bosib turing.', picText: 'Qarang, qanday tort yasadim! ', picBy: 'Mening tortim' });
+Object.assign(T.en, { tabBase: 'Cake', tabDeco: 'Decorate', tabText: 'Writing', pipe: 'Piping', done: '📸 Done!', homeB: '‹ Menu', freeB: '🎨 Free mode', freeS: 'no timer, no customers', freeT: 'My cake',
+  intro: 'Make the cake from the customer’s picture, decorate it with your finger and tap “Serve cake”. Use at least 3 of each topping. Where they go is up to you!',
+  tipDraw: 'Draw on the cake with your finger 🍓', tipCream: 'Tap for a rosette, drag for a line of cream', tipOff: 'Decorate the cake or the plate', tipFull: 'The cake is full! Erase something first', tipShape: 'Choose a shape first', tipErase: 'Eraser: rub over what you don’t need', tipText: 'Drag the writing to move it', tipMove: 'Only one of these fits, so it moves', tipPic: 'Making the picture…',
+  inShop: ' is in the shop: ', art: '🎨 pretty', txtPh: 'Write on the cake…', txtRow: 'Ideas', txtCol: 'Color', plaque: '🍫 Plaque', presets: ['Happy Birthday!', 'For Mom', 'Love you', 'Happy New Year!', 'Best friend', 'Congrats!'],
+  picT: 'Your cake is ready!', picShare: '📤 Share', picSave: '💾 Save', picMore: '🎨 Keep decorating', picNew: '🎂 New cake', picHelp: 'Not saving? Press and hold the picture.', picText: 'Look at the cake I made! ', picBy: 'My cake' });
+
+const TOPN = { straw: 1, candle: 1, sprinkle: 1, cherry: 1 }; // always open, so never named as «in the shop»
+const pipeCol = v => v === 'white' ? '#fff8f0' : CREAMS[v] || '#fff8f0';
+const need = v => CENTER.includes(v) ? 1 : 3;
+const MAXT = 220, MAXP = 5000, SIZES = [.72, 1, 1.4];
+let deco = { items: [], text: null }, hist = [], tool = { k: 'c', v: 'white' }, tab = 'base', size = 1, act = null, vary = 0;
+const dcv = $('deco'), dcx = dcv.getContext('2d');
+let DS = 1; // canvas pixels in one cake unit
+
+// ----- ready little pictures (made once each) -----
+const sprT = {}, sprC = {}, TU = { x: 14, y: 26, w: 28, h: 36, px: LITE ? 6 : 8 };
+function topSprite(v, i) {
+  const key = v + (v === 'sprinkle' ? i % 7 : v === 'chocobar' ? i % 5 : i % 12 % 4 + (i % 3) * 4 * (v === 'hearts' || v === 'flower' ? 1 : 0));
+  let o = sprT[key]; if (o) return o;
+  o = sprT[key] = { im: null };
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('xmlns', NS); s.setAttribute('viewBox', [-TU.x, -TU.y, TU.w, TU.h].join(' ')); s.setAttribute('width', TU.w * TU.px); s.setAttribute('height', TU.h * TU.px);
+  drawTopping(s, v, 0, 0, 1, i);
+  const im = new Image(); o.p = new Promise(ok => { im.onload = () => { o.im = im; if (!redrawSoon) { redrawSoon = 1; requestAnimationFrame(() => { redrawSoon = 0; redraw(); }); } ok(); }; im.onerror = ok; });
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(s));
+  return o;
+}
+let redrawSoon = 0;
+function creamBall(c, x, y, r, col) {
+  const g = c.createRadialGradient(x - r * .35, y - r * .42, r * .08, x, y, r * 1.05);
+  g.addColorStop(0, mix(col, .8)); g.addColorStop(.35, mix(col, .3)); g.addColorStop(.75, col); g.addColorStop(1, shade(col, .74));
+  c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
+}
+// rope bead: one fold of a piped line; rosette: a flower of cream made by one tap
+function creamSprite(v, kind) {
+  const key = v + kind; if (sprC[key]) return sprC[key];
+  const R = 48, cv = document.createElement('canvas'); cv.width = cv.height = R * 2; const c = cv.getContext('2d'), col = pipeCol(v);
+  c.translate(R, R);
+  if (kind === 'b') {
+    creamBall(c, 0, 0, 40, col);
+    c.lineCap = 'round'; c.lineWidth = 4; c.strokeStyle = shade(col, .8); c.globalAlpha = .55;
+    c.beginPath(); c.arc(14, 6, 30, 1.9, 3.7); c.stroke(); c.beginPath(); c.arc(30, 14, 30, 2.1, 3.6); c.stroke();
+    c.globalAlpha = .8; c.lineWidth = 5; c.strokeStyle = '#fff'; c.beginPath(); c.arc(0, 0, 27, 3.7, 4.6); c.stroke();
+  } else {
+    c.fillStyle = 'rgba(90,30,50,.22)'; c.beginPath(); c.ellipse(2, 12, 44, 34, 0, 0, 7); c.fill();
+    c.scale(1, .86);
+    for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2 - 1.4; creamBall(c, Math.cos(a) * 28, Math.sin(a) * 28 + 2, 14.5, col); }
+    for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2 - .9; creamBall(c, Math.cos(a) * 15, Math.sin(a) * 15 - 3, 12.5, mix(col, .1)); }
+    creamBall(c, 0, -8, 11.5, mix(col, .2));
+    c.lineCap = 'round'; c.lineWidth = 2.6; c.strokeStyle = shade(col, .78); c.globalAlpha = .6; c.beginPath();
+    for (let k = 0; k <= 40; k++) { const a = k / 40 * Math.PI * 3.6, r = 3 + k * .55; c[k ? 'lineTo' : 'moveTo'](Math.cos(a) * r, Math.sin(a) * r - 5); } c.stroke();
+  }
+  return sprC[key] = cv;
+}
+
+// ----- drawing -----
+function drawItem(c, it) {
+  if (it.k === 't') {
+    const o = topSprite(it.v, it.i); if (!o.im) return;
+    c.drawImage(o.im, it.x - TU.x * it.s, it.y - TU.y * it.s, TU.w * it.s, TU.h * it.s);
+  } else if (it.r) { const w = it.w * 2.5, sp = creamSprite(it.c, 'r'); c.drawImage(sp, it.p[0] - w / 2, it.p[1] - w / 2, w, w); }
+  else drawBeads(c, it, 0);
+}
+function drawBeads(c, it, from) {
+  const sp = creamSprite(it.c, 'b'), w = it.w * 1.2, p = it.p;
+  for (let i = from; i < p.length; i += 2) {
+    if (!from && i === 0 || i % 4 === 0) { c.fillStyle = 'rgba(90,30,50,.10)'; c.beginPath(); c.ellipse(p[i] + .4, p[i + 1] + it.w * .32, it.w * .56, it.w * .42, 0, 0, 7); c.fill(); }
+    c.drawImage(sp, p[i] - w / 2, p[i + 1] - w / 2, w, w);
+  }
+}
+function txtLines(s) {
+  s = s.trim(); if (s.length <= 11 || !s.includes(' ')) return [s];
+  const w = s.split(/\s+/); let best = null;
+  for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '), m = Math.max(a.length, b.length); if (!best || m < best[0]) best = [m, a, b]; }
+  return [best[1], best[2]];
+}
+const TXF = 'Pacifico,Nunito,cursive';
+function drawText(c, tx) {
+  if (!tx || !tx.t.trim()) return;
+  const lines = txtLines(tx.t), col = pipeCol(tx.c);
+  c.save(); c.translate(tx.x, tx.y); c.scale(1, .92); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.lineCap = 'round';
+  let fs = 21 * tx.s; c.font = fs + 'px ' + TXF;
+  let w = Math.max(...lines.map(l => c.measureText(l).width)); const lim = tx.p ? 118 : 126; if (w > lim) { fs *= lim / w; w = lim; }
+  c.font = fs + 'px ' + TXF; const lh = fs * 1.22, H = lh * lines.length;
+  if (tx.p) {
+    const bw = w + 18, bh = H + 9, x = -bw / 2, y = -bh / 2;
+    c.fillStyle = 'rgba(70,20,30,.28)'; rr(c, x + 1.5, y + 3, bw, bh, 6); c.fill();
+    const g = c.createLinearGradient(0, y, 0, y + bh); g.addColorStop(0, '#9a5a35'); g.addColorStop(.5, '#6d3a1e'); g.addColorStop(1, '#4a2411'); c.fillStyle = g; rr(c, x, y, bw, bh, 6); c.fill();
+    c.strokeStyle = 'rgba(255,214,170,.55)'; c.lineWidth = .9; rr(c, x + 2.4, y + 2.4, bw - 4.8, bh - 4.8, 4); c.stroke();
+    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + 7, y + 1.4); c.lineTo(x + bw * .45, y + 1.4); c.stroke();
+  }
+  lines.forEach((l, i) => {
+    const y = -H / 2 + lh * i + fs * .93;
+    c.strokeStyle = tx.p ? 'rgba(40,15,8,.55)' : 'rgba(90,30,50,.35)'; c.lineWidth = fs * .15; c.strokeText(l, .5, y + fs * .07);
+    if (!tx.p) { c.strokeStyle = shade(col, .62); c.lineWidth = fs * .11; c.strokeText(l, 0, y); }
+    c.strokeStyle = col; c.lineWidth = fs * .035; c.strokeText(l, 0, y); c.fillStyle = col; c.fillText(l, 0, y);
+  });
+  c.restore();
+}
+function paint(c) { deco.items.forEach(it => drawItem(c, it)); drawText(c, deco.text); }
+function redraw() {
+  dcx.setTransform(1, 0, 0, 1, 0, 0); dcx.clearRect(0, 0, dcv.width, dcv.height); dcx.setTransform(DS, 0, 0, DS, 0, 0);
+  if (cur.shape) paint(dcx);
+  flames();
+}
+// candle flames flicker above the canvas (not on weak phones)
+let flamesKey = '';
+function flames() {
+  if (LITE) return;
+  const list = cur.shape ? deco.items.filter(i => i.k === 't' && i.v === 'candle').slice(-12) : [], key = list.map(i => i.x + ',' + i.y + ',' + i.s).join(';');
+  if (key === flamesKey) return; flamesKey = key;
+  const s = $('flames'); s.textContent = '';
+  list.forEach((it, i) => { const dl = `animation-delay:${-(i * .37) % 1.2}s`, x = it.x, y = it.y, sc = it.s;
+    el('circle', { cx: x, cy: y - 18 * sc, r: 6 * sc, fill: grad(defsOf(s), 'radialGradient', [[0, '#fff3a0', .8], [1, '#ffcf40', 0]]), class: 'flg', style: dl }, s);
+    el('path', { d: `M${x},${y - 23 * sc} q${3.8 * sc},${4.5 * sc} 0,${7.5 * sc} q${-3.8 * sc},${-3 * sc} 0,${-7.5 * sc}Z`, fill: '#ffb21e', class: 'flm', style: dl }, s); });
+}
+// the canvas sits exactly over the square cake picture
+function layoutDeco() {
+  const st = $('stage'), W = st.clientWidth, H = st.clientHeight; if (!W || !H) return;
+  const h = Math.min(H, 520), side = Math.min(W, h), l = (W - side) / 2, tp = (H - side) / 2, dpr = Math.min(window.devicePixelRatio || 1, LITE ? 1.5 : 2), px = Math.max(60, Math.round(side * dpr));
+  [dcv, $('flames')].forEach(e => { e.style.left = l + 'px'; e.style.top = tp + 'px'; e.style.width = e.style.height = side + 'px'; });
+  if (dcv.width !== px) { dcv.width = dcv.height = px; DS = px / 200; }
+  redraw();
+}
+if (window.ResizeObserver) new ResizeObserver(layoutDeco).observe($('stage')); else addEventListener('resize', layoutDeco);
+
+// ----- where the cake is: a 200x200 map of 0/1 -----
+let mask = null, maskKey = '';
+function buildMask() {
+  const key = cur.shape + '|' + cur.tiers; if (key === maskKey) return; maskKey = key; mask = null; if (!cur.shape) return;
+  try {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 200; const c = cv.getContext('2d', { willReadFrequently: true });
+    YS = .62; c.fillStyle = c.strokeStyle = '#000'; c.lineWidth = 5;
+    (cur.tiers === 2 ? [[110, 72, 30], [76, 46, 24]] : [[98, 72, 30]]).forEach(([cy, s, side]) => { for (let k = 0; k <= side; k += 3) { const p = new Path2D(shapePath(cur.shape, 100, cy + k, s)); c.fill(p); c.stroke(p); } });
+    YS = 1; const d = c.getImageData(0, 0, 200, 200).data; mask = new Uint8Array(40000); for (let i = 0; i < 40000; i++) mask[i] = d[i * 4 + 3] > 100 ? 1 : 0;
+  } catch (e) { YS = 1; mask = null; }
+}
+const onCake = (x, y) => x >= 0 && y >= 0 && x < 200 && y < 200 && (!mask || !!mask[(y | 0) * 200 + (x | 0)]);
+const onPlate = (x, y) => Math.pow((x - 100) / 90, 2) + Math.pow((y - 146) / 27, 2) < 1;
+// the cake under the decorations changed: what lay on top moves to the new top, what would hang in the air is taken off
+function refit(was) {
+  buildMask();
+  const top = n => n === 2 ? [76, 46] : [98, 72];
+  let mv = (x, y) => [x, y];
+  if (was.tiers !== cur.tiers) {
+    const [cy, s] = top(was.tiers), [cy2, s2] = top(cur.tiers), k = s2 / s, dy = cur.tiers === 2 ? 12 : -12; let pt = null;
+    try { YS = .62; pt = new Path2D(shapePath(was.shape || 'round', 100, cy, s * 1.03)); } catch (e) {} YS = 1;
+    const c = document.createElement('canvas').getContext('2d'), inside = (x, y) => pt ? c.isPointInPath(pt, x, y) : y < cy + 20;
+    mv = (x, y) => inside(x, y) ? [r1(100 + (x - 100) * k), r1(cy2 + (y - cy) * k)] : [x, r1(y + (onPlate(x, y) && !onCake(x, y) ? 0 : dy))];
+  }
+  const out = [];
+  deco.items.forEach(it => {
+    if (it.k === 't') { const [x, y] = mv(it.x, it.y); if (onCake(x, y) || onPlate(x, y)) out.push(Object.assign({}, it, { x, y })); return; }
+    const p = []; for (let i = 0; i < it.p.length; i += 2) { const [x, y] = mv(it.p[i], it.p[i + 1]); if (onCake(x, y)) p.push(x, y); } if (p.length) out.push(Object.assign({}, it, { p }));
+  });
+  deco.items = out;
+}
+function drawGame() {
+  drawCake($('cake'), { shape: cur.shape, cream: cur.cream, tiers: cur.tiers, tops: [] }, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow() });
+  buildMask(); redraw();
+}
+
+// ----- history, saving -----
+const snap = () => ({ shape: cur.shape, cream: cur.cream, tiers: cur.tiers, items: deco.items.slice(), text: deco.text ? Object.assign({}, deco.text) : null });
+function remember() { hist.push(snap()); if (hist.length > 60) hist.shift(); }
+function restore(s) { cur = { shape: s.shape, cream: s.cream, tiers: s.tiers, tops: [] }; deco = { items: s.items.slice(), text: s.text }; }
+function undo() { if (!canDraw() || !hist.length) return; act = null; restore(hist.pop()); click(420); drawGame(); buildOpts(); syncText(); saveFree(); }
+let saveT = 0;
+function saveFree() { if (state !== 'free') return; clearTimeout(saveT); saveT = setTimeout(saveFreeNow, 500); }
+function saveFreeNow() { clearTimeout(saveT); if (state === 'free') try { localStorage.setItem('kp_tortik_free', JSON.stringify(snap())); } catch (e) {} }
+function loadFree() {
+  try {
+    const s = JSON.parse(localStorage.getItem('kp_tortik_free') || 'null'); if (!s || !SHAPES.includes(s.shape) || !Array.isArray(s.items)) return null;
+    const num = n => typeof n === 'number' && isFinite(n);
+    s.items = s.items.filter(i => i && (i.k === 't' ? TOPS.includes(i.v) && num(i.x) && num(i.y) && num(i.s) && num(i.i) : i.k === 'c' && (i.c === 'white' || CREAMS[i.c]) && num(i.w) && Array.isArray(i.p) && i.p.length > 1 && i.p.every(num)));
+    s.tiers = s.tiers === 2 ? 2 : 1; s.cream = CREAMS[s.cream] ? s.cream : null;
+    s.text = s.text && typeof s.text.t === 'string' && num(s.text.x) && num(s.text.y) && num(s.text.s) ? s.text : null;
+    return s;
+  } catch (e) { return null; }
+}
+
+// ----- counting what is on the cake -----
+function counts() { const n = {}; deco.items.forEach(i => { if (i.k === 't') n[i.v] = (n[i.v] || 0) + 1; }); return n; }
+function topsOn() { const n = counts(); return TOPS.filter(v => (n[v] || 0) >= need(v)); }
+const creamPts = () => deco.items.reduce((a, i) => a + (i.k === 'c' ? (i.r ? 5 : i.p.length / 2) : 0), 0);
+// a small bonus for a richer cake: never needed, never taken away
+function artBonus() { const n = counts(); let extra = 0; for (const v in n) extra += Math.max(0, n[v] - need(v)); return Math.min(10, Math.round(creamPts() / 14 + extra / 1.5)); }
+
+// ----- finger and mouse -----
+const canDraw = () => (state === 'free' || (state === 'play' && !recPaused)) && !busy;
+let tipT = 0;
+function tip(txt, ms) { const e = $('tip'); e.textContent = txt; e.classList.add('on'); clearTimeout(tipT); tipT = setTimeout(() => e.classList.remove('on'), ms || 2200); }
+const tipSeen = {}; function tipOnce(k) { if (tipSeen[k]) return; tipSeen[k] = 1; tip(t(k), 3200); }
+let tickN = 0;
+function tick(f, v) { if (!AC || AC.state !== 'running') return; const o = AC.createOscillator(), g = AC.createGain(), t0 = AC.currentTime; o.type = 'sine'; o.frequency.setValueAtTime(f, t0); o.frequency.exponentialRampToValueAtTime(f * .7, t0 + .07); g.gain.setValueAtTime(v, t0); g.gain.exponentialRampToValueAtTime(.001, t0 + .08); o.connect(g).connect(OUT); o.start(t0); o.stop(t0 + .09); }
+const r1 = n => Math.round(n * 10) / 10;
+function putTop(x, y) {
+  const v = tool.v, center = CENTER.includes(v);
+  if (!onCake(x, y) && !onPlate(x, y)) return false;
+  if (center) { if (deco.items.some(i => i.k === 't' && i.v === v)) { deco.items = deco.items.filter(i => !(i.k === 't' && i.v === v)); tipOnce('tipMove'); } }
+  else if (deco.items.reduce((a, i) => a + (i.k === 't'), 0) >= MAXT) { tip(t('tipFull')); return false; }
+  const it = { k: 't', v, x: r1(x), y: r1(y), s: r1((center ? 1.8 : v === 'sprinkle' ? 1.3 : 1.2) * SIZES[size] * 10) / 10, i: vary++ };
+  // what stands nearer to us covers what stands behind it
+  let at = deco.items.length; while (at > 0 && deco.items[at - 1].k === 't' && deco.items[at - 1].y > it.y) at--;
+  deco.items = deco.items.slice(0, at).concat(it, deco.items.slice(at));
+  redraw(); tick(620 + (vary % 5) * 60, .07); if (!LITE && vary % 2) sparkle(1);
+  return true;
+}
+function erase(x, y) {
+  const n0 = deco.items.length; let cut = false; const near = (a, b, r) => (a - x) * (a - x) + (b - y) * (b - y) < r * r, out = [];
+  deco.items.forEach(it => {
+    if (it.k === 't') { if (!near(it.x, it.y - 3 * it.s, 6.5 * Math.max(1, it.s))) out.push(it); return; }
+    if (it.r) { if (!near(it.p[0], it.p[1], it.w * 1.2 + 2)) out.push(it); return; }
+    const p = []; for (let i = 0; i < it.p.length; i += 2) if (!near(it.p[i], it.p[i + 1], it.w / 2 + 4)) p.push(it.p[i], it.p[i + 1]);
+    if (p.length === it.p.length) out.push(it); else { cut = true; if (p.length) out.push(Object.assign({}, it, { p })); }
+  });
+  if (cut || out.length !== n0) { deco.items = out; redraw(); if (tickN++ % 3 === 0) tick(240, .05); }
+}
+function pos(e) { const r = dcv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 200, (e.clientY - r.top) / r.height * 200]; }
+function addBead(x, y) {
+  if (!onCake(x, y)) return; if (act.n >= MAXP) { tipOnce('tipFull'); return; }
+  const p = act.it.p, from = p.length; p.push(r1(x), r1(y)); act.n++; drawBeads(dcx, act.it, from); if (tickN++ % 5 === 0) tick(300 + Math.random() * 50, .035);
+}
+function down(e) {
+  if (act || !canDraw() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  e.preventDefault(); audio();
+  if (!cur.shape) { tip(t('tipShape')); return; }
+  if (state === 'free' && tab === 'text') { if (deco.text && deco.text.t.trim()) { const [x, y] = pos(e); remember(); act = { id: e.pointerId, k: 'm', dx: deco.text.x - x, dy: deco.text.y - y }; grab(e); } return; }
+  if (tab !== 'deco') setTab('deco');
+  const [x, y] = pos(e); grab(e);
+  if (tool.k === 'e') { remember(); act = { id: e.pointerId, k: 'e' }; erase(x, y); return; }
+  if (!onCake(x, y) && !(tool.k === 't' && onPlate(x, y))) { act = { id: e.pointerId, k: tool.k, late: 1, lx: x, ly: y }; if (tool.k === 't' || !onPlate(x, y)) tipOnce('tipOff'); return; }
+  begin(e.pointerId, x, y);
+}
+function grab(e) { try { dcv.setPointerCapture(e.pointerId); } catch (err) {} }
+function begin(id, x, y) {
+  remember();
+  if (tool.k === 't') { act = { id, k: 't', lx: x, ly: y }; putTop(x, y); return; }
+  const it = { k: 'c', c: tool.v, w: r1(6.4 * SIZES[size]), r: 1, p: [r1(x), r1(y)] }, n = creamPts();
+  if (n >= MAXP) { act = { id, k: 'x' }; hist.pop(); tip(t('tipFull')); return; }
+  act = { id, k: 'c', it, lx: x, ly: y, n }; deco.items = deco.items.concat(it); redraw(); tick(340, .06);
+}
+function move(e) {
+  if (!act || e.pointerId !== act.id) return; e.preventDefault();
+  if (!canDraw()) { act = null; return; }
+  const list = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (list.length ? list : [e]).forEach(ev => step(...pos(ev)));
+}
+function step(x, y) {
+  const a = act; if (!a) return;
+  if (a.k === 'm') { deco.text.x = r1(Math.max(25, Math.min(175, x + a.dx))); deco.text.y = r1(Math.max(40, Math.min(172, y + a.dy))); redraw(); return; }
+  if (a.k === 'e') { erase(x, y); return; }
+  if (a.k === 'x') return;
+  if (a.late) { if (onCake(x, y)) begin(a.id, x, y); return; }
+  const gap = a.k === 't' ? (tool.v === 'sprinkle' ? 8.5 : 14) * SIZES[size] : a.it.w * .4;
+  let dx = x - a.lx, dy = y - a.ly, d = Math.hypot(dx, dy * (a.k === 't' ? 1.25 : 1));
+  if (a.k === 't') { if (CENTER.includes(tool.v)) { if (d > 3) { a.lx = x; a.ly = y; putTop(x, y); } return; } while (d >= gap) { const f = gap / d; a.lx += dx * f; a.ly += dy * f; putTop(a.lx, a.ly); dx = x - a.lx; dy = y - a.ly; d = Math.hypot(dx, dy * 1.25); } return; }
+  if (a.it.r) { if (d < a.it.w * .7) return; a.it.r = 0; redraw(); } // the finger moved: a rosette turns into a line
+  while (d >= gap) { const f = gap / d; a.lx += dx * f; a.ly += dy * f; addBead(a.lx, a.ly); dx = x - a.lx; dy = y - a.ly; d = Math.hypot(dx, dy); }
+}
+function up(e) { if (!act || (e && e.pointerId !== act.id)) return; act = null; buildOpts(); saveFree(); }
+dcv.addEventListener('pointerdown', down); dcv.addEventListener('pointermove', move); dcv.addEventListener('pointerup', up); dcv.addEventListener('pointercancel', up); dcv.addEventListener('lostpointercapture', up);
+
+// ----- tabs and tools -----
+function setTab(k) {
+  tab = k; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
+  document.querySelectorAll('#controls .row').forEach(r => r.classList.toggle('hidden', r.dataset.tab !== k));
+  $('tools').classList.toggle('hidden', k === 'base'); $('eraBtn').classList.toggle('hidden', k === 'text');
+  if (k === 'deco' && cur.shape) tipOnce(tool.k === 't' ? 'tipDraw' : 'tipCream');
+  if (k === 'text') { syncText(); if (deco.text) tipOnce('tipText'); }
+  layoutDeco();
+}
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { if (busy) return; if (b.dataset.tab !== 'base' && !cur.shape) { tip(t('tipShape')); return; } click(480); setTab(b.dataset.tab); });
+function setSize(n) { size = n; $('szBtn').dataset.s = n; }
+$('szBtn').onclick = () => { if (!canDraw()) return; click(500);
+  if (tab === 'text') { if (deco.text) { remember(); const s = SIZES.indexOf(deco.text.s); deco.text.s = SIZES[(s + 1) % 3]; $('szBtn').dataset.s = (s + 1) % 3; redraw(); saveFree(); } return; }
+  setSize((size + 1) % 3); };
+$('eraBtn').onclick = () => { if (!canDraw()) return; click(380); if (tool.k === 'e') tool = tool.was || { k: 'c', v: 'white' }; else { tool = { k: 'e', was: tool }; tip(t('tipErase')); } buildOpts(); };
+$('undoBtn').onclick = undo;
+function pickTool(k, v) { tool = { k, v }; if (cur.shape) tipOnce(k === 't' ? 'tipDraw' : 'tipCream'); buildOpts(); }
+function lockTip(v) { const it = SHOP.find(i => i.v === v); if (it) tip('🔒 ' + ITEMN[lang][v] + t('inShop') + it.price + ' 🪙', 2800); }
+
+// ----- free mode -----
+function startFree() {
+  audio(); round++; act = null; busy = false; busySince = 0; order = null; wantFor = null; window.kpGP && kpGP(1);
+  state = 'free'; hist = []; document.body.classList.add('free'); $('combo').classList.remove('on');
+  const s = loadFree(); if (s) restore(s); else { cur = { shape: 'round', cream: 'pink', tiers: 1, tops: [] }; deco = { items: [], text: null }; }
+  $('menu').classList.add('hidden'); render(); setTab(s && s.items.length ? 'deco' : 'base');
+}
+function leaveFree() { saveFreeNow(); act = null; state = 'menu'; document.body.classList.remove('free'); window.kpGP && kpGP(0); cur = { shape: null, cream: null, tiers: 1, tops: [] }; deco = { items: [], text: null }; hist = []; $('pic').classList.add('hidden'); $('menu').classList.remove('hidden'); render(); }
+$('freeBtn').onclick = startFree; $('homeBtn').onclick = leaveFree;
+addEventListener('pagehide', saveFreeNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveFreeNow(); });
+
+// ----- writing on the cake -----
+function newText() { const two = cur.tiers === 2; return { t: '', x: 100, y: two ? 146 : 96, s: 1, c: 'white', p: two || cur.cream === 'vanilla' || cur.cream === 'lemon' || !cur.cream }; }
+let txtTouched = false;
+function setText(v) { if (!canDraw()) return; if (!txtTouched) { remember(); txtTouched = true; } if (!deco.text) deco.text = newText(); deco.text.t = v.slice(0, 36); loadFont(v); redraw(); saveFree(); if (v.trim()) tipOnce('tipText'); }
+function loadFont(v) { try { if (document.fonts && document.fonts.load) return document.fonts.load('24px Pacifico', v || 'Aя').then(() => redraw()).catch(() => {}); } catch (e) {} return Promise.resolve(); }
+function syncText() {
+  const tx = deco.text, inp = $('txtIn'); if (document.activeElement !== inp || inp.value !== (tx ? tx.t : '')) inp.value = tx ? tx.t : ''; inp.placeholder = t('txtPh');
+  $('plaBtn').classList.toggle('on', !!(tx && tx.p)); $('szBtn').dataset.s = tab === 'text' && tx ? Math.max(0, SIZES.indexOf(tx.s)) : size;
+  for (const b of $('o-tcol').children) b.classList.toggle('on', !!tx && tx.c === b.dataset.v);
+}
+$('txtIn').addEventListener('focus', () => { txtTouched = false; }); $('txtIn').addEventListener('input', e => setText(e.target.value)); $('txtIn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+$('plaBtn').onclick = () => { if (!canDraw()) return; click(500); remember(); if (!deco.text) deco.text = newText(); else deco.text.p = !deco.text.p; redraw(); syncText(); saveFree(); };
+function buildText() {
+  const box = $('o-idea'); if (box.dataset.l !== lang) { box.dataset.l = lang; box.textContent = ''; t('presets').forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = p; b.onclick = () => { if (!canDraw()) return; click(560); txtTouched = false; setText(p); syncText(); }; box.appendChild(b); }); }
+}
+
+// ----- the picture of the cake -----
+function svgImg(svg, w, h) { return new Promise((ok, no) => { const c = svg.cloneNode(true); c.setAttribute('xmlns', NS); c.setAttribute('width', w); c.setAttribute('height', h); const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(c)); }); }
+const PW = 1080, PH = 1350;
+async function makePic() {
+  const cv = document.createElement('canvas'); cv.width = PW; cv.height = PH; const c = cv.getContext('2d');
+  const ck = document.createElementNS(NS, 'svg'); ck.setAttribute('viewBox', '0 0 200 200'); drawCake(ck, { shape: cur.shape, cream: cur.cream, tiers: cur.tiers, tops: [] }, { stand: standNow(), still: true });
+  const jobs = [svgImg($('scene'), 1520, 1140), svgImg(ck, 1100, 1100), loadFont(deco.text && deco.text.t)]; deco.items.forEach(i => { if (i.k === 't') jobs.push(topSprite(i.v, i.i).p); });
+  const [bg, cake] = await Promise.all(jobs);
+  c.drawImage(bg, (PW - 1520) / 2, 0, 1520, 1140);
+  c.save(); c.translate((PW - 1100) / 2, 20); c.drawImage(cake, 0, 0, 1100, 1100); c.scale(5.5, 5.5); paint(c); c.restore();
+  // plate with the game's name under the picture
+  const g = c.createLinearGradient(0, 1130, PW, PH); g.addColorStop(0, '#ff6fae'); g.addColorStop(.55, '#d77bff'); g.addColorStop(1, '#7fb8ff'); c.fillStyle = g; c.fillRect(0, 1130, PW, PH - 1130);
+  c.fillStyle = '#fff'; for (let x = 0; x <= PW; x += 60) { c.beginPath(); c.arc(x, 1130, 31, 0, Math.PI); c.fill(); }
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.shadowColor = 'rgba(110,20,90,.4)'; c.shadowOffsetY = 4; c.shadowBlur = 6; c.fillStyle = '#fff'; c.font = '900 76px ' + FONT;
+  c.fillText('🎂 ' + t('title'), PW / 2, REC_LINK ? 1248 : 1272); if (REC_LINK) { c.font = '800 40px ' + FONT; c.fillText(REC_LINK, PW / 2, 1314); } c.shadowColor = 'transparent';
+  return cv;
+}
+let picBlob = null, picBusy = false;
+async function showPic() {
+  if (state !== 'free' || picBusy) return; if (!cur.shape) { tip(t('tipShape')); return; }
+  picBusy = true; act = null; audio(); tip(t('tipPic'), 6000); saveFreeNow();
+  try {
+    const cv = await makePic(), url = cv.toDataURL('image/jpeg', .92), bin = atob(url.split(',')[1]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    picBlob = new Blob([u], { type: 'image/jpeg' }); $('picImg').src = url;
+    const f = picFile(); $('picShare').classList.toggle('hidden', !(f && navigator.canShare && navigator.canShare({ files: [f] })));
+    if (state === 'free') { $('pic').classList.remove('hidden'); tone([660, 880, 1320], .09); confetti(); }
+  } catch (e) { window.tortReport && tortReport('pic: ' + (e && e.message)); }
+  $('tip').classList.remove('on'); picBusy = false;
+}
+const picName = () => 'tortik-' + Date.now() + '.jpg';
+function picFile() { try { return picBlob ? new File([picBlob], picName(), { type: 'image/jpeg' }) : null; } catch (e) { return null; } }
+$('done').onclick = showPic;
+$('picShare').onclick = async () => { const f = picFile(); if (!f) return; try { await navigator.share({ files: [f], title: t('picBy'), text: t('picText') + (REC_LINK ? 'https://' + REC_LINK : '') }); } catch (e) {} };
+$('picSave').onclick = () => { if (!picBlob) return; if (window.kpSave) { kpSave(picName(), picBlob); return; } const a = document.createElement('a'), u = URL.createObjectURL(picBlob); a.href = u; a.download = picName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); };
+$('picMore').onclick = () => $('pic').classList.add('hidden');
+$('picNew').onclick = () => { $('pic').classList.add('hidden'); if (state !== 'free') return; remember(); cur = { shape: 'round', cream: 'pink', tiers: 1, tops: [] }; deco = { items: [], text: null }; render(); syncText(); setTab('base'); saveFree(); };
+
 // ---------- loop ----------
-let last = performance.now(), recPaused = false;
+let last = performance.now();
 function loop(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (state === 'play' && !recPaused) {
@@ -1079,7 +1533,7 @@ document.querySelectorAll('.opts').forEach(box => {
   box.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 });
 $('serve').onclick = () => serve(false);
-$('clear').onclick = () => { if (state !== 'play' || busy) return; cur = { shape: null, cream: null, tiers: 1, tops: [] }; render(); };
+$('clear').onclick = () => { if (!canDraw()) return; remember(); act = null; cur = state === 'free' ? { shape: 'round', cream: 'pink', tiers: 1, tops: [] } : { shape: null, cream: null, tiers: 1, tops: [] }; deco = { items: [], text: null }; render(); setTab('base'); saveFree(); };
 $('play').onclick = start; $('again').onclick = start;
 $('shopBtn').onclick = () => { audio(); shopFrom = 'menu'; renderShop(); $('menu').classList.add('hidden'); $('shop').classList.remove('hidden'); };
 let shopFrom = 'menu';
@@ -1092,7 +1546,7 @@ decorate();
 $('langBtn').onclick = () => { setLang(L3('uz', 'en', 'ru')); render(); };
 
 drawCake($('hero'), { shape: 'heart', tiers: 2, cream: 'pink', tops: ['straw', 'candle'] });
-render();
+setTab('base'); render();
 requestAnimationFrame(loop);
 setTimeout(() => { try { if (state === 'menu' && giftReady() && new URLSearchParams(location.search).get('from') !== 'yt') openGiftScreen(); } catch (e) {} }, 700);
 // link under YouTube Shorts (kasbpro.uz/tort -> ?from=yt): skip the menu and open the studio at once;
@@ -1182,7 +1636,7 @@ function recCompose() {
   if (scene) c.drawImage(scene, RW / 2 - sh * 2 / 3, sy, sh * 4 / 3, sh);
   else { c.fillStyle = '#ffc6df'; c.fillRect(24, sy, RW - 48, sh); }
   // the cake sits on the counter exactly as on the phone screen (square, as tall as the stage)
-  const cake = svgPic('cake'); if (cake) c.drawImage(cake, RW / 2 - sh / 2, sy, sh, sh);
+  const cake = svgPic('cake'); if (cake) c.drawImage(cake, RW / 2 - sh / 2, sy, sh, sh); if (cur.shape) c.drawImage(dcv, RW / 2 - sh / 2, sy, sh, sh);
   c.restore();
   // "Perfect! +45" floating text
   const f = recFx.float;
@@ -1261,7 +1715,7 @@ $('recShare').onclick = async () => { const f = recFile(); if (!f) return; try {
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid').pause(); recPaused = false; last = performance.now(); };
 
 window.__bank = v => { bank = v; saveBank(); render(); };
-window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; } };
+window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT };
 })();
 </script>
 </body>
