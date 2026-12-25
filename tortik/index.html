@@ -241,6 +241,26 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 #picImg{max-height:46vh}
 @media (max-height:740px){#customer{min-height:84px}#face{width:64px;height:64px}.bubble{padding:7px 10px}#say{font-size:14px;line-height:1.22}#want{width:58px;height:58px}#controls{padding:7px 9px;gap:6px}#tabs button{padding:6px 4px}#controls .btn{padding-top:10px;padding-bottom:10px}#freeBtn{padding:8px}}
 @media (max-width:360px){#tabs button{font-size:13px}}
+/* ===== 25 Dec: New Year week ===== */
+#nyBtn{position:relative;overflow:hidden;width:100%;margin-top:10px;border:0;border-radius:16px;padding:11px;font:900 18px Nunito,sans-serif;color:#fff;background:linear-gradient(180deg,#25b685,#0f8a63);box-shadow:0 4px 0 #0a6147,0 6px 14px rgba(10,97,71,.35);text-shadow:0 2px 0 rgba(0,60,40,.4);cursor:pointer}
+#nyBtn small{display:block;font-size:12px;font-weight:800;opacity:.95}
+#ny .panel{border-color:#fff;background:linear-gradient(180deg,#fff,#eef8ff)}
+#ny .title{background:linear-gradient(90deg,#e0264f,#ff6a3d 45%,#0f8a63);-webkit-background-clip:text;background-clip:text}
+#nyFace{width:104px;height:104px;display:block;margin:0 auto 8px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 6px 16px rgba(30,90,150,.3)}
+#nyDays{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 6px}
+#nyDays button{border:2px solid #bfe0f5;background:linear-gradient(180deg,#fff,#e6f4ff);border-radius:13px;padding:8px 2px;font:900 16px/1.1 Nunito,sans-serif;color:#1d5a86;cursor:pointer;box-shadow:0 3px 0 #bfe0f5}
+#nyDays button.on{border-color:#e0264f;background:linear-gradient(180deg,#fff0f3,#ffc9d4);color:#c1123b;box-shadow:0 3px 0 #ef8ba0}
+#nyDays button.lock{opacity:.5}
+#nyDays button:last-child{grid-column:span 2}
+#nyDays small{display:block;font-size:9px;letter-spacing:-1px;margin-top:2px}
+#ny .big{background:linear-gradient(180deg,#ff6a6a,#e0264f 60%,#c1123b);box-shadow:0 4px 0 #8f0b2a,0 6px 14px rgba(193,18,59,.35)}
+#nyPrize{font-size:13px;color:#1d5a86;font-weight:800}
+#snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.9;animation:snow linear infinite;will-change:transform}
+@keyframes snow{0%{transform:translate(0,0)}50%{transform:translate(14px,50cqh)}100%{transform:translate(-6px,103cqh)}}
+#stage{container-type:size}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
+@media (max-height:760px){#hero{width:84px;height:84px}#mText{font-size:14px;line-height:1.35}#menu .panel{padding-bottom:16px}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -263,7 +283,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
       <div id="patience"><i></i></div>
     </div>
   </div>
-  <div id="stage"><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><svg id="cake" viewBox="0 0 200 200"></svg><canvas id="deco" width="300" height="300"></canvas><svg id="flames" viewBox="0 0 200 200"></svg>
+  <div id="stage"><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="snow"></div><svg id="cake" viewBox="0 0 200 200"></svg><canvas id="deco" width="300" height="300"></canvas><svg id="flames" viewBox="0 0 200 200"></svg>
     <div id="tools" class="hidden"><button id="szBtn" data-s="1" aria-label="size"><i></i></button><button id="eraBtn" aria-label="eraser"><svg viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="2" y="7.5" width="20" height="9.5" rx="2.6" fill="#ff9cc6" stroke="#8a2a6a" stroke-width="1.6"/><path d="M9.5 7.5h10a2.6 2.6 0 0 1 2.6 2.6v4.3a2.6 2.6 0 0 1-2.6 2.6h-10z" fill="#8fd0ff" stroke="#8a2a6a" stroke-width="1.6"/></g></svg></button><button id="undoBtn" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3.5 8.5 8 13"/><path d="M4 8.5h10a5.5 5.5 0 0 1 0 11H9"/></svg></button></div><div id="tip"></div><div id="float"></div><div id="combo"></div></div>
   <div id="controls">
     <div id="tabs"><button data-tab="base" data-t="tabBase"></button><button data-tab="deco" data-t="tabDeco"></button><button data-tab="text" class="freeOnly" data-t="tabText"></button></div>
@@ -288,12 +308,24 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
     <div id="days"></div>
     <p id="dayNote"></p>
     <button class="btn big" id="play" data-t="play"></button>
+    <button id="nyBtn" class="hidden"><span data-t="nyB"></span><small data-t="nyS"></small></button>
     <button id="freeBtn"><span data-t="freeB"></span><small data-t="freeS"></small></button>
     <button id="giftBtn" class="hidden" data-t="giftB"></button>
     <button class="btn2" id="shopBtn" data-t="shop"></button>
     <p id="bank"></p>
     <p id="nextBuy"></p>
     <p class="muted" id="mBest"></p>
+  </div>
+</div>
+<div id="ny" class="screen hidden">
+  <div class="panel">
+    <svg id="nyFace" viewBox="0 0 80 80"></svg>
+    <div class="title" style="font-size:28px" data-t="nyT"></div>
+    <div id="nyDays"></div>
+    <p id="nyNote" style="font-weight:800;margin:8px 0"></p>
+    <button class="btn big" id="nyPlay" data-t="nyPlay"></button>
+    <p id="nyPrize" style="margin:12px 0 4px"></p>
+    <button class="btn2" id="nyBack" data-t="back"></button>
   </div>
 </div>
 <div id="over" class="screen hidden">
@@ -359,7 +391,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-25-r3';
+window.TORT_BUILD = '2026-12-25-r4';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -435,17 +467,17 @@ const T = {
 };
 const SHAPES = ['round', 'square', 'heart', 'starsh', 'bloom'];
 const CREAMS = { pink: '#ff8dbb', choco: '#7d4428', vanilla: '#ffe29a', mint: '#6fdcb2', berry: '#a978ea', caramel: '#f29b45', lemon: '#ffe84f', sky: '#82c6ff', peach: '#ffbf96' };
-const TOPS = ['straw', 'candle', 'sprinkle', 'cherry', 'macaron', 'star', 'chocobar', 'blueb', 'hearts', 'flower', 'butterfly', 'crown', 'pearls', 'lollipop', 'unicorn'];
+const TOPS = ['straw', 'candle', 'sprinkle', 'cherry', 'macaron', 'star', 'chocobar', 'blueb', 'hearts', 'flower', 'butterfly', 'crown', 'pearls', 'lollipop', 'unicorn', 'fir', 'snow', 'ginger', 'cane'];
 const CENTER = ['crown', 'unicorn']; // big pieces that stand in the middle of the cake
-const STANDS = { glass: null, mintstand: ['#d8f5e8', '#ffffff', '#b5e6cf', '#9fd9bf'], goldstand: ['#f7d774', '#fff4c4', '#e0b23c', '#c99a26'], pinkstand: ['#ffc2dd', '#fff0f7', '#ff9cc9', '#f27fb4'] };
+const STANDS = { glass: null, snowstand: ['#d5ecff', '#ffffff', '#b9dcf8', '#93c3ea'], mintstand: ['#d8f5e8', '#ffffff', '#b5e6cf', '#9fd9bf'], goldstand: ['#f7d774', '#fff4c4', '#e0b23c', '#c99a26'], pinkstand: ['#ffc2dd', '#fff0f7', '#ff9cc9', '#f27fb4'] };
 const SHOP = [
   { g: 'shape', v: 'starsh', price: 500 }, { g: 'shape', v: 'bloom', price: 700 },
   { g: 'cream', v: 'caramel', price: 150 }, { g: 'cream', v: 'lemon', price: 200 }, { g: 'cream', v: 'sky', price: 250 }, { g: 'cream', v: 'peach', price: 180 },
   { g: 'top', v: 'macaron', price: 200 }, { g: 'top', v: 'blueb', price: 220 }, { g: 'top', v: 'hearts', price: 250 }, { g: 'top', v: 'star', price: 300 }, { g: 'top', v: 'flower', price: 350 }, { g: 'top', v: 'butterfly', price: 400 }, { g: 'top', v: 'chocobar', price: 450 }, { g: 'top', v: 'crown', price: 600 }, { g: 'top', v: 'pearls', price: 230 }, { g: 'top', v: 'lollipop', price: 320 }, { g: 'top', v: 'unicorn', price: 550 },
-  { g: 'stand', v: 'mintstand', price: 250 }, { g: 'stand', v: 'goldstand', price: 400 }, { g: 'stand', v: 'pinkstand', price: 300 }];
-const ITEMN = { ru: { caramel: 'Карамельный крем', macaron: 'Макаруны', star: 'Золотые звёздочки', chocobar: 'Шоколадные плитки', lemon: 'Лимонный крем', sky: 'Голубой крем', blueb: 'Голубика', hearts: 'Сахарные сердечки', flower: 'Сахарные цветы', butterfly: 'Бабочки', crown: 'Золотая корона', starsh: 'Торт-звезда', bloom: 'Торт-цветок', mintstand: 'Мятная подставка', goldstand: 'Золотая подставка', peach: 'Персиковый крем', pearls: 'Сахарный жемчуг', lollipop: 'Леденцы', unicorn: 'Рог единорога', pinkstand: 'Розовая подставка' },
-  uz: { caramel: 'Karamelli krem', macaron: 'Makarunlar', star: 'Oltin yulduzchalar', chocobar: 'Shokolad bo‘laklari', lemon: 'Limonli krem', sky: 'Havorang krem', blueb: 'Ko‘k mevalar', hearts: 'Shakar yurakchalar', flower: 'Shakar gullar', butterfly: 'Kapalaklar', crown: 'Oltin toj', starsh: 'Yulduz tort', bloom: 'Gul tort', mintstand: 'Yalpiz tag', goldstand: 'Oltin tag', peach: 'Shaftolili krem', pearls: 'Shakar marvaridlar', lollipop: 'Tayoqchali konfetlar', unicorn: 'Yakkashox shoxi', pinkstand: 'Pushti tag' },
-  en: { caramel: 'Caramel cream', macaron: 'Macarons', star: 'Gold stars', chocobar: 'Chocolate bars', lemon: 'Lemon cream', sky: 'Sky-blue cream', blueb: 'Blueberries', hearts: 'Sugar hearts', flower: 'Sugar flowers', butterfly: 'Butterflies', crown: 'Gold crown', starsh: 'Star cake', bloom: 'Flower cake', mintstand: 'Mint stand', goldstand: 'Gold stand', peach: 'Peach cream', pearls: 'Sugar pearls', lollipop: 'Lollipops', unicorn: 'Unicorn horn', pinkstand: 'Pink stand' } };
+  { g: 'stand', v: 'mintstand', price: 250 }, { g: 'stand', v: 'goldstand', price: 400 }, { g: 'stand', v: 'pinkstand', price: 300 }, { g: 'stand', v: 'snowstand', price: 0, gift: 1 }];
+const ITEMN = { ru: { caramel: 'Карамельный крем', macaron: 'Макаруны', star: 'Золотые звёздочки', chocobar: 'Шоколадные плитки', lemon: 'Лимонный крем', sky: 'Голубой крем', blueb: 'Голубика', hearts: 'Сахарные сердечки', flower: 'Сахарные цветы', butterfly: 'Бабочки', crown: 'Золотая корона', starsh: 'Торт-звезда', bloom: 'Торт-цветок', mintstand: 'Мятная подставка', goldstand: 'Золотая подставка', peach: 'Персиковый крем', pearls: 'Сахарный жемчуг', lollipop: 'Леденцы', unicorn: 'Рог единорога', pinkstand: 'Розовая подставка', snowstand: 'Снежная подставка' },
+  uz: { caramel: 'Karamelli krem', macaron: 'Makarunlar', star: 'Oltin yulduzchalar', chocobar: 'Shokolad bo‘laklari', lemon: 'Limonli krem', sky: 'Havorang krem', blueb: 'Ko‘k mevalar', hearts: 'Shakar yurakchalar', flower: 'Shakar gullar', butterfly: 'Kapalaklar', crown: 'Oltin toj', starsh: 'Yulduz tort', bloom: 'Gul tort', mintstand: 'Yalpiz tag', goldstand: 'Oltin tag', peach: 'Shaftolili krem', pearls: 'Shakar marvaridlar', lollipop: 'Tayoqchali konfetlar', unicorn: 'Yakkashox shoxi', pinkstand: 'Pushti tag', snowstand: 'Qorli tag' },
+  en: { caramel: 'Caramel cream', macaron: 'Macarons', star: 'Gold stars', chocobar: 'Chocolate bars', lemon: 'Lemon cream', sky: 'Sky-blue cream', blueb: 'Blueberries', hearts: 'Sugar hearts', flower: 'Sugar flowers', butterfly: 'Butterflies', crown: 'Gold crown', starsh: 'Star cake', bloom: 'Flower cake', mintstand: 'Mint stand', goldstand: 'Gold stand', peach: 'Peach cream', pearls: 'Sugar pearls', lollipop: 'Lollipops', unicorn: 'Unicorn horn', pinkstand: 'Pink stand', snowstand: 'Snowy stand' } };
 const SHOPG = ['shape', 'cream', 'top', 'stand'];
 let bank = 0, owned = [];
 try { bank = +localStorage.getItem('kp_tortik_bank') || 0; owned = JSON.parse(localStorage.getItem('kp_tortik_owned') || '[]'); } catch (e) {}
@@ -456,19 +488,19 @@ const ADMIN_HASH = 'ca0ece14dcd3eff1b9d6789bf0a2c2009abcff64d43df1342d0c1f444ee1
 let admin = false; try { admin = localStorage.getItem('kp_tortik_admin') === '1'; } catch (e) {}
 const has = v => admin || owned.includes(v);
 const creamsOpen = () => Object.keys(CREAMS).filter(k => BASE_CREAMS.includes(k) || has(k));
-const topsOpen = () => TOPS.filter(k => BASE_TOPS.includes(k) || has(k));
+const topsOpen = () => { const l = TOPS.filter(k => NYT.includes(k) ? nyOn || owned.includes(k) : BASE_TOPS.includes(k) || has(k)); return nyOn ? l.filter(k => NYT.includes(k)).concat(l.filter(k => !NYT.includes(k))) : l; };
 const shapesOpen = () => SHAPES.filter(k => BASE_SHAPES.includes(k) || has(k));
 const standNow = () => (stand !== 'glass' && has(stand)) ? stand : 'glass';
 const W = {
   ru: { shape: { round: 'круглый торт', square: 'квадратный торт', heart: 'торт-сердечко', starsh: 'торт-звезду', bloom: 'торт-цветок' }, two: 'двухъярусный ',
         cream: { pink: 'розовым', choco: 'шоколадным', vanilla: 'ванильным', mint: 'мятным', berry: 'черничным', caramel: 'карамельным', lemon: 'лимонным', sky: 'голубым', peach: 'персиковым' },
-        top: { straw: 'клубникой', candle: 'свечками', sprinkle: 'посыпкой', cherry: 'вишней', macaron: 'макарунами', star: 'звёздочками', chocobar: 'шоколадом', blueb: 'голубикой', hearts: 'сердечками', flower: 'цветами', butterfly: 'бабочками', crown: 'короной', pearls: 'жемчужинками', lollipop: 'леденцами', unicorn: 'рогом единорога' } },
+        top: { straw: 'клубникой', candle: 'свечками', sprinkle: 'посыпкой', cherry: 'вишней', macaron: 'макарунами', star: 'звёздочками', chocobar: 'шоколадом', blueb: 'голубикой', hearts: 'сердечками', flower: 'цветами', butterfly: 'бабочками', crown: 'короной', pearls: 'жемчужинками', lollipop: 'леденцами', unicorn: 'рогом единорога', fir: 'ёлочками', snow: 'снежинками', ginger: 'пряничными человечками', cane: 'леденцами-тросточками' } },
   uz: { shape: { round: 'dumaloq tort', square: 'kvadrat tort', heart: 'yurak shaklidagi tort', starsh: 'yulduz shaklidagi tort', bloom: 'gul shaklidagi tort' }, two: 'ikki qavatli ',
         cream: { pink: 'pushti', choco: 'shokoladli', vanilla: 'vanilli', mint: 'yalpizli', berry: 'qorag‘atli', caramel: 'karamelli', lemon: 'limonli', sky: 'havorang', peach: 'shaftolili' },
-        top: { straw: 'qulupnay', candle: 'shamlar', sprinkle: 'rangli sepma', cherry: 'olcha', macaron: 'makarunlar', star: 'yulduzchalar', chocobar: 'shokolad', blueb: 'ko‘k mevalar', hearts: 'yurakchalar', flower: 'gullar', butterfly: 'kapalaklar', crown: 'toj', pearls: 'shakar marvaridlar', lollipop: 'konfetlar', unicorn: 'yakkashox shoxi' } },
+        top: { straw: 'qulupnay', candle: 'shamlar', sprinkle: 'rangli sepma', cherry: 'olcha', macaron: 'makarunlar', star: 'yulduzchalar', chocobar: 'shokolad', blueb: 'ko‘k mevalar', hearts: 'yurakchalar', flower: 'gullar', butterfly: 'kapalaklar', crown: 'toj', pearls: 'shakar marvaridlar', lollipop: 'konfetlar', unicorn: 'yakkashox shoxi', fir: 'archachalar', snow: 'qor parchalari', ginger: 'pryanik odamchalar', cane: 'hassacha konfetlar' } },
   en: { shape: { round: 'round cake', square: 'square cake', heart: 'heart cake', starsh: 'star cake', bloom: 'flower cake' }, two: 'two-tier ',
         cream: { pink: 'pink', choco: 'chocolate', vanilla: 'vanilla', mint: 'mint', berry: 'blueberry', caramel: 'caramel', lemon: 'lemon', sky: 'sky-blue', peach: 'peach' },
-        top: { straw: 'strawberries', candle: 'candles', sprinkle: 'sprinkles', cherry: 'cherries', macaron: 'macarons', star: 'stars', chocobar: 'chocolate', blueb: 'blueberries', hearts: 'hearts', flower: 'flowers', butterfly: 'butterflies', crown: 'a crown', pearls: 'sugar pearls', lollipop: 'lollipops', unicorn: 'a unicorn horn' } }
+        top: { straw: 'strawberries', candle: 'candles', sprinkle: 'sprinkles', cherry: 'cherries', macaron: 'macarons', star: 'stars', chocobar: 'chocolate', blueb: 'blueberries', hearts: 'hearts', flower: 'flowers', butterfly: 'butterflies', crown: 'a crown', pearls: 'sugar pearls', lollipop: 'lollipops', unicorn: 'a unicorn horn', fir: 'little fir trees', snow: 'snowflakes', ginger: 'gingerbread men', cane: 'candy canes' } }
 };
 const NAMES = ['Малика', 'Дилноза', 'Сабина', 'Камила', 'Нигора', 'Лола', 'Мадина', 'Шахзода', 'Зарина', 'Севара', 'Амир', 'Тимур'];
 const NAMES_UZ = ['Malika', 'Dilnoza', 'Sabina', 'Kamila', 'Nigora', 'Lola', 'Madina', 'Shahzoda', 'Zarina', 'Sevara', 'Amir', 'Temur'];
@@ -596,7 +628,8 @@ function drawTopping(g, kind, x, y, sc = 1, i = 0) {
     for (let k = 0; k < 4; k++) { const yy = y + (1 - k * 4.6) * sc, w = 4 * (1 - k / 4.6) * sc; el('path', { d: `M${x - w},${yy} Q${x},${yy - 3 * sc} ${x + w * .9},${yy - 2.6 * sc}`, stroke: 'rgba(196,128,0,.75)', 'stroke-width': .7 * sc, fill: 'none' }, g); }
     el('path', { d: `M${x - 1.4 * sc},${y - 12 * sc} L${x - .3 * sc},${y - 15.5 * sc}`, stroke: '#fff', 'stroke-width': .9 * sc, 'stroke-linecap': 'round', opacity: .9 }, g);
     [[-7.5, 3.6, '#ff86b4'], [7.5, 3.6, '#b98cff']].forEach(([a, b, c]) => { for (let k = 0; k < 5; k++) { const an = k / 5 * Math.PI * 2; el('circle', { cx: x + a * sc + Math.cos(an) * 1.6 * sc, cy: y + b * sc + Math.sin(an) * 1.6 * sc, r: 1.3 * sc, fill: c }, g); } el('circle', { cx: x + a * sc, cy: y + b * sc, r: 1 * sc, fill: '#ffd34d' }, g); });
-  } else if (kind === 'sprinkle') {
+  } else if (NYT.includes(kind)) drawNyTop(g, kind, x, y, sc, i);
+  else if (kind === 'sprinkle') {
     const cols = ['#ff3d7a', '#1fb0ff', '#ffc21e', '#4fcf5f', '#b45cff'];
     for (let j = 0; j < 5; j++) { const a = (i * 5 + j) * 2.4, r = 6 * sc; const px = x + Math.cos(a) * r * (j % 3) / 2, py = y + Math.sin(a) * r * (j % 3) / 2, tf = `rotate(${(i * 47 + j * 73) % 180} ${px} ${py})`, c = cols[(i + j) % 5]; el('rect', { x: px - 2.6 * sc, y: py - 1 * sc, width: 5.2 * sc, height: 2 * sc, rx: 1 * sc, fill: c, transform: tf }, g); el('rect', { x: px - 1.8 * sc, y: py - .7 * sc, width: 3 * sc, height: .6 * sc, rx: .3 * sc, fill: 'rgba(255,255,255,.6)', transform: tf }, g); }
   }
@@ -677,7 +710,7 @@ function icon(kind, val) {
   else if (kind === 'cream') { el('ellipse', { cx: 21, cy: 34, rx: 11, ry: 2.5, fill: 'rgba(90,30,50,.2)' }, s); el('circle', { cx: 20, cy: 19, r: 14, fill: ball(s, pipeCol(val)), stroke: shade(pipeCol(val), .7), 'stroke-width': 1.2 }, s); el('ellipse', { cx: 14.5, cy: 13.5, rx: 3.6, ry: 2.4, fill: 'rgba(255,255,255,.8)', transform: 'rotate(-35 14.5 13.5)' }, s); }
   else if (kind === 'pipe') { el('ellipse', { cx: 21, cy: 33, rx: 13, ry: 3, fill: 'rgba(90,30,50,.2)' }, s); const pc = pipeCol(val), f = ball(s, pc), f2 = ball(s, mix(pc, .25)); for (let k = 0; k < 9; k++) { const a = k / 9 * Math.PI * 2; el('circle', { cx: 20 + Math.cos(a) * 9.5, cy: 22 + Math.sin(a) * 8.2, r: 5.4, fill: f }, s); } for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + .4; el('circle', { cx: 20 + Math.cos(a) * 4.8, cy: 19 + Math.sin(a) * 4, r: 4.4, fill: f2 }, s); } el('circle', { cx: 20, cy: 15.5, r: 4, fill: f2 }, s); el('path', { d: 'M15,21 q5,4 9,0 q3,-5 -3,-6', stroke: shade(pc, .72), 'stroke-width': 1.2, fill: 'none', 'stroke-linecap': 'round', opacity: .6 }, s); }
   else if (kind === 'stand') { const c = STANDS[val]; el('path', { d: 'M17,24 L15,35 Q20,37 25,35 L23,24Z', fill: c[2] }, s); el('ellipse', { cx: 20, cy: 24, rx: 17, ry: 6, fill: c[3] }, s); el('ellipse', { cx: 20, cy: 22.5, rx: 17, ry: 6, fill: c[0] }, s); el('ellipse', { cx: 14, cy: 21, rx: 6, ry: 1.6, fill: 'rgba(255,255,255,.8)' }, s); }
-  else drawTopping(s, val, 20, val === 'candle' ? 33 : val === 'lollipop' ? 35 : val === 'unicorn' ? 30 : 22, val === 'candle' ? 1.2 : val === 'crown' ? 1.4 : val === 'lollipop' ? 1.5 : val === 'unicorn' ? 1.45 : 1.7, 1);
+  else drawTopping(s, val, 20, val === 'candle' ? 33 : val === 'lollipop' ? 35 : val === 'unicorn' ? 30 : val === 'fir' || val === 'cane' ? 30 : val === 'snow' ? 23.5 : 22, val === 'candle' ? 1.2 : val === 'crown' ? 1.4 : val === 'lollipop' ? 1.5 : val === 'unicorn' ? 1.45 : NYT.includes(val) ? 1.55 : 1.7, val === 'cane' ? 0 : 1);
   return s;
 }
 function drawFace(svg, who, mood) {
@@ -735,10 +768,12 @@ function drawFace(svg, who, mood) {
   else if (mood === 'sad') el('path', { d: 'M36,54 Q40,50.6 44,54', stroke: lip, 'stroke-width': 1.9, fill: 'none', 'stroke-linecap': 'round' }, g);
   else if (mood === 'wait') el('path', { d: 'M37,51.5 Q40,52.6 43,51.5', stroke: lip, 'stroke-width': 1.9, fill: 'none', 'stroke-linecap': 'round' }, g);
   else el('path', { d: 'M35.5,50.5 Q40,54.6 44.5,50.5', stroke: lip, 'stroke-width': 1.9, fill: 'none', 'stroke-linecap': 'round' }, g);
+  if (who.sp === 'ded') { drawCostume(g, D, who, mood); return; }
   // front hair / bangs with shine
   if (girl) el('path', { d: 'M20,40 Q17,15 40,14 Q63,15 60,40 Q58,30 54,26 Q50,32 40,31 Q46,26 44,22 Q36,31 25,30 Q22,33 20,40Z', fill: hairF }, g);
   else el('path', { d: 'M21,37 Q19,15 40,15 Q61,15 59,37 Q57,27 51,25 Q46,29 38,27 Q30,26 25,28 Q22,31 21,37Z', fill: hairF }, g);
   el('path', { d: girl ? 'M27,21 Q35,16.5 45,17.5' : 'M28,20 Q36,16.5 46,18', stroke: '#fff', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round', opacity: .35 }, g);
+  if (who.sp) { drawCostume(g, D, who, mood); return; }
   if (who.bow) {
     const bf = grad(D, 'radialGradient', [[0, mix(who.bow, .5)], [1, shade(who.bow, .75)]], { cx: .4, cy: .35, r: .7 });
     el('path', { d: 'M53,19 Q61,11 64,17 Q63,24 53,19Z M53,19 Q45,10 43,17 Q44,24 53,19Z', fill: bf, stroke: shade(who.bow, .7), 'stroke-width': .8 }, g);
@@ -766,14 +801,16 @@ const starRow = n => '⭐'.repeat(n) + '☆'.repeat(3 - n);
 const pick = a => a[Math.random() * a.length | 0];
 
 function newOrder() {
-  const D = DAYS[day], cr = creamsOpen(), tp = topsOpen();
-  const o = { shape: pick(shapesOpen()), cream: pick(D.noBerry ? cr.filter(k => k !== 'berry') : cr), tiers: Math.random() < D.tiers ? 2 : 1, tops: [pick(tp)] };
+  const D = dayDef(), ny = mode === 'ny', cr = creamsOpen(), tp = topsOpen().filter(k => ny || !NYT.includes(k) || owned.includes(k)), sp = ny ? nyGuest() : null;
+  const o = { shape: pick(shapesOpen()), cream: pick(D.noBerry ? cr.filter(k => k !== 'berry') : cr), tiers: Math.random() < D.tiers ? 2 : 1, tops: [pick(ny ? NYT : tp)] };
   if (Math.random() < D.two) { let t2; do t2 = pick(tp); while (t2 === o.tops[0]); o.tops.push(t2); }
+  if (sp === 'ded') { o.tiers = nyDay ? 2 : 1; o.tops = nyDay ? ['fir', pick(['snow', 'ginger', 'cane'])] : ['fir']; } else if (sp === 'sneg') { o.cream = pick(cr.includes('sky') ? ['sky', 'vanilla'] : ['vanilla', 'mint']); if (!o.tops.includes('snow')) o.tops[0] = 'snow'; }
   order = o;
   const i = Math.random() * NAMES.length | 0;
   const boy = i >= 10;
   who = { i, boy, skin: pick(['#f6d2b8', '#eec19f', '#d9a37f', '#f9dcc6']), hair: pick(['#3a2418', '#5b3622', '#1f1a17', '#8a5a2b']), bg: pick(['#ffe3ee', '#e3f4ff', '#fff2cc', '#e6f7ec', '#efe6ff']), shirt: pick(['#7cc7ff', '#ff8fb8', '#9be38c', '#ffd25e', '#b9a2ff']), bow: !boy && Math.random() < .6 ? pick(['#ff6f9f', '#7cc7ff', '#ffb938']) : null };
-  patienceMax = Math.max(10, DAYS[day].pat - served * .6) + 3 + 3 * o.tops.length; patience = patienceMax;
+  if (sp === 'ded') who = { i, sp, boy: true, skin: '#f6d2b8', hair: '#f4f8fc', bg: '#cfe9ff', shirt: '#e0264f' }; else if (sp) who = { i, sp, boy: false, skin: '#f9dcc6', hair: '#e2b45e', bg: '#dff1ff', shirt: '#4fa8ee', bow: null };
+  patienceMax = Math.max(10, D.pat - served * .6) + (sp ? 6 : 0) + 3 + 3 * o.tops.length; patience = patienceMax;
   cur = { shape: null, cream: null, tiers: 1, tops: [] }; deco = { items: [], text: null }; hist = []; act = null;
   $('face').classList.remove('pop'); void $('face').offsetWidth; $('face').classList.add('pop');
   render(); setTab('base');
@@ -803,12 +840,12 @@ function render() {
   $('musicBtn').classList.toggle('off', !musicOn);
   $('bank').innerHTML = (admin ? L3('👑 Режим владельца: всё бесплатно<br>', '👑 Egasi rejimi: hammasi bepul<br>', '👑 Owner mode: everything free<br>') : '') + t('bank') + bank + ' 🪙';
   if (order) {
-    const nm = (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
-    $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + phrase(order);
+    const nm = who.sp ? t(who.sp) : (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
+    $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + (who.sp === 'ded' ? t('dedSay') : '') + phrase(order);
     if (wantFor !== order) { wantFor = order; drawCake($('want'), order); }
   }
   drawGame();
-  const nx = SHOP.filter(it => !has(it.v)).sort((a, b) => a.price - b.price)[0];
+  const nx = SHOP.filter(it => !it.gift && !has(it.v)).sort((a, b) => a.price - b.price)[0];
   $('nextBuy').textContent = nx ? (bank >= nx.price ? '🛍 ' + ITEMN[lang][nx.v] + ' — ' + L3('уже можно купить!', 'sotib olsa bo‘ladi!', 'you can buy it now!') : t('need') + ITEMN[lang][nx.v] + t('needE') + (nx.price - bank) + ' 🪙') : '';
   buildOpts(); buildText(); syncText();
   hud();
@@ -820,7 +857,7 @@ let wantFor = null;
 function buildOpts() {
   const free = state === 'free', lock = (all, open) => free ? all.filter(v => !open.includes(v)) : [];
   const groups = { shape: shapesOpen(), tiers: [1, 2], cream: creamsOpen(), top: topsOpen(), pipe: ['white', ...creamsOpen()], tcol: ['white', ...creamsOpen()] };
-  const locked = { shape: lock(SHAPES, groups.shape), cream: lock(Object.keys(CREAMS), groups.cream), top: lock(TOPS, groups.top) };
+  const locked = { shape: lock(SHAPES, groups.shape), cream: lock(Object.keys(CREAMS), groups.cream), top: lock(TOPS.filter(k => !NYT.includes(k)), groups.top) };
   const n = counts();
   for (const g in groups) {
     const box = $('o-' + g), lk = locked[g] || [], key = groups[g].join() + '|' + lk.join();
@@ -866,7 +903,7 @@ function hudSet(id, v, fn) { if (hudLast[id] !== v) { hudLast[id] = v; fn(v); } 
 function hud() {
   const s = Math.max(0, Math.ceil(time));
   hudSet('timer', '⏱ ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'), v => { $('timer').textContent = v; $('timer').classList.toggle('low', s <= 15); });
-  hudSet('coins', '🪙 ' + coins + (state === 'play' ? ' / ' + DAYS[day].goal : ''), v => $('coins').textContent = v);
+  hudSet('coins', '🪙 ' + coins + (state === 'play' ? ' / ' + dayDef().goal : ''), v => $('coins').textContent = v);
   hudSet('hearts', '♥'.repeat(hearts) + '♡'.repeat(3 - hearts), v => $('hearts').textContent = v);
   const p = Math.max(0, Math.min(1, patience / patienceMax)), bar = $('patience').firstElementChild;
   hudSet('pat', Math.round(p * 200), v => bar.style.transform = 'scaleX(' + (v / 200) + ')');
@@ -893,8 +930,8 @@ function serve(timeout) {
   else if (score === total) {
     mood = 'happy'; perfect++; served++; streak++;
     const pf = patience / patienceMax, fast = Math.round(pf * 25), st = Math.min(25, (streak - 1) * 5), tip = pf > .5 ? 5 + (Math.random() * 11 | 0) : 0;
-    const art = artBonus(); gain = 25 + fast + st + tip + art;
-    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : ''].filter(Boolean).join('\n');
+    const art = artBonus(); gain = 25 + fast + st + tip + art; const ded = who.sp === 'ded' ? gain : 0; gain += ded;
+    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : '', ded ? t('nyDed') + ' +' + ded : ''].filter(Boolean).join('\n');
     floatText(t('perfect') + ' +' + gain, '#ff4f93', extra); tone([660, 880, 1320], .09); confetti(); coinSound(Math.min(6, 2 + (gain / 20 | 0))); loveHearts();
   }
   else if (score >= 3) { mood = 'ok'; streak = 0; const fast = Math.round(patience / patienceMax * 10); gain = 10 + fast; served++; floatText(t('good') + ' +' + gain, '#f39c12', fast ? t('fast') + ' +' + fast : ''); tone([520, 660], .1); }
@@ -915,22 +952,23 @@ let round = 0;
 function start() {
   document.body.classList.remove('free'); audio(); round++; busySince = 0;
   window.kpGP && kpGP(1);
-  state = 'play'; time = DAYS[day].time; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
+  state = 'play'; time = dayDef().time; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
   $('menu').classList.add('hidden'); $('over').classList.add('hidden');
   newOrder(); drawFace($('face'), who, 'wait');
 }
 function end(timeUp) {
   state = 'over'; act = null; window.kpGP && kpGP(0); window.kpAd && kpAd();
-  const D = DAYS[day], pass = coins >= D.goal;
+  const D = dayDef(), ny = mode === 'ny', pass = coins >= D.goal, lastD = ny ? 6 : 4, was = ny ? nyDay : day, S = ny ? nyS.stars : stars;
   let extra = 0;
   const st = pass ? (coins >= D.goal * 1.5 ? 3 : coins >= D.goal * 1.2 ? 2 : 1) : 0;
-  if (st > stars[day]) { stars[day] = st; try { localStorage.setItem('kp_tortik_stars', JSON.stringify(stars)); } catch (e) {} }
+  if (st > S[was]) { S[was] = st; if (ny) saveNy(); else try { localStorage.setItem('kp_tortik_stars', JSON.stringify(stars)); } catch (e) {} }
   showStars(st);
-  if (pass) { extra = D.reward; if (day + 1 > dayOpen && day < 4) { dayOpen = day + 1; try { localStorage.setItem('kp_tortik_day', dayOpen); } catch (e) {} } tone([660, 880, 1320, 1760], .1); confetti(); }
-  $('oTitle').textContent = pass ? t('day') + (day + 1) + t('dayPass') : (timeUp ? t('timeup') : t('over'));
-  $('oDay').textContent = pass ? t('reward') + extra + ' 🪙' + (day === 4 ? '\n' + t('allDone') : '') : t('dayFail') + ': ' + coins + ' / ' + D.goal;
-  const was = day; if (pass && day < 4) { day++; try { localStorage.setItem('kp_tortik_sel', day); } catch (e) {} }
-  $('again').textContent = pass && was < 4 ? t('nextDay') + (day + 1) : t('again');
+  if (pass) { extra = D.reward; tone([660, 880, 1320, 1760], .1); confetti();
+    if (ny) { if (was + 1 > nyS.open && was < 6) { nyS.open = was + 1; saveNy(); } if (was === 6) nyDone(); else nyDay++; }
+    else { if (day + 1 > dayOpen && day < 4) { dayOpen = day + 1; try { localStorage.setItem('kp_tortik_day', dayOpen); } catch (e) {} } if (day < 4) { day++; try { localStorage.setItem('kp_tortik_sel', day); } catch (e) {} } } }
+  $('oTitle').textContent = pass ? (ny ? '🎄 ' : '') + t('day') + (was + 1) + t('dayPass') : (timeUp ? t('timeup') : t('over'));
+  $('oDay').textContent = pass ? t('reward') + extra + ' 🪙' + (was === lastD ? '\n' + t(ny ? 'nyAll' : 'allDone') : '') : t('dayFail') + ': ' + coins + ' / ' + D.goal;
+  $('again').textContent = pass && was < lastD ? t('nextDay') + (was + 2) : t('again');
   coins += extra;
   bank += coins; saveBank(); $('oBank').textContent = '🪙 +' + coins + t('toBank') + bank;
   $('rC').textContent = coins; $('rS').textContent = served; $('rP').textContent = perfect;
@@ -972,12 +1010,12 @@ function drawScene() {
   // window with sky, sun, hills, a blue dome, drifting clouds and curtains
   const win = 'M14,136 V74 A44,40 0 0 1 102,74 V136Z';
   const cp = el('clipPath', { id: 'scWin' }, D); P(win, '#000', cp);
-  P(win, lin([[0, '#7fcfff'], [.7, '#d4f0ff'], [1, '#fff4d6']]));
+  P(win, lin(nyOn ? [[0, '#1c2f6e'], [.6, '#4a63b8'], [1, '#a9b8f0']] : [[0, '#7fcfff'], [.7, '#d4f0ff'], [1, '#fff4d6']]));
   const wg = el('g', { 'clip-path': 'url(#scWin)' }, g);
-  C(80, 66, 16, grad(D, 'radialGradient', [[0, '#fff6b0', .9], [1, '#fff6b0', 0]]), wg); C(80, 66, 8, '#ffd84a', wg);
+  C(80, 66, 16, grad(D, 'radialGradient', [[0, '#fff6b0', .9], [1, '#fff6b0', 0]]), wg); C(80, 66, 8, nyOn ? '#fff6d0' : '#ffd84a', wg); if (nyOn) [[26, 58], [40, 48], [58, 56], [34, 78], [66, 82], [92, 90], [50, 70]].forEach(([a, b], k) => C(a, b, k % 2 ? .9 : 1.3, '#fff', wg));
   const cl = el('g', { class: 'cld' }, wg);
-  [[34, 60, 1], [70, 88, .8], [8, 100, .7]].forEach(([x, y, k]) => { [[0, 0, 7], [8, -3, 8.5], [17, 0, 6.5], [8, 3, 7]].forEach(([a, b, r]) => C(x + a * k, y + b * k, r * k, '#fff', cl)); });
-  P('M14,124 Q34,106 56,118 T102,112 V140 H14Z', '#8fd88a', wg); P('M14,130 Q44,118 70,128 T102,124 V140 H14Z', '#62c27a', wg);
+  [[34, 60, 1], [70, 88, .8], [8, 100, .7]].forEach(([x, y, k]) => { [[0, 0, 7], [8, -3, 8.5], [17, 0, 6.5], [8, 3, 7]].forEach(([a, b, r]) => C(x + a * k, y + b * k, r * k, nyOn ? 'rgba(255,255,255,.35)' : '#fff', cl)); });
+  P('M14,124 Q34,106 56,118 T102,112 V140 H14Z', nyOn ? '#dfeaff' : '#8fd88a', wg); P('M14,130 Q44,118 70,128 T102,124 V140 H14Z', nyOn ? '#ffffff' : '#62c27a', wg);
   P('M44,121 a9,9 0 0 1 18,0Z', '#3aa7d6', wg); R({ x: 43, y: 120, width: 20, height: 9, fill: '#f4e2c4' }, wg); R({ x: 51.5, y: 108, width: 3, height: 5, fill: '#ffd34d' }, wg);
   R({ x: 66, y: 102, width: 4.5, height: 26, fill: '#f0d8b0' }, wg); P('M65,102 h6.5 l-3.25,-6Z', '#3aa7d6', wg);
   P(win, 'none', g, { stroke: '#fff', 'stroke-width': 5 }); R({ x: 56.5, y: 36, width: 3, height: 100, fill: '#fff' }); R({ x: 14, y: 92, width: 88, height: 3, fill: '#fff' });
@@ -1029,6 +1067,15 @@ function drawScene() {
   for (let x = 6; x < 400; x += 66) { R({ x, y: 240, width: 56, height: 52, rx: 6, fill: 'rgba(255,255,255,.14)', stroke: 'rgba(255,255,255,.45)', 'stroke-width': 1.5 }); C(x + 28, 266, 3, '#ffd34d'); }
   // stand mixer on the left of the counter
   const mx = 44;
+  if (nyOn) { // a dressed fir tree stands where the mixer is
+    el('ellipse', { cx: mx, cy: 206, rx: 26, ry: 4, fill: 'rgba(120,50,80,.2)' }, g);
+    P(`M${mx - 9},206 L${mx - 11},192 H${mx + 11} L${mx + 9},206Z`, lin([[0, '#ff6a6a'], [1, '#c1123b']])); R({ x: mx - 12.5, y: 189, width: 25, height: 5, rx: 2, fill: '#ffd34d' }); R({ x: mx - 3, y: 180, width: 6, height: 11, fill: '#8a5530' });
+    const gr = lin([[0, '#4fc27c'], [1, '#128049']], { x2: 1, y2: 1 });
+    [[184, 33, 30], [165, 27, 27], [147, 20, 24]].forEach(([b, w, h]) => { P(`M${mx},${b - h} L${mx + w},${b} Q${mx + w * .72},${b + 6} ${mx + w * .4},${b + 1} Q${mx},${b + 8} ${mx - w * .4},${b + 1} Q${mx - w * .72},${b + 6} ${mx - w},${b}Z`, gr, g, { stroke: '#0d6a3b', 'stroke-width': 1, 'stroke-linejoin': 'round' }); P(`M${mx - w * .8},${b - 3} Q${mx},${b + 5} ${mx + w * .8},${b - 3}`, 'none', g, { stroke: '#ffe27a', 'stroke-width': 1.6, 'stroke-linecap': 'round' }); });
+    [[-20, 180], [-6, 184], [10, 181], [22, 182], [-14, 162], [4, 165], [16, 161], [-8, 145], [7, 146], [0, 133]].forEach(([a, y], k) => C(mx + a, y, 2.9, ball(g, ['#ff3d5e', '#ffc928', '#49b6ff', '#ff86c0'][k % 4])));
+    [[-15, 170, 0], [12, 172, .7], [-3, 154, 1.3], [8, 137, .4]].forEach(([a, y, dl]) => C(mx + a, y, 1.8, '#fffbe0', g, { class: 'bulb', style: `animation-delay:-${dl}s` }));
+    let sd = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 3 : 7; sd += (k ? 'L' : 'M') + (mx + Math.cos(a) * r).toFixed(1) + ',' + (121 + Math.sin(a) * r).toFixed(1); } P(sd + 'Z', '#ffd53a', g, { stroke: '#e09a00', 'stroke-width': .8, 'stroke-linejoin': 'round' });
+  } else {
   el('ellipse', { cx: mx, cy: 206, rx: 26, ry: 4, fill: 'rgba(120,50,80,.2)' }, g);
   P(`M${mx - 24},${206} Q${mx - 24},${198} ${mx - 14},${198} H${mx + 18} Q${mx + 24},${198} ${mx + 24},${206}Z`, lin([[0, '#a8ecd6'], [1, '#55c7a6']]));
   P(`M${mx + 10},${200} V${158} Q${mx + 10},${146} ${mx - 2},${146} H${mx - 22} Q${mx - 32},${146} ${mx - 32},${156} Q${mx - 32},${166} ${mx - 20},${166} H${mx - 2} V${200}Z`, lin([[0, '#a8ecd6'], [.5, '#7fd8c0'], [1, '#4fbf9e']], { x2: 1, y2: 0 }));
@@ -1037,6 +1084,7 @@ function drawScene() {
   P(`M${mx - 30},${176} H${mx + 2} Q${mx},${198} ${mx - 14},${198} Q${mx - 28},${198} ${mx - 30},${176}Z`, lin([[0, '#f4f8fb'], [.5, '#c9d3da'], [1, '#eef3f6']], { x2: 1, y2: 0 }));
   P(`M${mx - 28},${178} Q${mx - 14},${172} ${mx},${178}`, 'none', g, { stroke: '#fff4fa', 'stroke-width': 4, 'stroke-linecap': 'round' });
   C(mx + 3, 158, 2.4, '#ffd34d');
+  }
   // cat on the right of the counter: blinks and wags its tail
   const kx = 362, ky = 196;
   el('ellipse', { cx: kx, cy: ky + 2, rx: 22, ry: 4, fill: 'rgba(120,50,80,.2)' }, g);
@@ -1056,12 +1104,13 @@ function drawScene() {
   P(`M${kx - 1.6},${ky - 34} h3.2 l-1.6,1.8Z`, '#ff7a9c'); P(`M${kx},${ky - 32.2} q-1.5,2 -3.5,1 M${kx},${ky - 32.2} q1.5,2 3.5,1`, 'none', g, { stroke: '#7a4a35', 'stroke-width': .8, 'stroke-linecap': 'round' });
   el('ellipse', { cx: kx - 9, cy: ky - 34, rx: 2.6, ry: 1.6, fill: 'rgba(255,110,150,.45)' }, g); el('ellipse', { cx: kx + 9, cy: ky - 34, rx: 2.6, ry: 1.6, fill: 'rgba(255,110,150,.45)' }, g);
   P(`M${kx - 9},${ky - 24} Q${kx},${ky - 20} ${kx + 9},${ky - 24}`, 'none', g, { stroke: '#ff5f9e', 'stroke-width': 2.4, 'stroke-linecap': 'round' }); C(kx, ky - 21.5, 1.8, '#ffd34d');
+  if (nyOn) { P(`M${kx - 13},${ky - 47} Q${kx - 8},${ky - 66} ${kx + 6},${ky - 68} Q${kx + 18},${ky - 68} ${kx + 20},${ky - 56} Q${kx + 14},${ky - 61} ${kx + 12},${ky - 47}Z`, lin([[0, '#ff6a6a'], [1, '#c1123b']])); R({ x: kx - 15, y: ky - 50, width: 29, height: 6, rx: 3, fill: '#fff', stroke: '#e2d5de', 'stroke-width': .6 }); C(kx + 20, ky - 55, 3.4, '#fff', g, { stroke: '#e2d5de', 'stroke-width': .6 }); }
 }
 function renderShop() {
   $('shopBank').innerHTML = t('bank') + bank + ' 🪙<br><small style="color:#9a7486;font-weight:700">' + t('newIn') + '</small>'; const L = $('shopList'); L.innerHTML = '';
   SHOPG.forEach(gr => {
    const h = document.createElement('div'); h.className = 'shopH'; h.textContent = t({ shape: 'gShape', cream: 'gCream', top: 'gTop', stand: 'gStand' }[gr]); L.appendChild(h);
-   SHOP.filter(it => it.g === gr).forEach(it => {
+   SHOP.filter(it => it.g === gr && (!it.gift || owned.includes(it.v))).forEach(it => {
     const row = document.createElement('div'); row.className = 'shopItem'; row.appendChild(icon(it.g, it.v));
     const d = document.createElement('div'); d.textContent = ITEMN[lang][it.v]; row.appendChild(d);
     if (has(it.v) && it.g === 'stand') {
@@ -1098,7 +1147,7 @@ function showStars(n) {
 function decorate() {
   const st = $('stage'), tw = LITE ? [[14, 30], [84, 22]] : [[12, 30], [86, 22], [30, 58], [72, 52], [50, 18]];
   tw.forEach(([x, y], i) => { const s = document.createElement('span'); s.className = 'twk'; s.textContent = i % 2 ? '✨' : '⭐'; s.style.left = x + '%'; s.style.top = y + '%'; s.style.animationDelay = (i * .55) + 's'; st.appendChild(s); });
-  const m = $('menu'), em = ['💖', '✨', '🍓', '⭐', '🧁', '🎀', '🍬', '💜', '🌸', '🍭'];
+  const m = $('menu'), em = nyOn ? ['❄️', '✨', '🎄', '⭐', '❄️', '🎁', '🍓', '🔔', '❄️', '🍭'] : ['💖', '✨', '🍓', '⭐', '🧁', '🎀', '🍬', '💜', '🌸', '🍭'];
   for (let i = 0, n = LITE ? 5 : 10; i < n; i++) { const s = document.createElement('span'); s.className = 'flt'; s.textContent = em[i % em.length]; s.style.left = (4 + Math.random() * 88) + '%'; const du = 8 + Math.random() * 6; s.style.animationDuration = du + 's'; s.style.animationDelay = (-Math.random() * du) + 's'; s.style.fontSize = (16 + Math.random() * 14) + 'px'; m.appendChild(s); }
 }
 // ---------- daily gift: once per day, bigger every day in a row, day 7 = super gift ----------
@@ -1474,7 +1523,7 @@ function lockTip(v) { const it = SHOP.find(i => i.v === v); if (it) tip('🔒 ' 
 // ----- free mode -----
 function startFree() {
   audio(); round++; act = null; busy = false; busySince = 0; order = null; wantFor = null; window.kpGP && kpGP(1);
-  state = 'free'; hist = []; document.body.classList.add('free'); $('combo').classList.remove('on');
+  state = 'free'; mode = 'std'; hist = []; document.body.classList.add('free'); $('combo').classList.remove('on');
   const s = loadFree(); if (s) restore(s); else { cur = { shape: 'round', cream: 'pink', tiers: 1, tops: [] }; deco = { items: [], text: null }; }
   $('menu').classList.add('hidden'); render(); setTab(s && s.items.length ? 'deco' : 'base');
 }
@@ -1534,6 +1583,99 @@ $('picSave').onclick = () => { if (!picBlob) return; if (window.kpSave) { kpSave
 $('picMore').onclick = () => $('pic').classList.add('hidden');
 $('picNew').onclick = () => { $('pic').classList.add('hidden'); if (state !== 'free') return; remember(); cur = { shape: 'round', cream: 'pink', tiers: 1, tops: [] }; deco = { items: [], text: null }; render(); syncText(); setTab('base'); saveFree(); };
 
+// ---------- 25 Dec: New Year week. On from Dec 20 to Jan 14 by the player's own calendar ----------
+const NYT = ['fir', 'snow', 'ginger', 'cane'];
+const nyOn = (() => { if (window.KP_NY || /[?&]ny=1/.test(location.search)) return true; const d = new Date(), m = d.getMonth(), n = d.getDate(); return (m === 11 && n >= 20) || (m === 0 && n <= 14); })();
+const NYD = [
+  { time: 105, goal: 200, tiers: 0, two: 0, pat: 28, noBerry: 1, reward: 60 },
+  { time: 110, goal: 250, tiers: .3, two: .2, pat: 26, noBerry: 1, reward: 80 },
+  { time: 115, goal: 300, tiers: .5, two: .3, pat: 24, noBerry: 0, reward: 100 },
+  { time: 120, goal: 340, tiers: .5, two: .5, pat: 22, noBerry: 0, reward: 120 },
+  { time: 125, goal: 390, tiers: .6, two: .6, pat: 20, noBerry: 0, reward: 150 },
+  { time: 130, goal: 430, tiers: .7, two: .7, pat: 18, noBerry: 0, reward: 180 },
+  { time: 140, goal: 480, tiers: .8, two: .8, pat: 17, noBerry: 0, reward: 300 },
+];
+let mode = 'std', nyDay = 0, nyS = { open: 0, stars: [0, 0, 0, 0, 0, 0, 0], done: 0 };
+try { const v = JSON.parse(localStorage.getItem('kp_tortik_ny') || 'null'); if (v && typeof v === 'object') { nyS.open = Math.max(0, Math.min(6, v.open | 0)); nyS.done = v.done ? 1 : 0; if (Array.isArray(v.stars)) nyS.stars = nyS.stars.map((_, i) => Math.max(0, Math.min(3, v.stars[i] | 0))); nyDay = nyS.open; } } catch (e) {}
+const saveNy = () => { try { localStorage.setItem('kp_tortik_ny', JSON.stringify(nyS)); } catch (e) {} };
+const dayDef = () => mode === 'ny' ? NYD[nyDay] : DAYS[day];
+const canNy = i => admin || i <= nyS.open;
+Object.assign(T.ru, { nyB: '🎄 Новогодняя неделя', nyS: '7 дней, Дед Мороз и подарки', nyT: 'Новогодняя неделя', nyPlay: 'Печь к празднику', nyPrize: '🎁 Пройдите все 7 дней: ёлочки, снежинки, пряники, леденцы и снежная подставка останутся у вас навсегда.', nyHave: '🎁 Праздничные украшения и снежная подставка ваши навсегда!', nyAll: '🎄 Вся новогодняя неделя пройдена!\nПраздничные украшения и снежная подставка теперь ваши!', nyDed: '🎅 щедрый гость', nyDn: ['Первый снег', 'Наряжаем ёлку', 'Пряники к чаю', 'Гости на пороге', 'Письма Деду Морозу', 'Праздничная суета', 'Новогодняя ночь'], ded: 'Дед Мороз', sneg: 'Снегурочка', dedSay: 'Хо-хо-хо! ' });
+Object.assign(T.uz, { nyB: '🎄 Yangi yil haftasi', nyS: '7 kun, Qorbobo va sovg‘alar', nyT: 'Yangi yil haftasi', nyPlay: 'Bayramga tort pishirish', nyPrize: '🎁 7 kunning hammasini o‘ting: archachalar, qor parchalari, pryaniklar, konfetlar va qorli taglik sizda abadiy qoladi.', nyHave: '🎁 Bayram bezaklari va qorli taglik abadiy sizniki!', nyAll: '🎄 Yangi yil haftasi to‘liq o‘tildi!\nBayram bezaklari va qorli taglik endi sizniki!', nyDed: '🎅 saxiy mehmon', nyDn: ['Birinchi qor', 'Archa bezatamiz', 'Choyga pryanik', 'Mehmonlar ostonada', 'Qorboboga xatlar', 'Bayram tashvishi', 'Yangi yil kechasi'], ded: 'Qorbobo', sneg: 'Qorqiz', dedSay: 'Xo-xo-xo! ' });
+Object.assign(T.en, { nyB: '🎄 New Year week', nyS: '7 days, Father Frost and gifts', nyT: 'New Year week', nyPlay: 'Bake for the holiday', nyPrize: '🎁 Finish all 7 days to keep the fir trees, snowflakes, gingerbread, candy canes and the snowy stand forever.', nyHave: '🎁 The holiday toppings and the snowy stand are yours forever!', nyAll: '🎄 The whole New Year week is complete!\nThe holiday toppings and the snowy stand are yours now!', nyDed: '🎅 generous guest', nyDn: ['First snow', 'Trimming the tree', 'Gingerbread for tea', 'Guests at the door', 'Letters to Father Frost', 'Holiday rush', 'New Year’s Eve'], ded: 'Father Frost', sneg: 'Snow Maiden', dedSay: 'Ho-ho-ho! ' });
+if (nyOn) { T.ru.presets = ['С Новым годом!', '2027', 'Счастья в доме!']. concat(T.ru.presets.filter(p => p !== 'С Новым годом!')); T.uz.presets = ['Yangi yil bilan!', '2027', 'Baxtli bo‘ling!'].concat(T.uz.presets.filter(p => p !== 'Yangi yil bilan!')); T.en.presets = ['Happy New Year!', '2027', 'Joy to you!'].concat(T.en.presets.filter(p => p !== 'Happy New Year!')); }
+function drawNyTop(g, kind, x, y, sc, i) {
+  const P = (d, a) => el('path', Object.assign({ d }, a), g), C = (a, b, r, fill, ex) => el('circle', Object.assign({ cx: x + a * sc, cy: y + b * sc, r: r * sc, fill }, ex || {}), g), p = (a, b) => (x + a * sc).toFixed(2) + ',' + (y + b * sc).toFixed(2);
+  if (kind === 'fir') {
+    drop(g, x + .5 * sc, y + 5 * sc, 7 * sc, 2 * sc);
+    el('rect', { x: x - 1.5 * sc, y: y + 1 * sc, width: 3 * sc, height: 4.4 * sc, rx: .8 * sc, fill: bar(g, '#8a5530') }, g);
+    const gr = grad(defsOf(g), 'linearGradient', [[0, '#5fd08a'], [.45, '#2aa562'], [1, '#12713f']], { x1: 0, y1: 0, x2: 1, y2: .4 });
+    [[2.6, 8.2, 7.6], [-2.6, 6.6, 6.8], [-7.4, 4.9, 6.2]].forEach(([b, w, h]) => {
+      P(`M${p(0, b - h)} L${p(w, b)} Q${p(w * .72, b + 1.7)} ${p(w * .42, b + .4)} Q${p(0, b + 2.4)} ${p(-w * .42, b + .4)} Q${p(-w * .72, b + 1.7)} ${p(-w, b)}Z`, { fill: gr, stroke: '#0d5a32', 'stroke-width': .6 * sc, 'stroke-linejoin': 'round' });
+      P(`M${p(-w * .92, b - .1)} Q${p(-w * .7, b + 1.1)} ${p(-w * .42, b - .1)} M${p(w * .92, b - .1)} Q${p(w * .7, b + 1.1)} ${p(w * .42, b - .1)}`, { stroke: '#fff', 'stroke-width': 1.3 * sc, fill: 'none', 'stroke-linecap': 'round', opacity: .95 });
+    });
+    const cols = ['#ff3d5e', '#ffc928', '#49b6ff', '#ff86c0']; [[-3.4, 1], [3, .2], [0, -2.2], [-1.8, -5.6], [2, -6.6]].forEach(([a, b], k) => { C(a, b, 1.15, ball(g, cols[(k + i) % 4])); });
+    let d = ''; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 1.2 : 2.7; d += (k ? 'L' : 'M') + p(Math.cos(a) * r, -14.2 + Math.sin(a) * r); } P(d + 'Z', { fill: '#ffd53a', stroke: '#c98a00', 'stroke-width': .5 * sc, 'stroke-linejoin': 'round' });
+  } else if (kind === 'snow') {
+    drop(g, x + .5 * sc, y + 5.4 * sc, 5.5 * sc, 1.5 * sc);
+    let d = ''; for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2 + Math.PI / 6, u = [Math.cos(a), Math.sin(a)], q = (r, s) => p(u[0] * r - u[1] * s, -2 + u[1] * r + u[0] * s); d += `M${p(0, -2)} L${q(7, 0)} M${q(3.2, 0)} L${q(5.1, 1.9)} M${q(3.2, 0)} L${q(5.1, -1.9)} `; }
+    P(d, { stroke: '#3f93d6', 'stroke-width': 2.7 * sc, fill: 'none', 'stroke-linecap': 'round' }); P(d, { stroke: '#e9f7ff', 'stroke-width': 1.5 * sc, fill: 'none', 'stroke-linecap': 'round' }); C(0, -2, 1.5, '#fff', { stroke: '#7cc0ee', 'stroke-width': .4 * sc });
+  } else if (kind === 'ginger') {
+    drop(g, x + .5 * sc, y + 6 * sc, 5.5 * sc, 1.6 * sc);
+    const body = `M${p(0, -2)} L${p(0, 1)} M${p(-5, -1.4)} L${p(5, -1.4)} M${p(0, .6)} L${p(-2.7, 5)} M${p(0, .6)} L${p(2.7, 5)}`;
+    P(body, { stroke: '#7c4417', 'stroke-width': 5.1 * sc, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); C(0, -7, 4.7, '#7c4417');
+    P(body, { stroke: '#c97c3a', 'stroke-width': 4 * sc, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }); C(0, -7, 4.1, ball(g, '#cf8340'));
+    P(`M${p(-6, -2.5)} q${.9 * sc},${1.1 * sc} 0,${2.2 * sc} M${p(6, -2.5)} q${-.9 * sc},${1.1 * sc} 0,${2.2 * sc} M${p(-4.2, 4.4)} q${1.1 * sc},${1.2 * sc} ${2.4 * sc},${1 * sc} M${p(4.2, 4.4)} q${-1.1 * sc},${1.2 * sc} ${-2.4 * sc},${1 * sc}`, { stroke: '#fff', 'stroke-width': .8 * sc, fill: 'none', 'stroke-linecap': 'round' });
+    C(-1.5, -7.6, .65, '#3a1c0a'); C(1.5, -7.6, .65, '#3a1c0a'); P(`M${p(-1.9, -5.8)} Q${p(0, -4.2)} ${p(1.9, -5.8)}`, { stroke: '#fff', 'stroke-width': .8 * sc, fill: 'none', 'stroke-linecap': 'round' });
+    const c = ['#ff3d5e', '#2aa562', '#49b6ff', '#ffc928'][i % 4]; C(0, -2, .8, c); C(0, .4, .8, c);
+  } else if (kind === 'cane') {
+    drop(g, x + .5 * sc, y + 5 * sc, 4 * sc, 1.4 * sc);
+    const d = `M${p(-2, 5)} L${p(-2, -8)} C${p(-2, -14)} ${p(6, -14)} ${p(6, -8.4)}`; const red = i % 2 ? '#1f9d63' : '#e8274b';
+    P(d, { stroke: shade(red, .7), 'stroke-width': 4.6 * sc, fill: 'none', 'stroke-linecap': 'round' }); P(d, { stroke: '#fff', 'stroke-width': 3.6 * sc, fill: 'none', 'stroke-linecap': 'round' });
+    P(d, { stroke: red, 'stroke-width': 3.6 * sc, fill: 'none', 'stroke-dasharray': `${2.2 * sc} ${2.4 * sc}` }); P(`M${p(-3, 4)} L${p(-3, -7.6)}`, { stroke: 'rgba(255,255,255,.75)', 'stroke-width': .8 * sc, fill: 'none', 'stroke-linecap': 'round' });
+  }
+}
+// Father Frost and the Snow Maiden: costume over the usual portrait
+function drawCostume(g, D, who, mood) {
+  const P = (d, fill, ex) => el('path', Object.assign({ d, fill }, ex || {}), g), E = (cx, cy, rx, ry, fill) => el('ellipse', { cx, cy, rx, ry, fill }, g);
+  const fur = grad(D, 'linearGradient', [[0, '#ffffff'], [1, '#dbe8f3']], { x1: 0, y1: 0, x2: 0, y2: 1 });
+  if (who.sp === 'ded') {
+    const red = grad(D, 'linearGradient', [[0, '#ff5a6e'], [.5, '#e0264f'], [1, '#a80f33']], { x1: 0, y1: 0, x2: 1, y2: 1 });
+    // coat with fur, big beard, moustache, hat
+    P('M4,82 Q8,61 30,59 L50,59 Q72,61 76,82Z', red); P('M34,60 h12 v22 h-12Z', fur);
+    P('M21,41 Q19,60 28,68 Q34,75 40,78 Q46,75 52,68 Q61,60 59,41 Q56,49 48,48.5 Q40,45.5 32,48.5 Q24,49 21,41Z', fur, { stroke: '#c3d5e4', 'stroke-width': .8 });
+    P('M28,56 Q33,64 38,70 M52,56 Q47,64 42,70 M40,60 V72', 'none', { stroke: '#c9d9e6', 'stroke-width': 1.1, 'stroke-linecap': 'round' });
+    P(mood === 'sad' ? 'M36.5,56.5 Q40,53.6 43.5,56.5' : 'M35.5,53 Q40,59.5 44.5,53Z', mood === 'sad' ? 'none' : '#b0304a', { stroke: '#b0304a', 'stroke-width': 1.4, 'stroke-linecap': 'round' });
+    P('M40,48 Q33,45.5 27,51.5 Q34,54.5 40,50.5 Q46,54.5 53,51.5 Q47,45.5 40,48Z', '#fff', { stroke: '#cbd9e5', 'stroke-width': .7 });
+    P('M28,31.5 Q32,28.5 36.5,31 M43.5,31 Q48,28.5 52,31.5', 'none', { stroke: '#fff', 'stroke-width': 3, 'stroke-linecap': 'round' }); E(40, 45.4, 3.1, 2.4, '#f08a86');
+    P('M20,25 Q21,8 40,7 Q59,8 60,25Z', red); P('M40,7 v16 M31,9 q-3,7 -3,15 M49,9 q3,7 3,15', 'none', { stroke: 'rgba(255,214,120,.8)', 'stroke-width': 1.1 });
+    el('rect', { x: 16.5, y: 21, width: 47, height: 9.5, rx: 4.7, fill: fur, stroke: '#c3d5e4', 'stroke-width': .8 }, g); E(40, 7, 4.4, 4, '#fff');
+  } else {
+    const blue = grad(D, 'linearGradient', [[0, '#a9dcff'], [.5, '#4fa8ee'], [1, '#2374c4']], { x1: 0, y1: 0, x2: 1, y2: 1 });
+    P('M6,82 Q10,62 30,60 L50,60 Q70,62 74,82Z', blue); P('M27,60 Q40,70 53,60 L55,65 Q40,77 25,65Z', fur, { stroke: '#c3d5e4', 'stroke-width': .7 });
+    P('M56,50 Q63,58 60,68 Q58,76 62,82', 'none', { stroke: '#e2b45e', 'stroke-width': 7, 'stroke-linecap': 'round' }); P('M57,55 l6,3 M57,62 l6,2 M56,69 l6,2', 'none', { stroke: '#b98632', 'stroke-width': 1.3, 'stroke-linecap': 'round' });
+    P('M19,27 Q24,5 40,2 Q56,5 61,27 Q40,18 19,27Z', blue); P('M40,5 l1.6,3.6 3.8,.4 -2.8,2.7 .8,3.9 -3.4,-1.9 -3.4,1.9 .8,-3.9 -2.8,-2.7 3.8,-.4Z', '#fff'); [[28, 15], [52, 15], [33, 20], [47, 20]].forEach(([a, b]) => E(a, b, 1.2, 1.2, '#fff'));
+    P('M17,30 Q40,17 63,30 Q63,25 60,23 Q40,12 20,23 Q17,25 17,30Z', fur, { stroke: '#c3d5e4', 'stroke-width': .8 });
+  }
+}
+function nyGuest() { // every fourth guest is Father Frost, sometimes the Snow Maiden comes
+  if (served % 4 === (nyDay === 6 ? 1 : 2) || (nyDay === 6 && served % 4 === 3)) return 'ded';
+  return nyDay > 0 && served % 4 === 0 && served ? 'sneg' : null;
+}
+function openNy() {
+  mode = 'ny'; const z = $('nyDays'); z.textContent = '';
+  NYD.forEach((d, i) => { const b = document.createElement('button'); b.textContent = (canNy(i) ? '' : '🔒 ') + (i === 6 ? '🎆 7' : i + 1); if (nyS.stars[i]) { const s = document.createElement('small'); s.textContent = starRow(nyS.stars[i]); b.appendChild(s); } b.classList.toggle('on', i === nyDay); b.classList.toggle('lock', !canNy(i));
+    b.onclick = () => { if (!canNy(i)) { $('nyNote').textContent = t('lockD') + i; return; } nyDay = i; click(560); openNy(); }; z.appendChild(b); });
+  $('nyNote').textContent = '«' + t('nyDn')[nyDay] + '». ' + t('goal') + ': ' + NYD[nyDay].goal + ' 🪙'; $('nyPrize').textContent = nyS.done ? t('nyHave') : t('nyPrize');
+  drawFace($('nyFace'), { sp: 'ded', boy: true, skin: '#f6d2b8', hair: '#f4f8fc', bg: '#cfe9ff', shirt: '#e0264f' }, 'happy');
+  $('menu').classList.add('hidden'); $('ny').classList.remove('hidden');
+}
+function nyDone() { nyS.done = 1; saveNy(); [...NYT, 'snowstand'].forEach(v => { if (!owned.includes(v)) owned.push(v); }); stand = 'snowstand'; try { localStorage.setItem('kp_tortik_stand', stand); } catch (e) {} saveBank(); for (let i = 1; i < 5; i++) setTimeout(() => { if (state === 'over') { confetti(); tone([880, 1175, 1568], .07); } }, i * 700); }
+if (nyOn) {
+  $('nyBtn').classList.remove('hidden'); $('nyBtn').onclick = () => { audio(); openNy(); }; $('nyPlay').onclick = () => { $('ny').classList.add('hidden'); start(); };
+  $('nyBack').onclick = () => { mode = 'std'; $('ny').classList.add('hidden'); $('menu').classList.remove('hidden'); render(); };
+  const sn = $('snow'); for (let i = 0, n = LITE ? 9 : 22; i < n; i++) { const s = document.createElement('i'), k = 3 + Math.random() * 4, du = 7 + Math.random() * 7; s.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${k.toFixed(1)}px;height:${k.toFixed(1)}px;animation-duration:${du.toFixed(1)}s;animation-delay:-${(Math.random() * du).toFixed(1)}s`; sn.appendChild(s); }
+}
 // ---------- loop ----------
 let last = performance.now();
 function loop(now) {
@@ -1559,12 +1701,12 @@ document.querySelectorAll('.opts').forEach(box => {
 });
 $('serve').onclick = () => serve(false);
 $('clear').onclick = () => { if (!canDraw()) return; remember(); act = null; cur = state === 'free' ? { shape: 'round', cream: 'pink', tiers: 1, tops: [] } : { shape: null, cream: null, tiers: 1, tops: [] }; deco = { items: [], text: null }; render(); setTab('base'); saveFree(); };
-$('play').onclick = start; $('again').onclick = start;
+$('play').onclick = () => { mode = 'std'; start(); }; $('again').onclick = start;
 $('shopBtn').onclick = () => { audio(); shopFrom = 'menu'; renderShop(); $('menu').classList.add('hidden'); $('shop').classList.remove('hidden'); };
 let shopFrom = 'menu';
 $('shopBack').onclick = () => { $('shop').classList.add('hidden'); $(shopFrom).classList.remove('hidden'); render(); };
 $('overShop').onclick = () => { audio(); shopFrom = 'over'; renderShop(); $('over').classList.add('hidden'); $('shop').classList.remove('hidden'); };
-$('toMenu').onclick = () => { $('over').classList.add('hidden'); $('menu').classList.remove('hidden'); state = 'menu'; render(); };
+$('toMenu').onclick = () => { $('over').classList.add('hidden'); state = 'menu'; if (mode === 'ny') { render(); openNy(); return; } $('menu').classList.remove('hidden'); render(); };
 if (LITE) document.body.classList.add('lite');
 drawScene();
 decorate();
@@ -1637,11 +1779,11 @@ function recCompose() {
   { const tg = c.createLinearGradient(100, 0, RW - 100, 0); tg.addColorStop(0, '#ff3d8b'); tg.addColorStop(.5, '#c25cff'); tg.addColorStop(1, '#ff8a3d'); c.fillStyle = tg; } c.font = '900 74px ' + FONT; c.fillText(L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), RW / 2, 104);
   // status row
   const sec = Math.max(0, Math.ceil(time));
-  const pills = [['⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), sec <= 15 ? '#e2365b' : '#4a2a3a'], ['🪙 ' + coins + ' / ' + DAYS[day].goal, '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
+  const pills = [['⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), sec <= 15 ? '#e2365b' : '#4a2a3a'], ['🪙 ' + coins + ' / ' + dayDef().goal, '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
   c.font = '900 34px ' + FONT; let px = 40;
   const pw = pills.map(p => c.measureText(p[0]).width + 40), gap = (RW - 80 - pw.reduce((a, b) => a + b, 0)) / 2;
   pills.forEach((p, i) => { c.fillStyle = '#fff'; rr(c, px, 136, pw[i], 58, 29); c.fill(); c.fillStyle = p[1]; c.textAlign = 'center'; c.fillText(p[0], px + pw[i] / 2, 177); px += pw[i] + gap; });
-  c.textAlign = 'center'; c.fillStyle = '#9a7486'; c.font = '800 28px ' + FONT; c.fillText(t('day') + (day + 1) + ' / 5', RW / 2, 236);
+  c.textAlign = 'center'; c.fillStyle = '#9a7486'; c.font = '800 28px ' + FONT; c.fillText(mode === 'ny' ? t('nyT') + ' · ' + (nyDay + 1) + ' / 7' : t('day') + (day + 1) + ' / 5', RW / 2, 236);
   // customer + order bubble
   const face = svgPic('face'), want = svgPic('want');
   if (face) c.drawImage(face, 30, 262, 150, 150);
@@ -1740,7 +1882,7 @@ $('recShare').onclick = async () => { const f = recFile(); if (!f) return; try {
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid').pause(); recPaused = false; last = performance.now(); };
 
 window.__bank = v => { bank = v; saveBank(); render(); };
-window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT };
+window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set served(v) { served = v; } };
 })();
 </script>
 </body>
