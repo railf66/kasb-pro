@@ -1338,9 +1338,17 @@ function drawText(c, tx) {
     lines.forEach((l, i) => { const g = q.createLinearGradient(0, ys[i] - fs * .8, 0, ys[i] + fs * .3); g.addColorStop(0, mix(col, .45)); g.addColorStop(.5, col); g.addColorStop(1, shade(col, .88)); q.strokeStyle = q.fillStyle = g; q.lineWidth = fs * .055; q.strokeText(l, cx, ys[i]); q.fillText(l, cx, ys[i]); });
     flat.key = key; flat.cv = cv;
   }
-  const cv = flat.cv, W = cv.width / Q, H = cv.height / Q * sq, x0 = tx.x - W / 2, y0 = tx.y - H / 2, at = x => F[Math.max(0, Math.min(199, Math.round(x)))], mid = at(tx.x), st = 4;
+  const cv = flat.cv, W = cv.width / Q, H = cv.height / Q * sq, x0 = tx.x - W / 2, y0 = tx.y - H / 2, at = x => { const q = Math.max(0, Math.min(198.99, x)), n = q | 0; return F[n] + (F[n + 1] - F[n]) * (q - n); }, mid = at(tx.x);
   if (bend < .03) c.drawImage(cv, x0, y0, W, H);
-  else for (let px = 0; px < cv.width; px += st) { const ux = x0 + px / Q, w = Math.min(st + 1, cv.width - px); c.drawImage(cv, px, 0, w, cv.height, ux, y0 + (at(ux) - mid) * bend, w / Q, H); }
+  else { // bent once, column by column, and kept until the words or their place change
+    const bk = [key, cur.shape, cy, tx.x, tx.y].join();
+    if (flat.bk !== bk) {
+      const dy = []; let lo = 0, hi = 0; for (let px = 0; px < cv.width; px++) { const v = (at(x0 + px / Q) - mid) * bend; dy.push(v); if (v < lo) lo = v; if (v > hi) hi = v; }
+      const b = document.createElement('canvas'); b.width = cv.width; b.height = Math.ceil((H + hi - lo) * Q) + 2; const q = b.getContext('2d'); for (let px = 0; px < cv.width; px++) q.drawImage(cv, px, 0, 1, cv.height, px, (dy[px] - lo) * Q, 1, H * Q);
+      flat.bk = bk; flat.bent = b; flat.lo = lo;
+    }
+    c.drawImage(flat.bent, x0, y0 + flat.lo, W, flat.bent.height / Q);
+  }
   if (c === dcx) txBox = [tx.x, tx.y, W / 2 + 2, H / 2 + (bend > .5 ? 4 : 1)];
 }
 const onText = (x, y) => !!txBox && Math.abs(x - txBox[0]) < txBox[2] && Math.abs(y - txBox[1]) < txBox[3];
