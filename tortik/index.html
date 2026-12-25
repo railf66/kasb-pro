@@ -253,7 +253,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
     <div class="pill playOnly" id="coins">🪙 0</div>
     <div class="pill playOnly" id="hearts">♥♥♥</div>
     <div class="sp"></div>
-    <button id="recBtn">⏺</button>
+    <button id="recBtn" class="playOnly">⏺</button>
     <button class="lang" id="langBtn">UZ</button>
   </div>
   <div id="customer" class="playOnly">
@@ -272,7 +272,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
     <div class="row" data-tab="base"><b data-t="cream"></b><div class="opts" id="o-cream"></div></div>
     <div class="row" data-tab="deco"><b data-t="top"></b><div class="opts" id="o-top"></div></div>
     <div class="row" data-tab="deco"><b data-t="pipe"></b><div class="opts" id="o-pipe"></div></div>
-    <div class="row" data-tab="text"><input id="txtIn" type="text" maxlength="36" autocomplete="off" enterkeyhint="done"><button class="chip" id="plaBtn" data-t="plaque"></button></div>
+    <div class="row" data-tab="text"><input id="txtIn" type="text" maxlength="36" autocomplete="off" enterkeyhint="done"></div>
     <div class="row" data-tab="text"><b data-t="txtRow"></b><div class="opts" id="o-idea"></div></div>
     <div class="row" data-tab="text"><b data-t="txtCol"></b><div class="opts" id="o-tcol"></div></div>
     <div class="acts"><button class="btn" id="clear" data-t="clear"></button><button class="btn playOnly" id="serve" data-t="serve"></button><button class="btn freeOnly" id="done" data-t="done"></button></div>
@@ -359,7 +359,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-25-r2';
+window.TORT_BUILD = '2026-12-25-r3';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -837,7 +837,7 @@ function buildOpts() {
     }
     for (const b of box.children) {
       const v = g === 'tiers' ? +b.dataset.v : b.dataset.v;
-      b.classList.toggle('on', g === 'top' ? tool.k === 't' && tool.v === v : g === 'pipe' ? tool.k === 'c' && tool.v === v : g === 'tcol' ? !!deco.text && deco.text.c === v : cur[g] === v);
+      b.classList.toggle('on', g === 'top' ? tool.k === 't' && tool.v === v : g === 'pipe' ? tool.k === 'c' && tool.v === v : g === 'tcol' ? tool.k !== 'e' && txCol(deco.text || { c: pen0 }) === v : cur[g] === v);
       if (g === 'top') { const c = b.querySelector('.cnt'), m = n[v] || 0, ok = m >= need(v); c.classList.toggle('hidden', !m); c.classList.toggle('ok', ok); c.textContent = free ? m : ok ? '✓' : m + '/' + need(v); }
     }
   }
@@ -849,10 +849,10 @@ function choose(g, v) {
   if (g === 'top') { pickTool('t', v); return; }
   if (g === 'pipe') { pickTool('c', v); return; }
   remember();
-  if (g === 'tcol') { if (!deco.text) deco.text = newText(); deco.text.c = v; redraw(); syncText(); saveFree(); return; }
+  if (g === 'tcol') { pen0 = v; if (tool.k === 'e') tool = tool.was || { k: 'c', v: 'white' }; if (deco.text) deco.text.c = v; redraw(); buildOpts(); syncText(); saveFree(); return; }
   const had = cur.shape, first = !cur.cream, was = { shape: cur.shape, tiers: cur.tiers };
   cur[g] = v; if (!cur.shape && g !== 'shape') cur.shape = 'round';
-  if (g !== 'cream' && deco.items.length) refit(was);
+  if (g !== 'cream') refit(was);
   drawGame(); buildOpts(); saveFree();
   [$('cake'), $('deco')].forEach(ck => { ck.classList.remove('bop'); void ck.getBoundingClientRect(); ck.classList.add('bop'); });
   sparkle(LITE ? 2 : 4);
@@ -1157,18 +1157,18 @@ let recPaused = false;
 // The decorations live on one canvas above the cake: a stroke only stamps small ready pictures, so old computers keep up.
 Object.assign(T.ru, { tabBase: 'Основа', tabDeco: 'Украшение', tabText: 'Надпись', pipe: 'Крем', done: '📸 Готово!', homeB: '‹ Меню', freeB: '🎨 Свободный режим', freeS: 'без времени и клиентов', freeT: 'Мой торт',
   intro: 'Соберите торт, как на картинке клиента, украсьте его пальцем и нажмите «Подать торт». Каждого украшения нужно хотя бы 3 штуки, а где они лежат, решаете вы!',
-  tipDraw: 'Ведите пальцем по торту 🍓', tipCream: 'Нажмите: розочка. Ведите: полоска крема', tipOff: 'Украшайте сам торт или тарелку', tipFull: 'Торт уже полный! Сотрите лишнее', tipShape: 'Сначала выберите форму', tipErase: 'Ластик: проведите по лишнему', tipText: 'Надпись можно двигать пальцем', tipMove: 'Такое украшение на торте одно, я его передвину', tipPic: 'Делаю картинку…',
-  inShop: ' есть в магазине: ', art: '🎨 красиво', txtPh: 'Напишите на торте…', txtRow: 'Идеи', txtCol: 'Цвет', plaque: '🍫 Табличка', presets: ['С днём рождения!', 'Маме', 'Люблю тебя', 'С Новым годом!', 'Лучшей подруге', 'Поздравляю!'],
+  tipDraw: 'Ведите пальцем по торту 🍓', tipCream: 'Нажмите: розочка. Ведите: полоска крема', tipOff: 'Украшайте сам торт или тарелку', tipFull: 'Торт уже полный! Сотрите лишнее', tipShape: 'Сначала выберите форму', tipErase: 'Ластик: проведите по лишнему', tipText: 'Надпись можно двигать, а рядом писать кремом', tipPen: 'Впишите слова внизу или пишите кремом прямо по торту', tipMove: 'Такое украшение на торте одно, я его передвину', tipPic: 'Делаю картинку…',
+  inShop: ' есть в магазине: ', art: '🎨 красиво', txtPh: 'Напишите на торте…', txtRow: 'Идеи', txtCol: 'Цвет', presets: ['С днём рождения!', 'Маме', 'Люблю тебя', 'С Новым годом!', 'Лучшей подруге', 'Поздравляю!'],
   picT: 'Ваш торт готов!', picShare: '📤 Отправить', picSave: '💾 Сохранить', picMore: '🎨 Украшать дальше', picNew: '🎂 Новый торт', picHelp: 'Не сохраняется? Нажмите на картинку и подержите.', picText: 'Смотри, какой торт у меня получился! ', picBy: 'Мой торт' });
 Object.assign(T.uz, { tabBase: 'Asos', tabDeco: 'Bezatish', tabText: 'Yozuv', pipe: 'Krem', done: '📸 Tayyor!', homeB: '‹ Menyu', freeB: '🎨 Erkin rejim', freeS: 'vaqtsiz va mijozlarsiz', freeT: 'Mening tortim',
   intro: 'Mijoz rasmidagidek tort yig‘ing, uni barmog‘ingiz bilan bezang va «Tortni berish» tugmasini bosing. Har bir bezakdan kamida 3 ta kerak, qayerga qo‘yishni esa o‘zingiz tanlaysiz!',
-  tipDraw: 'Barmog‘ingizni tort ustida yurgizing 🍓', tipCream: 'Bosing: gulcha. Yurgizing: krem chizig‘i', tipOff: 'Tortning o‘zini yoki likopchani bezang', tipFull: 'Tort to‘lib ketdi! Ortiqchasini o‘chiring', tipShape: 'Avval shaklni tanlang', tipErase: 'O‘chirg‘ich: ortiqcha joydan yurgizing', tipText: 'Yozuvni barmoq bilan surish mumkin', tipMove: 'Bu bezak tortda bitta bo‘ladi, uni suraman', tipPic: 'Rasm tayyorlanmoqda…',
-  inShop: ' do‘konda bor: ', art: '🎨 chiroyli', txtPh: 'Tortga yozing…', txtRow: 'G‘oyalar', txtCol: 'Rang', plaque: '🍫 Taxtacha', presets: ['Tug‘ilgan kuning bilan!', 'Onamga', 'Seni sevaman', 'Yangi yil bilan!', 'Dugonamga', 'Tabriklayman!'],
+  tipDraw: 'Barmog‘ingizni tort ustida yurgizing 🍓', tipCream: 'Bosing: gulcha. Yurgizing: krem chizig‘i', tipOff: 'Tortning o‘zini yoki likopchani bezang', tipFull: 'Tort to‘lib ketdi! Ortiqchasini o‘chiring', tipShape: 'Avval shaklni tanlang', tipErase: 'O‘chirg‘ich: ortiqcha joydan yurgizing', tipText: 'Yozuvni surish, yoniga krem bilan yozish mumkin', tipPen: 'So‘zlarni pastga yozing yoki tort ustiga krem bilan yozing', tipMove: 'Bu bezak tortda bitta bo‘ladi, uni suraman', tipPic: 'Rasm tayyorlanmoqda…',
+  inShop: ' do‘konda bor: ', art: '🎨 chiroyli', txtPh: 'Tortga yozing…', txtRow: 'G‘oyalar', txtCol: 'Rang', presets: ['Tug‘ilgan kuning bilan!', 'Onamga', 'Seni sevaman', 'Yangi yil bilan!', 'Dugonamga', 'Tabriklayman!'],
   picT: 'Tortingiz tayyor!', picShare: '📤 Yuborish', picSave: '💾 Saqlash', picMore: '🎨 Yana bezash', picNew: '🎂 Yangi tort', picHelp: 'Saqlanmayaptimi? Rasmni bosib turing.', picText: 'Qarang, qanday tort yasadim! ', picBy: 'Mening tortim' });
 Object.assign(T.en, { tabBase: 'Cake', tabDeco: 'Decorate', tabText: 'Writing', pipe: 'Piping', done: '📸 Done!', homeB: '‹ Menu', freeB: '🎨 Free mode', freeS: 'no timer, no customers', freeT: 'My cake',
   intro: 'Make the cake from the customer’s picture, decorate it with your finger and tap “Serve cake”. Use at least 3 of each topping. Where they go is up to you!',
-  tipDraw: 'Draw on the cake with your finger 🍓', tipCream: 'Tap for a rosette, drag for a line of cream', tipOff: 'Decorate the cake or the plate', tipFull: 'The cake is full! Erase something first', tipShape: 'Choose a shape first', tipErase: 'Eraser: rub over what you don’t need', tipText: 'Drag the writing to move it', tipMove: 'Only one of these fits, so it moves', tipPic: 'Making the picture…',
-  inShop: ' is in the shop: ', art: '🎨 pretty', txtPh: 'Write on the cake…', txtRow: 'Ideas', txtCol: 'Color', plaque: '🍫 Plaque', presets: ['Happy Birthday!', 'For Mom', 'Love you', 'Happy New Year!', 'Best friend', 'Congrats!'],
+  tipDraw: 'Draw on the cake with your finger 🍓', tipCream: 'Tap for a rosette, drag for a line of cream', tipOff: 'Decorate the cake or the plate', tipFull: 'The cake is full! Erase something first', tipShape: 'Choose a shape first', tipErase: 'Eraser: rub over what you don’t need', tipText: 'Drag the words to move them, or write beside them', tipPen: 'Type the words below or write with cream right on the cake', tipMove: 'Only one of these fits, so it moves', tipPic: 'Making the picture…',
+  inShop: ' is in the shop: ', art: '🎨 pretty', txtPh: 'Write on the cake…', txtRow: 'Ideas', txtCol: 'Color', presets: ['Happy Birthday!', 'For Mom', 'Love you', 'Happy New Year!', 'Best friend', 'Congrats!'],
   picT: 'Your cake is ready!', picShare: '📤 Share', picSave: '💾 Save', picMore: '🎨 Keep decorating', picNew: '🎂 New cake', picHelp: 'Not saving? Press and hold the picture.', picText: 'Look at the cake I made! ', picBy: 'My cake' });
 
 const TOPN = { straw: 1, candle: 1, sprinkle: 1, cherry: 1 }; // always open, so never named as «in the shop»
@@ -1241,28 +1241,46 @@ function txtLines(s) {
   return [best[1], best[2]];
 }
 const TXF = 'Pacifico,Nunito,cursive';
-function drawText(c, tx) {
-  if (!tx || !tx.t.trim()) return;
-  const lines = txtLines(tx.t), col = pipeCol(tx.c);
-  c.save(); c.translate(tx.x, tx.y); c.scale(1, .92); c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.lineJoin = 'round'; c.lineCap = 'round';
-  let fs = 21 * tx.s; c.font = fs + 'px ' + TXF;
-  let w = Math.max(...lines.map(l => c.measureText(l).width)); const lim = tx.p ? 118 : 126; if (w > lim) { fs *= lim / w; w = lim; }
-  c.font = fs + 'px ' + TXF; const lh = fs * 1.22, H = lh * lines.length;
-  if (tx.p) {
-    const bw = w + 18, bh = H + 9, x = -bw / 2, y = -bh / 2;
-    c.fillStyle = 'rgba(70,20,30,.28)'; rr(c, x + 1.5, y + 3, bw, bh, 6); c.fill();
-    const g = c.createLinearGradient(0, y, 0, y + bh); g.addColorStop(0, '#9a5a35'); g.addColorStop(.5, '#6d3a1e'); g.addColorStop(1, '#4a2411'); c.fillStyle = g; rr(c, x, y, bw, bh, 6); c.fill();
-    c.strokeStyle = 'rgba(255,214,170,.55)'; c.lineWidth = .9; rr(c, x + 2.4, y + 2.4, bw - 4.8, bh - 4.8, 4); c.stroke();
-    c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(x + 7, y + 1.4); c.lineTo(x + bw * .45, y + 1.4); c.stroke();
-  }
-  lines.forEach((l, i) => {
-    const y = -H / 2 + lh * i + fs * .93;
-    c.strokeStyle = tx.p ? 'rgba(40,15,8,.55)' : 'rgba(90,30,50,.35)'; c.lineWidth = fs * .15; c.strokeText(l, .5, y + fs * .07);
-    if (!tx.p) { c.strokeStyle = shade(col, .62); c.lineWidth = fs * .11; c.strokeText(l, 0, y); }
-    c.strokeStyle = col; c.lineWidth = fs * .035; c.strokeText(l, 0, y); c.fillStyle = col; c.fillText(l, 0, y);
-  });
-  c.restore();
+// typed words are piped on the cake itself: flat on the top, bent along the edge the closer they are to it, and along the side wall
+const TW = { round: [122, 122], square: [118, 124], heart: [98, 102], starsh: [80, 70], bloom: [104, 110] };
+const autoCol = () => { const [r, g, b] = rgbOf(CREAMS[cur.cream] || '#fff4e6'); return (r * .299 + g * .587 + b * .114) / 255 > .75 ? 'choco' : 'white'; };
+const txCol = tx => tx && tx.c || autoCol();
+const frontC = {};
+function front(shape, cy, sz) { // y of the front edge of a tier for every x, smoothed so that points of a heart or a star do not break the words
+  const key = shape + cy; if (frontC[key]) return frontC[key]; const raw = [], out = [];
+  try {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 200; const c = cv.getContext('2d', { willReadFrequently: true }); YS = .62; c.fill(new Path2D(shapePath(shape, 100, cy, sz))); YS = 1;
+    const d = c.getImageData(0, 0, 200, 200).data; for (let x = 0; x < 200; x++) { let y = 199; while (y > cy && d[(y * 200 + x) * 4 + 3] < 100) y--; raw[x] = y > cy ? y : null; }
+  } catch (e) { YS = 1; for (let x = 0; x < 200; x++) { const k = (x - 100) / sz; raw[x] = Math.abs(k) < 1 ? cy + sz * .508 * Math.sqrt(1 - k * k) : null; } }
+  const a = raw.findIndex(v => v !== null), b = 199 - raw.slice().reverse().findIndex(v => v !== null), at = x => raw[Math.max(a + 3, Math.min(b - 3, x))] || cy, w = shape === 'heart' || shape === 'starsh' || shape === 'bloom' ? 22 : 5;
+  for (let x = 0; x < 200; x++) { let q = 0, n = 0; for (let k = -w; k <= w; k++) { q += at(x + k); n++; } out[x] = q / n; }
+  return frontC[key] = out;
 }
+const tierAt = y => cur.tiers === 2 ? (y < 122 ? [76, 46] : [110, 72]) : [98, 72];
+let txBox = null; const flat = { key: '', cv: null };
+function drawText(c, tx) {
+  if (c === dcx) txBox = null; if (!tx || !tx.t.trim() || !cur.shape) return;
+  const [cy, sz] = tierAt(tx.y), F = front(cur.shape, cy, sz), rim = F[100], wall = tx.y > rim - 4, col = pipeCol(txCol(tx)), k = sz / 72;
+  const lines = wall || sz < 60 ? [tx.t.trim().replace(/\s+/g, '\u00a0 ')] : txtLines(tx.t), lim = TW[cur.shape][wall ? 1 : 0] * k, sq = wall ? 1 : .84, bend = wall ? 1 : Math.max(0, Math.min(1, (tx.y - cy) / (rim - cy)));
+  let fs = (wall ? 17 : 22) * tx.s * (sz < 60 ? .8 : 1);
+  const Q = 8, key = [lines.join('|'), fs, col, lim, fontOk].join();
+  if (flat.key !== key) {
+    const cv = document.createElement('canvas'); let q = cv.getContext('2d'); q.font = fs + 'px ' + TXF;
+    let w = Math.max(...lines.map(l => q.measureText(l).width)); if (w > lim) { fs *= lim / w; w = lim; }
+    const lh = fs * 1.2, H = lh * lines.length + fs * .5; cv.width = Math.ceil((w + fs) * Q); cv.height = Math.ceil(H * Q); q = cv.getContext('2d');
+    q.scale(Q, Q); q.font = fs + 'px ' + TXF; q.textAlign = 'center'; q.textBaseline = 'alphabetic'; q.lineJoin = q.lineCap = 'round';
+    const cx = cv.width / Q / 2, ys = lines.map((l, i) => fs * .2 + lh * i + fs * .95);
+    q.strokeStyle = q.fillStyle = 'rgba(80,25,45,.30)'; q.lineWidth = fs * .14; lines.forEach((l, i) => { q.strokeText(l, cx + fs * .03, ys[i] + fs * .09); });
+    q.strokeStyle = shade(col, .66); q.lineWidth = fs * .13; lines.forEach((l, i) => q.strokeText(l, cx, ys[i] + fs * .015));
+    lines.forEach((l, i) => { const g = q.createLinearGradient(0, ys[i] - fs * .8, 0, ys[i] + fs * .3); g.addColorStop(0, mix(col, .45)); g.addColorStop(.5, col); g.addColorStop(1, shade(col, .88)); q.strokeStyle = q.fillStyle = g; q.lineWidth = fs * .055; q.strokeText(l, cx, ys[i]); q.fillText(l, cx, ys[i]); });
+    flat.key = key; flat.cv = cv;
+  }
+  const cv = flat.cv, W = cv.width / Q, H = cv.height / Q * sq, x0 = tx.x - W / 2, y0 = tx.y - H / 2, at = x => F[Math.max(0, Math.min(199, Math.round(x)))], mid = at(tx.x), st = 4;
+  if (bend < .03) c.drawImage(cv, x0, y0, W, H);
+  else for (let px = 0; px < cv.width; px += st) { const ux = x0 + px / Q, w = Math.min(st + 1, cv.width - px); c.drawImage(cv, px, 0, w, cv.height, ux, y0 + (at(ux) - mid) * bend, w / Q, H); }
+  if (c === dcx) txBox = [tx.x, tx.y, W / 2 + 2, H / 2 + (bend > .5 ? 4 : 1)];
+}
+const onText = (x, y) => !!txBox && Math.abs(x - txBox[0]) < txBox[2] && Math.abs(y - txBox[1]) < txBox[3];
 function paint(c) { deco.items.forEach(it => drawItem(c, it)); drawText(c, deco.text); }
 function redraw() {
   dcx.setTransform(1, 0, 0, 1, 0, 0); dcx.clearRect(0, 0, dcv.width, dcv.height); dcx.setTransform(DS, 0, 0, DS, 0, 0);
@@ -1320,7 +1338,10 @@ function refit(was) {
     const p = []; for (let i = 0; i < it.p.length; i += 2) { const [x, y] = mv(it.p[i], it.p[i + 1]); if (onCake(x, y)) p.push(x, y); } if (p.length) out.push(Object.assign({}, it, { p }));
   });
   deco.items = out;
+  if (deco.text && (was.tiers !== cur.tiers || !deco.text.m)) { deco.text = Object.assign({}, deco.text, { x: 100, y: textY(), m: 0 }); }
 }
+// two tiers: on the side of the big one; one tier: in the middle of the top
+const textY = () => cur.tiers === 2 ? Math.round(front(cur.shape, 110, 72)[100] + 14) : cur.shape === 'heart' ? 92 : 96;
 function drawGame() {
   drawCake($('cake'), { shape: cur.shape, cream: cur.cream, tiers: cur.tiers, tops: [] }, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow() });
   buildMask(); redraw();
@@ -1340,7 +1361,7 @@ function loadFree() {
     const num = n => typeof n === 'number' && isFinite(n);
     s.items = s.items.filter(i => i && (i.k === 't' ? TOPS.includes(i.v) && num(i.x) && num(i.y) && num(i.s) && num(i.i) : i.k === 'c' && (i.c === 'white' || CREAMS[i.c]) && num(i.w) && Array.isArray(i.p) && i.p.length > 1 && i.p.every(num)));
     s.tiers = s.tiers === 2 ? 2 : 1; s.cream = CREAMS[s.cream] ? s.cream : null;
-    s.text = s.text && typeof s.text.t === 'string' && num(s.text.x) && num(s.text.y) && num(s.text.s) ? s.text : null;
+    s.text = s.text && typeof s.text.t === 'string' && num(s.text.x) && num(s.text.y) && num(s.text.s) ? { t: s.text.t.slice(0, 36), x: s.text.x, y: s.text.y, s: s.text.s, c: s.text.c === 'white' || CREAMS[s.text.c] ? s.text.c : null, m: s.text.m ? 1 : 0 } : null;
     return s;
   } catch (e) { return null; }
 }
@@ -1391,7 +1412,13 @@ function down(e) {
   if (act || !canDraw() || (e.pointerType === 'mouse' && e.button !== 0)) return;
   e.preventDefault(); audio();
   if (!cur.shape) { tip(t('tipShape')); return; }
-  if (state === 'free' && tab === 'text') { if (deco.text && deco.text.t.trim()) { const [x, y] = pos(e); remember(); act = { id: e.pointerId, k: 'm', dx: deco.text.x - x, dy: deco.text.y - y }; grab(e); } return; }
+  if (state === 'free' && tab === 'text') {
+    const [x, y] = pos(e); grab(e);
+    if (tool.k !== 'e' && onText(x, y)) { remember(); act = { id: e.pointerId, k: 'm', dx: deco.text.x - x, dy: deco.text.y - y }; return; }
+    if (tool.k === 'e') { remember(); act = { id: e.pointerId, k: 'e' }; erase(x, y); return; }
+    if (onCake(x, y)) begin(e.pointerId, x, y, 1); else act = { id: e.pointerId, k: 'c', late: 1, pen: 1, lx: x, ly: y };
+    return;
+  }
   if (tab !== 'deco') setTab('deco');
   const [x, y] = pos(e); grab(e);
   if (tool.k === 'e') { remember(); act = { id: e.pointerId, k: 'e' }; erase(x, y); return; }
@@ -1399,10 +1426,10 @@ function down(e) {
   begin(e.pointerId, x, y);
 }
 function grab(e) { try { dcv.setPointerCapture(e.pointerId); } catch (err) {} }
-function begin(id, x, y) {
+function begin(id, x, y, pen) {
   remember();
-  if (tool.k === 't') { act = { id, k: 't', lx: x, ly: y }; putTop(x, y); return; }
-  const it = { k: 'c', c: tool.v, w: r1(6.4 * SIZES[size]), r: 1, p: [r1(x), r1(y)] }, n = creamPts();
+  if (!pen && tool.k === 't') { act = { id, k: 't', lx: x, ly: y }; putTop(x, y); return; }
+  const it = { k: 'c', c: pen ? txCol(deco.text || { c: pen0 }) : tool.v, w: r1((pen ? 4.2 : 6.4) * SIZES[size]), r: pen ? 0 : 1, p: [r1(x), r1(y)] }, n = creamPts();
   if (n >= MAXP) { act = { id, k: 'x' }; hist.pop(); tip(t('tipFull')); return; }
   act = { id, k: 'c', it, lx: x, ly: y, n }; deco.items = deco.items.concat(it); redraw(); tick(340, .06);
 }
@@ -1413,11 +1440,11 @@ function move(e) {
 }
 function step(x, y) {
   const a = act; if (!a) return;
-  if (a.k === 'm') { deco.text.x = r1(Math.max(25, Math.min(175, x + a.dx))); deco.text.y = r1(Math.max(40, Math.min(172, y + a.dy))); redraw(); return; }
+  if (a.k === 'm') { deco.text.x = r1(Math.max(25, Math.min(175, x + a.dx))); deco.text.y = r1(Math.max(40, Math.min(168, y + a.dy))); deco.text.m = 1; redraw(); return; }
   if (a.k === 'e') { erase(x, y); return; }
   if (a.k === 'x') return;
-  if (a.late) { if (onCake(x, y)) begin(a.id, x, y); return; }
-  const gap = a.k === 't' ? (tool.v === 'sprinkle' ? 8.5 : 14) * SIZES[size] : a.it.w * .4;
+  if (a.late) { if (onCake(x, y)) begin(a.id, x, y, a.pen); return; }
+  const gap = a.k === 't' && a.k === tool.k ? (tool.v === 'sprinkle' ? 8.5 : 14) * SIZES[size] : a.it.w * .4;
   let dx = x - a.lx, dy = y - a.ly, d = Math.hypot(dx, dy * (a.k === 't' ? 1.25 : 1));
   if (a.k === 't') { if (CENTER.includes(tool.v)) { if (d > 3) { a.lx = x; a.ly = y; putTop(x, y); } return; } while (d >= gap) { const f = gap / d; a.lx += dx * f; a.ly += dy * f; putTop(a.lx, a.ly); dx = x - a.lx; dy = y - a.ly; d = Math.hypot(dx, dy * 1.25); } return; }
   if (a.it.r) { if (d < a.it.w * .7) return; a.it.r = 0; redraw(); } // the finger moved: a rosette turns into a line
@@ -1430,16 +1457,15 @@ dcv.addEventListener('pointerdown', down); dcv.addEventListener('pointermove', m
 function setTab(k) {
   tab = k; document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === k));
   document.querySelectorAll('#controls .row').forEach(r => r.classList.toggle('hidden', r.dataset.tab !== k));
-  $('tools').classList.toggle('hidden', k === 'base'); $('eraBtn').classList.toggle('hidden', k === 'text');
+  $('tools').classList.toggle('hidden', k === 'base'); if (k !== 'text' && tool.k === 'e') tool = tool.was || { k: 'c', v: 'white' };
   if (k === 'deco' && cur.shape) tipOnce(tool.k === 't' ? 'tipDraw' : 'tipCream');
-  if (k === 'text') { syncText(); if (deco.text) tipOnce('tipText'); }
+  if (k === 'text') { if (tool.k === 'e') tool = tool.was || { k: 'c', v: 'white' }; syncText(); tipOnce('tipPen'); }
   layoutDeco();
 }
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { if (busy) return; if (b.dataset.tab !== 'base' && !cur.shape) { tip(t('tipShape')); return; } click(480); setTab(b.dataset.tab); });
 function setSize(n) { size = n; $('szBtn').dataset.s = n; }
 $('szBtn').onclick = () => { if (!canDraw()) return; click(500);
-  if (tab === 'text') { if (deco.text) { remember(); const s = SIZES.indexOf(deco.text.s); deco.text.s = SIZES[(s + 1) % 3]; $('szBtn').dataset.s = (s + 1) % 3; redraw(); saveFree(); } return; }
-  setSize((size + 1) % 3); };
+  setSize((size + 1) % 3); if (tab === 'text' && deco.text && deco.text.t.trim()) { remember(); deco.text.s = SIZES[size]; redraw(); saveFree(); } };
 $('eraBtn').onclick = () => { if (!canDraw()) return; click(380); if (tool.k === 'e') tool = tool.was || { k: 'c', v: 'white' }; else { tool = { k: 'e', was: tool }; tip(t('tipErase')); } buildOpts(); };
 $('undoBtn').onclick = undo;
 function pickTool(k, v) { tool = { k, v }; if (cur.shape) tipOnce(k === 't' ? 'tipDraw' : 'tipCream'); buildOpts(); }
@@ -1457,17 +1483,16 @@ $('freeBtn').onclick = startFree; $('homeBtn').onclick = leaveFree;
 addEventListener('pagehide', saveFreeNow); document.addEventListener('visibilitychange', () => { if (document.hidden) saveFreeNow(); });
 
 // ----- writing on the cake -----
-function newText() { const two = cur.tiers === 2; return { t: '', x: 100, y: two ? 146 : 96, s: 1, c: 'white', p: two || cur.cream === 'vanilla' || cur.cream === 'lemon' || !cur.cream }; }
+let pen0 = null, fontOk = 0; // chosen writing colour; null = whichever shows best on this cake
+function newText() { return { t: '', x: 100, y: textY(), s: 1, c: pen0 }; }
 let txtTouched = false;
 function setText(v) { if (!canDraw()) return; if (!txtTouched) { remember(); txtTouched = true; } if (!deco.text) deco.text = newText(); deco.text.t = v.slice(0, 36); loadFont(v); redraw(); saveFree(); if (v.trim()) tipOnce('tipText'); }
-function loadFont(v) { try { if (document.fonts && document.fonts.load) return document.fonts.load('24px Pacifico', v || 'Aя').then(() => redraw()).catch(() => {}); } catch (e) {} return Promise.resolve(); }
+function loadFont(v) { try { if (document.fonts && document.fonts.load) return document.fonts.load('24px Pacifico', v || 'Aя').then(() => { fontOk++; redraw(); }).catch(() => {}); } catch (e) {} return Promise.resolve(); }
 function syncText() {
   const tx = deco.text, inp = $('txtIn'); if (document.activeElement !== inp || inp.value !== (tx ? tx.t : '')) inp.value = tx ? tx.t : ''; inp.placeholder = t('txtPh');
-  $('plaBtn').classList.toggle('on', !!(tx && tx.p)); $('szBtn').dataset.s = tab === 'text' && tx ? Math.max(0, SIZES.indexOf(tx.s)) : size;
-  for (const b of $('o-tcol').children) b.classList.toggle('on', !!tx && tx.c === b.dataset.v);
+  const on = txCol(tx || { c: pen0 }); for (const b of $('o-tcol').children) b.classList.toggle('on', tool.k !== 'e' && on === b.dataset.v);
 }
 $('txtIn').addEventListener('focus', () => { txtTouched = false; }); $('txtIn').addEventListener('input', e => setText(e.target.value)); $('txtIn').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
-$('plaBtn').onclick = () => { if (!canDraw()) return; click(500); remember(); if (!deco.text) deco.text = newText(); else deco.text.p = !deco.text.p; redraw(); syncText(); saveFree(); };
 function buildText() {
   const box = $('o-idea'); if (box.dataset.l !== lang) { box.dataset.l = lang; box.textContent = ''; t('presets').forEach(p => { const b = document.createElement('button'); b.className = 'chip'; b.textContent = p; b.onclick = () => { if (!canDraw()) return; click(560); txtTouched = false; setText(p); syncText(); }; box.appendChild(b); }); }
 }
