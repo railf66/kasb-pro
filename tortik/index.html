@@ -263,6 +263,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 #stage{container-type:size}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
 @media (max-height:760px){#hero{width:84px;height:84px}#mText{font-size:14px;line-height:1.35}#menu .panel{padding-bottom:16px}}
+@media (max-height:700px){.opt{width:43px;height:42px}.opt svg{width:34px;height:34px}#say{font-size:13px;line-height:1.18}#say small{font-size:11px;margin:0}#want{width:54px;height:54px}#controls{gap:4px}#app{gap:6px}.row b{font-size:11px;width:50px}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -490,7 +491,7 @@ const ADMIN_HASH = 'ca0ece14dcd3eff1b9d6789bf0a2c2009abcff64d43df1342d0c1f444ee1
 let admin = false; try { admin = localStorage.getItem('kp_tortik_admin') === '1'; } catch (e) {}
 const has = v => admin || owned.includes(v);
 const creamsOpen = () => Object.keys(CREAMS).filter(k => BASE_CREAMS.includes(k) || has(k));
-const topsOpen = () => { const ex = state === 'play' && order && order.extra || []; const l = TOPS.filter(k => ex.includes(k) || (NYT.includes(k) ? nyOn || owned.includes(k) : BASE_TOPS.includes(k) || has(k))); return nyOn ? l.filter(k => NYT.includes(k)).concat(l.filter(k => !NYT.includes(k))) : l; };
+const topsOpen = () => { const ex = state === 'play' && order && order.extra || []; const l = TOPS.filter(k => ex.includes(k) || (NYT.includes(k) ? nyOn || owned.includes(k) : BASE_TOPS.includes(k) || has(k))); const f = ex.length ? ex : NYT; if (state === 'play' && mode !== 'ny' && !ex.length && !(order && order.tops.some(k => NYT.includes(k)))) return l; return l.filter(k => f.includes(k)).concat(l.filter(k => !f.includes(k))); };
 const shapesOpen = () => SHAPES.filter(k => BASE_SHAPES.includes(k) || has(k));
 const standNow = () => (stand !== 'glass' && has(stand)) ? stand : 'glass';
 const W = {
