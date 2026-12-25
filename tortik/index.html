@@ -239,6 +239,8 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 #pic .btn2{margin-top:9px}
 #pic .two{display:flex;gap:8px}
 #picImg{max-height:46vh}
+#want.bop2{animation:bop2 .7s}
+@keyframes bop2{25%{transform:scale(1.35) rotate(-6deg)}55%{transform:scale(1.15) rotate(5deg)}100%{transform:none}}
 @media (max-height:740px){#customer{min-height:84px}#face{width:64px;height:64px}.bubble{padding:7px 10px}#say{font-size:14px;line-height:1.22}#want{width:58px;height:58px}#controls{padding:7px 9px;gap:6px}#tabs button{padding:6px 4px}#controls .btn{padding-top:10px;padding-bottom:10px}#freeBtn{padding:8px}}
 @media (max-width:360px){#tabs button{font-size:13px}}
 /* ===== 25 Dec: New Year week ===== */
@@ -391,7 +393,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-25-r4';
+window.TORT_BUILD = '2026-12-25-r5';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -488,7 +490,7 @@ const ADMIN_HASH = 'ca0ece14dcd3eff1b9d6789bf0a2c2009abcff64d43df1342d0c1f444ee1
 let admin = false; try { admin = localStorage.getItem('kp_tortik_admin') === '1'; } catch (e) {}
 const has = v => admin || owned.includes(v);
 const creamsOpen = () => Object.keys(CREAMS).filter(k => BASE_CREAMS.includes(k) || has(k));
-const topsOpen = () => { const l = TOPS.filter(k => NYT.includes(k) ? nyOn || owned.includes(k) : BASE_TOPS.includes(k) || has(k)); return nyOn ? l.filter(k => NYT.includes(k)).concat(l.filter(k => !NYT.includes(k))) : l; };
+const topsOpen = () => { const ex = state === 'play' && order && order.extra || []; const l = TOPS.filter(k => ex.includes(k) || (NYT.includes(k) ? nyOn || owned.includes(k) : BASE_TOPS.includes(k) || has(k))); return nyOn ? l.filter(k => NYT.includes(k)).concat(l.filter(k => !NYT.includes(k))) : l; };
 const shapesOpen = () => SHAPES.filter(k => BASE_SHAPES.includes(k) || has(k));
 const standNow = () => (stand !== 'glass' && has(stand)) ? stand : 'glass';
 const W = {
@@ -693,7 +695,12 @@ function drawCake(svg, c, opts = {}) {
       el('circle', { cx: x, cy: y, r: 3.8, fill: rosFill }, g);
       el('path', { d: `M${(x - 2.2).toFixed(1)},${(y + .2).toFixed(1)} a2.2,1.9 0 1,1 2.4,1.6`, stroke: 'rgba(255,255,255,.6)', 'stroke-width': .9, fill: 'none', 'stroke-linecap': 'round' }, g);
     });
-    if (li === layers.length - 1 && c.tops && c.tops.length) {
+    if (li === layers.length - 1 && c.n) {
+      const o2 = c.tops.filter(k => k !== 'candle'), gap = s < 60 ? 10 : 14;
+      if (o2.length) ringPts(c.shape, 100, cy, s, 9).sort((a, b) => a[1] - b[1]).forEach(([x, y], i) => { if (y < cy) drawTopping(g, o2[0], x, y, s < 60 ? .8 : 1, i); });
+      for (let k = 0; k < c.n; k++) drawTopping(g, 'candle', 100 + (k - (c.n - 1) / 2) * gap, cy + 3, s < 60 ? 1 : 1.25, k);
+      if (o2.length) ringPts(c.shape, 100, cy, s, 9).sort((a, b) => a[1] - b[1]).forEach(([x, y], i) => { if (y >= cy) drawTopping(g, o2[0], x, y + 4, s < 60 ? .8 : 1, i); });
+    } else if (li === layers.length - 1 && c.tops && c.tops.length) {
       const n = c.tops.length === 1 ? 6 : 8, pts = ringPts(c.shape, 100, cy, s, n);
       const ring = c.tops.filter(k => !CENTER.includes(k)), cen = c.tops.filter(k => CENTER.includes(k));
       if (ring.length) pts.sort((a, b) => a[1] - b[1]).forEach(([x, y], i) => drawTopping(g, ring[i % ring.length], x, y, s < 60 ? 1 : 1.2, i));
@@ -773,7 +780,7 @@ function drawFace(svg, who, mood) {
   if (girl) el('path', { d: 'M20,40 Q17,15 40,14 Q63,15 60,40 Q58,30 54,26 Q50,32 40,31 Q46,26 44,22 Q36,31 25,30 Q22,33 20,40Z', fill: hairF }, g);
   else el('path', { d: 'M21,37 Q19,15 40,15 Q61,15 59,37 Q57,27 51,25 Q46,29 38,27 Q30,26 25,28 Q22,31 21,37Z', fill: hairF }, g);
   el('path', { d: girl ? 'M27,21 Q35,16.5 45,17.5' : 'M28,20 Q36,16.5 46,18', stroke: '#fff', 'stroke-width': 2.2, fill: 'none', 'stroke-linecap': 'round', opacity: .35 }, g);
-  if (who.sp) { drawCostume(g, D, who, mood); return; }
+  if (who.sp) { (GUEST[who.sp] ? drawGuest : drawCostume)(g, D, who, mood); return; }
   if (who.bow) {
     const bf = grad(D, 'radialGradient', [[0, mix(who.bow, .5)], [1, shade(who.bow, .75)]], { cx: .4, cy: .35, r: .7 });
     el('path', { d: 'M53,19 Q61,11 64,17 Q63,24 53,19Z M53,19 Q45,10 43,17 Q44,24 53,19Z', fill: bf, stroke: shade(who.bow, .7), 'stroke-width': .8 }, g);
@@ -791,38 +798,40 @@ const DAYS = [
   { time: 136, goal: 500, tiers: .75, two: .8, pat: 14, noBerry: 0, reward: 250 },
 ];
 let day = 0, dayOpen = 0;
-try { dayOpen = Math.min(4, +localStorage.getItem('kp_tortik_day') || 0); day = Math.min(dayOpen, +localStorage.getItem('kp_tortik_sel') || 0); } catch (e) {}
-const canDay = i => admin || i <= dayOpen;
+try { dayOpen = Math.min(7, +localStorage.getItem('kp_tortik_day') || 0); if (dayOpen < 5 && JSON.parse(localStorage.getItem('kp_tortik_stars') || '[]')[4] > 0) dayOpen = 5; const sl = +localStorage.getItem('kp_tortik_sel') || 0; day = sl === 8 && dayOpen >= 5 ? 8 : Math.min(dayOpen, sl); } catch (e) {}
+const canDay = i => admin || (i === EDAY ? dayOpen >= 5 : i <= dayOpen);
 let streak = 0, state = 'menu', time = ROUND, coins = 0, hearts = 3, served = 0, perfect = 0, order = null, cur = { shape: null, cream: null, tiers: 1, tops: [] }, who = null, patience = 1, patienceMax = 25, busy = false;
 let best = 0; try { best = +localStorage.getItem('kp_tortik_best') || 0; } catch (e) {}
 // stars per day (1–3), the best result is kept
-let stars = [0, 0, 0, 0, 0]; try { const v = JSON.parse(localStorage.getItem('kp_tortik_stars') || '[]'); if (Array.isArray(v)) v.forEach((n, i) => { if (i < 5) stars[i] = +n || 0; }); } catch (e) {}
+let stars = [0, 0, 0, 0, 0, 0, 0, 0]; try { const v = JSON.parse(localStorage.getItem('kp_tortik_stars') || '[]'); if (Array.isArray(v)) v.forEach((n, i) => { if (i < 8) stars[i] = +n || 0; }); } catch (e) {}
 const starRow = n => '⭐'.repeat(n) + '☆'.repeat(3 - n);
 const pick = a => a[Math.random() * a.length | 0];
 
 function newOrder() {
-  const D = dayDef(), ny = mode === 'ny', cr = creamsOpen(), tp = topsOpen().filter(k => ny || !NYT.includes(k) || owned.includes(k)), sp = ny ? nyGuest() : null;
+  order = null; const D = dayDef(), ny = mode === 'ny', cr = creamsOpen(), tp = topsOpen().filter(k => ny || !NYT.includes(k) || owned.includes(k)), sp = guest();
   const o = { shape: pick(shapesOpen()), cream: pick(D.noBerry ? cr.filter(k => k !== 'berry') : cr), tiers: Math.random() < D.tiers ? 2 : 1, tops: [pick(ny ? NYT : tp)] };
   if (Math.random() < D.two) { let t2; do t2 = pick(tp); while (t2 === o.tops[0]); o.tops.push(t2); }
-  if (sp === 'ded') { o.tiers = nyDay ? 2 : 1; o.tops = nyDay ? ['fir', pick(['snow', 'ginger', 'cane'])] : ['fir']; } else if (sp === 'sneg') { o.cream = pick(cr.includes('sky') ? ['sky', 'vanilla'] : ['vanilla', 'mint']); if (!o.tops.includes('snow')) o.tops[0] = 'snow'; }
+  specialOrder(sp, o);
+  if (sp === 'ded') { o.tiers = nyDay || !ny ? 2 : 1; o.tops = nyDay || !ny ? ['fir', pick(['snow', 'ginger', 'cane'])] : ['fir']; } else if (sp === 'sneg') { o.cream = pick(cr.includes('sky') ? ['sky', 'vanilla'] : ['vanilla', 'mint']); if (!o.tops.includes('snow')) o.tops[0] = 'snow'; }
   order = o;
   const i = Math.random() * NAMES.length | 0;
   const boy = i >= 10;
   who = { i, boy, skin: pick(['#f6d2b8', '#eec19f', '#d9a37f', '#f9dcc6']), hair: pick(['#3a2418', '#5b3622', '#1f1a17', '#8a5a2b']), bg: pick(['#ffe3ee', '#e3f4ff', '#fff2cc', '#e6f7ec', '#efe6ff']), shirt: pick(['#7cc7ff', '#ff8fb8', '#9be38c', '#ffd25e', '#b9a2ff']), bow: !boy && Math.random() < .6 ? pick(['#ff6f9f', '#7cc7ff', '#ffb938']) : null };
   if (sp === 'ded') who = { i, sp, boy: true, skin: '#f6d2b8', hair: '#f4f8fc', bg: '#cfe9ff', shirt: '#e0264f' }; else if (sp) who = { i, sp, boy: false, skin: '#f9dcc6', hair: '#e2b45e', bg: '#dff1ff', shirt: '#4fa8ee', bow: null };
-  patienceMax = Math.max(10, D.pat - served * .6) + (sp ? 6 : 0) + 3 + 3 * o.tops.length; patience = patienceMax;
+  if (GUEST[sp]) { who = Object.assign({}, who, { sp }, GUEST[sp]); if (sp === 'fuss') maybeChange(o); }
+  patienceMax = (D.kind === 'end' ? Math.max(11, D.pat - served * .35) : Math.max(10, D.pat - served * .6)) + (sp === 'ded' || sp === 'sneg' ? 6 : sp === 'fuss' ? 4 : sp === 'bday' ? 3 : 0) + 3 + 3 * o.tops.length; patience = patienceMax;
   cur = { shape: null, cream: null, tiers: 1, tops: [] }; deco = { items: [], text: null }; hist = []; act = null;
   $('face').classList.remove('pop'); void $('face').offsetWidth; $('face').classList.add('pop');
   render(); setTab('base');
 }
 function phrase(o) {
   const w = W[lang];
-  const tops = o.tops.map(x => w.top[x]);
+  const tops = o.tops.map(x => x === 'candle' && o.n ? L3('ровно ' + o.n + ' свечками', 'roppa-rosa ' + o.n + ' ta sham', 'exactly ' + o.n + ' candles') : w.top[x]);
   if (lang === 'ru') {
     const shape = o.shape === 'heart' ? (o.tiers === 2 ? 'двухъярусный торт-сердечко' : 'торт-сердечко') : o.shape === 'starsh' ? (o.tiers === 2 ? 'двухъярусный торт-звезду' : 'торт-звезду') : (o.tiers === 2 ? w.two : '') + w.shape[o.shape];
-    return `Хочу ${shape} с ${w.cream[o.cream]} кремом и ${tops.join(' и ')}!`;
+    return `Хочу ${shape} с ${w.cream[o.cream]} кремом${tops.length > 1 ? ', ' : ' и '}${tops.join(' и ')}!`;
   }
-  if (lang === 'en') return `I’d like a ${o.tiers === 2 ? w.two : ''}${w.shape[o.shape]} with ${w.cream[o.cream]} cream and ${tops.join(' and ')}, please!`;
+  if (lang === 'en') return `I’d like a ${o.tiers === 2 ? w.two : ''}${w.shape[o.shape]} with ${w.cream[o.cream]} cream${tops.length > 1 ? ', ' : ' and '}${tops.join(' and ')}, please!`;
   return `Menga ${o.tiers === 2 ? w.two : ''}${w.shape[o.shape]}, ${w.cream[o.cream]} krem va ${tops.join(', ')} bilan, iltimos!`;
 }
 function render() {
@@ -833,15 +842,17 @@ function render() {
   $('mText').textContent = t('intro');
   $('mBest').textContent = best ? t('best') + best + ' 🪙' : '';
   const dz = $('days'); dz.innerHTML = '';
-  DAYS.forEach((d, i) => { const b = document.createElement('button'); b.textContent = (canDay(i) ? '' : '🔒 ') + (i + 1); if (stars[i]) { const sm = document.createElement('small'); sm.textContent = starRow(stars[i]); b.appendChild(sm); } b.classList.toggle('on', i === day); b.classList.toggle('lock', !canDay(i));
-    b.onclick = () => { if (!canDay(i)) { $('dayNote').textContent = t('lockD') + i; return; } day = i; try { localStorage.setItem('kp_tortik_sel', i); } catch (e) {} render(); }; dz.appendChild(b); });
-  $('dayNote').textContent = t('day') + (day + 1) + ': ' + t('dn')[day] + ' ' + t('goal') + ': ' + DAYS[day].goal + ' 🪙';
+  DAYS.forEach((d, i) => { const b = document.createElement('button'); b.textContent = (canDay(i) ? '' : '🔒 ') + (i === EDAY ? '∞' : i + 1); if (stars[i]) { const sm = document.createElement('small'); sm.textContent = starRow(stars[i]); b.appendChild(sm); } b.classList.toggle('on', i === day); b.classList.toggle('lock', !canDay(i));
+    b.onclick = () => { if (!canDay(i)) { $('dayNote').textContent = i === EDAY ? t('lockE') : t('lockD') + i; return; } day = i; try { localStorage.setItem('kp_tortik_sel', i); } catch (e) {} render(); }; dz.appendChild(b); });
+  $('mText').classList.toggle('hidden', best > 0);
+  if (day === EDAY) $('dayNote').textContent = '∞ ' + t('eName') + '. ' + t('eNote') + (eBest ? ' ' + t('eBest') + eBest : '');
+  else $('dayNote').textContent = t('day') + (day + 1) + ': ' + t('dn')[day] + ' ' + t('goal') + ': ' + DAYS[day].goal + ' 🪙';
   $('giftBtn').classList.toggle('hidden', !giftReady());
   $('musicBtn').classList.toggle('off', !musicOn);
   $('bank').innerHTML = (admin ? L3('👑 Режим владельца: всё бесплатно<br>', '👑 Egasi rejimi: hammasi bepul<br>', '👑 Owner mode: everything free<br>') : '') + t('bank') + bank + ' 🪙';
   if (order) {
-    const nm = who.sp ? t(who.sp) : (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
-    $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + (who.sp === 'ded' ? t('dedSay') : '') + phrase(order);
+    const nm = who.sp ? t(who.sp === 'bday' && !who.boy ? 'bdayG' : who.sp) : (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
+    $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + sayPrefix() + phrase(order);
     if (wantFor !== order) { wantFor = order; drawCake($('want'), order); }
   }
   drawGame();
@@ -875,7 +886,7 @@ function buildOpts() {
     for (const b of box.children) {
       const v = g === 'tiers' ? +b.dataset.v : b.dataset.v;
       b.classList.toggle('on', g === 'top' ? tool.k === 't' && tool.v === v : g === 'pipe' ? tool.k === 'c' && tool.v === v : g === 'tcol' ? tool.k !== 'e' && txCol(deco.text || { c: pen0 }) === v : cur[g] === v);
-      if (g === 'top') { const c = b.querySelector('.cnt'), m = n[v] || 0, ok = m >= need(v); c.classList.toggle('hidden', !m); c.classList.toggle('ok', ok); c.textContent = free ? m : ok ? '✓' : m + '/' + need(v); }
+      if (g === 'top') { const c = b.querySelector('.cnt'), m = n[v] || 0, ok = m >= need(v); c.classList.toggle('hidden', !m); c.classList.toggle('ok', ok); const on = v === 'candle' && !free && order && order.n; if (on) c.classList.toggle('ok', m === on); c.textContent = on ? m + '/' + on : free ? m : ok ? '✓' : m + '/' + need(v); }
     }
   }
   $('eraBtn').classList.toggle('on', tool.k === 'e'); $('undoBtn').style.opacity = hist.length ? 1 : .5;
@@ -902,8 +913,8 @@ const hudLast = {};
 function hudSet(id, v, fn) { if (hudLast[id] !== v) { hudLast[id] = v; fn(v); } }
 function hud() {
   const s = Math.max(0, Math.ceil(time));
-  hudSet('timer', '⏱ ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'), v => { $('timer').textContent = v; $('timer').classList.toggle('low', s <= 15); });
-  hudSet('coins', '🪙 ' + coins + (state === 'play' ? ' / ' + dayDef().goal : ''), v => $('coins').textContent = v);
+  const en = state === 'play' && endless(); hudSet('timer', en ? '∞ ' + served + ' 🎂' : '⏱ ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'), v => { $('timer').textContent = v; $('timer').classList.toggle('low', !en && s <= 15); });
+  hudSet('coins', '🪙 ' + coins + (state === 'play' && dayDef().goal ? ' / ' + dayDef().goal : ''), v => $('coins').textContent = v);
   hudSet('hearts', '♥'.repeat(hearts) + '♡'.repeat(3 - hearts), v => $('hearts').textContent = v);
   const p = Math.max(0, Math.min(1, patience / patienceMax)), bar = $('patience').firstElementChild;
   hudSet('pat', Math.round(p * 200), v => bar.style.transform = 'scaleX(' + (v / 200) + ')');
@@ -922,7 +933,7 @@ function serve(timeout) {
     if (cur.cream === order.cream) score++;
     if ((cur.tiers || 1) === order.tiers) score++;
     const want = [...order.tops].sort().join(), got = [...cur.tops].sort().join();
-    if (want === got) score++;
+    if (want === got && (!order.n || (counts().candle || 0) === order.n)) score++;
   }
   let mood, gain = 0;
   try {
@@ -930,8 +941,8 @@ function serve(timeout) {
   else if (score === total) {
     mood = 'happy'; perfect++; served++; streak++;
     const pf = patience / patienceMax, fast = Math.round(pf * 25), st = Math.min(25, (streak - 1) * 5), tip = pf > .5 ? 5 + (Math.random() * 11 | 0) : 0;
-    const art = artBonus(); gain = 25 + fast + st + tip + art; const ded = who.sp === 'ded' ? gain : 0; gain += ded;
-    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : '', ded ? t('nyDed') + ' +' + ded : ''].filter(Boolean).join('\n');
+    const art = artBonus(); gain = 25 + fast + st + tip + art; const ded = who.sp === 'ded' ? gain : 0; gain += ded; const gb = guestBonus(who.sp); if (gb) gain += gb[0]; const hb = endless() && served % 10 === 0 && hearts < 3; if (hb) hearts++;
+    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : '', ded ? t('nyDed') + ' +' + ded : '', gb ? t(gb[1]) + ' +' + gb[0] : '', hb ? t('heart') : ''].filter(Boolean).join('\n');
     floatText(t('perfect') + ' +' + gain, '#ff4f93', extra); tone([660, 880, 1320], .09); confetti(); coinSound(Math.min(6, 2 + (gain / 20 | 0))); loveHearts();
   }
   else if (score >= 3) { mood = 'ok'; streak = 0; const fast = Math.round(patience / patienceMax * 10); gain = 10 + fast; served++; floatText(t('good') + ' +' + gain, '#f39c12', fast ? t('fast') + ' +' + fast : ''); tone([520, 660], .1); }
@@ -952,23 +963,25 @@ let round = 0;
 function start() {
   document.body.classList.remove('free'); audio(); round++; busySince = 0;
   window.kpGP && kpGP(1);
-  state = 'play'; time = dayDef().time; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
+  state = 'play'; time = dayDef().time || 1; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
   $('menu').classList.add('hidden'); $('over').classList.add('hidden');
   newOrder(); drawFace($('face'), who, 'wait');
 }
 function end(timeUp) {
   state = 'over'; act = null; window.kpGP && kpGP(0); window.kpAd && kpAd();
-  const D = dayDef(), ny = mode === 'ny', pass = coins >= D.goal, lastD = ny ? 6 : 4, was = ny ? nyDay : day, S = ny ? nyS.stars : stars;
+  const D = dayDef(), ny = mode === 'ny', en = endless(), pass = !en && coins >= D.goal, lastD = ny ? 6 : 7, was = ny ? nyDay : day, S = ny ? nyS.stars : stars;
   let extra = 0;
   const st = pass ? (coins >= D.goal * 1.5 ? 3 : coins >= D.goal * 1.2 ? 2 : 1) : 0;
-  if (st > S[was]) { S[was] = st; if (ny) saveNy(); else try { localStorage.setItem('kp_tortik_stars', JSON.stringify(stars)); } catch (e) {} }
+  if (st > (S[was] || 0)) { S[was] = st; if (ny) saveNy(); else try { localStorage.setItem('kp_tortik_stars', JSON.stringify(stars)); } catch (e) {} }
   showStars(st);
   if (pass) { extra = D.reward; tone([660, 880, 1320, 1760], .1); confetti();
     if (ny) { if (was + 1 > nyS.open && was < 6) { nyS.open = was + 1; saveNy(); } if (was === 6) nyDone(); else nyDay++; }
-    else { if (day + 1 > dayOpen && day < 4) { dayOpen = day + 1; try { localStorage.setItem('kp_tortik_day', dayOpen); } catch (e) {} } if (day < 4) { day++; try { localStorage.setItem('kp_tortik_sel', day); } catch (e) {} } } }
+    else { if (day + 1 > dayOpen && day < 7) { dayOpen = day + 1; try { localStorage.setItem('kp_tortik_day', dayOpen); } catch (e) {} } if (day < 7) { day++; try { localStorage.setItem('kp_tortik_sel', day); } catch (e) {} } } }
   $('oTitle').textContent = pass ? (ny ? '🎄 ' : '') + t('day') + (was + 1) + t('dayPass') : (timeUp ? t('timeup') : t('over'));
   $('oDay').textContent = pass ? t('reward') + extra + ' 🪙' + (was === lastD ? '\n' + t(ny ? 'nyAll' : 'allDone') : '') : t('dayFail') + ': ' + coins + ' / ' + D.goal;
+  if (pass && !ny && was === 4) $('oDay').textContent += '\n' + t('openE');
   $('again').textContent = pass && was < lastD ? t('nextDay') + (was + 2) : t('again');
+  if (en) { const nw = served > eBest; if (nw) { eBest = served; try { localStorage.setItem('kp_tortik_endless', eBest); } catch (e) {} confetti(); } $('oTitle').textContent = '∞ ' + t('eDone') + served; $('oDay').textContent = nw && served ? t('eNew') : t('eBest') + eBest; }
   coins += extra;
   bank += coins; saveBank(); $('oBank').textContent = '🪙 +' + coins + t('toBank') + bank;
   $('rC').textContent = coins; $('rS').textContent = served; $('rP').textContent = perfect;
@@ -1674,14 +1687,70 @@ function nyDone() { nyS.done = 1; saveNy(); [...NYT, 'snowstand'].forEach(v => {
 if (nyOn) {
   $('nyBtn').classList.remove('hidden'); $('nyBtn').onclick = () => { audio(); openNy(); }; $('nyPlay').onclick = () => { $('ny').classList.add('hidden'); start(); };
   $('nyBack').onclick = () => { mode = 'std'; $('ny').classList.add('hidden'); $('menu').classList.remove('hidden'); render(); };
-  const sn = $('snow'); for (let i = 0, n = LITE ? 9 : 22; i < n; i++) { const s = document.createElement('i'), k = 3 + Math.random() * 4, du = 7 + Math.random() * 7; s.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${k.toFixed(1)}px;height:${k.toFixed(1)}px;animation-duration:${du.toFixed(1)}s;animation-delay:-${(Math.random() * du).toFixed(1)}s`; sn.appendChild(s); }
+  const sn = $('snow'); for (let i = 0, n = LITE ? 14 : 28; i < n; i++) { const s = document.createElement('i'), k = 3.5 + Math.random() * 4.5, du = 7 + Math.random() * 7; s.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${k.toFixed(1)}px;height:${k.toFixed(1)}px;animation-duration:${du.toFixed(1)}s;animation-delay:-${(Math.random() * du).toFixed(1)}s`; sn.appendChild(s); }
+}
+// ---------- 25 Dec: days 6-8 with special guests and the endless studio ----------
+const EDAY = 8; // index of the endless mode among the days
+DAYS.push({ time: 140, goal: 520, tiers: 1, two: 1, pat: 18, reward: 280, kind: 'wed' }, { time: 140, goal: 540, tiers: .4, two: 1, pat: 18, reward: 300, kind: 'bday' }, { time: 145, goal: 560, tiers: .6, two: .6, pat: 19, reward: 350, kind: 'fuss' }, { time: 0, goal: 0, tiers: .5, two: .5, pat: 24, reward: 0, kind: 'end' });
+const endless = () => dayDef().kind === 'end';
+let eBest = 0; try { eBest = +localStorage.getItem('kp_tortik_endless') || 0; } catch (e) {}
+Object.assign(T.ru, { sub: 'Торты для всего города', allDone: '🏆 Все 8 дней пройдены!', openE: '∞ Открыт режим «Без конца»!', lockE: 'Сначала пройдите день 5', eName: 'Без конца', eNote: 'Играйте, пока есть сердечки, гости всё капризнее. Каждые 10 тортов дают ♥.', eBest: 'Рекорд тортов: ', eDone: 'Тортов: ', eNew: '🏆 Новый рекорд тортов!', heart: '♥ ещё одно сердечко', bWed: '💍 свадебный торт', bBday: '🎈 с днём рождения', bFuss: '😤 угодили!', bride: 'Невеста', groom: 'Жених', bday: 'Именинник', bdayG: 'Именинница', fuss: 'Капризная гостья', wedSay: 'У нас свадьба! ', fussSay: 'Только красиво и быстро! ', fussCh: 'Ой, я передумала!', bdaySay: n => 'Мне сегодня ' + n + (n < 5 ? ' года! ' : ' лет! ') });
+T.ru.dn.push('Свадьба: высокие нежные торты с цветами и жемчугом.', 'День рождения: свечек ровно столько, сколько лет!', 'Капризная гостья может передумать, следите за заказом!');
+Object.assign(T.uz, { sub: 'Butun shahar uchun tortlar', allDone: '🏆 8 kunning hammasi o‘tildi!', openE: '∞ «Cheksiz» rejimi ochildi!', lockE: 'Avval 5-kunni o‘ting', eName: 'Cheksiz', eNote: 'Yurakchalar tugaguncha o‘ynang, mehmonlar tobora injiq. Har 10 ta tort ♥ beradi.', eBest: 'Tortlar rekordi: ', eDone: 'Tortlar: ', eNew: '🏆 Tortlar bo‘yicha yangi rekord!', heart: '♥ yana bitta yurakcha', bWed: '💍 to‘y torti', bBday: '🎈 tug‘ilgan kun', bFuss: '😤 ko‘ngli to‘ldi!', bride: 'Kelin', groom: 'Kuyov', bday: 'Tug‘ilgan kun egasi', bdayG: 'Tug‘ilgan kun egasi', fuss: 'Injiq mehmon', wedSay: 'Bizda to‘y! ', fussSay: 'Faqat chiroyli va tez bo‘lsin! ', fussCh: 'Voy, fikrim o‘zgardi!', bdaySay: n => 'Bugun ' + n + ' yoshga to‘ldim! ' });
+T.uz.dn.push('To‘y: gul va marvaridli baland, nafis tortlar.', 'Tug‘ilgan kun: shamlar soni yoshga teng bo‘lsin!', 'Injiq mehmon fikrini o‘zgartirishi mumkin, buyurtmani kuzating!');
+Object.assign(T.en, { sub: 'Cakes for the whole town', allDone: '🏆 All 8 days complete!', openE: '∞ Endless mode is open!', lockE: 'First complete day 5', eName: 'Endless', eNote: 'Play while you have hearts, guests get fussier. Every 10 cakes give a ♥.', eBest: 'Most cakes: ', eDone: 'Cakes: ', eNew: '🏆 New cake record!', heart: '♥ one more heart', bWed: '💍 wedding cake', bBday: '🎈 happy birthday', bFuss: '😤 pleased her!', bride: 'Bride', groom: 'Groom', bday: 'Birthday boy', bdayG: 'Birthday girl', fuss: 'Fussy guest', wedSay: 'It’s our wedding! ', fussSay: 'Make it pretty, and quick! ', fussCh: 'Oh, I changed my mind!', bdaySay: n => 'I’m ' + n + ' today! ' });
+T.en.dn.push('Wedding: tall, tender cakes with flowers and pearls.', 'Birthday: exactly as many candles as years!', 'The fussy guest may change her mind, watch the order!');
+const WEDT = ['flower', 'pearls', 'hearts'];
+const guest = () => {
+  if (mode === 'ny') return nyGuest(); const k = dayDef().kind;
+  if (k === 'wed') return served % 2 ? 'groom' : 'bride'; if (k === 'bday') return 'bday'; if (k === 'fuss') return served % 2 ? null : 'fuss';
+  if (k === 'end' && served > 1 && Math.random() < .55) return pick(nyOn ? ['bride', 'groom', 'bday', 'fuss', 'ded', 'sneg'] : ['bride', 'groom', 'bday', 'fuss']);
+  return null;
+};
+// what a special guest asks for
+function specialOrder(sp, o) {
+  if (sp === 'bride' || sp === 'groom') { const c = ['vanilla', 'pink', 'mint', 'peach', 'sky'].filter(k => creamsOpen().includes(k)); o.tiers = 2; o.cream = pick(c); const a = pick(WEDT); o.tops = [a, pick(WEDT.filter(k => k !== a))]; o.extra = WEDT; }
+  else if (sp === 'bday') { o.n = 3 + (Math.random() * 5 | 0); const l = topsOpen().filter(k => k !== 'candle' && !CENTER.includes(k) && !NYT.includes(k)); o.tops = Math.random() < .7 ? ['candle', pick(l)] : ['candle']; }
+}
+const GUEST = {
+  bride: { boy: false, skin: '#f9dcc6', hair: '#5b3622', bg: '#ffeef6', shirt: '#ffffff', bow: null }, groom: { boy: true, skin: '#eec19f', hair: '#2a1c16', bg: '#e6eefc', shirt: '#2b3350', bow: null },
+  bday: { skin: '#f6d2b8', hair: '#8a5a2b', bg: '#fff2cc', bow: null }, fuss: { boy: false, skin: '#f6d2b8', hair: '#8a3560', bg: '#efe0fb', shirt: '#7b4fc0', bow: null }
+};
+const sayPrefix = () => { const s = who && who.sp; return s === 'ded' ? t('dedSay') : s === 'bride' || s === 'groom' ? t('wedSay') : s === 'bday' ? t('bdaySay')(order.n) : s === 'fuss' ? (order.changed ? t('fussCh') + ' ' : t('fussSay')) : ''; };
+// the fussy guest changes her mind once, and gives a little more time for it
+function maybeChange(o) {
+  const r0 = round; setTimeout(function go() {
+    if (order !== o || round !== r0 || state !== 'play' || busy) return; if (recPaused) { setTimeout(go, 1500); return; }
+    const n = Object.assign({}, o, { changed: 1, tops: o.tops.slice() });
+    if (Math.random() < .5) n.cream = pick(creamsOpen().filter(k => k !== o.cream && k !== 'berry')); else { const l = topsOpen().filter(k => !n.tops.includes(k) && !NYT.includes(k)); n.tops[n.tops.length - 1] = pick(l); }
+    order = n; patience = Math.min(patienceMax, patience + 6); render(); floatText(t('fussCh'), '#7b4fc0'); tone([520, 390], .12); $('want').classList.remove('bop2'); void $('want').getBoundingClientRect(); $('want').classList.add('bop2');
+  }, 3200 + Math.random() * 1500);
+}
+const guestBonus = sp => sp === 'bride' || sp === 'groom' ? [10, 'bWed'] : sp === 'bday' ? [10, 'bBday'] : sp === 'fuss' ? [15, 'bFuss'] : null;
+function drawGuest(g, D, who, mood) {
+  const P = (d, fill, ex) => el('path', Object.assign({ d, fill }, ex || {}), g), C = (cx, cy, r, fill, ex) => el('circle', Object.assign({ cx, cy, r, fill }, ex || {}), g);
+  if (who.sp === 'bride') {
+    P('M22,20 Q6,40 6,80 L22,80 Q17,52 24,30Z M58,20 Q74,40 74,80 L58,80 Q63,52 56,30Z', 'rgba(255,255,255,.82)', { stroke: '#e6c9d8', 'stroke-width': .8 }); P('M20,26 Q24,8 40,8 Q56,8 60,26 Q50,16 40,16 Q30,16 20,26Z', 'rgba(255,255,255,.9)', { stroke: '#e6c9d8', 'stroke-width': .7 });
+    P('M28,64 Q40,74 52,64 L56,82 H24Z', '#fff', { stroke: '#ead6e0', 'stroke-width': .8 }); for (let k = 0; k < 7; k++) { const a = Math.PI * (1 - k / 6); C(40 + Math.cos(a) * 11, 62 + Math.sin(a) * 5, 1.3, '#fff6fa', { stroke: '#e0b9cb', 'stroke-width': .4 }); }
+    [[25, 18.5], [32, 13], [40, 11], [48, 13], [55, 18.5]].forEach(([x, y], i) => { for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; C(x + Math.cos(a) * 2.1, y + Math.sin(a) * 2.1, 1.8, ['#ff9cc0', '#fff', '#ffc4da'][i % 3], { stroke: '#e58bb0', 'stroke-width': .3 }); } C(x, y, 1.3, '#ffd34d'); });
+  } else if (who.sp === 'groom') {
+    P('M31,60 L40,74 L49,60 L46,82 H34Z', '#fff'); P('M30,60 L40,78 L33,82 H22Z M50,60 L40,78 L47,82 H58Z', '#1f2640'); P('M40,65 L32.5,61 V69.5Z M40,65 L47.5,61 V69.5Z', '#e0264f', { stroke: '#9c1235', 'stroke-width': .6, 'stroke-linejoin': 'round' }); C(40, 65.2, 1.8, '#b3173d');
+    for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283; C(61 + Math.cos(a) * 2, 71 + Math.sin(a) * 2, 1.7, '#fff'); } C(61, 71, 1.3, '#ffd34d');
+  } else if (who.sp === 'bday') {
+    const hf = grad(D, 'linearGradient', [[0, '#7cc7ff'], [1, '#2f86e0']], { x1: 0, y1: 0, x2: 1, y2: 0 }); P('M26,22 Q40,27 54,22 L41,3Z', hf, { stroke: '#1f67b5', 'stroke-width': .8, 'stroke-linejoin': 'round' });
+    P('M30.5,17 Q40,21 50.5,17 L49,14 Q40,17.6 33,13.4Z M36,9.6 Q41,12 45.6,9.8 L44,7.4 Q41,8.6 38,6.9Z', '#ffd34d'); for (let k = 0; k < 6; k++) { const a = k / 6 * 6.283; C(41 + Math.cos(a) * 2.6, 4 + Math.sin(a) * 2.4, 1.7, '#ff6fa6'); } C(41, 4, 2, '#ffc4da');
+  } else if (who.sp === 'fuss') {
+    C(40, 9, 7.6, grad(D, 'radialGradient', [[0, mix(who.hair, .35)], [1, shade(who.hair, .75)]], { cx: .4, cy: .3, r: .8 })); P('M33,14 Q40,18 47,14', 'none', { stroke: '#ffd34d', 'stroke-width': 2.4, 'stroke-linecap': 'round' });
+    P('M25.5,36 Q32,32.4 38,36.4 Q38.4,45 32,45.4 Q25.4,45 25.5,36Z M54.5,36 Q48,32.4 42,36.4 Q41.6,45 48,45.4 Q54.6,45 54.5,36Z', 'rgba(255,255,255,.12)', { stroke: '#c2185b', 'stroke-width': 1.7 }); P('M38,38 Q40,36.8 42,38 M25.5,36 l-4,-2.4 M54.5,36 l4,-2.4', 'none', { stroke: '#c2185b', 'stroke-width': 1.7, 'stroke-linecap': 'round' });
+    for (let k = 0; k < 7; k++) { const a = Math.PI * (1 - k / 6); C(40 + Math.cos(a) * 12, 62 + Math.sin(a) * 6, 1.9, '#fff', { stroke: '#cbb6da', 'stroke-width': .5 }); }
+  }
 }
 // ---------- loop ----------
 let last = performance.now();
 function loop(now) {
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (state === 'play' && !recPaused) {
-    time -= dt;
+    if (!endless()) time -= dt;
     if (!busy) { patience -= dt; if (patience <= 0) { patience = 0; serve(true); } }
     else if (busySince && now - busySince > 3000) nextCustomer(); // safety net: never stay frozen after serving
     if (time <= 0) { time = 0; hud(); end(true); }
@@ -1779,11 +1848,11 @@ function recCompose() {
   { const tg = c.createLinearGradient(100, 0, RW - 100, 0); tg.addColorStop(0, '#ff3d8b'); tg.addColorStop(.5, '#c25cff'); tg.addColorStop(1, '#ff8a3d'); c.fillStyle = tg; } c.font = '900 74px ' + FONT; c.fillText(L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), RW / 2, 104);
   // status row
   const sec = Math.max(0, Math.ceil(time));
-  const pills = [['⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), sec <= 15 ? '#e2365b' : '#4a2a3a'], ['🪙 ' + coins + ' / ' + dayDef().goal, '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
+  const pills = [[endless() ? '∞ ' + served : '⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), !endless() && sec <= 15 ? '#e2365b' : '#4a2a3a'], ['🪙 ' + coins + (dayDef().goal ? ' / ' + dayDef().goal : ''), '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
   c.font = '900 34px ' + FONT; let px = 40;
   const pw = pills.map(p => c.measureText(p[0]).width + 40), gap = (RW - 80 - pw.reduce((a, b) => a + b, 0)) / 2;
   pills.forEach((p, i) => { c.fillStyle = '#fff'; rr(c, px, 136, pw[i], 58, 29); c.fill(); c.fillStyle = p[1]; c.textAlign = 'center'; c.fillText(p[0], px + pw[i] / 2, 177); px += pw[i] + gap; });
-  c.textAlign = 'center'; c.fillStyle = '#9a7486'; c.font = '800 28px ' + FONT; c.fillText(mode === 'ny' ? t('nyT') + ' · ' + (nyDay + 1) + ' / 7' : t('day') + (day + 1) + ' / 5', RW / 2, 236);
+  c.textAlign = 'center'; c.fillStyle = '#9a7486'; c.font = '800 28px ' + FONT; c.fillText(mode === 'ny' ? t('nyT') + ' · ' + (nyDay + 1) + ' / 7' : day === EDAY ? '∞ ' + t('eName') : t('day') + (day + 1) + ' / 8', RW / 2, 236);
   // customer + order bubble
   const face = svgPic('face'), want = svgPic('want');
   if (face) c.drawImage(face, 30, 262, 150, 150);
@@ -1882,7 +1951,7 @@ $('recShare').onclick = async () => { const f = recFile(); if (!f) return; try {
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid').pause(); recPaused = false; last = performance.now(); };
 
 window.__bank = v => { bank = v; saveBank(); render(); };
-window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set served(v) { served = v; } };
+window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set day(v) { day = v; }, get day() { return day; }, get hearts() { return hearts; }, set hearts(v) { hearts = v; }, get time() { return time; }, set served(v) { served = v; } };
 })();
 </script>
 </body>
