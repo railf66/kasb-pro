@@ -1271,7 +1271,7 @@ uz:{mine:'Sizning darajangiz',none:'Birinchi nishonni olish uchun 1-daraja darsl
  allDone:'Barcha darajalar o\'tildi! Imtihonni har bir daraja darslari ostidagi tugma orqali qayta topshirish mumkin.',exLeft:k=>`${k} ta dars qoldi`}}:{
 ru:{mine:'Ваш уровень',none:`Пройдите уроки ${GRADE_NUM[0]}-го разряда и сдайте экзамен, чтобы получить первый значок.`,
  have:g=>`Подготовка к ${GRADE_NUM[g]}-му разряду пройдена`,cert:'Моё свидетельство',
- disc:(GCFG.basis&&GCFG.basis.ru)||'Это экспресс-подготовка по справочнику ЕТКС, а не официальный разряд. Разряд присваивает учебный центр или комиссия на работе.',
+ disc:(GCFG.basis&&GCFG.basis.ru)||'Это экспресс-подготовка по справочнику ЕТКС, а не официальный разряд. Разряд присваивает аккредитованный центр оценки квалификаций или комиссия на работе.',
  exam:(g,k)=>`Экзамен: подготовка к ${GRADE_NUM[g]}-му разряду · ${k} вопросов`,exLock:'Экзамен откроется, когда пройдёте все уроки разряда',
  exDone:'🔁 Пересдать экзамен (уже сдан)',passedChip:'сдано',exT:g=>`Экзамен: ${GRADE_NUM[g]}-й разряд`,exSub:(k,n)=>`Нужно ${k} верных из ${n}. Вопросы из всех уроков разряда.`,
  exPass:g=>`Поздравляем! Вы прошли подготовку к ${GRADE_NUM[g]}-му разряду.`,exFail:(k,n)=>`Нужно ${k} верных ответов из ${n}. Повторите уроки и попробуйте ещё раз.`,
@@ -1281,7 +1281,7 @@ ru:{mine:'Ваш уровень',none:`Пройдите уроки ${GRADE_NUM[0
  allDone:'Все разряды пройдены! Пересдать экзамен можно кнопкой под уроками каждого разряда.',exLeft:k=>`осталось уроков: ${k}`},
 uz:{mine:'Sizning darajangiz',none:`Birinchi nishonni olish uchun ${GRADE_NUM[0]}-razryad darslarini o\'ting va imtihon topshiring.`,
  have:g=>`${GRADE_NUM[g]}-razryadga tayyorgarlik o\'tildi`,cert:'Mening guvohnomam',
- disc:(GCFG.basis&&GCFG.basis.uz)||'Bu ETKS ma\'lumotnomasi bo\'yicha tezkor tayyorgarlik, rasmiy razryad emas. Razryadni o\'quv markazi yoki ishxonadagi komissiya beradi.',
+ disc:(GCFG.basis&&GCFG.basis.uz)||'Bu ETKS ma\'lumotnomasi bo\'yicha tezkor tayyorgarlik, rasmiy razryad emas. Razryadni akkreditatsiyalangan malakani baholash markazi yoki ishxonadagi komissiya beradi.',
  exam:(g,k)=>`Imtihon: ${GRADE_NUM[g]}-razryadga tayyorgarlik · ${k} ta savol`,exLock:'Imtihon razryadning barcha darslari o\'tilgandan keyin ochiladi',
  exDone:'🔁 Imtihonni qayta topshirish (topshirilgan)',passedChip:'topshirildi',exT:g=>`Imtihon: ${GRADE_NUM[g]}-razryad`,exSub:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Savollar razryadning barcha darslaridan.`,
  exPass:g=>`Tabriklaymiz! Siz ${GRADE_NUM[g]}-razryadga tayyorgarlikdan o\'tdingiz.`,exFail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darslarni takrorlang va yana urinib ko\'ring.`,

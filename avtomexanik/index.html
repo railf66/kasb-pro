@@ -190,7 +190,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <div class="app" id="app"></div>
 <script>
 /* Kasb Pro: highlighted note «бесплатная подготовка к официальному экзамену» on home, exam and exam result (21 Dec 2026). */
-const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный учебный центр или квалификационная комиссия предприятия после официального экзамена.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan o'quv markazi yoki korxonaning malaka komissiyasi rasmiy imtihondan keyin beradi."};
+const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный центр оценки квалификаций после профессионального экзамена и выдаёт паспорт квалификации на 5 лет (постановление Кабмина № 369 от 17.06.2025). Разряд может присвоить и квалификационная комиссия предприятия.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan malakani baholash markazi kasbiy imtihondan keyin beradi va 5 yilga malaka pasportini rasmiylashtiradi (Vazirlar Mahkamasining 17.06.2025 dagi 369-son qarori). Razryadni korxonaning malaka komissiyasi ham berishi mumkin."};
 function KRB(){return '<div class="krb">'+(KRB_T[typeof lang!=='undefined'&&lang==='uz'?'uz':'ru'])+'</div>'}
 {const s=document.createElement('style');s.textContent='.krb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent,#c9a227);border-left-width:5px;background:rgba(201,162,39,.14);font-size:14px;line-height:1.45;text-align:left;font-weight:500}';document.head.appendChild(s)}
 
@@ -592,7 +592,7 @@ ru:{brand:'Автомеханик Pro',tag:'Охрана труда, ТО, то�
  exT:n=>`Экзамен: подготовка к ${n}-му разряду`,exS:(k,n)=>`${n} вопросов по всем урокам разряда, нужно ${k} верных`,exLock:'Пройдите все уроки разряда',exGo:'Сдать экзамен',exDone:'Сдан',
  exPass:n=>`Экзамен сдан! Вы подготовлены к ${n}-му разряду.`,exFail:(k,n)=>`Нужно ${k} из ${n}. Повторите уроки разряда и попробуйте снова, вопросы будут другие.`,toExam:'К экзамену',
  lvlT:'Ваш уровень',lvlNone:'Пройдите уроки и экзамен 2-го разряда',lvlHas:n=>`Подготовка к ${n}-му разряду`,cert:'Получить свидетельство',certSoon:'Свидетельство скоро появится здесь.',
- certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает квалификационная комиссия предприятия или учебный центр. Навык приходит только с практикой в мастерской.',
+ certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает аккредитованный центр оценки квалификаций или квалификационная комиссия предприятия. Навык приходит только с практикой в мастерской.',
  sum:'сум',
  eT:'Смета ремонта',eSub:'Запчасти, работа по норма-часам и расходники. Ставку впишите свою',eP:'Запчасти по закупке',eM:'Наценка на запчасти, %',eH:'Норма-часов',eR:'Ставка за норма-час',eC:'Расходники',
  rParts:'Запчасти для клиента',rWork:'Работа',rCons:'Расходники',rTotal:'Итого по смете',rProf:'Наценка на запчасти',
@@ -615,7 +615,7 @@ uz:{brand:'Avtomexanik Pro',tag:'Mehnat muhofazasi, texxizmat, tormoz, dvigatel,
  exT:n=>`Imtihon: ${n}-razryadga tayyorgarlik`,exS:(k,n)=>`Razryadning barcha darslari bo\'yicha ${n} ta savol, ${k} ta to\'g\'ri kerak`,exLock:'Razryadning barcha darslarini o\'ting',exGo:'Imtihon topshirish',exDone:'Topshirildi',
  exPass:n=>`Imtihon topshirildi! Siz ${n}-razryadga tayyorsiz.`,exFail:(k,n)=>`${n} tadan ${k} ta kerak. Razryad darslarini takrorlang va yana urinib ko\'ring, savollar boshqa bo\'ladi.`,toExam:'Imtihonga',
  lvlT:'Sizning darajangiz',lvlNone:'2-razryad darslari va imtihonidan o\'ting',lvlHas:n=>`${n}-razryadga tayyorgarlik`,cert:'Guvohnoma olish',certSoon:'Guvohnoma tez orada shu yerda paydo bo\'ladi.',
- certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni korxona malaka komissiyasi yoki o\'quv markazi beradi. Mahorat faqat ustaxonadagi amaliyot bilan keladi.',
+ certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni akkreditatsiyalangan malakani baholash markazi yoki korxona malaka komissiyasi beradi. Mahorat faqat ustaxonadagi amaliyot bilan keladi.',
  sum:'so\'m',
  eT:'Ta\'mir smetasi',eSub:'Ehtiyot qismlar, me\'yor-soat bo\'yicha ish va sarf materiallari. Stavkani o\'zingiznikini yozing',eP:'Ehtiyot qismlar xarid narxi',eM:'Ehtiyot qismlarga ustama, %',eH:'Me\'yor-soatlar',eR:'Bir me\'yor-soat stavkasi',eC:'Sarf materiallari',
  rParts:'Mijoz uchun ehtiyot qismlar',rWork:'Ish',rCons:'Sarf materiallari',rTotal:'Smeta bo\'yicha jami',rProf:'Ehtiyot qismlar ustamasi',
@@ -705,7 +705,7 @@ function openCert(){
   if(window.KasbCert&&window.KasbCert.open){window.KasbCert.open({prefix:PFX,lang,prof:{ru:'Слесарь по ремонту автомобилей (автомеханик)',uz:'Avtomobillarni ta\'mirlash chilangari (avtomexanik)'},grade:GRADES[g].n,topics,sources:csrc,url:'kasbpro.uz/avtomexanik/',start:'avtomexanik',
     did:{ru:`прошёл(ла) краткий курс подготовки к ${GRADES[g].n}-му разряду по профессии «Слесарь по ремонту автомобилей (автомеханик)»`,uz:`«Avtomobillarni ta'mirlash chilangari (avtomexanik)» kasbi bo'yicha ${GRADES[g].n}-razryadga tayyorlov qisqa kursini o'tdi`},
     srcHead:{ru:'Программа составлена с опорой на',uz:'Dastur quyidagilarga tayangan holda tuzilgan'},
-    note:{ru:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца и не подтверждает квалификацию. Разряд присваивает учебный центр или квалификационная комиссия.',uz:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas va malakani tasdiqlamaydi. Razryadni o\'quv markazi yoki malaka komissiyasi beradi.'}});return}
+    note:{ru:'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца и не подтверждает квалификацию. Разряд присваивает аккредитованный центр оценки квалификаций или квалификационная комиссия.',uz:'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas va malakani tasdiqlamaydi. Razryadni akkreditatsiyalangan malakani baholash markazi yoki malaka komissiyasi beradi.'}});return}
   const m=$('#certmsg');if(m)m.textContent=U().certSoon;
 }
 

@@ -181,7 +181,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <div class="app" id="app"></div>
 <script>
 /* Kasb Pro: highlighted note «бесплатная подготовка к официальному экзамену» on home, exam and exam result (21 Dec 2026). */
-const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный учебный центр или квалификационная комиссия предприятия после официального экзамена.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan o'quv markazi yoki korxonaning malaka komissiyasi rasmiy imtihondan keyin beradi."};
+const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный центр оценки квалификаций после профессионального экзамена и выдаёт паспорт квалификации на 5 лет (постановление Кабмина № 369 от 17.06.2025). Разряд может присвоить и квалификационная комиссия предприятия.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan malakani baholash markazi kasbiy imtihondan keyin beradi va 5 yilga malaka pasportini rasmiylashtiradi (Vazirlar Mahkamasining 17.06.2025 dagi 369-son qarori). Razryadni korxonaning malaka komissiyasi ham berishi mumkin."};
 function KRB(){return '<div class="krb">'+(KRB_T[typeof lang!=='undefined'&&lang==='uz'?'uz':'ru'])+'</div>'}
 {const s=document.createElement('style');s.textContent='.krb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent,#c9a227);border-left-width:5px;background:rgba(201,162,39,.14);font-size:14px;line-height:1.45;text-align:left;font-weight:500}';document.head.appendChild(s)}
 
@@ -503,7 +503,7 @@ ru:{brand:'Мебельщик Pro',tag:'Корпусная мебель: рас�
  exT:n=>`Экзамен: подготовка к ${n}-му разряду`,exS:(k,n)=>`${n} вопросов по всем урокам разряда, нужно ${k} верных`,exLock:'Пройдите все уроки разряда',exGo:'Сдать экзамен',exDone:'Сдан',
  exPass:n=>`Экзамен сдан! Вы подготовлены к ${n}-му разряду.`,exFail:(k,n)=>`Нужно ${k} из ${n}. Повторите уроки разряда и попробуйте снова — вопросы будут другие.`,toExam:'К экзамену',
  lvlT:'Ваш уровень',lvlNone:'Пройдите уроки и экзамен 2-го разряда',lvlHas:n=>`Подготовка к ${n}-му разряду`,cert:'Получить свидетельство',certSoon:'Свидетельство скоро появится здесь.',
- certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает квалификационная комиссия предприятия или учебный центр.',
+ certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает аккредитованный центр оценки квалификаций или квалификационная комиссия предприятия.',
  mm:'мм',m:'м',pcs:'шт',sum:'сум',
  pT:'Раскрой ЛДСП и кромка',pSub:'Впишите детали (длина × ширина в мм) — калькулятор разложит их по листам и посчитает кромку',pL:'Длина',pW:'Ширина',pQ:'Шт',pE:'Кромка',pEdges:['нет','1 длинная','2 длинные','2 дл. + 1 кор.','по кругу'],pAdd:'+ Добавить деталь',pDel:'Удалить',
  sL:'Лист: длина, мм',sW:'Лист: ширина, мм',sK:'Пропил, мм',sT:'Обрезка края, мм',sRot:'Текстура',sRots:['Важна (не крутить)','Можно крутить'],
@@ -529,7 +529,7 @@ uz:{brand:'Mebelchi Pro',tag:'Korpus mebel: kesish, kromka, yig\'ish, montaj · 
  exT:n=>`Imtihon: ${n}-razryadga tayyorgarlik`,exS:(k,n)=>`Razryadning barcha darslari bo\'yicha ${n} ta savol, ${k} ta to\'g\'ri kerak`,exLock:'Razryadning barcha darslarini o\'ting',exGo:'Imtihon topshirish',exDone:'Topshirildi',
  exPass:n=>`Imtihon topshirildi! Siz ${n}-razryadga tayyorsiz.`,exFail:(k,n)=>`${n} tadan ${k} ta kerak. Razryad darslarini takrorlang va yana urinib ko\'ring — savollar boshqa bo\'ladi.`,toExam:'Imtihonga',
  lvlT:'Sizning darajangiz',lvlNone:'2-razryad darslari va imtihonidan o\'ting',lvlHas:n=>`${n}-razryadga tayyorgarlik`,cert:'Guvohnoma olish',certSoon:'Guvohnoma tez orada shu yerda paydo bo\'ladi.',
- certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni korxona malaka komissiyasi yoki o\'quv markazi beradi.',
+ certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni akkreditatsiyalangan malakani baholash markazi yoki korxona malaka komissiyasi beradi.',
  mm:'mm',m:'m',pcs:'dona',sum:'so\'m',
  pT:'LDSP kesish va kromka',pSub:'Detallarni yozing (uzunlik × en, mm) — kalkulyator ularni listlarga joylaydi va kromkani hisoblaydi',pL:'Uzunlik',pW:'En',pQ:'Dona',pE:'Kromka',pEdges:['yo\'q','1 uzun','2 uzun','2 uzun + 1 qisqa','atrofi'],pAdd:'+ Detal qo\'shish',pDel:'O\'chirish',
  sL:'List: uzunlik, mm',sW:'List: en, mm',sK:'Arra izi, mm',sT:'Chetni kesish, mm',sRot:'Tekstura',sRots:['Muhim (burmaslik)','Burish mumkin'],
