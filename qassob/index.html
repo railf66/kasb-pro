@@ -190,7 +190,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <div class="app" id="app"></div>
 <script>
 /* Kasb Pro: highlighted note «бесплатная подготовка к официальному экзамену» on home, exam and exam result (21 Dec 2026). */
-const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный учебный центр или квалификационная комиссия предприятия после официального экзамена.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan o'quv markazi yoki korxonaning malaka komissiyasi rasmiy imtihondan keyin beradi."};
+const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный центр оценки квалификаций после профессионального экзамена и выдаёт паспорт квалификации на 5 лет (постановление Кабмина № 369 от 17.06.2025). Разряд может присвоить и квалификационная комиссия предприятия.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan malakani baholash markazi kasbiy imtihondan keyin beradi va 5 yilga malaka pasportini rasmiylashtiradi (Vazirlar Mahkamasining 17.06.2025 dagi 369-son qarori). Razryadni korxonaning malaka komissiyasi ham berishi mumkin."};
 function KRB(){return '<div class="krb">'+(KRB_T[typeof lang!=='undefined'&&lang==='uz'?'uz':'ru'])+'</div>'}
 {const s=document.createElement('style');s.textContent='.krb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent,#c9a227);border-left-width:5px;background:rgba(201,162,39,.14);font-size:14px;line-height:1.45;text-align:left;font-weight:500}';document.head.appendChild(s)}
 
@@ -454,7 +454,7 @@ ru:{brand:'Обвальщик мяса Pro',tag:'Разделка говядин
  exT:n=>`Экзамен: подготовка к ${n}-му разряду`,exS:(k,n)=>`${n} вопросов по всем урокам разряда, нужно ${k} верных`,exLock:'Пройдите все уроки разряда',exGo:'Сдать экзамен',exDone:'Сдан',
  exPass:n=>`Экзамен сдан! Вы подготовлены к ${n}-му разряду.`,exFail:(k,n)=>`Нужно ${k} из ${n}. Повторите уроки разряда и попробуйте снова — вопросы будут другие.`,toExam:'К экзамену',
  lvlT:'Ваш уровень',lvlNone:'Пройдите уроки и экзамен 2-го разряда',lvlHas:n=>`Подготовка к ${n}-му разряду`,cert:'Получить свидетельство',certSoon:'Свидетельство скоро появится здесь.',
- certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает квалификационная комиссия предприятия или учебный центр.',
+ certNote:'Неофициальное свидетельство Kasb Pro. Разряд присваивает аккредитованный центр оценки квалификаций или квалификационная комиссия предприятия.',
  sum:'сум',kg:'кг',
  yT:'Выход мяса с туши',ySub:'Сколько получится мякоти, костей, жил и жира после обвалки',yK:'Мясо',yKs:['Говядина','Баранина'],yC:'Категория (упитанность)',yCs:['1-я','2-я'],yW:'Вес туши, кг',
  rMeat:'Мякоть',rBone:'Кости',rSin:'Хрящи и сухожилия',rFat:'Жир',rLoss:'Потери',
@@ -477,7 +477,7 @@ uz:{brand:'Qassob Pro',tag:'Mol va qo\'y go\'shtini bo\'laklash, sanitariya, hal
  exT:n=>`Imtihon: ${n}-razryadga tayyorgarlik`,exS:(k,n)=>`Razryadning barcha darslari bo\'yicha ${n} ta savol, ${k} ta to\'g\'ri kerak`,exLock:'Razryadning barcha darslarini o\'ting',exGo:'Imtihon topshirish',exDone:'Topshirildi',
  exPass:n=>`Imtihon topshirildi! Siz ${n}-razryadga tayyorsiz.`,exFail:(k,n)=>`${n} tadan ${k} ta kerak. Razryad darslarini takrorlang va yana urinib ko\'ring — savollar boshqa bo\'ladi.`,toExam:'Imtihonga',
  lvlT:'Sizning darajangiz',lvlNone:'2-razryad darslari va imtihonidan o\'ting',lvlHas:n=>`${n}-razryadga tayyorgarlik`,cert:'Guvohnoma olish',certSoon:'Guvohnoma tez orada shu yerda paydo bo\'ladi.',
- certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni korxona malaka komissiyasi yoki o\'quv markazi beradi.',
+ certNote:'Kasb Pro norasmiy guvohnomasi. Razryadni akkreditatsiyalangan malakani baholash markazi yoki korxona malaka komissiyasi beradi.',
  sum:'so\'m',kg:'kg',
  yT:'Tanadan go\'sht chiqishi',ySub:'Ajratgandan keyin qancha lahm, suyak, pay va yog\' chiqadi',yK:'Go\'sht',yKs:['Mol go\'shti','Qo\'y go\'shti'],yC:'Toifa (semizlik)',yCs:['1-toifa','2-toifa'],yW:'Tana vazni, kg',
  rMeat:'Lahm',rBone:'Suyak',rSin:'Tog\'ay va pay',rFat:'Yog\'',rLoss:'Yo\'qotish',

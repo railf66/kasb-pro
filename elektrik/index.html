@@ -161,7 +161,7 @@ td:first-child{font-weight:600;white-space:nowrap}
 <div class="app" id="app"></div>
 <script>
 /* Kasb Pro: highlighted note «бесплатная подготовка к официальному экзамену» on home, exam and exam result (21 Dec 2026). */
-const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный учебный центр или квалификационная комиссия предприятия после официального экзамена.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan o'quv markazi yoki korxonaning malaka komissiyasi rasmiy imtihondan keyin beradi."};
+const KRB_T={"ru": "🎓 Бесплатная подготовка к официальному экзамену на разряд. Свидетельство Kasb Pro подтверждает, что вы прошли этот курс; это не государственный документ. Официальный разряд присваивает аккредитованный центр оценки квалификаций после профессионального экзамена и выдаёт паспорт квалификации на 5 лет (постановление Кабмина № 369 от 17.06.2025). Разряд может присвоить и квалификационная комиссия предприятия.", "uz": "🎓 Razryad bo'yicha rasmiy imtihonga bepul tayyorgarlik. Kasb Pro guvohnomasi siz ushbu kursni o'tganingizni tasdiqlaydi; bu davlat hujjati emas. Rasmiy razryadni akkreditatsiyalangan malakani baholash markazi kasbiy imtihondan keyin beradi va 5 yilga malaka pasportini rasmiylashtiradi (Vazirlar Mahkamasining 17.06.2025 dagi 369-son qarori). Razryadni korxonaning malaka komissiyasi ham berishi mumkin."};
 function KRB(){return '<div class="krb">'+(KRB_T[typeof lang!=='undefined'&&lang==='uz'?'uz':'ru'])+'</div>'}
 {const s=document.createElement('style');s.textContent='.krb{margin:12px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--accent,#c9a227);border-left-width:5px;background:rgba(201,162,39,.14);font-size:14px;line-height:1.45;text-align:left;font-weight:500}';document.head.appendChild(s)}
 
@@ -626,14 +626,14 @@ const need=n=>Math.ceil(n*0.75);
 const GX={
 ru:{mine:'Ваш уровень',none:'Пройдите уроки 2-го разряда и сдайте экзамен, чтобы получить первый значок.',
  have:n=>`Подготовка к ${n}-му разряду пройдена`,cert:'Моё свидетельство',
- disc:'Это экспресс-подготовка по справочнику ЕТКС, а не официальный разряд. Разряд присваивает учебный центр или комиссия на работе.',
+ disc:'Это экспресс-подготовка по справочнику ЕТКС, а не официальный разряд. Разряд присваивает аккредитованный центр оценки квалификаций или комиссия на работе.',
  exam:(n,k)=>`Экзамен: подготовка к ${n}-му разряду · ${k} вопросов`,exLock:'Экзамен откроется, когда пройдёте все уроки разряда',
  exDone:'Экзамен сдан · пересдать',passedChip:'сдано',exT:n=>`Экзамен: ${n}-й разряд`,exSub:(k,n)=>`Нужно ${k} верных из ${n}. Вопросы из всех уроков разряда.`,
  exPass:n=>`Поздравляем! Вы прошли подготовку к ${n}-му разряду.`,exFail:(k,n)=>`Нужно ${k} верных ответов из ${n}. Повторите уроки и попробуйте ещё раз.`,
  reread:'Повторите эти уроки:',nextG:n=>`Перейти к ${n}-му разряду`,toExam:'Сдать экзамен разряда',getCert:'Получить свидетельство',prof:'Электрик'},
 uz:{mine:'Sizning darajangiz',none:'Birinchi nishonni olish uchun 2-razryad darslarini o\'ting va imtihon topshiring.',
  have:n=>`${n}-razryadga tayyorgarlik o\'tildi`,cert:'Mening guvohnomam',
- disc:'Bu ETKS ma\'lumotnomasi bo\'yicha tezkor tayyorgarlik, rasmiy razryad emas. Razryadni o\'quv markazi yoki ishxonadagi komissiya beradi.',
+ disc:'Bu ETKS ma\'lumotnomasi bo\'yicha tezkor tayyorgarlik, rasmiy razryad emas. Razryadni akkreditatsiyalangan malakani baholash markazi yoki ishxonadagi komissiya beradi.',
  exam:(n,k)=>`Imtihon: ${n}-razryadga tayyorgarlik · ${k} ta savol`,exLock:'Imtihon razryadning barcha darslari o\'tilgandan keyin ochiladi',
  exDone:'Imtihon topshirildi · qayta topshirish',passedChip:'topshirildi',exT:n=>`Imtihon: ${n}-razryad`,exSub:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Savollar razryadning barcha darslaridan.`,
  exPass:n=>`Tabriklaymiz! Siz ${n}-razryadga tayyorgarlikdan o\'tdingiz.`,exFail:(k,n)=>`${n} tadan ${k} ta to\'g\'ri javob kerak. Darslarni takrorlang va yana urinib ko\'ring.`,
