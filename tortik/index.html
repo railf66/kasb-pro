@@ -376,7 +376,7 @@ body.dare #homeBtn{display:inline-block!important}
 #ckBtns button.off{opacity:.45}
 .ckP .panel{max-width:420px;padding:18px 16px}
 .ckP p{margin:8px 0;font-weight:800;line-height:1.35}
-.ckP img,.ckP canvas.big{width:min(230px,58vw);height:auto;display:block;margin:4px auto}
+.ckP img,.ckP canvas.ckH{width:min(230px,58vw);height:auto;display:block;margin:4px auto}
 .ckP .btn2{margin-top:8px}
 #ckStars i{font-style:normal;font-size:32px}#ckStars i.off{filter:grayscale(1);opacity:.35}
 #ckPct{font:900 44px/1 Nunito,sans-serif;color:#ef6a1a;margin:4px 0}
@@ -465,11 +465,11 @@ body.dare #homeBtn{display:inline-block!important}
   <div id="ckBtns"></div>
 </div></div>
 <div id="ckIn" class="screen ckP hidden"><div class="panel">
-  <div class="title" style="font-size:28px" id="ckInT"></div><canvas class="big" id="ckHero" width="600" height="480"></canvas><p id="ckInP"></p><p id="ckInB" style="color:#c27a00"></p>
+  <div class="title" style="font-size:28px" id="ckInT"></div><canvas class="ckH" id="ckHero" width="600" height="480"></canvas><p id="ckInP"></p><p id="ckInB" style="color:#c27a00"></p>
   <button class="btn big" id="ckGo"></button><button class="btn2" id="ckNew"></button><button class="btn2" id="ckSee"></button><button class="btn2" id="ckInM"></button>
 </div></div>
 <div id="ckOut" class="screen ckP hidden"><div class="panel">
-  <div class="title" style="font-size:28px" id="ckOutT"></div><canvas class="big" id="ckHero2" width="600" height="480"></canvas><div id="ckPct"></div><div id="ckStars"></div><p id="ckOutP"></p><div id="ckLes"></div><p id="ckOutC" style="font-weight:900;color:#c27a00"></p>
+  <div class="title" style="font-size:28px" id="ckOutT"></div><canvas class="ckH" id="ckHero2" width="600" height="480"></canvas><div id="ckPct"></div><div id="ckStars"></div><p id="ckOutP"></p><div id="ckLes"></div><p id="ckOutC" style="font-weight:900;color:#c27a00"></p>
   <button class="btn big" id="ckOutR"></button><a class="btn2" id="ckCourse" href="https://kasbpro.uz/konditer/" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;text-decoration:none"></a><button class="btn2" id="ckAgain"></button><button class="btn2" id="ckOutM"></button>
 </div></div>
 <div id="ckRc" class="screen hidden"><div class="panel"><div id="ckRcB"></div><button class="btn big" id="ckRcS"></button><button class="btn2" id="ckRcC"></button><button class="btn2" id="ckRcX"></button></div></div>
@@ -2414,12 +2414,12 @@ addEventListener('hashchange', () => { if (state !== 'play' && state !== 'bake' 
 const CKT = {
 ru: { btn: '📖 Настоящий рецепт', btnS: 'учимся печь торт «Наполеон»', inT: 'Настоящий рецепт', inP: 'Испеките «Наполеон» как на настоящей кухне: те же продукты, граммы и градусы. Только часы здесь идут за секунды.', inG: 'Начать печь', inC: 'Продолжить', inN: 'Начать сначала', inR: '📄 Посмотреть рецепт', best: 'Лучший результат: ', x: '‹ Меню',
   ph: ['Тесто', 'Крем', 'Коржи', 'Сборка'], real: 'на кухне', h: ' ч', m: ' мин', next: 'Дальше', start: 'Поехали', done: 'Готово', pour: 'Держите: сыпать', pourW: 'Держите: лить', need: 'Нужно ', g: ' г', ml: ' мл', more: 'Не хватает: ', less: 'Лишнее: ', exact: 'Точно!', near: 'Почти точно', pass: 'Прошло ', of: ' из ', thick: 'Толщина ', mm: ' мм', layer: 'Корж ', out: 'Достать!', off: 'Снять с огня', on: 'Включить духовку', el: '⚡ Электрическая', gas: '🔥 Газовая', boilT: 'Кипит! Прошло ', deg: ' °C',
-  ing: { flour: 'Мука', butter: 'Масло 82,5 %', egg: 'Яйцо', water: 'Ледяная вода', vinegar: 'Уксус 9 %', salt: 'Соль', yeast: 'Дрожжи', sugar: 'Сахар', marg: 'Маргарин', milk: 'Молоко', yolk: 'Желтки', starch: 'Крахмал', gelatin: 'Желатин', white: 'Белки', water2: 'Вода', butter2: 'Масло 82,5 %' },
+  ing: { flour: 'Мука', butter: 'Масло 82,5 %', egg: 'Яйцо', water: 'Ледяная вода', vinegar: 'Уксус 9 %', salt: 'Соль', yeast: 'Дрожжи', sugar: 'Сахар', marg: 'Маргарин', milk: 'Молоко', yolk: 'Желтки', starch: 'Крахмал', gelatin: 'Желатин', white: 'Белки', water2: 'Вода', butter2: 'Масло 82,5 %' },
   amt: { flour: '400 г', butter: '250 г', egg: '1 шт.', water: '100 мл', vinegar: '1 ст. ложка', salt: '½ ч. ложки', milk: '750 мл', yolk: '6 шт.', sugar: '180 г', starch: '60 г', butter2: '45 г' },
   bad: { yeast: 'Дрожжи не нужны: слои поднимает пар, который выходит из теста и холодного масла.', sugar: 'Сахар в это тесто не кладут: тонкий корж с ним быстро подгорит. Сладким будет крем.', marg: 'С маргарином вкус будет не тот. Для «Наполеона» берут сливочное масло 82,5 %.', gelatin: 'Желатин не нужен: крем густеет от крахмала и желтков.', white: 'Белки в этот крем не идут. Уберите их в холодильник: из них получится безе.', water2: 'Вода сделает крем жидким. Он варится на молоке.' },
   s: {
-    pick1: ['Возьмите продукты для теста', 'Нужны шесть, лишние не берите'],
-    flour: ['Отмерьте муку: 400 г', 'Точный вес важнее стакана: в стакан входит то 130, то 160 г'],
+    pick1: ['Возьмите продукты для теста', 'Нужно шесть продуктов, лишние не берите'],
+    flour: ['Отмерьте муку: 400 г', 'Точный вес важнее стакана: в стакан входит то 130, то 160 г'],
     water: ['Отмерьте ледяную воду: 100 мл', 'Холодная вода не даст маслу растаять'],
     cold: ['Какое масло взять?', 'От этого зависит, будут ли слои'],
     rub: ['Порубите масло с мукой', 'Водите ножом, пока не получится крошка'],
@@ -2447,7 +2447,7 @@ ru: { btn: '📖 Настоящий рецепт', btnS: 'учимся печь 
     cut: ['Готово! Отрежьте кусочек', 'Проведите ножом сверху вниз'] },
   ovS: { el: 'Верх и низ: 200 °C. С вентилятором ставьте 180 °C. Средний уровень', gas: 'Деления на ручке у всех плит разные: смотрите паспорт плиты или термометр. Средний уровень' },
   ovLow: 'Маловато: масло вытечет раньше, чем корж схватится. Для «Наполеона» нужно 200 °C.', ovHigh: 'Слишком жарко: тонкий корж сгорит за пару минут. Нужно 200 °C.',
-  q: { cold: [['Ледяное, из холодильника', 'Верно. Кусочки холодного масла тают уже в духовке, пар раздвигает тесто, и получаются слои.'], ['Мягкое, комнатное', 'Мягкое масло впитается в муку, и корж выйдет песочным, без слоёв. Нужно ледяное.'], ['Растопленное', 'С растопленным маслом слоёв не будет. Нужно ледяное.']],
+  q: { cold: [['Ледяное, из холодильника', 'Верно. Кусочки холодного масла тают только в духовке, пар раздвигает тесто, и получаются слои.'], ['Мягкое, комнатное', 'Мягкое масло впитается в муку, и корж выйдет песочным, без слоёв. Нужно ледяное.'], ['Растопленное', 'С растопленным маслом слоёв не будет. Нужно ледяное.']],
     knead: [['Разделить и убрать в холод', 'Верно. Чем меньше трогаете тесто руками, тем нежнее коржи.'], ['Месить ещё 10 минут', 'От долгого замеса тесто станет резиновым, а масло растает. Его только собирают в ком и убирают в холод.'], ['Сразу раскатывать', 'Тёплое тесто липнет и рвётся. Сначала его убирают в холод на час.']],
     pour: [['Тонкой струйкой, всё время мешая', 'Верно. Так желтки прогреются постепенно и не свернутся.'], ['Всё сразу', 'От кипятка желтки сварятся хлопьями. Лить нужно тонкой струйкой и мешать.'], ['Подождать и влить холодным', 'С холодным молоком крем варится дольше и чаще пристаёт ко дну. Горячее вливают тонкой струйкой.']] },
   bkQ: { gold: 'Золотистый корж! Так и надо', pale: 'Рано: корж бледный и сыроватый внутри. Ему нужно 5–7 минут', burnt: 'Передержали: корж подгорел и горчит. Ему нужно 5–7 минут' },
@@ -2456,7 +2456,7 @@ ru: { btn: '📖 Настоящий рецепт', btnS: 'учимся печь 
   outT: ['Попробуйте ещё раз!', 'Уже съедобно!', 'Очень вкусно!', 'Настоящий кондитер!'], outP: 'Настоящий «Наполеон» займёт около 3 часов и ночь в холодильнике. Вы уже знаете, как его печь.', lesT: 'Что запомнить', lesOk: 'Ни одной ошибки. Можно печь дома!', coins: 'В копилку: +', coin: ' монет', rc: '📄 Рецепт: сохранить', again: 'Испечь ещё раз', menu: 'В меню', course: '🎓 Бесплатный курс кондитера',
   rcSave: '💾 Скачать картинкой', rcCopy: '📋 Скопировать текстом', rcCopied: '✓ Рецепт скопирован', back: 'Назад', imT: 'Рецепт готов', imSave: '💾 Скачать', imShare: '📤 Отправить', imHelp: 'Не скачивается? Нажмите на картинку и подержите.',
   R: { t: 'Торт «Наполеон»', sub: '8 коржей по 22 см, около 12 кусков. Примерно 3 часа работы и ночь в холодильнике.', d: 'Тесто', c: 'Крем', o: 'Духовка', st: 'Как готовить', tp: 'Полезно знать', foot: 'Тортик-студия',
-    dl: [['Мука', '400 г'], ['Сливочное масло 82,5 %, ледяное', '250 г'], ['Яйцо', '1 шт.'], ['Ледяная вода', '100 мл'], ['Уксус 9 %', '1 ст. ложка'], ['Соль', '½ ч. ложки']],
+    dl: [['Мука', '400 г'], ['Сливочное масло 82,5 %, ледяное', '250 г'], ['Яйцо', '1 шт.'], ['Ледяная вода', '100 мл'], ['Уксус 9 %', '1 ст. ложка'], ['Соль', '½ ч. ложки']],
     cl: [['Молоко', '750 мл'], ['Желтки', '6 шт.'], ['Сахар', '180 г'], ['Кукурузный крахмал', '60 г'], ['Сливочное масло', '45 г']],
     ol: [['Электрическая, верх и низ', '200 °C'], ['Электрическая с вентилятором', '180 °C'], ['Газовая, по термометру', '200 °C'], ['Прогреть заранее', '15–20 минут'], ['Один корж, средний уровень', '5–7 минут']],
     on: 'У газовых плит деления на ручке разные. Сколько градусов даёт каждое, смотрите в паспорте плиты, а надёжнее поставить внутрь кухонный термометр. Жар там идёт снизу: следите за низом коржа и разверните противень, если край темнеет.',
@@ -2464,7 +2464,7 @@ ru: { btn: '📖 Настоящий рецепт', btnS: 'учимся печь 
     tl: ['Заварной крем портится быстро. Соберите торт вечером, держите в холодильнике и съешьте на следующий день.', 'Из оставшихся белков испеките безе.'] } },
 uz: { btn: '📖 Haqiqiy retsept', btnS: '«Napoleon» torti pishirishni o‘rganamiz', inT: 'Haqiqiy retsept', inP: '«Napoleon»ni haqiqiy oshxonadagidek pishiring: masalliqlar, grammlar va graduslar haqiqiy. Faqat soat bu yerda soniyalarda o‘tadi.', inG: 'Pishirishni boshlash', inC: 'Davom etish', inN: 'Boshidan boshlash', inR: '📄 Retseptni ko‘rish', best: 'Eng yaxshi natija: ', x: '‹ Menyu',
   ph: ['Xamir', 'Krem', 'Korjlar', 'Yig‘ish'], real: 'oshxonada', h: ' soat', m: ' daq', next: 'Davom etish', start: 'Boshladik', done: 'Tayyor', pour: 'Bosib turing: sepish', pourW: 'Bosib turing: quyish', need: 'Kerak: ', g: ' g', ml: ' ml', more: 'Yetmayapti: ', less: 'Ortiqcha: ', exact: 'Aniq!', near: 'Deyarli aniq', pass: 'O‘tdi: ', of: ' / ', thick: 'Qalinligi ', mm: ' mm', layer: 'Korj ', out: 'Oling!', off: 'Olovdan olish', on: 'Pechni yoqish', el: '⚡ Elektr', gas: '🔥 Gaz', boilT: 'Qaynadi! O‘tdi: ', deg: ' °C',
-  ing: { flour: 'Un', butter: 'Sariyog‘ 82,5 %', egg: 'Tuxum', water: 'Muzdek suv', vinegar: 'Sirka 9 %', salt: 'Tuz', yeast: 'Xamirturush', sugar: 'Shakar', marg: 'Margarin', milk: 'Sut', yolk: 'Tuxum sarig‘i', starch: 'Kraxmal', gelatin: 'Jelatin', white: 'Tuxum oqi', water2: 'Suv', butter2: 'Sariyog‘ 82,5 %' },
+  ing: { flour: 'Un', butter: 'Sariyog‘ 82,5 %', egg: 'Tuxum', water: 'Muzdek suv', vinegar: 'Sirka 9 %', salt: 'Tuz', yeast: 'Xamirturush', sugar: 'Shakar', marg: 'Margarin', milk: 'Sut', yolk: 'Tuxum sarig‘i', starch: 'Kraxmal', gelatin: 'Jelatin', white: 'Tuxum oqi', water2: 'Suv', butter2: 'Sariyog‘ 82,5 %' },
   amt: { flour: '400 g', butter: '250 g', egg: '1 dona', water: '100 ml', vinegar: '1 osh qoshiq', salt: '½ choy qoshiq', milk: '750 ml', yolk: '6 dona', sugar: '180 g', starch: '60 g', butter2: '45 g' },
   bad: { yeast: 'Xamirturush kerak emas: qatlamlarni xamir va sovuq sariyog‘dan chiqqan bug‘ ko‘taradi.', sugar: 'Bu xamirga shakar solinmaydi: yupqa korj tez kuyadi. Shirinlikni krem beradi.', marg: 'Margarin bilan ta’mi boshqacha bo‘ladi. «Napoleon» uchun 82,5 % sariyog‘ olinadi.', gelatin: 'Jelatin kerak emas: krem kraxmal va sariqdan quyuqlashadi.', white: 'Oqi bu kremga solinmaydi. Muzlatkichga qo‘ying: undan beze chiqadi.', water2: 'Suv kremni suyultiradi. U sutda pishiriladi.' },
   s: {
@@ -2506,7 +2506,7 @@ uz: { btn: '📖 Haqiqiy retsept', btnS: '«Napoleon» torti pishirishni o‘rga
   outT: ['Yana bir urinib ko‘ring!', 'Yesa bo‘ladi!', 'Juda mazali!', 'Haqiqiy qandolatchi!'], outP: 'Haqiqiy «Napoleon»ga taxminan 3 soat va muzlatkichda bir kecha ketadi. Uni pishirishni endi bilasiz.', lesT: 'Eslab qoling', lesOk: 'Bitta ham xato yo‘q. Uyda pishirsa bo‘ladi!', coins: 'Cho‘chqachaga: +', coin: ' tanga', rc: '📄 Retsept: saqlash', again: 'Yana pishirish', menu: 'Menyuga', course: '🎓 Bepul qandolatchi kursi',
   rcSave: '💾 Rasm qilib yuklab olish', rcCopy: '📋 Matnni nusxalash', rcCopied: '✓ Retsept nusxalandi', back: 'Orqaga', imT: 'Retsept tayyor', imSave: '💾 Yuklab olish', imShare: '📤 Yuborish', imHelp: 'Yuklanmayaptimi? Rasmni bosib turing.',
   R: { t: '«Napoleon» torti', sub: '22 sm li 8 ta korj, taxminan 12 bo‘lak. 3 soatcha ish va muzlatkichda bir kecha.', d: 'Xamir', c: 'Krem', o: 'Pech', st: 'Tayyorlash', tp: 'Bilib qo‘ying', foot: 'Tort studiyasi',
-    dl: [['Un', '400 g'], ['Sariyog‘ 82,5 %, muzdek', '250 g'], ['Tuxum', '1 dona'], ['Muzdek suv', '100 ml'], ['Sirka 9 %', '1 osh qoshiq'], ['Tuz', '½ choy qoshiq']],
+    dl: [['Un', '400 g'], ['Sariyog‘ 82,5 %, muzdek', '250 g'], ['Tuxum', '1 dona'], ['Muzdek suv', '100 ml'], ['Sirka 9 %', '1 osh qoshiq'], ['Tuz', '½ choy qoshiq']],
     cl: [['Sut', '750 ml'], ['Tuxum sarig‘i', '6 dona'], ['Shakar', '180 g'], ['Makkajo‘xori kraxmali', '60 g'], ['Sariyog‘', '45 g']],
     ol: [['Elektr, tepa va past', '200 °C'], ['Elektr, ventilyator bilan', '180 °C'], ['Gaz, termometr bo‘yicha', '200 °C'], ['Oldindan qizdirish', '15–20 daqiqa'], ['Bitta korj, o‘rta qavat', '5–7 daqiqa']],
     on: 'Gaz plitalarida dastakdagi bo‘linmalar har xil. Har biri necha gradusligini plita pasportidan qarang, ichiga oshxona termometri qo‘yish esa ishonchliroq. U yerda issiq pastdan keladi: korjning tagiga qarab turing, cheti qoraysa, patnisni aylantiring.',
@@ -2687,7 +2687,7 @@ $('ckRcC').onclick = async () => { let ok = false; try { await navigator.clipboa
 // ----- canvas and pointer -----
 function ckFit() {
   const w = $('ckWrap').clientWidth || 336, h = $('ckWrap').clientHeight || 440, r = Math.min(LITE ? 1.25 : 2, window.devicePixelRatio || 1), W = Math.round(w * r), H = Math.round(h * r); if (ccv.width !== W || ccv.height !== H) { ccv.width = W; ccv.height = H; }
-  ck.S = Math.min(W / 340, H / 400); ck.ox = (W - 340 * ck.S) / 2; ck.oy = (H - 400 * ck.S) / 2; ck.bg = null;
+  ck.S = Math.min(W / 340, H / 400); ck.ox = (W - 340 * ck.S) / 2; ck.oy = (H - 400 * ck.S) / 2; ck.bg = null; ck.cw = $('ckWrap').clientWidth; ck.ch = $('ckWrap').clientHeight;
 }
 addEventListener('resize', () => { if (state === 'cook' && ck.on) { ckFit(); ckDraw(); } });
 const ckPos = e => { const r = ccv.getBoundingClientRect(); return [((e.clientX - r.left) * ccv.width / r.width - ck.ox) / ck.S, ((e.clientY - r.top) * ccv.height / r.height - ck.oy) / ck.S]; };
@@ -2695,7 +2695,7 @@ ccv.addEventListener('pointerdown', e => { if (state !== 'cook' || !ck.on) retur
 ccv.addEventListener('pointermove', e => { if (state !== 'cook' || !ck.on) return; const k = KND[S0().k]; if (!k.move || (!ck.down && e.pointerType !== 'mouse')) return; e.preventDefault(); const [x, y] = ckPos(e), p = ck.p; ck.p = [x, y]; k.move(x, y, p ? Math.min(60, Math.hypot(x - p[0], y - p[1])) : 0, ck.d); });
 const ckUp = () => { ck.down = false; }; ['pointerup', 'pointercancel'].forEach(n => ccv.addEventListener(n, ckUp));
 function cookTick(dt) { if (!ck.on) return; ck.t += dt; ck.idle += dt; const i = ck.i, k = KND[S0().k]; k.tick && k.tick(dt, ck.d, S0()); if (ck.on && ck.i === i) ckDraw(); }
-function ckDraw() { const o = bx; bx = cx; try { ckBack(); const s = S0(); KND[s.k].draw(ck.d, s); } finally { bx = o; } }
+function ckDraw() { const W = $('ckWrap'); if (W.clientWidth !== ck.cw || W.clientHeight !== ck.ch) ckFit(); const o = bx; bx = cx; try { ckBack(); const s = S0(); KND[s.k].draw(ck.d, s); } finally { bx = o; } }
 const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const ckTxt = (x, px, py, s, col, al, st) => { bx.font = '900 ' + s + 'px ' + FONT; bx.textAlign = al || 'center'; if (st) { bx.lineWidth = s * .28; bx.lineJoin = 'round'; bx.strokeStyle = st; bx.strokeText(x, px, py); } bx.fillStyle = col; bx.fillText(x, px, py); };
 function ckBack() {
