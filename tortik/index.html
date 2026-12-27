@@ -286,7 +286,8 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 #spBadge svg{width:26px;height:20px}
 /* ===== 27 Dec: my own bakery: curtains, display case, sign and helper for coins ===== */
 #shopRow{display:flex;gap:8px}
-#shopRow .btn2{flex:1;padding:11px 6px;font-size:15px}
+#shopRow .btn2{flex:1 1 auto;width:auto;padding:11px 6px;font-size:15px;white-space:nowrap}
+@media (max-width:400px){#shopRow .btn2{font-size:14px;padding:11px 3px}#roomCats button{font-size:12px;padding:9px 0}#roomCats{gap:4px}}
 #roomBtn{background:linear-gradient(180deg,#fff6c9,#ffde6b);border-color:#ffc93c;box-shadow:0 3px 0 #e0a51f;color:#6a3a00}
 #room .panel{max-width:460px;padding:16px 14px 14px}
 #roomSvg{display:block;width:100%;aspect-ratio:4/3;border-radius:20px;border:3px solid #fff;box-shadow:0 4px 0 #f07db5,0 8px 18px rgba(150,40,130,.25);margin:10px 0 8px;box-sizing:border-box;background:#ffd3e6}
@@ -306,7 +307,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 #signIn:focus{border-color:var(--pink)}
 #roomGo:disabled{filter:grayscale(.55);opacity:.7}
 #roomGo.set{background:linear-gradient(180deg,#8fe9bd,#22b07d);box-shadow:0 4px 0 #14865c;text-shadow:0 2px 0 rgba(0,80,50,.35)}
-@media (max-height:700px){#roomSvg{aspect-ratio:16/10}.rIt svg{height:28px}}
+@media (max-height:700px){#roomSvg{width:74%;margin:6px auto}#roomBank{margin:0 0 5px!important}#roomList{margin:7px 0 5px;gap:5px}.rIt{padding:4px 3px;min-width:66px}.rIt svg{height:26px}#roomFx{margin:2px 0 5px!important}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
