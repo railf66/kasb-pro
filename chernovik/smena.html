@@ -453,7 +453,7 @@ function brk(p) { // short pause between the parts of the day
   P.wait = true; ['btm', 'grid', 'say'].forEach(i => clear($(i))); tip([X().brk[p], '']); $('btm').appendChild(E('div', 'why', X().brkP[p]));
   btn(X().brkB[p], '', () => { S.click(); enter(); }); P.bgK = null; P.brk = p; draw();
 }
-function start(list, part, cs, from) { Object.assign(P, { on: true, wait: false, list, part, cs, i: from ? from.i : 0, res: from ? Object.assign({}, from.res) : {}, urg: 0, bp: from && from.bp ? from.bp : [124 + Math.floor(Math.random() * 12) * 2, 78 + Math.floor(Math.random() * 6) * 2], hr: 66 + Math.floor(Math.random() * 10) * 2 }); show('game'); fit(); enter(); }
+function start(list, part, cs, from) { Object.assign(P, { on: true, wait: false, list, part, cs, i: from ? from.i : 0, res: from ? Object.assign({}, from.res) : {}, urg: 0, bp: from && from.bp ? from.bp : [118 + Math.floor(Math.random() * 9) * 2, 74 + Math.floor(Math.random() * 6) * 2], hr: 66 + Math.floor(Math.random() * 10) * 2 }); show('game'); fit(); enter(); }
 const newCase = () => CO[sv.n % 3];
 function show(i) { ['menu', 'game', 'out'].forEach(k => $(k).classList.toggle('hid', k !== i)); P.on = i === 'game'; if (i !== 'game') $(i).scrollTop = 0; }
 const pct = l => { let a = 0, b = 0; l.forEach(id => { const w = ST[id].w === undefined ? 1 : ST[id].w; if (w) { a += w * clamp(+P.res[id] || 0, 0, 1); b += w; } }); return b ? Math.round(a / b * 100) : 100; };
@@ -472,7 +472,7 @@ function menu() {
 function fresh() { S.click(); sv.cur = null; store(); const c = newCase(); start(listOf(c), -1, c); }
 function finish() {
   const T = X(), full = P.part < 0, p = pct(P.list), st = p >= 95 ? 3 : p >= 80 ? 2 : p >= 55 ? 1 : 0; if (full) { sv.best = Math.max(sv.best, p); sv.n++; sv.ph = 3; sv.cur = null; store(); } show('out');
-  const m = clear($('out')); hero(m, () => { windowP(20, 108, .95); helper(170, 196, [[212, 226], [236, 186]], st > 1 ? 'happy' : 'smile'); hand(238, 178, .15, .42, {}); for (let i = 0; i < 3; i++) star(72 + i * 98, 116 - (i === 1 ? 12 : 0) + (i === 1 ? 0 : 0), i === 1 ? 26 : 21, i < st); }, 'ward'); const b = E('div', 'bd'); m.appendChild(b);
+  const m = clear($('out')); hero(m, () => { helper(240, 196, [[282, 226], [306, 186]], st > 1 ? 'happy' : 'smile'); hand(308, 178, .15, .42, {}); for (let i = 0; i < 3; i++) star(20 + i * 62, i === 1 ? 152 : 166, i === 1 ? 32 : 26, i < st); }, 'ward'); const b = E('div', 'bd'); m.appendChild(b);
   b.appendChild(E('h2', '', full ? T.outT[st] : T.outPart + ': ' + (P.part === 2 ? T.cases[P.cs] : T.ph[P.part]))); b.appendChild(E('div', 'pct', p + '%')); b.appendChild(E('p', 'mut', T.outSub));
   if (full) { const r = E('div', 'rows'); [0, 1, 2, 3].forEach(i => { const l = P.list.filter(q => ST[q].ph === i), v = pct(l), e = E('div', 'row'); e.appendChild(E('span', '', T.ph[i])); const k = E('i'); k.style.setProperty('--p', v + '%'); e.appendChild(k); e.appendChild(E('b', '', v + '%')); r.appendChild(e); }); b.appendChild(r); }
   const er = P.list.filter(id => ST[id].w !== 0 && (+P.res[id] || 0) < .85); if (er.length) { b.appendChild(E('h3', '', T.review)); er.forEach(id => { const e = E('div', 'rv'); e.appendChild(E('span', '', Q(id).r || Q(id).e)); const k = E('button', '', T.open + ': ' + LES[ST[id].les][lang].t); k.type = 'button'; k.onclick = () => lesson(ST[id].les); e.appendChild(k); b.appendChild(e); }); } else b.appendChild(E('p', 'safe', T.clean));
