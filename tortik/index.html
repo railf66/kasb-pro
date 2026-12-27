@@ -331,6 +331,69 @@ body.dare #homeBtn{display:inline-block!important}
 #dareZoom img{width:min(92vw,74vh,520px);border-radius:26px;border:5px solid #fff}
 #picDare{background:linear-gradient(180deg,#fff6c9,#ffde6b);border-color:#ffc93c;box-shadow:0 3px 0 #e0a51f;color:#6a3a00}
 @media (max-height:700px){#picImg{max-height:38vh}}
+/* ===== 27 Dec: a real recipe: the player learns to bake a real cake, hours pass in seconds ===== */
+#cookBtn{position:relative;width:100%;margin-top:10px;border:0;border-radius:16px;padding:11px;font:900 18px Nunito,sans-serif;color:#fff;background:linear-gradient(180deg,#ffb457,#f07f1f);box-shadow:0 4px 0 #b9570a,0 6px 14px rgba(200,100,20,.3);text-shadow:0 2px 0 rgba(130,55,0,.35);cursor:pointer;touch-action:manipulation}
+#cookBtn small{display:block;font-size:12px;font-weight:800;opacity:.97}
+#cookBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9570a}
+#cook{position:fixed;inset:0;z-index:9;display:flex;justify-content:center;background:linear-gradient(165deg,#ffd08a 0%,#ffc2b0 34%,#ffb4d8 70%,#c9b8ff 100%)}
+#ckBox{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));box-sizing:border-box}
+#ckTop{display:flex;align-items:center;gap:8px}
+#ckX{border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.85);color:#8a3a10;font:900 14px Nunito,sans-serif;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 rgba(190,100,40,.35);white-space:nowrap}
+#ckMid{flex:1;min-width:0}
+#ckPh{display:flex;gap:4px}
+#ckPh span{flex:1;min-width:0;text-align:center;font:900 11px Nunito,sans-serif;color:#8a4a20;opacity:.6;overflow:hidden;white-space:nowrap}
+#ckPh span.on{opacity:1;color:#b53b00}
+#ckPh span:before{content:"";display:block;height:7px;border-radius:9px;margin-bottom:2px;background:linear-gradient(90deg,#ff8a2b var(--p,0%),rgba(255,255,255,.8) var(--p,0%))}
+#ckReal{background:#fff;border-radius:14px;padding:4px 9px;font:900 14px/1.1 Nunito,sans-serif;color:#8a3a10;text-align:center;box-shadow:0 3px 0 rgba(190,100,40,.3);white-space:nowrap}
+#ckReal small{display:block;font-size:10px;font-weight:800;color:#a8714c}
+#ckTip{text-align:center;background:#fff;border:3px solid #ffdcb0;border-radius:18px;padding:8px 12px;font:900 18px/1.2 Nunito,sans-serif;color:var(--ink);box-shadow:0 4px 0 rgba(200,110,40,.3)}
+#ckTip small{display:block;font-size:13px;line-height:1.28;font-weight:800;color:#85604a;margin-top:3px}
+#ckWrap{position:relative;flex:1;min-height:0;border:3px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 0 rgba(200,110,40,.35),0 8px 20px rgba(160,90,60,.2);background:#ffe3cf}
+#ckCv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#ckDom{position:absolute;inset:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;padding:10px;box-sizing:border-box;pointer-events:none}
+#ckDom>*{pointer-events:auto}
+.ckGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ckIng{position:relative;border:3px solid #fff;border-radius:18px;background:linear-gradient(180deg,#fff,#fff1e2);box-shadow:0 4px 0 rgba(200,110,40,.32);padding:5px 3px 7px;font:900 13px/1.12 Nunito,sans-serif;color:#6b3314;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:manipulation}
+.ckIng canvas{width:66px;height:66px}
+.ckIng small{font-size:12px;font-weight:900;color:#12875a;min-height:14px}
+.ckIng.ok{background:linear-gradient(180deg,#e9fff3,#bff0d6);border-color:#5fd3a0;cursor:default}
+.ckIng.no{background:#f3e7e2;border-color:#e6b9b0;opacity:.62;cursor:default;animation:ckShake .35s}
+@keyframes ckShake{25%{transform:translateX(-6px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.ckQ{display:flex;flex-direction:column;gap:9px;margin-top:auto}
+.ckQ button{border:3px solid #fff;border-radius:18px;background:linear-gradient(180deg,#fff,#fff1e2);box-shadow:0 4px 0 rgba(200,110,40,.32);padding:12px 12px;font:900 16px/1.2 Nunito,sans-serif;color:#6b3314;cursor:pointer;touch-action:manipulation}
+.ckQ button.ok{background:linear-gradient(180deg,#e9fff3,#bff0d6);border-color:#5fd3a0;color:#0b5e3d}
+.ckQ button.no{background:#f6e2dd;border-color:#e6a99d;color:#94453a}
+#ckWhy{background:#fff;border:3px solid #ffcf8d;border-radius:16px;padding:9px 11px;font:800 14px/1.3 Nunito,sans-serif;color:#5b3420;text-align:center;box-shadow:0 4px 0 rgba(200,110,40,.25)}
+#ckWhy.good{border-color:#7fdcb0}
+#ckWhy.bad{border-color:#f3a190}
+#ckBtns{display:flex;flex-wrap:wrap;gap:8px;min-height:54px}
+#ckBtns button{flex:1 1 auto;border:0;border-radius:18px;font:900 20px Nunito,sans-serif;padding:14px 10px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ffb457,#f07f1f);box-shadow:0 4px 0 #b9570a;text-shadow:0 2px 0 rgba(130,55,0,.35);touch-action:none;user-select:none;-webkit-user-select:none}
+#ckBtns button:active{transform:translateY(2px);box-shadow:0 2px 0 #b9570a}
+#ckBtns button.go{flex-basis:100%;background:linear-gradient(180deg,#8fe9bd,#22b07d);box-shadow:0 4px 0 #14865c;text-shadow:0 2px 0 rgba(0,80,50,.35)}
+#ckBtns button.sm{flex:0 0 62px;background:linear-gradient(180deg,#fff,#ffeedb);color:#a34a08;box-shadow:0 4px 0 #dba878;text-shadow:none}
+#ckBtns button.seg{font-size:15px;padding:10px 6px;background:linear-gradient(180deg,#fff,#ffeedb);color:#a34a08;box-shadow:0 4px 0 #dba878;text-shadow:none;flex:1 1 40%}
+#ckBtns button.seg.on{background:linear-gradient(180deg,#ff9d6b,#ef5a2b);color:#fff;box-shadow:0 4px 0 #a8330e}
+#ckBtns button.off{opacity:.45}
+.ckP .panel{max-width:420px;padding:18px 16px}
+.ckP p{margin:8px 0;font-weight:800;line-height:1.35}
+.ckP img,.ckP canvas.big{width:min(230px,58vw);height:auto;display:block;margin:4px auto}
+.ckP .btn2{margin-top:8px}
+#ckStars i{font-style:normal;font-size:32px}#ckStars i.off{filter:grayscale(1);opacity:.35}
+#ckPct{font:900 44px/1 Nunito,sans-serif;color:#ef6a1a;margin:4px 0}
+#ckLes{text-align:left;background:#fff6ea;border:2px solid #ffdcb0;border-radius:16px;padding:9px 12px;margin:8px 0;font:800 14px/1.35 Nunito,sans-serif;color:#5b3420}
+#ckLes b{display:block;margin-bottom:3px;color:#b5500a}
+#ckLes div{padding-left:14px;position:relative;margin-top:4px}#ckLes div:before{content:"•";position:absolute;left:2px;color:#ef7f1f}
+#ckRc .panel{text-align:left;max-width:460px}
+#ckRc .title{text-align:center;font-size:27px}
+#ckRc h3{margin:12px 0 4px;font:900 16px Nunito,sans-serif;color:#b5500a}
+#ckRc .r{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed #f0c9a4;padding:4px 0;font:800 15px/1.3 Nunito,sans-serif;color:#4a2a3a}
+#ckRc .r b{white-space:nowrap;color:#b5500a}
+#ckRc ol{margin:4px 0;padding-left:22px;font:700 15px/1.4 Nunito,sans-serif;color:#4a2a3a}#ckRc li{margin:5px 0}
+#ckRc .sub{text-align:center;font-weight:800;color:#85604a}
+#ckRc .tp{background:#fff6ea;border:2px solid #ffdcb0;border-radius:14px;padding:8px 11px;margin:8px 0;font:800 14px/1.35 Nunito,sans-serif;color:#5b3420}
+#ckImg img{width:auto;max-width:100%;max-height:56vh;border-radius:14px;border:2px solid #ffdcb0}
+@media (max-height:700px){#ckTip{font-size:16px;padding:6px 10px}#ckTip small{font-size:12px}#ckBtns button{padding:11px 8px;font-size:18px}#ckBtns{min-height:46px}.ckIng canvas{width:52px;height:52px}#cookBtn{padding:8px}}
+@media (max-width:380px){#ckPh span{font-size:10px}#ckReal{font-size:13px;padding:4px 7px}#ckX{padding:9px 9px}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -381,6 +444,7 @@ body.dare #homeBtn{display:inline-block!important}
     <button class="btn big" id="play" data-t="play"></button>
     <button id="nyBtn" class="hidden"><span data-t="nyB"></span><small data-t="nyS"></small></button>
     <button id="freeBtn"><span data-t="freeB"></span><small data-t="freeS"></small></button>
+    <button id="cookBtn"><span data-t="ckB"></span><small data-t="ckS"></small></button>
     <button id="giftBtn" class="hidden" data-t="giftB"></button>
     <div id="shopRow"><button class="btn2" id="shopBtn" data-t="shop"></button><button class="btn2" id="roomBtn" data-t="roomB"></button></div>
     <p id="bank"></p>
@@ -393,6 +457,24 @@ body.dare #homeBtn{display:inline-block!important}
   <div id="bkTip"></div>
   <div id="bkWrap"><canvas id="bkCv" width="340" height="440"></canvas></div>
   <button id="bkBtn"></button>
+</div></div>
+<div id="cook" class="hidden"><div id="ckBox">
+  <div id="ckTop"><button id="ckX"></button><div id="ckMid"><div id="ckPh"><span></span><span></span><span></span><span></span></div></div><div id="ckReal"></div></div>
+  <div id="ckTip"></div>
+  <div id="ckWrap"><canvas id="ckCv" width="340" height="400"></canvas><div id="ckDom"></div></div>
+  <div id="ckBtns"></div>
+</div></div>
+<div id="ckIn" class="screen ckP hidden"><div class="panel">
+  <div class="title" style="font-size:28px" id="ckInT"></div><canvas class="big" id="ckHero" width="600" height="480"></canvas><p id="ckInP"></p><p id="ckInB" style="color:#c27a00"></p>
+  <button class="btn big" id="ckGo"></button><button class="btn2" id="ckNew"></button><button class="btn2" id="ckSee"></button><button class="btn2" id="ckInM"></button>
+</div></div>
+<div id="ckOut" class="screen ckP hidden"><div class="panel">
+  <div class="title" style="font-size:28px" id="ckOutT"></div><canvas class="big" id="ckHero2" width="600" height="480"></canvas><div id="ckPct"></div><div id="ckStars"></div><p id="ckOutP"></p><div id="ckLes"></div><p id="ckOutC" style="font-weight:900;color:#c27a00"></p>
+  <button class="btn big" id="ckOutR"></button><a class="btn2" id="ckCourse" href="https://kasbpro.uz/konditer/" target="_blank" rel="noopener" style="display:block;box-sizing:border-box;text-decoration:none"></a><button class="btn2" id="ckAgain"></button><button class="btn2" id="ckOutM"></button>
+</div></div>
+<div id="ckRc" class="screen hidden"><div class="panel"><div id="ckRcB"></div><button class="btn big" id="ckRcS"></button><button class="btn2" id="ckRcC"></button><button class="btn2" id="ckRcX"></button></div></div>
+<div id="ckImg" class="screen ckP hidden"><div class="panel">
+  <div class="title" style="font-size:27px" id="ckImT"></div><img id="ckImgI" alt=""><button class="btn big" id="ckImD"></button><button class="btn2" id="ckImS"></button><p class="muted" id="ckImH"></p><button class="btn2" id="ckImX"></button>
 </div></div>
 <div id="ny" class="screen hidden">
   <div class="panel">
@@ -500,7 +582,7 @@ body.dare #homeBtn{display:inline-block!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-27-r8';
+window.TORT_BUILD = '2026-12-27-r9';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -1884,7 +1966,7 @@ let sponge = { q: 'shop', left: 0 }, bakeAuto = '';
 const bkN = () => endless() ? 10 : 6;
 const spongeBonus = () => SPQ[sponge.q] || 0;
 const bk = { step: 0, t: 0, more: false, done: null, items: [], mix: 0, ang: 0, wx: 170, wy: 268, px: null, k: 0, T: 6, g0: .6, g1: .82, q: '', out: 0, sm: [], beep: 0, bg: null, sz: 0, idle: 0 };
-const bcv = $('bkCv'), bx = bcv.getContext('2d');
+const bcv = $('bkCv'); let bx = bcv.getContext('2d'); // the real recipe borrows the drawing helpers
 const lerp = (a, b, k) => a + (b - a) * k, cl01 = k => Math.max(0, Math.min(1, k)), eio = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
 const lerpCol = (stops, k) => { let i = 0; while (i < stops.length - 2 && k > stops[i + 1][0]) i++; const [a, A] = stops[i], [b, B] = stops[i + 1], f = cl01((k - a) / (b - a)), p = rgbOf(A), q = rgbOf(B); return '#' + p.map((v, j) => Math.round(lerp(v, q[j], f)).toString(16).padStart(2, '0')).join(''); };
 function noise(dur, vol, freq) { if (!AC) return; try { const n = AC.sampleRate * dur | 0, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol; s.connect(f).connect(g).connect(OUT); s.start(); } catch (e) {} }
@@ -2326,7 +2408,501 @@ $('dAgain').onclick = startDare; $('dReply').onclick = () => { leaveDare(); star
 $('dRes').onclick = async () => { const msg = t('dMsgR')[0] + dare.pct + t('dMsgR')[1], url = DBASE + '#c=' + dare.code; if (navigator.share) { try { await navigator.share({ title: t('title'), text: msg, url }); } catch (e) {} } else tgOpen(msg, url); };
 $('dareBox').onclick = () => { if (state === 'dare') $('dareZoom').classList.remove('hidden'); }; $('dareZoom').onclick = () => $('dareZoom').classList.add('hidden');
 async function dareFromLink() { const m = (location.hash || '').match(/^#c=([\w-]+)/); if (!m || !dareCan()) return false; if (await openDare(m[1])) return true; $('dayNote').textContent = t('dBad'); return false; }
-addEventListener('hashchange', () => { if (state !== 'play' && state !== 'bake') { document.body.classList.remove('dare'); dareFromLink(); } });
+addEventListener('hashchange', () => { if (state !== 'play' && state !== 'bake' && state !== 'cook') { document.body.classList.remove('dare'); dareFromLink(); } });
+// ---------- 27 Dec: "Real recipe": the player learns to bake a real cake; amounts, temperatures and times are real, only the clock runs fast ----------
+// The recipe (Napoleon, 8 layers of 22 cm) is checked against several published ones; the cream is the one from our confectioner course x1.5.
+const CKT = {
+ru: { btn: '📖 Настоящий рецепт', btnS: 'учимся печь торт «Наполеон»', inT: 'Настоящий рецепт', inP: 'Испеките «Наполеон» как на настоящей кухне: те же продукты, граммы и градусы. Только часы здесь идут за секунды.', inG: 'Начать печь', inC: 'Продолжить', inN: 'Начать сначала', inR: '📄 Посмотреть рецепт', best: 'Лучший результат: ', x: '‹ Меню',
+  ph: ['Тесто', 'Крем', 'Коржи', 'Сборка'], real: 'на кухне', h: ' ч', m: ' мин', next: 'Дальше', start: 'Поехали', done: 'Готово', pour: 'Держите: сыпать', pourW: 'Держите: лить', need: 'Нужно ', g: ' г', ml: ' мл', more: 'Не хватает: ', less: 'Лишнее: ', exact: 'Точно!', near: 'Почти точно', pass: 'Прошло ', of: ' из ', thick: 'Толщина ', mm: ' мм', layer: 'Корж ', out: 'Достать!', off: 'Снять с огня', on: 'Включить духовку', el: '⚡ Электрическая', gas: '🔥 Газовая', boilT: 'Кипит! Прошло ', deg: ' °C',
+  ing: { flour: 'Мука', butter: 'Масло 82,5 %', egg: 'Яйцо', water: 'Ледяная вода', vinegar: 'Уксус 9 %', salt: 'Соль', yeast: 'Дрожжи', sugar: 'Сахар', marg: 'Маргарин', milk: 'Молоко', yolk: 'Желтки', starch: 'Крахмал', gelatin: 'Желатин', white: 'Белки', water2: 'Вода', butter2: 'Масло 82,5 %' },
+  amt: { flour: '400 г', butter: '250 г', egg: '1 шт.', water: '100 мл', vinegar: '1 ст. ложка', salt: '½ ч. ложки', milk: '750 мл', yolk: '6 шт.', sugar: '180 г', starch: '60 г', butter2: '45 г' },
+  bad: { yeast: 'Дрожжи не нужны: слои поднимает пар, который выходит из теста и холодного масла.', sugar: 'Сахар в это тесто не кладут: тонкий корж с ним быстро подгорит. Сладким будет крем.', marg: 'С маргарином вкус будет не тот. Для «Наполеона» берут сливочное масло 82,5 %.', gelatin: 'Желатин не нужен: крем густеет от крахмала и желтков.', white: 'Белки в этот крем не идут. Уберите их в холодильник: из них получится безе.', water2: 'Вода сделает крем жидким. Он варится на молоке.' },
+  s: {
+    pick1: ['Возьмите продукты для теста', 'Нужны шесть, лишние не берите'],
+    flour: ['Отмерьте муку: 400 г', 'Точный вес важнее стакана: в стакан входит то 130, то 160 г'],
+    water: ['Отмерьте ледяную воду: 100 мл', 'Холодная вода не даст маслу растаять'],
+    cold: ['Какое масло взять?', 'От этого зависит, будут ли слои'],
+    rub: ['Порубите масло с мукой', 'Водите ножом, пока не получится крошка'],
+    mix: ['Добавьте яйцо, воду с солью и уксус', 'Нажимайте на продукты, потом соберите тесто в ком'],
+    knead: ['Тесто собралось. Что дальше?', ''],
+    split: ['Разделите тесто на 8 частей', 'Нажимайте: пополам, ещё раз и ещё раз. Шарик весит примерно 100 г'],
+    pick2: ['Тесто отдыхает в холоде 1 час', 'А мы пока варим крем. Возьмите для него пять продуктов'],
+    milk: ['Отмерьте молоко: 750 мл', 'На весь торт в 8 коржей'],
+    sugar: ['Отмерьте сахар: 180 г', ''],
+    yolk: ['Отделите 6 желтков', 'Нажимайте на яйца. В крем идут только желтки'],
+    whisk: ['Разотрите желтки с сахаром и крахмалом', 'Водите венчиком, чтобы не осталось комочков'],
+    pour: ['Как влить горячее молоко в желтки?', ''],
+    boil: ['Варите крем и всё время мешайте', 'После закипания нужна ещё 1 минута, потом снимайте'],
+    film: ['Вмешайте масло и накройте плёнкой', 'Плёнку кладут прямо на крем, тогда не будет корки'],
+    cool: ['Крем остывает, тесто отдыхает', 'В холоде масло снова твердеет, и тесто легко раскатать'],
+    roll: ['Раскатайте корж до 2 мм', 'Водите скалкой. Обрежьте по тарелке 22 см, обрезки оставьте'],
+    prick: ['Наколите корж вилкой', 'Через дырочки выйдет пар, и корж не вздуется пузырём'],
+    oven: ['Какая у вас духовка? Поставьте температуру', ''],
+    heat: ['Духовка прогревается', 'В холодной духовке масло вытечет, и слоёв не будет'],
+    bake: ['Достаньте корж золотистым', 'Одному коржу нужно 5–7 минут. Смотрите на цвет'],
+    bake7: ['Печём ещё 7 коржей и обрезки', 'Остальные шарики ждут очереди в холодильнике'],
+    build: ['Соберите торт', 'Нажимайте: корж, крем, снова корж. На каждый примерно 120 г крема'],
+    crumb: ['Обсыпьте торт крошкой', 'Крошка из обрезков. Водите по верху и бокам'],
+    night: ['Торт пропитывается ночь', 'В холодильнике коржи впитают крем и станут мягкими'],
+    cut: ['Готово! Отрежьте кусочек', 'Проведите ножом сверху вниз'] },
+  ovS: { el: 'Верх и низ: 200 °C. С вентилятором ставьте 180 °C. Средний уровень', gas: 'Деления на ручке у всех плит разные: смотрите паспорт плиты или термометр. Средний уровень' },
+  ovLow: 'Маловато: масло вытечет раньше, чем корж схватится. Для «Наполеона» нужно 200 °C.', ovHigh: 'Слишком жарко: тонкий корж сгорит за пару минут. Нужно 200 °C.',
+  q: { cold: [['Ледяное, из холодильника', 'Верно. Кусочки холодного масла тают уже в духовке, пар раздвигает тесто, и получаются слои.'], ['Мягкое, комнатное', 'Мягкое масло впитается в муку, и корж выйдет песочным, без слоёв. Нужно ледяное.'], ['Растопленное', 'С растопленным маслом слоёв не будет. Нужно ледяное.']],
+    knead: [['Разделить и убрать в холод', 'Верно. Чем меньше трогаете тесто руками, тем нежнее коржи.'], ['Месить ещё 10 минут', 'От долгого замеса тесто станет резиновым, а масло растает. Его только собирают в ком и убирают в холод.'], ['Сразу раскатывать', 'Тёплое тесто липнет и рвётся. Сначала его убирают в холод на час.']],
+    pour: [['Тонкой струйкой, всё время мешая', 'Верно. Так желтки прогреются постепенно и не свернутся.'], ['Всё сразу', 'От кипятка желтки сварятся хлопьями. Лить нужно тонкой струйкой и мешать.'], ['Подождать и влить холодным', 'С холодным молоком крем варится дольше и чаще пристаёт ко дну. Горячее вливают тонкой струйкой.']] },
+  bkQ: { gold: 'Золотистый корж! Так и надо', pale: 'Рано: корж бледный и сыроватый внутри. Ему нужно 5–7 минут', burnt: 'Передержали: корж подгорел и горчит. Ему нужно 5–7 минут' },
+  boQ: { good: 'Крем густой и гладкий!', early: 'Рано: крахмал не проварился, крем останется жидким', late: 'Передержали: крем пристал ко дну', lump: 'Когда крем не мешают, в нём появляются комки' },
+  les: { pick1: 'В тесто идут только мука, масло, яйцо, вода, уксус и соль.', pick2: 'В крем идут молоко, желтки, сахар, крахмал и масло.', meas: 'Продукты лучше взвешивать: на кухонных весах ошибиться трудно.', cold: 'Масло для теста берите ледяное.', knead: 'Не месите тесто долго: соберите в ком и уберите в холод на час.', pour: 'Горячее молоко вливайте в желтки тонкой струйкой и мешайте.', boil: 'Крем варите, всё время мешая, и ещё 1 минуту после закипания.', oven: 'Температура для коржей: 200 °C, с вентилятором 180 °C.', bake: 'Корж печётся 5–7 минут, до золотистого цвета.' },
+  outT: ['Попробуйте ещё раз!', 'Уже съедобно!', 'Очень вкусно!', 'Настоящий кондитер!'], outP: 'Настоящий «Наполеон» займёт около 3 часов и ночь в холодильнике. Вы уже знаете, как его печь.', lesT: 'Что запомнить', lesOk: 'Ни одной ошибки. Можно печь дома!', coins: 'В копилку: +', coin: ' монет', rc: '📄 Рецепт: сохранить', again: 'Испечь ещё раз', menu: 'В меню', course: '🎓 Бесплатный курс кондитера',
+  rcSave: '💾 Скачать картинкой', rcCopy: '📋 Скопировать текстом', rcCopied: '✓ Рецепт скопирован', back: 'Назад', imT: 'Рецепт готов', imSave: '💾 Скачать', imShare: '📤 Отправить', imHelp: 'Не скачивается? Нажмите на картинку и подержите.',
+  R: { t: 'Торт «Наполеон»', sub: '8 коржей по 22 см, около 12 кусков. Примерно 3 часа работы и ночь в холодильнике.', d: 'Тесто', c: 'Крем', o: 'Духовка', st: 'Как готовить', tp: 'Полезно знать', foot: 'Тортик-студия',
+    dl: [['Мука', '400 г'], ['Сливочное масло 82,5 %, ледяное', '250 г'], ['Яйцо', '1 шт.'], ['Ледяная вода', '100 мл'], ['Уксус 9 %', '1 ст. ложка'], ['Соль', '½ ч. ложки']],
+    cl: [['Молоко', '750 мл'], ['Желтки', '6 шт.'], ['Сахар', '180 г'], ['Кукурузный крахмал', '60 г'], ['Сливочное масло', '45 г']],
+    ol: [['Электрическая, верх и низ', '200 °C'], ['Электрическая с вентилятором', '180 °C'], ['Газовая, по термометру', '200 °C'], ['Прогреть заранее', '15–20 минут'], ['Один корж, средний уровень', '5–7 минут']],
+    on: 'У газовых плит деления на ручке разные. Сколько градусов даёт каждое, смотрите в паспорте плиты, а надёжнее поставить внутрь кухонный термометр. Жар там идёт снизу: следите за низом коржа и разверните противень, если край темнеет.',
+    sl: ['Порубите ледяное масло с мукой ножом, пока не получится крошка.', 'Соль растворите в воде, добавьте яйцо и уксус. Влейте в крошку и быстро соберите тесто в ком. Долго не месите. Если рассыпается, добавьте ложку воды.', 'Разделите на 8 шариков, примерно по 100 г. Накройте и уберите в холодильник на 1 час.', 'Пока тесто отдыхает, сварите крем. Разотрите желтки с сахаром и крахмалом. Молоко доведите почти до кипения и влейте в желтки тонкой струйкой, всё время мешая.', 'Верните на средний огонь. Мешайте, пока крем не загустеет, и ещё 1 минуту после закипания. Снимите, вмешайте масло, накройте плёнкой прямо по крему и остудите.', 'Раскатайте шарик на пергаменте до 2 мм, обрежьте по тарелке 22 см, наколите вилкой. Обрезки положите рядом.', 'Пеките в горячей духовке 5–7 минут, до золотистого цвета. Остальные шарики держите в холоде. Так испеките все 8 коржей.', 'Остывшие коржи промажьте кремом, примерно по 120 г на каждый. Остаток пойдёт на бока.', 'Раскрошите обрезки и обсыпьте торт. Уберите в холодильник на ночь.'],
+    tl: ['Заварной крем портится быстро. Соберите торт вечером, держите в холодильнике и съешьте на следующий день.', 'Из оставшихся белков испеките безе.'] } },
+uz: { btn: '📖 Haqiqiy retsept', btnS: '«Napoleon» torti pishirishni o‘rganamiz', inT: 'Haqiqiy retsept', inP: '«Napoleon»ni haqiqiy oshxonadagidek pishiring: masalliqlar, grammlar va graduslar haqiqiy. Faqat soat bu yerda soniyalarda o‘tadi.', inG: 'Pishirishni boshlash', inC: 'Davom etish', inN: 'Boshidan boshlash', inR: '📄 Retseptni ko‘rish', best: 'Eng yaxshi natija: ', x: '‹ Menyu',
+  ph: ['Xamir', 'Krem', 'Korjlar', 'Yig‘ish'], real: 'oshxonada', h: ' soat', m: ' daq', next: 'Davom etish', start: 'Boshladik', done: 'Tayyor', pour: 'Bosib turing: sepish', pourW: 'Bosib turing: quyish', need: 'Kerak: ', g: ' g', ml: ' ml', more: 'Yetmayapti: ', less: 'Ortiqcha: ', exact: 'Aniq!', near: 'Deyarli aniq', pass: 'O‘tdi: ', of: ' / ', thick: 'Qalinligi ', mm: ' mm', layer: 'Korj ', out: 'Oling!', off: 'Olovdan olish', on: 'Pechni yoqish', el: '⚡ Elektr', gas: '🔥 Gaz', boilT: 'Qaynadi! O‘tdi: ', deg: ' °C',
+  ing: { flour: 'Un', butter: 'Sariyog‘ 82,5 %', egg: 'Tuxum', water: 'Muzdek suv', vinegar: 'Sirka 9 %', salt: 'Tuz', yeast: 'Xamirturush', sugar: 'Shakar', marg: 'Margarin', milk: 'Sut', yolk: 'Tuxum sarig‘i', starch: 'Kraxmal', gelatin: 'Jelatin', white: 'Tuxum oqi', water2: 'Suv', butter2: 'Sariyog‘ 82,5 %' },
+  amt: { flour: '400 g', butter: '250 g', egg: '1 dona', water: '100 ml', vinegar: '1 osh qoshiq', salt: '½ choy qoshiq', milk: '750 ml', yolk: '6 dona', sugar: '180 g', starch: '60 g', butter2: '45 g' },
+  bad: { yeast: 'Xamirturush kerak emas: qatlamlarni xamir va sovuq sariyog‘dan chiqqan bug‘ ko‘taradi.', sugar: 'Bu xamirga shakar solinmaydi: yupqa korj tez kuyadi. Shirinlikni krem beradi.', marg: 'Margarin bilan ta’mi boshqacha bo‘ladi. «Napoleon» uchun 82,5 % sariyog‘ olinadi.', gelatin: 'Jelatin kerak emas: krem kraxmal va sariqdan quyuqlashadi.', white: 'Oqi bu kremga solinmaydi. Muzlatkichga qo‘ying: undan beze chiqadi.', water2: 'Suv kremni suyultiradi. U sutda pishiriladi.' },
+  s: {
+    pick1: ['Xamir uchun masalliqlarni oling', 'Oltitasi kerak, ortiqchasini olmang'],
+    flour: ['Unni o‘lchang: 400 g', 'Tarozi stakandan aniqroq: bir stakanga goh 130, goh 160 g sig‘adi'],
+    water: ['Muzdek suvni o‘lchang: 100 ml', 'Sovuq suv sariyog‘ning erishiga yo‘l qo‘ymaydi'],
+    cold: ['Qanday sariyog‘ olamiz?', 'Qatlamlar shunga bog‘liq'],
+    rub: ['Sariyog‘ni un bilan to‘g‘rang', 'Pichoqni yuriting, uvoq bo‘lguncha'],
+    mix: ['Tuxum, tuzli suv va sirka qo‘shing', 'Masalliqlarni bosing, keyin xamirni yig‘ing'],
+    knead: ['Xamir yig‘ildi. Endi-chi?', ''],
+    split: ['Xamirni 8 bo‘lakka bo‘ling', 'Bosing: ikkiga, yana va yana. Har bir zuvala taxminan 100 g'],
+    pick2: ['Xamir sovuqda 1 soat dam oladi', 'Shu payt krem pishiramiz. Unga beshta masalliq oling'],
+    milk: ['Sutni o‘lchang: 750 ml', '8 korjli butun tortga'],
+    sugar: ['Shakarni o‘lchang: 180 g', ''],
+    yolk: ['6 ta tuxum sarig‘ini ajrating', 'Tuxumlarni bosing. Kremga faqat sarig‘i solinadi'],
+    whisk: ['Sariqni shakar va kraxmal bilan aralashtiring', 'Qumaloq qolmasligi uchun ko‘pirtirgichni aylantiring'],
+    pour: ['Issiq sutni sariqqa qanday quyamiz?', ''],
+    boil: ['Kremni pishiring va to‘xtovsiz aralashtiring', 'Qaynagach yana 1 daqiqa, keyin olovdan oling'],
+    film: ['Sariyog‘ qo‘shing va plyonka yoping', 'Plyonka kremning ustiga tegib tursin, shunda qobiq bo‘lmaydi'],
+    cool: ['Krem soviydi, xamir dam oladi', 'Sovuqda sariyog‘ yana qotadi va xamir oson yoyiladi'],
+    roll: ['Korjni 2 mm qilib yoying', 'O‘qlovni yuriting. 22 sm likopcha bilan kesing, qirqimlarni qoldiring'],
+    prick: ['Korjni sanchqi bilan teshing', 'Teshiklardan bug‘ chiqadi va korj shishib ketmaydi'],
+    oven: ['Pechingiz qanaqa? Haroratni qo‘ying', ''],
+    heat: ['Pech qizimoqda', 'Sovuq pechda sariyog‘ oqib ketadi va qatlam bo‘lmaydi'],
+    bake: ['Korjni tillarang bo‘lganda oling', 'Bitta korjga 5–7 daqiqa kerak. Rangiga qarang'],
+    bake7: ['Yana 7 ta korj va qirqimlarni pishiramiz', 'Qolgan zuvalalar muzlatkichda navbat kutadi'],
+    build: ['Tortni yig‘ing', 'Bosing: korj, krem, yana korj. Har biriga taxminan 120 g krem'],
+    crumb: ['Tortga uvoq seping', 'Uvoq qirqimlardan. Ustidan va yonidan yuriting'],
+    night: ['Tort bir kecha shimiladi', 'Muzlatkichda korjlar kremni shimib, yumshoq bo‘ladi'],
+    cut: ['Tayyor! Bir bo‘lak kesing', 'Pichoqni tepadan pastga yuriting'] },
+  ovS: { el: 'Tepa va past: 200 °C. Ventilyator bilan 180 °C qo‘ying. O‘rta qavat', gas: 'Dastakdagi bo‘linmalar har bir plitada har xil: plita pasportiga yoki termometrga qarang. O‘rta qavat' },
+  ovLow: 'Kam: korj qotguncha sariyog‘ oqib ketadi. «Napoleon» uchun 200 °C kerak.', ovHigh: 'Juda issiq: yupqa korj ikki daqiqada kuyadi. 200 °C kerak.',
+  q: { cold: [['Muzdek, muzlatkichdan', 'To‘g‘ri. Sovuq sariyog‘ bo‘laklari pechda eriydi, bug‘ xamirni ko‘taradi va qatlamlar chiqadi.'], ['Yumshoq, xona haroratida', 'Yumshoq sariyog‘ unga singib ketadi va korj qatlamsiz chiqadi. Muzdek kerak.'], ['Eritilgan', 'Eritilgan sariyog‘ bilan qatlam bo‘lmaydi. Muzdek kerak.']],
+    knead: [['Bo‘lib, sovuqqa qo‘yish', 'To‘g‘ri. Xamirga qo‘l qancha kam tegsa, korj shuncha mayin bo‘ladi.'], ['Yana 10 daqiqa qorish', 'Uzoq qorilsa, xamir rezinadek bo‘ladi, sariyog‘ esa eriydi. Uni faqat yig‘ib, sovuqqa qo‘yishadi.'], ['Darrov yoyish', 'Iliq xamir yopishadi va yirtiladi. Avval bir soat sovuqqa qo‘yiladi.']],
+    pour: [['Ingichka qilib, to‘xtovsiz aralashtirib', 'To‘g‘ri. Shunda sariq sekin isiydi va ivib qolmaydi.'], ['Hammasini birdan', 'Qaynoq sutdan sariq ivib qoladi. Ingichka qilib quyib, aralashtirish kerak.'], ['Sovutib, keyin quyish', 'Sovuq sut bilan krem uzoqroq pishadi va tagiga ko‘proq yopishadi. Issig‘i ingichka qilib quyiladi.']] },
+  bkQ: { gold: 'Tillarang korj! Xuddi shunday kerak', pale: 'Erta: korj oqish, ichi xomroq. Unga 5–7 daqiqa kerak', burnt: 'Ko‘p turdi: korj kuydi va achchiq bo‘ldi. Unga 5–7 daqiqa kerak' },
+  boQ: { good: 'Krem quyuq va silliq!', early: 'Erta: kraxmal pishmadi, krem suyuq qoladi', late: 'Ko‘p turdi: krem tagiga yopishdi', lump: 'Krem aralashtirilmasa, qumaloq bo‘lib qoladi' },
+  les: { pick1: 'Xamirga faqat un, sariyog‘, tuxum, suv, sirka va tuz solinadi.', pick2: 'Kremga sut, tuxum sarig‘i, shakar, kraxmal va sariyog‘ solinadi.', meas: 'Masalliqlarni tarozida o‘lchang: shunda adashish qiyin.', cold: 'Xamir uchun sariyog‘ muzdek bo‘lsin.', knead: 'Xamirni uzoq qormang: yig‘ib, bir soat sovuqqa qo‘ying.', pour: 'Issiq sutni sariqqa ingichka qilib quying va aralashtiring.', boil: 'Kremni to‘xtovsiz aralashtirib, qaynagach yana 1 daqiqa pishiring.', oven: 'Korj uchun harorat: 200 °C, ventilyator bilan 180 °C.', bake: 'Korj 5–7 daqiqa, tillarang bo‘lguncha pishadi.' },
+  outT: ['Yana bir urinib ko‘ring!', 'Yesa bo‘ladi!', 'Juda mazali!', 'Haqiqiy qandolatchi!'], outP: 'Haqiqiy «Napoleon»ga taxminan 3 soat va muzlatkichda bir kecha ketadi. Uni pishirishni endi bilasiz.', lesT: 'Eslab qoling', lesOk: 'Bitta ham xato yo‘q. Uyda pishirsa bo‘ladi!', coins: 'Cho‘chqachaga: +', coin: ' tanga', rc: '📄 Retsept: saqlash', again: 'Yana pishirish', menu: 'Menyuga', course: '🎓 Bepul qandolatchi kursi',
+  rcSave: '💾 Rasm qilib yuklab olish', rcCopy: '📋 Matnni nusxalash', rcCopied: '✓ Retsept nusxalandi', back: 'Orqaga', imT: 'Retsept tayyor', imSave: '💾 Yuklab olish', imShare: '📤 Yuborish', imHelp: 'Yuklanmayaptimi? Rasmni bosib turing.',
+  R: { t: '«Napoleon» torti', sub: '22 sm li 8 ta korj, taxminan 12 bo‘lak. 3 soatcha ish va muzlatkichda bir kecha.', d: 'Xamir', c: 'Krem', o: 'Pech', st: 'Tayyorlash', tp: 'Bilib qo‘ying', foot: 'Tort studiyasi',
+    dl: [['Un', '400 g'], ['Sariyog‘ 82,5 %, muzdek', '250 g'], ['Tuxum', '1 dona'], ['Muzdek suv', '100 ml'], ['Sirka 9 %', '1 osh qoshiq'], ['Tuz', '½ choy qoshiq']],
+    cl: [['Sut', '750 ml'], ['Tuxum sarig‘i', '6 dona'], ['Shakar', '180 g'], ['Makkajo‘xori kraxmali', '60 g'], ['Sariyog‘', '45 g']],
+    ol: [['Elektr, tepa va past', '200 °C'], ['Elektr, ventilyator bilan', '180 °C'], ['Gaz, termometr bo‘yicha', '200 °C'], ['Oldindan qizdirish', '15–20 daqiqa'], ['Bitta korj, o‘rta qavat', '5–7 daqiqa']],
+    on: 'Gaz plitalarida dastakdagi bo‘linmalar har xil. Har biri necha gradusligini plita pasportidan qarang, ichiga oshxona termometri qo‘yish esa ishonchliroq. U yerda issiq pastdan keladi: korjning tagiga qarab turing, cheti qoraysa, patnisni aylantiring.',
+    sl: ['Muzdek sariyog‘ni un bilan pichoqda to‘g‘rab, uvoq holiga keltiring.', 'Tuzni suvda eriting, tuxum va sirka qo‘shing. Uvoqqa quyib, xamirni tez yig‘ing. Uzoq qormang. Sochilib ketsa, bir qoshiq suv qo‘shing.', 'Taxminan 100 g dan 8 ta zuvalaga bo‘ling. Ustini yopib, 1 soat muzlatkichga qo‘ying.', 'Xamir dam olguncha krem pishiring. Sariqni shakar va kraxmal bilan aralashtiring. Sutni qaynash darajasigacha isiting va to‘xtovsiz aralashtirib, sariqqa ingichka qilib quying.', 'O‘rta olovga qaytaring. Quyuqlashguncha va qaynagach yana 1 daqiqa aralashtiring. Olovdan olib, sariyog‘ qo‘shing, plyonkani kremning ustiga tegizib yoping va soviting.', 'Zuvalani pergamentda 2 mm qilib yoying, 22 sm likopcha bilan kesing, sanchqi bilan teshing. Qirqimlarni yoniga qo‘ying.', 'Qizigan pechda 5–7 daqiqa, tillarang bo‘lguncha pishiring. Qolgan zuvalalarni sovuqda saqlang. Shu tarzda 8 ta korj pishiring.', 'Sovigan korjlarga taxminan 120 g dan krem surting. Qolgani yon tomonlariga ketadi.', 'Qirqimlarni uvoqlab, tortga seping. Bir kechaga muzlatkichga qo‘ying.'],
+    tl: ['Qaynatilgan krem tez buziladi. Tortni kechqurun yig‘ing, muzlatkichda saqlang va ertasi kuni yeb qo‘ying.', 'Ortgan oqidan beze pishiring.'] } },
+en: { btn: '📖 Real recipe', btnS: 'learn to bake a Napoleon cake', inT: 'Real recipe', inP: 'Bake a Napoleon as in a real kitchen: real ingredients, grams and degrees. Only the clock runs in seconds.', inG: 'Start baking', inC: 'Continue', inN: 'Start over', inR: '📄 See the recipe', best: 'Best result: ', x: '‹ Menu',
+  ph: ['Dough', 'Cream', 'Layers', 'Assembly'], real: 'in the kitchen', h: ' h', m: ' min', next: 'Next', start: 'Go', done: 'Done', pour: 'Hold to pour', pourW: 'Hold to pour', need: 'Need ', g: ' g', ml: ' ml', more: 'Still missing: ', less: 'Too much: ', exact: 'Spot on!', near: 'Close enough', pass: 'Passed: ', of: ' of ', thick: 'Thickness ', mm: ' mm', layer: 'Layer ', out: 'Take it out!', off: 'Off the heat', on: 'Turn the oven on', el: '⚡ Electric', gas: '🔥 Gas', boilT: 'Boiling! Passed: ', deg: ' °C',
+  ing: { flour: 'Flour', butter: 'Butter 82%', egg: 'Egg', water: 'Ice water', vinegar: 'Vinegar 9%', salt: 'Salt', yeast: 'Yeast', sugar: 'Sugar', marg: 'Margarine', milk: 'Milk', yolk: 'Egg yolks', starch: 'Cornstarch', gelatin: 'Gelatin', white: 'Egg whites', water2: 'Water', butter2: 'Butter 82%' },
+  amt: { flour: '400 g', butter: '250 g', egg: '1', water: '100 ml', vinegar: '1 tbsp', salt: '½ tsp', milk: '750 ml', yolk: '6', sugar: '180 g', starch: '60 g', butter2: '45 g' },
+  bad: { yeast: 'No yeast here: the layers are lifted by steam from the dough and the cold butter.', sugar: 'No sugar in this dough: a thin layer would burn quickly. The cream makes it sweet.', marg: 'Margarine changes the taste. A Napoleon needs real butter.', gelatin: 'No gelatin: starch and yolks thicken this cream.', white: 'Whites do not go into this cream. Keep them in the fridge for meringue.', water2: 'Water would make the cream thin. It is cooked with milk.' },
+  s: {
+    pick1: ['Take the ingredients for the dough', 'You need six, leave the rest'],
+    flour: ['Measure the flour: 400 g', 'Scales beat a cup: a cup can hold 130 g or 160 g'],
+    water: ['Measure the ice water: 100 ml', 'Cold water keeps the butter from melting'],
+    cold: ['Which butter do you take?', 'The layers depend on it'],
+    rub: ['Chop the butter into the flour', 'Move the knife until you get crumbs'],
+    mix: ['Add the egg, salted water and vinegar', 'Tap the ingredients, then gather the dough'],
+    knead: ['The dough came together. What next?', ''],
+    split: ['Divide the dough into 8', 'Tap: in half, again and again. Each ball weighs about 100 g'],
+    pick2: ['The dough rests in the cold for 1 hour', 'Meanwhile we cook the cream. Take five ingredients'],
+    milk: ['Measure the milk: 750 ml', 'For the whole cake of 8 layers'],
+    sugar: ['Measure the sugar: 180 g', ''],
+    yolk: ['Separate 6 yolks', 'Tap the eggs. Only yolks go into the cream'],
+    whisk: ['Whisk the yolks with sugar and starch', 'Move the whisk until there are no lumps'],
+    pour: ['How do you add hot milk to the yolks?', ''],
+    boil: ['Cook the cream and keep stirring', 'Once it boils, give it 1 more minute, then take it off'],
+    film: ['Stir in the butter and cover with film', 'The film touches the cream, so no skin forms'],
+    cool: ['The cream cools, the dough rests', 'In the cold the butter hardens again and the dough rolls easily'],
+    roll: ['Roll the layer to 2 mm', 'Move the pin. Trim it around a 22 cm plate, keep the scraps'],
+    prick: ['Prick the layer with a fork', 'Steam escapes through the holes, so it stays flat'],
+    oven: ['Which oven do you have? Set the heat', ''],
+    heat: ['The oven is heating up', 'In a cold oven the butter leaks out and there are no layers'],
+    bake: ['Take the layer out when golden', 'One layer needs 5–7 minutes. Watch the colour'],
+    bake7: ['Baking 7 more layers and the scraps', 'The other balls wait in the fridge'],
+    build: ['Build the cake', 'Tap: layer, cream, layer again. About 120 g of cream on each'],
+    crumb: ['Cover the cake with crumbs', 'The crumbs are the scraps. Move over the top and sides'],
+    night: ['The cake soaks overnight', 'In the fridge the layers take in the cream and turn soft'],
+    cut: ['Ready! Cut a slice', 'Move the knife from top to bottom'] },
+  ovS: { el: 'Top and bottom heat: 200 °C. With a fan set 180 °C. Middle shelf', gas: 'Marks on the knob differ from stove to stove: check the manual or an oven thermometer. Middle shelf' },
+  ovLow: 'Too low: the butter leaks out before the layer sets. A Napoleon needs 200 °C.', ovHigh: 'Too hot: a thin layer burns in a couple of minutes. You need 200 °C.',
+  q: { cold: [['Ice cold, from the fridge', 'Right. Bits of cold butter melt only in the oven, steam lifts the dough, and you get layers.'], ['Soft, at room temperature', 'Soft butter soaks into the flour and there are no layers. It must be ice cold.'], ['Melted', 'Melted butter gives no layers. It must be ice cold.']],
+    knead: [['Divide it and chill', 'Right. The less you handle the dough, the more tender the layers.'], ['Knead for 10 more minutes', 'Long kneading makes it rubbery and melts the butter. Just gather it and chill.'], ['Roll it right away', 'Warm dough sticks and tears. Chill it for an hour first.']],
+    pour: [['In a thin stream, stirring all the time', 'Right. The yolks warm up slowly and do not curdle.'], ['All at once', 'Hot milk would scramble the yolks. Pour a thin stream and stir.'], ['Wait and pour it cold', 'With cold milk the cream cooks longer and sticks more. Pour it hot in a thin stream.']] },
+  bkQ: { gold: 'A golden layer! Just right', pale: 'Too early: pale and a bit raw inside. It needs 5–7 minutes', burnt: 'Too long: it burnt and tastes bitter. It needs 5–7 minutes' },
+  boQ: { good: 'The cream is thick and smooth!', early: 'Too early: the starch is not cooked, the cream stays thin', late: 'Too long: the cream stuck to the bottom', lump: 'Without stirring the cream turns lumpy' },
+  les: { pick1: 'The dough takes only flour, butter, egg, water, vinegar and salt.', pick2: 'The cream takes milk, yolks, sugar, starch and butter.', meas: 'Weigh your ingredients: scales make it hard to go wrong.', cold: 'Use ice-cold butter for the dough.', knead: 'Do not knead for long: gather the dough and chill it for an hour.', pour: 'Pour hot milk into the yolks in a thin stream, stirring.', boil: 'Keep stirring the cream, and give it 1 more minute after it boils.', oven: 'The heat for the layers: 200 °C, or 180 °C with a fan.', bake: 'A layer bakes for 5–7 minutes, until golden.' },
+  outT: ['Try again!', 'Already edible!', 'Delicious!', 'A real pastry chef!'], outP: 'A real Napoleon takes about 3 hours and a night in the fridge. Now you know how to bake it.', lesT: 'Remember', lesOk: 'Not a single mistake. You can bake it at home!', coins: 'Piggy bank: +', coin: ' coins', rc: '📄 Save the recipe', again: 'Bake it again', menu: 'Menu', course: '🎓 Free pastry course',
+  rcSave: '💾 Download as a picture', rcCopy: '📋 Copy as text', rcCopied: '✓ Recipe copied', back: 'Back', imT: 'The recipe is ready', imSave: '💾 Download', imShare: '📤 Share', imHelp: 'Not downloading? Press and hold the picture.',
+  R: { t: 'Napoleon cake', sub: '8 layers of 22 cm, about 12 slices. Around 3 hours of work and a night in the fridge.', d: 'Dough', c: 'Cream', o: 'Oven', st: 'Method', tp: 'Good to know', foot: 'Cake Studio',
+    dl: [['Flour', '400 g'], ['Butter 82%, ice cold', '250 g'], ['Egg', '1'], ['Ice water', '100 ml'], ['Vinegar 9%', '1 tbsp'], ['Salt', '½ tsp']],
+    cl: [['Milk', '750 ml'], ['Egg yolks', '6'], ['Sugar', '180 g'], ['Cornstarch', '60 g'], ['Butter', '45 g']],
+    ol: [['Electric, top and bottom', '200 °C'], ['Electric with a fan', '180 °C'], ['Gas, by thermometer', '200 °C'], ['Preheat', '15–20 minutes'], ['One layer, middle shelf', '5–7 minutes']],
+    on: 'Marks on gas stoves differ. The stove manual says how many degrees each one gives; an oven thermometer is more reliable. The heat comes from below: watch the bottom of the layer and turn the tray if an edge darkens.',
+    sl: ['Chop the ice-cold butter into the flour with a knife until you get crumbs.', 'Dissolve the salt in the water, add the egg and vinegar. Pour into the crumbs and quickly gather the dough. Do not knead for long. If it falls apart, add a spoon of water.', 'Divide into 8 balls of about 100 g. Cover and chill for 1 hour.', 'Meanwhile cook the cream. Whisk the yolks with the sugar and starch. Heat the milk almost to a boil and pour it into the yolks in a thin stream, stirring all the time.', 'Return to medium heat. Stir until thick and for 1 more minute after it boils. Take it off, stir in the butter, cover with film touching the cream and cool.', 'Roll a ball on baking paper to 2 mm, trim around a 22 cm plate, prick with a fork. Put the scraps beside it.', 'Bake in a hot oven for 5–7 minutes until golden. Keep the other balls cold. Bake all 8 layers this way.', 'Spread the cooled layers with cream, about 120 g each. The rest goes on the sides.', 'Crumble the scraps and cover the cake. Leave it in the fridge overnight.'],
+    tl: ['Custard spoils fast. Build the cake in the evening, keep it in the fridge and eat it the next day.', 'Bake meringue from the leftover whites.'] } }
+};
+const CT = k => { const o = CKT[lang] || CKT.ru; return o[k]; };
+['ru', 'uz', 'en'].forEach(l => Object.assign(T[l], { ckB: CKT[l].btn, ckS: CKT[l].btnS }));
+// ph: 0 dough, 1 cream, 2 layers, 3 assembly; min: real minutes the step takes; w: weight in the score
+const CKS = [
+  { id: 'pick1', k: 'pick', ph: 0, min: 3, w: 1, ok: ['flour', 'butter', 'egg', 'water', 'vinegar', 'salt'], no: ['yeast', 'sugar', 'marg'] },
+  { id: 'flour', k: 'meas', ph: 0, min: 2, w: 1, max: 600, need: 400, step: 10, jug: 0 },
+  { id: 'cold', k: 'quiz', ph: 0, min: 0, w: 1 },
+  { id: 'rub', k: 'rub', ph: 0, min: 8 },
+  { id: 'water', k: 'meas', ph: 0, min: 2, w: 1, max: 200, need: 100, step: 5, jug: 1 },
+  { id: 'mix', k: 'mix', ph: 0, min: 5 },
+  { id: 'knead', k: 'quiz', ph: 0, min: 0, w: 1 },
+  { id: 'split', k: 'split', ph: 0, min: 5 },
+  { id: 'pick2', k: 'pick', ph: 1, min: 3, w: 1, ok: ['milk', 'yolk', 'sugar', 'starch', 'butter2'], no: ['gelatin', 'white', 'water2'] },
+  { id: 'milk', k: 'meas', ph: 1, min: 1, w: 1, max: 1000, need: 750, step: 10, jug: 1 },
+  { id: 'yolk', k: 'yolk', ph: 1, min: 4 },
+  { id: 'sugar', k: 'meas', ph: 1, min: 1, w: 1, max: 300, need: 180, step: 5, jug: 0 },
+  { id: 'whisk', k: 'whisk', ph: 1, min: 3 },
+  { id: 'pour', k: 'quiz', ph: 1, min: 3, w: 1 },
+  { id: 'boil', k: 'boil', ph: 1, min: 8, w: 1.5 },
+  { id: 'film', k: 'film', ph: 1, min: 2 },
+  { id: 'cool', k: 'rush', ph: 1, min: 40, w: 0 },
+  { id: 'oven', k: 'oven', ph: 2, min: 1, w: 1.5 },
+  { id: 'heat', k: 'rush', ph: 2, min: 15 },
+  { id: 'roll', k: 'roll', ph: 2, min: 4 },
+  { id: 'prick', k: 'prick', ph: 2, min: 1 },
+  { id: 'bake', k: 'bake', ph: 2, min: 6, w: 2 },
+  { id: 'bake7', k: 'rush', ph: 2, min: 45 },
+  { id: 'build', k: 'build', ph: 3, min: 15 },
+  { id: 'crumb', k: 'crumb', ph: 3, min: 5 },
+  { id: 'night', k: 'rush', ph: 3, min: 600 },
+  { id: 'cut', k: 'cut', ph: 3, min: 2 }
+];
+const ck = { i: 0, t: 0, d: {}, res: {}, les: [], min: 0, oven: 'el', on: false, p: null, down: false, beep: 0, idle: 0 };
+let ckSave = { p: 0, s: 0, cur: null };
+try { const v = JSON.parse(localStorage.getItem('kp_tortik_cook') || '{}'); if (v && typeof v === 'object') { ckSave.p = Math.max(0, Math.min(100, +v.p || 0)); ckSave.s = Math.max(0, Math.min(3, Math.round(+v.s || 0))); const c = v.cur; if (c && c.i > 0 && c.i < CKS.length && c.i === Math.floor(c.i) && c.res && typeof c.res === 'object') ckSave.cur = { i: c.i, res: c.res, les: Array.isArray(c.les) ? c.les.filter(x => typeof x === 'string') : [], oven: c.oven === 'gas' ? 'gas' : 'el' }; } } catch (e) {}
+function ckStore() { try { localStorage.setItem('kp_tortik_cook', JSON.stringify(ckSave)); } catch (e) {} }
+const ccv = $('ckCv'), cx = ccv.getContext('2d'), ckEl = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const S0 = () => CKS[ck.i];
+const ckMinTo = i => CKS.slice(0, i).reduce((a, s) => a + ckMin(s), 0), ckMin = s => s.id === 'heat' && ck.oven === 'gas' ? 20 : s.min;
+const hm = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? h + CT('h') + (r ? ' ' + r + CT('m') : '') : r + CT('m'); };
+
+// ----- opening, steps, leaving -----
+function openCook() {
+  audio(); click(560); state = 'cook'; ck.on = false; $('menu').classList.add('hidden'); $('ckIn').classList.remove('hidden');
+  $('ckInT').textContent = CT('inT'); $('ckInP').textContent = CT('inP'); $('ckInB').textContent = ckSave.p ? CT('best') + ckSave.p + '%' : ''; $('ckInB').classList.toggle('hidden', !ckSave.p);
+  $('ckGo').textContent = CT(ckSave.cur ? 'inC' : 'inG'); $('ckNew').textContent = CT('inN'); $('ckNew').classList.toggle('hidden', !ckSave.cur); $('ckSee').textContent = CT('inR'); $('ckInM').textContent = CT('menu');
+  heroDraw($('ckHero'));
+}
+function heroDraw(c) { if (c.dataset.ok) return; c.dataset.ok = 1; const o = bx; bx = c.getContext('2d'); try { bx.setTransform(c.width / 300, 0, 0, c.width / 300, 0, 0); napo(150, 196, 1.02, 8, 1, 1, .7); } finally { bx = o; } }
+function ckStart(fresh) {
+  const c = fresh ? null : ckSave.cur; Object.assign(ck, { i: c ? c.i : 0, res: c ? c.res : {}, les: c ? c.les.slice() : [], oven: c ? c.oven : 'el', on: true }); if (fresh) { ckSave.cur = null; ckStore(); }
+  state = 'cook'; ['ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden')); $('cook').classList.remove('hidden'); ckFit(); ckEnter();
+}
+function ckLeave() {
+  ck.on = false; ck.down = false; state = 'menu'; ['cook', 'ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden')); $('menu').classList.remove('hidden'); render();
+}
+function ckEnter() {
+  const s = S0(); Object.assign(ck, { t: 0, d: {}, p: null, down: false, idle: 0, beep: 0, end: false }); $('ckDom').textContent = ''; $('ckBtns').textContent = ''; ck.bg = null;
+  $('ckX').textContent = CT('x'); const n = CT('ph'); [...$('ckPh').children].forEach((e, i) => { const a = CKS.filter(q => q.ph === i), d = a.filter(q => CKS.indexOf(q) < ck.i).length; e.textContent = n[i]; e.classList.toggle('on', s.ph === i); e.style.setProperty('--p', Math.round(d / a.length * 100) + '%'); });
+  ckTip(); ckReal(0); KND[s.k].init(s, ck.d); ckDraw();
+}
+function ckTip(a, b) { const q = CT('s')[S0().id], e = $('ckTip'), sm = ckEl('small', '', b === undefined ? q[1] : b); e.textContent = a === undefined ? q[0] : a; if (sm.textContent) e.appendChild(sm); }
+function ckReal(add) { const e = $('ckReal'), v = hm(ckMinTo(ck.i) + add); if (e.dataset.v === v + lang) return; e.dataset.v = v + lang; e.textContent = '🕒 ' + v; e.appendChild(ckEl('small', '', CT('real'))); }
+function ckBtn(txt, cls, fn) { const b = ckEl('button', cls, txt); b.onclick = () => { audio(); fn(b); }; $('ckBtns').appendChild(b); return b; }
+function ckWhy(txt, cls) { const o = $('ckWhy'); if (o) o.remove(); if (!txt) return; const e = ckEl('div', cls, txt); e.id = 'ckWhy'; $('ckDom').appendChild(e); return e; }
+function ckNext(q, les) {
+  const s = S0(); if (s.w && q !== undefined) { ck.res[s.id] = Math.round(q * 100) / 100; if (q < .9 && les && !ck.les.includes(les)) ck.les.push(les); }
+  if (ck.i + 1 >= CKS.length) { ckFinish(); return; }
+  ck.i++; ckSave.cur = { i: ck.i, res: ck.res, les: ck.les, oven: ck.oven }; ckStore(); ckEnter();
+}
+function ckEndBtn(q, les) { if (ck.end) return; ck.end = true; $('ckBtns').textContent = ''; ckBtn(CT('next'), 'go', () => { click(660); ckNext(q, les); }); }
+const ckGood = () => tone([660, 880, 1100], .07), ckBad = () => tone([330, 262], .12);
+function ckScore() { let a = 0, b = 0; CKS.forEach(s => { if (s.w) { const v = +ck.res[s.id]; a += s.w * (v >= 0 && v <= 1 ? v : 0); b += s.w; } }); return Math.round(a / b * 100); }
+function ckFinish() {
+  const p = ckScore(), st = p >= 90 ? 3 : p >= 70 ? 2 : p >= 45 ? 1 : 0, win = Math.max(0, st - ckSave.s) * 40; ck.on = false; ckSave.p = Math.max(ckSave.p, p); ckSave.s = Math.max(ckSave.s, st); ckSave.cur = null; ckStore(); if (win) { bank += win; saveBank(); }
+  $('cook').classList.add('hidden'); $('ckOut').classList.remove('hidden'); $('ckOutT').textContent = CT('outT')[st]; $('ckPct').textContent = p + '%';
+  const b = $('ckStars'); b.textContent = ''; for (let i = 0; i < 3; i++) b.appendChild(ckEl('i', i < st ? '' : 'off', '⭐')); $('ckOutP').textContent = CT('outP');
+  const L = $('ckLes'); L.textContent = ''; const les = ck.les.map(k => CT('les')[k]).filter(Boolean); if (les.length) { L.appendChild(ckEl('b', '', CT('lesT'))); les.forEach(x => L.appendChild(ckEl('div', '', x))); } else L.appendChild(ckEl('b', '', CT('lesOk')));
+  $('ckOutC').textContent = win ? CT('coins') + win + CT('coin') : ''; $('ckOutC').classList.toggle('hidden', !win); $('ckOutR').textContent = CT('rc'); $('ckAgain').textContent = CT('again'); $('ckOutM').textContent = CT('menu');
+  $('ckCourse').textContent = CT('course'); $('ckCourse').classList.toggle('hidden', !dareCan()); heroDraw($('ckHero2')); if (st) { confetti(); tone([660, 880, 1100, 1320], .09); coinSound(win ? 5 : 1); }
+}
+
+// ----- the recipe to read, copy and save -----
+let ckRcFrom = 'ckIn', ckBlob = null;
+function openRc(from) {
+  click(560); ckRcFrom = from; $(from).classList.add('hidden'); const R = CT('R'), box = $('ckRcB'); box.textContent = ''; const add = (t, c, x) => box.appendChild(ckEl(t, c, x)), rows = l => l.forEach(([a, b]) => { const r = ckEl('div', 'r'); r.appendChild(ckEl('span', '', a)); r.appendChild(ckEl('b', '', b)); box.appendChild(r); });
+  add('div', 'title', R.t); add('p', 'sub', R.sub); add('h3', '', R.d); rows(R.dl); add('h3', '', R.c); rows(R.cl); add('h3', '', R.o); rows(R.ol); add('div', 'tp', R.on); add('h3', '', R.st);
+  const ol = add('ol'); R.sl.forEach(x => ol.appendChild(ckEl('li', '', x))); add('h3', '', R.tp); R.tl.forEach(x => add('div', 'tp', x));
+  $('ckRcS').textContent = CT('rcSave'); $('ckRcC').textContent = CT('rcCopy'); $('ckRcX').textContent = CT('back'); $('ckRc').classList.remove('hidden'); $('ckRc').scrollTop = 0;
+}
+function rcText() { const R = CT('R'), l = a => a.map(x => '- ' + x[0] + ': ' + x[1]).join('\n'); return [R.t, R.sub, '', R.d, l(R.dl), '', R.c, l(R.cl), '', R.o, l(R.ol), R.on, '', R.st, R.sl.map((x, i) => i + 1 + '. ' + x).join('\n'), '', R.tp, R.tl.map(x => '- ' + x).join('\n'), '', dareCan() ? 'kasbpro.uz/tortik' : R.foot].join('\n'); }
+async function rcPic() { // one tall picture, readable on a phone in the kitchen
+  try { await document.fonts.load('900 40px Nunito'); await document.fonts.load('800 30px Nunito'); } catch (e) {}
+  const R = CT('R'), W = 1080, M = 56, c = document.createElement('canvas'); c.width = W; c.height = 10; let g = c.getContext('2d');
+  const wrap = (x, w) => { const o = []; let l = ''; x.replace(/(\d) (?=[^\s\d(«]{1,3}[ .,:]|[^\s\d]{1,3}$)/g, '$1\u00a0').split(' ').forEach(q => { const n = l ? l + ' ' + q : q; if (g.measureText(n).width > w && l) { o.push(l); l = q; } else l = n; }); o.push(l); return o; };
+  const run = draw => {
+    let y = 0; const F = (s, b) => { g.font = (b || 800) + ' ' + s + 'px ' + FONT; }, T1 = (x, px, py, col, al) => { if (!draw) return; g.fillStyle = col; g.textAlign = al || 'left'; g.fillText(x, px, py); }, box = (x, yy, w, h, r, f) => { if (!draw) return; rr(g, x, yy, w, h, r); g.fillStyle = f; g.fill(); };
+    if (draw) { const a = g.createLinearGradient(0, 0, 0, c.height); a.addColorStop(0, '#ffd9a0'); a.addColorStop(.35, '#ffe9d2'); a.addColorStop(1, '#ffdcec'); g.fillStyle = a; g.fillRect(0, 0, W, c.height); const o = bx; bx = g; g.save(); g.translate(540, 250); g.scale(1.75, 1.75); napo(0, 28, 1.05, 8, 1, 1, .7); g.restore(); bx = o; }
+    y = 520; F(74, 900); T1(R.t, 540, y, '#c24a00', 'center'); y += 22; F(32); wrap(R.sub, W - 2 * M - 40).forEach(l => { y += 42; T1(l, 540, y, '#7a4a30', 'center'); }); y += 44;
+    const cw = (W - 2 * M - 28) / 2, card = (t, l, x, w, y0) => { let yy = y0 + 62; const rows = l.map(([a, b]) => { F(31, 900); const bw = g.measureText(b).width; F(31); return [wrap(a, w - 60 - bw - 18), b]; }), h = 62 + rows.reduce((q, r) => q + r[0].length * 38 + 20, 0) + 18; box(x, y0, w, h, 30, '#fff'); F(38, 900); T1(t, x + 30, y0 + 54, '#e0620c'); yy = y0 + 72; rows.forEach(([a, b]) => { a.forEach((q, i) => { F(31); T1(q, x + 30, yy + 36 + i * 38, '#4a2a3a'); }); F(31, 900); T1(b, x + w - 30, yy + 36, '#b5500a', 'right'); yy += a.length * 38 + 20; }); return h; };
+    const h1 = card(R.d, R.dl, M, cw, y), h2 = card(R.c, R.cl, M + cw + 28, cw, y); y += Math.max(h1, h2) + 26; y += card(R.o, R.ol, M, W - 2 * M, y) + 18;
+    F(28); wrap(R.on, W - 2 * M - 20).forEach(l => { y += 37; T1(l, M + 10, y, '#7a4a30'); }); y += 74; F(42, 900); T1(R.st, M, y, '#e0620c'); y += 14;
+    R.sl.forEach((x, i) => { y += 20; F(31); const l = wrap(x, W - 2 * M - 78); if (draw) { g.beginPath(); g.arc(M + 25, y + 27, 25, 0, 7); g.fillStyle = '#ff8a2b'; g.fill(); } F(31, 900); T1(i + 1, M + 25, y + 38, '#fff', 'center'); F(31); l.forEach((q, j) => T1(q, M + 72, y + 37 + j * 41, '#4a2a3a')); y += Math.max(52, l.length * 41 + 6); });
+    y += 34; F(30); const tl = R.tl.map(x => wrap(x, W - 2 * M - 60)), th = 76 + tl.reduce((q, l) => q + l.length * 40 + 12, 0) + 8; box(M, y, W - 2 * M, th, 30, '#fff6d8'); F(36, 900); T1(R.tp, M + 30, y + 52, '#e0620c'); let yy = y + 66; F(30); tl.forEach(l => { l.forEach(q => { yy += 40; T1(q, M + 30, yy, '#5b3420'); }); yy += 12; }); y += th;
+    F(32, 900); y += 62; T1('🎂 ' + R.foot + (dareCan() ? ' · kasbpro.uz/tortik' : ''), 540, y, '#c24a00', 'center'); return y + 40;
+  };
+  const H = Math.ceil(run(false)); c.height = H; g = c.getContext('2d'); run(true); return c;
+}
+async function openImg() {
+  $('ckRcS').disabled = true; try { const c = await rcPic(); ckBlob = await new Promise(r => c.toBlob(r, 'image/png')); if (ckBlob) { const i = $('ckImgI'); if (i.dataset.u) URL.revokeObjectURL(i.dataset.u); i.src = i.dataset.u = URL.createObjectURL(ckBlob); } } catch (e) { ckBlob = null; } $('ckRcS').disabled = false; if (!ckBlob) return;
+  $('ckImT').textContent = CT('imT'); $('ckImD').textContent = CT('imSave'); $('ckImS').textContent = CT('imShare'); $('ckImH').textContent = CT('imHelp'); $('ckImX').textContent = CT('back');
+  let f = null; try { f = new File([ckBlob], 'napoleon.png', { type: 'image/png' }); f = navigator.canShare && navigator.canShare({ files: [f] }) ? f : null; } catch (e) { f = null; } $('ckImS').classList.toggle('hidden', !f); $('ckImS').onclick = async () => { try { await navigator.share({ files: [f], title: CT('R').t }); } catch (e) {} };
+  $('ckRc').classList.add('hidden'); $('ckImg').classList.remove('hidden'); $('ckImg').scrollTop = 0; ckDown();
+}
+function ckDown() { if (!ckBlob) return; if (window.kpSave) { kpSave('napoleon.png', ckBlob); return; } const a = document.createElement('a'), u = URL.createObjectURL(ckBlob); a.href = u; a.download = 'napoleon.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); }
+$('cookBtn').onclick = openCook; $('ckInM').onclick = $('ckOutM').onclick = () => { click(420); ckLeave(); }; $('ckX').onclick = () => { click(420); ckLeave(); };
+$('ckGo').onclick = () => { click(660); ckStart(!ckSave.cur); }; $('ckNew').onclick = $('ckAgain').onclick = () => { click(660); ckStart(true); };
+$('ckSee').onclick = () => openRc('ckIn'); $('ckOutR').onclick = () => openRc('ckOut'); $('ckRcX').onclick = () => { click(420); $('ckRc').classList.add('hidden'); $(ckRcFrom).classList.remove('hidden'); };
+$('ckRcS').onclick = () => { audio(); click(660); openImg(); }; $('ckImD').onclick = ckDown; $('ckImX').onclick = () => { $('ckImg').classList.add('hidden'); $('ckRc').classList.remove('hidden'); };
+$('ckRcC').onclick = async () => { let ok = false; try { await navigator.clipboard.writeText(rcText()); ok = true; } catch (e) { try { const a = document.createElement('textarea'); a.value = rcText(); a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); ok = document.execCommand('copy'); a.remove(); } catch (e2) {} } if (ok) { $('ckRcC').textContent = CT('rcCopied'); click(880); } };
+
+// ----- canvas and pointer -----
+function ckFit() {
+  const w = $('ckWrap').clientWidth || 336, h = $('ckWrap').clientHeight || 440, r = Math.min(LITE ? 1.25 : 2, window.devicePixelRatio || 1), W = Math.round(w * r), H = Math.round(h * r); if (ccv.width !== W || ccv.height !== H) { ccv.width = W; ccv.height = H; }
+  ck.S = Math.min(W / 340, H / 400); ck.ox = (W - 340 * ck.S) / 2; ck.oy = (H - 400 * ck.S) / 2; ck.bg = null;
+}
+addEventListener('resize', () => { if (state === 'cook' && ck.on) { ckFit(); ckDraw(); } });
+const ckPos = e => { const r = ccv.getBoundingClientRect(); return [((e.clientX - r.left) * ccv.width / r.width - ck.ox) / ck.S, ((e.clientY - r.top) * ccv.height / r.height - ck.oy) / ck.S]; };
+ccv.addEventListener('pointerdown', e => { if (state !== 'cook' || !ck.on) return; e.preventDefault(); audio(); try { ccv.setPointerCapture(e.pointerId); } catch (x) {} const [x, y] = ckPos(e), k = KND[S0().k]; ck.p = [x, y]; ck.down = true; k.down && k.down(x, y, ck.d); k.move && k.move(x, y, 0, ck.d); });
+ccv.addEventListener('pointermove', e => { if (state !== 'cook' || !ck.on) return; const k = KND[S0().k]; if (!k.move || (!ck.down && e.pointerType !== 'mouse')) return; e.preventDefault(); const [x, y] = ckPos(e), p = ck.p; ck.p = [x, y]; k.move(x, y, p ? Math.min(60, Math.hypot(x - p[0], y - p[1])) : 0, ck.d); });
+const ckUp = () => { ck.down = false; }; ['pointerup', 'pointercancel'].forEach(n => ccv.addEventListener(n, ckUp));
+function cookTick(dt) { if (!ck.on) return; ck.t += dt; ck.idle += dt; const i = ck.i, k = KND[S0().k]; k.tick && k.tick(dt, ck.d, S0()); if (ck.on && ck.i === i) ckDraw(); }
+function ckDraw() { const o = bx; bx = cx; try { ckBack(); const s = S0(); KND[s.k].draw(ck.d, s); } finally { bx = o; } }
+const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+const ckTxt = (x, px, py, s, col, al, st) => { bx.font = '900 ' + s + 'px ' + FONT; bx.textAlign = al || 'center'; if (st) { bx.lineWidth = s * .28; bx.lineJoin = 'round'; bx.strokeStyle = st; bx.strokeText(x, px, py); } bx.fillStyle = col; bx.fillText(x, px, py); };
+function ckBack() {
+  if (!ck.bg) {
+    const c = document.createElement('canvas'); c.width = ccv.width; c.height = ccv.height; const o = bx; bx = c.getContext('2d'); bx.setTransform(ck.S, 0, 0, ck.S, ck.ox, ck.oy);
+    const x0 = -ck.ox / ck.S - 2, x1 = 342 + ck.ox / ck.S, y0 = -ck.oy / ck.S - 2, y1 = (ccv.height - ck.oy) / ck.S + 2, w = x1 - x0;
+    bx.fillStyle = G2(0, y0, 0, 210, [[0, '#ffe2bd'], [1, '#fff3e2']]); bx.fillRect(x0, y0, w, y1 - y0);
+    for (let r = 0, y = 176; y > y0 - 30; y -= 30, r++) for (let x = Math.floor(x0 / 44) * 44 + (r % 2 ? 22 : 0) - 44; x < x1; x += 44) bR(x + 1.5, y - 28.5, 41, 27, 5, rnd(r * 31 + Math.round(x / 22)) > .84 ? '#ffd9b0' : '#fffaf2');
+    bx.fillStyle = G2(0, 176, 0, y1, [[0, '#f5cfa4'], [.5, '#e8b382'], [1, '#d2925c']]); bx.fillRect(x0, 176, w, y1 - 176); bx.fillStyle = 'rgba(255,255,255,.6)'; bx.fillRect(x0, 176, w, 3);
+    for (let i = 0; i < 9; i++) bL(() => { const y = 196 + i * 27; bx.moveTo(x0, y); bx.bezierCurveTo(90, y - 6 + i, 220, y + 7 - i, x1, y); }, 1.2, 'rgba(150,85,45,.2)');
+    bx = o; ck.bg = c;
+  }
+  bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, ccv.width, ccv.height); bx.drawImage(ck.bg, 0, 0); bx.setTransform(ck.S, 0, 0, ck.S, ck.ox, ck.oy);
+}
+// a picture that never changes is drawn once
+const ckC = {}; function ckOnce(key, w, h, f) { const q = 2; if (!ckC[key]) { const c = document.createElement('canvas'); c.width = w * q; c.height = h * q; const o = bx; bx = c.getContext('2d'); bx.scale(q, q); try { f(); } finally { bx = o; } ckC[key] = c; } return ckC[key]; }
+
+// ----- ingredients -----
+function pack(c1, c2, txt, fg) { bEl(0, 33, 27, 5, 'rgba(120,60,30,.2)'); bR(-24, -31, 48, 63, 7, G2(-24, 0, 24, 0, [[0, mix(c1, .25)], [.5, c1], [1, shade(c1, .86)]])); bR(-24, -31, 48, 11, 4, c2); bR(-24, -4, 48, 22, 0, '#fff'); const s = Math.min(12, 78 / Math.max(5, txt.length)); ckTxt(txt, 0, 11, s, fg || c2); }
+function bButter() { bEl(0, 26, 34, 6, 'rgba(120,60,30,.2)'); bx.beginPath(); bx.moveTo(-32, -4); bx.lineTo(-18, -18); bx.lineTo(34, -18); bx.lineTo(22, -4); bx.closePath(); bx.fillStyle = '#fff3b0'; bx.fill(); bR(-32, -4, 54, 28, 3, G2(0, -4, 0, 24, [[0, '#ffe88a'], [1, '#f7cd55']])); bx.beginPath(); bx.moveTo(22, -4); bx.lineTo(34, -18); bx.lineTo(34, 10); bx.lineTo(22, 24); bx.closePath(); bx.fillStyle = '#e9b83c'; bx.fill(); [-18, -4, 10].forEach(x => bL(() => { bx.moveTo(x, -4); bx.lineTo(x, 5); }, 1.4, 'rgba(180,120,20,.5)')); bL(() => { bx.moveTo(-26, 12); bx.lineTo(14, 12); }, 2.2, 'rgba(255,255,255,.7)'); }
+function bGlass(ice) { bEl(0, 32, 22, 4, 'rgba(120,60,30,.2)'); bx.beginPath(); bx.moveTo(-20, -28); bx.lineTo(20, -28); bx.lineTo(15, 31); bx.lineTo(-15, 31); bx.closePath(); bx.fillStyle = 'rgba(235,248,255,.95)'; bx.fill(); bx.beginPath(); bx.moveTo(-18.5, -14); bx.lineTo(18.5, -14); bx.lineTo(14, 29); bx.lineTo(-14, 29); bx.closePath(); bx.fillStyle = G2(0, -14, 0, 30, [[0, '#bfe9ff'], [1, '#7cc6f2']]); bx.fill(); if (ice) [[-8, -10, .3], [7, -7, -.4], [-2, 4, .1]].forEach(([x, y, a]) => { bx.save(); bx.translate(x, y); bx.rotate(a); bR(-7, -7, 14, 14, 3, 'rgba(255,255,255,.85)'); bx.restore(); }); bL(() => { bx.moveTo(-20, -28); bx.lineTo(-15, 31); bx.lineTo(15, 31); bx.lineTo(20, -28); }, 2, '#8fb9d3'); bEl(0, -28, 20, 4, 'rgba(255,255,255,.9)'); }
+function bVin() { bEl(0, 34, 17, 4, 'rgba(120,60,30,.2)'); bx.beginPath(); bx.moveTo(-6, -36); bx.lineTo(6, -36); bx.lineTo(6, -18); bx.bezierCurveTo(16, -10, 16, -4, 16, 4); bx.lineTo(16, 28); bx.quadraticCurveTo(16, 34, 10, 34); bx.lineTo(-10, 34); bx.quadraticCurveTo(-16, 34, -16, 28); bx.lineTo(-16, 4); bx.bezierCurveTo(-16, -4, -16, -10, -6, -18); bx.closePath(); bx.fillStyle = G2(-16, 0, 16, 0, [[0, '#f0f8e8'], [.5, '#dcefc8'], [1, '#b4d49a']]); bx.fill(); bR(-8, -42, 16, 9, 3, '#e0566a'); bR(-16, 4, 32, 18, 0, '#fff'); ckTxt('9%', 0, 18, 13, '#4b8a2a'); }
+function bSalt() { bEl(0, 30, 18, 4, 'rgba(120,60,30,.2)'); bx.beginPath(); bx.moveTo(-12, -14); bx.lineTo(12, -14); bx.lineTo(17, 28); bx.lineTo(-17, 28); bx.closePath(); bx.fillStyle = 'rgba(240,250,255,.95)'; bx.fill(); bx.beginPath(); bx.moveTo(-14, 2); bx.lineTo(14, 2); bx.lineTo(16, 27); bx.lineTo(-16, 27); bx.closePath(); bx.fillStyle = '#fff'; bx.fill(); bL(() => { bx.moveTo(-12, -14); bx.lineTo(-17, 28); bx.lineTo(17, 28); bx.lineTo(12, -14); }, 2, '#9db9c9'); bx.beginPath(); bx.arc(0, -14, 13, Math.PI, 0); bx.closePath(); bx.fillStyle = '#b9c8d3'; bx.fill(); [-5, 0, 5].forEach(x => bEl(x, -20, 1.4, 1.4, '#5a6b78')); }
+function bYolks() { bEl(0, 24, 32, 6, 'rgba(120,60,30,.2)'); bx.beginPath(); bx.moveTo(-32, -4); bx.bezierCurveTo(-30, 22, -16, 26, 0, 26); bx.bezierCurveTo(16, 26, 30, 22, 32, -4); bx.closePath(); bx.fillStyle = G2(-32, 0, 32, 0, [[0, '#6cc7e8'], [.5, '#a9e2f5'], [1, '#4ba9cd']]); bx.fill(); bEl(0, -4, 32, 10, '#fff'); [[-14, -5], [2, -7], [15, -3], [-3, -1]].forEach(([x, y]) => { bEl(x, y, 10, 6.5, '#ffb01f'); bEl(x - 3, y - 2, 3.4, 1.8, 'rgba(255,255,255,.75)'); }); }
+function bWhites() { bEl(0, 24, 32, 6, 'rgba(120,60,30,.2)'); bx.beginPath(); bx.moveTo(-32, -4); bx.bezierCurveTo(-30, 22, -16, 26, 0, 26); bx.bezierCurveTo(16, 26, 30, 22, 32, -4); bx.closePath(); bx.fillStyle = G2(-32, 0, 32, 0, [[0, '#d58be0'], [.5, '#efc0f5'], [1, '#b56bc4']]); bx.fill(); bEl(0, -4, 32, 10, '#fff'); bEl(0, -4, 27, 7, '#eaf4e6'); bEl(-8, -6, 9, 2.4, '#fff'); }
+const ING = { flour: () => bFlour(0, 0, 0), butter: bButter, butter2: bButter, egg: () => bEgg(0, 2, 0, 0), water: () => bGlass(1), water2: () => bGlass(0), vinegar: bVin, salt: bSalt, milk: () => bMilk(0, 3, 0), yolk: bYolks, white: bWhites,
+  yeast: () => pack('#e9b16a', '#a5611c', CT('ing').yeast), sugar: () => pack('#8fd0ff', '#2d82c9', CT('ing').sugar), marg: () => { bEl(0, 26, 32, 5, 'rgba(120,60,30,.2)'); bR(-30, -12, 60, 37, 8, '#ffe05a'); bR(-33, -18, 66, 12, 5, '#3fae6c'); ckTxt(CT('ing').marg, 0, 11, 11, '#2b7d4b'); }, starch: () => pack('#ffd76b', '#d98f10', CT('ing').starch), gelatin: () => pack('#ffb0b8', '#c4364f', CT('ing').gelatin) };
+function ingCv(k) { const c = document.createElement('canvas'); c.width = c.height = 132; const o = bx; bx = c.getContext('2d'); bx.translate(66, 68); bx.scale(1.55, 1.55); try { ING[k](); } finally { bx = o; } return c; }
+
+// ----- things in the kitchen -----
+function bScale(v, txt, col) { bEl(170, 372, 120, 10, 'rgba(110,60,25,.25)'); bR(60, 318, 220, 52, 16, G2(0, 318, 0, 370, [[0, '#ffffff'], [1, '#d9e0e6']])); bR(112, 330, 116, 31, 9, '#2f3a42'); ckTxt(txt, 170, 354, 23, col); bR(82, 304, 176, 16, 7, G2(0, 304, 0, 320, [[0, '#eef3f6'], [1, '#aebbc5']])); }
+function heap(k, sug) { // flour or sugar in a glass bowl
+  bx.beginPath(); bx.ellipse(170, 228, 92, 24, 0, 0, 7); bx.fillStyle = 'rgba(255,255,255,.55)'; bx.fill();
+  if (k > .01) { const h = 72 * Math.pow(k, .6), w = 44 + 40 * Math.min(1, Math.sqrt(k)), y = 296 - h * .55; bx.save(); bx.beginPath(); bx.moveTo(80, 228); bx.bezierCurveTo(84, 280, 118, 303, 170, 303); bx.bezierCurveTo(222, 303, 256, 280, 260, 228); bx.lineTo(260, 120); bx.lineTo(80, 120); bx.closePath(); bx.clip(); bx.beginPath(); bx.moveTo(170 - w - 14, 306); bx.lineTo(170 - w, y + 12); bx.quadraticCurveTo(170 - w * .4, y - h * .42, 170, y - h * .5); bx.quadraticCurveTo(170 + w * .4, y - h * .42, 170 + w, y + 12); bx.lineTo(170 + w + 14, 306); bx.closePath(); bx.fillStyle = G2(0, y - h * .5, 0, 304, [[0, '#ffffff'], [1, sug ? '#dcecf6' : '#f1e3d3']]); bx.fill(); if (sug) for (let i = 0; i < 26; i++) bEl(112 + rnd(i) * 116, y + 8 + rnd(i + 50) * 50, 1.5, 1.5, 'rgba(120,170,210,.55)'); bx.restore(); }
+  bx.beginPath(); bx.moveTo(78, 228); bx.bezierCurveTo(82, 282, 116, 306, 170, 306); bx.bezierCurveTo(224, 306, 258, 282, 262, 228); bx.bezierCurveTo(250, 258, 90, 258, 78, 228); bx.closePath(); bx.fillStyle = 'rgba(190,225,245,.34)'; bx.fill(); bL(() => { bx.moveTo(78, 228); bx.bezierCurveTo(82, 282, 116, 306, 170, 306); bx.bezierCurveTo(224, 306, 258, 282, 262, 228); }, 3, '#a7cde0'); bL(() => bx.ellipse(170, 228, 92, 24, 0, 0, 7), 3, '#cfe6f1'); bL(() => { bx.moveTo(96, 250); bx.quadraticCurveTo(106, 280, 128, 291); }, 5, 'rgba(255,255,255,.8)');
+}
+function bJug(k, s, milk) {
+  const x = 100, w = 130, y0 = 118, h = 240, Y = q => y0 + h - 14 - (h - 40) * q; bEl(166, 364, 84, 9, 'rgba(110,60,25,.25)'); bL(() => { bx.moveTo(x + w - 2, 170); bx.bezierCurveTo(286, 160, 286, 300, x + w - 6, 296); }, 15, '#c7e0ec'); bL(() => { bx.moveTo(x + w - 2, 170); bx.bezierCurveTo(286, 160, 286, 300, x + w - 6, 296); }, 8, '#eef8fd');
+  bx.beginPath(); bx.moveTo(x - 14, y0 - 6); bx.lineTo(x + w, y0); bx.lineTo(x + w - 8, y0 + h); bx.lineTo(x + 8, y0 + h); bx.lineTo(x, y0 + 16); bx.closePath(); bx.fillStyle = 'rgba(240,250,255,.88)'; bx.fill();
+  if (k > 0) { bx.save(); bx.clip(); bx.fillStyle = milk ? G2(0, Y(k), 0, y0 + h, [[0, '#ffffff'], [1, '#e9eef6']]) : G2(0, Y(k), 0, y0 + h, [[0, '#a9e0fb'], [1, '#64b6e6']]); bx.fillRect(x - 20, Y(k), w + 40, h); bEl(x + w / 2, Y(k), w / 2 + 6, 5, milk ? '#fff' : '#d2f1ff'); if (!milk) [[128, -4, .3], [160, 2, -.3], [192, -3, .5]].forEach(([a, b, r]) => { bx.save(); bx.translate(a, Y(k) + b + 5); bx.rotate(r); bR(-9, -9, 18, 18, 4, 'rgba(255,255,255,.75)'); bx.restore(); }); bx.restore(); }
+  bL(() => { bx.moveTo(x - 14, y0 - 6); bx.lineTo(x + w, y0); bx.lineTo(x + w - 8, y0 + h); bx.lineTo(x + 8, y0 + h); bx.lineTo(x, y0 + 16); bx.closePath(); }, 3, '#9cc2d6');
+  for (let i = 1; i <= 4; i++) { const y = Y(i / 4); bL(() => { bx.moveTo(x + 14, y); bx.lineTo(x + 34, y); }, 2.5, '#5c8ca6'); ckTxt(s.max * i / 4, x + 39, y + 5, 14, '#3d6f8a', 'left'); }
+  const yn = Y(s.need / s.max); bx.setLineDash([7, 5]); bL(() => { bx.moveTo(x - 24, yn); bx.lineTo(x + w + 8, yn); }, 3, '#ff5a2b'); bx.setLineDash([]); bx.beginPath(); bx.moveTo(x - 26, yn); bx.lineTo(x - 40, yn - 9); bx.lineTo(x - 40, yn + 9); bx.closePath(); bx.fillStyle = '#ff5a2b'; bx.fill();
+}
+function bKnife(x, y, a) { bx.save(); bx.translate(x, y); bx.rotate(a || 0); bx.beginPath(); bx.moveTo(-6, 0); bx.lineTo(-6, -86); bx.quadraticCurveTo(10, -78, 12, -50); bx.lineTo(10, 0); bx.closePath(); bx.fillStyle = G2(-6, 0, 12, 0, [[0, '#dfe8ee'], [.5, '#ffffff'], [1, '#a9b9c4']]); bx.fill(); bL(() => { bx.moveTo(10, 0); bx.lineTo(12, -50); }, 1, '#8297a5'); bR(-8, -4, 19, 8, 3, '#8c9ba6'); bR(-7, 2, 16, 48, 7, G2(-7, 0, 9, 0, [[0, '#ff9c5c'], [.5, '#f2702a'], [1, '#c24a10']])); bx.restore(); }
+function wideBowl(front) { if (!front) { bEl(170, 366, 112, 11, 'rgba(110,60,25,.25)'); bx.beginPath(); bx.ellipse(170, 232, 128, 46, 0, 0, 7); bx.fillStyle = G2(42, 0, 298, 0, [[0, '#4ba9b8'], [.5, '#c9f1f5'], [1, '#5fbccb']]); bx.fill(); return; } bx.beginPath(); bx.moveTo(42, 232); bx.bezierCurveTo(46, 318, 98, 364, 170, 364); bx.bezierCurveTo(242, 364, 294, 318, 298, 232); bx.bezierCurveTo(296, 260, 238, 279, 170, 279); bx.bezierCurveTo(102, 279, 44, 260, 42, 232); bx.closePath(); bx.fillStyle = G2(42, 0, 298, 0, [[0, '#2f8fa1'], [.3, '#7ed3df'], [.45, '#a5e6ee'], [.75, '#55b9c9'], [1, '#287f91']]); bx.fill(); bL(() => { bx.moveTo(66, 284); bx.quadraticCurveTo(80, 326, 112, 344); }, 7, 'rgba(255,255,255,.45)'); bL(() => bx.ellipse(170, 232, 128, 46, 0, 0, 7), 5, '#fff'); }
+const inBowl = f => { bx.save(); bx.beginPath(); bx.ellipse(170, 232, 125, 44, 0, 0, 7); bx.clip(); f(); bx.restore(); };
+function crumbs(k, a) { // k 0 cubes in flour … 1 crumbs
+  bEl(170, 244, 124, 40, '#e9cf9d'); bEl(170, 240, 122, 38, k > .5 ? '#f7e3b8' : '#fff8ec'); for (let i = 0; i < 26; i++) { const x = 66 + rnd(i) * 208, y = 212 + rnd(i + 40) * 50, s = lerp(15, 4, cl01(k * 1.25 - rnd(i + 90) * .25)); if (Math.pow((x - 170) / 122, 2) + Math.pow((y - 238) / 40, 2) > .84) continue; bx.save(); bx.translate(x, y); bx.rotate(rnd(i + 7) * 2 + (a || 0)); bR(-s / 2, -s / 2, s, s * .8, 2.5, '#ffd860'); bR(-s / 2, -s / 2, s, s * .3, 2, '#fff0a8'); bx.restore(); }
+  if (k > .25) for (let i = 0; i < 70; i++) { if (rnd(i + 300) > k * 1.1) continue; const x = 58 + rnd(i + 120) * 224, y = 206 + rnd(i + 180) * 62; if (Math.pow((x - 170) / 122, 2) + Math.pow((y - 238) / 40, 2) > .9) continue; bEl(x, y, 4.2, 3, i % 3 ? '#efd08e' : '#fbeac2'); }
+}
+function bDough(x, y, rx, ry) { bEl(x, y + ry * .5, rx * 1.02, ry * .62, 'rgba(110,60,25,.22)'); bEl(x, y, rx, ry, GR(x, y, rx * 1.2, [[0, '#fffaea'], [.7, '#f6e1b4'], [1, '#dcbc82']], x - rx * .3, y - ry * .5)); }
+function bigClock(x, y, r, m, col) { // hands show real minutes
+  bEl(x, y + 4, r, r, 'rgba(110,60,25,.25)'); bEl(x, y, r, r, '#fff'); bL(() => bx.arc(x, y, r - 4, 0, 7), 7, col || '#ff9a3c'); for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; bL(() => { bx.moveTo(x + Math.sin(a) * (r - 13), y - Math.cos(a) * (r - 13)); bx.lineTo(x + Math.sin(a) * (r - (i % 3 ? 17 : 21)), y - Math.cos(a) * (r - (i % 3 ? 17 : 21))); }, i % 3 ? 2 : 3.5, '#8a5a3a'); }
+  const M = m / 60 * Math.PI * 2, H = m / 720 * Math.PI * 2; bL(() => { bx.moveTo(x, y); bx.lineTo(x + Math.sin(H) * r * .44, y - Math.cos(H) * r * .44); }, 6, '#5b3420'); bL(() => { bx.moveTo(x, y); bx.lineTo(x + Math.sin(M) * r * .66, y - Math.cos(M) * r * .66); }, 4, '#ef5a2b'); bEl(x, y, 6, 6, '#5b3420');
+}
+function bFridge(open) { bEl(170, 384, 100, 9, 'rgba(110,60,25,.28)'); bR(80, 122, 180, 260, 20, G2(80, 0, 260, 0, [[0, '#7fc9e8'], [.2, '#c9eefb'], [.7, '#a9e0f4'], [1, '#6bb6d8']])); bR(92, 134, 156, 236, 12, '#f4fbff'); [206, 282].forEach(y => bR(92, y, 156, 5, 2, '#bcdceb')); bx.fillStyle = 'rgba(180,225,255,.35)'; bx.fillRect(92, 134, 156, 236); }
+function bCOven(door, deg, hot) { // electric: a fan and glowing coils; gas: flames below
+  const gas = ck.oven === 'gas'; bEl(170, 386, 150, 9, 'rgba(110,60,25,.28)'); const c = gas ? ['#d7dde3', '#ffffff', '#c1cad2'] : ['#4a5563', '#75849a', '#3a4452']; bR(34, 96, 272, 288, 20, G2(34, 0, 306, 0, [[0, c[0]], [.3, c[1]], [1, c[2]]])); bR(34, 96, 272, 50, 18, gas ? '#f4e9dc' : '#2c3440');
+  if (gas) { [70, 104, 238, 272].forEach(x => { bEl(x, 121, 13, 13, '#6b7681'); bEl(x, 120, 10, 10, '#39424b'); bR(x - 1.4, 111, 2.8, 9, 1, '#fff'); }); [92, 170, 248].forEach(x => bR(x - 26, 88, 52, 8, 3, '#39424b')); } else { bEl(74, 121, 14, 14, '#1c222b'); bL(() => { bx.moveTo(74, 121); bx.lineTo(74 + 9, 113); }, 3, '#ffb457'); bEl(266, 121, 14, 14, '#1c222b'); bL(() => { bx.moveTo(266, 121); bx.lineTo(266, 110); }, 3, '#ffb457'); }
+  bR(126, 105, 88, 32, 9, '#11161c'); ckTxt(deg + '°', 170, 130, 24, hot > .97 ? '#8dffb8' : '#ffc36b');
+  bR(56, 158, 228, 196, 14, '#241a18'); bx.save(); rr(bx, 62, 164, 216, 184, 10); bx.clip(); bx.fillStyle = GR(170, gas ? 345 : 250, 170, [[0, `rgba(255,${190 - 40 * (1 - hot) | 0},90,${(.25 + .75 * hot).toFixed(2)})`], [.6, `rgba(214,100,40,${(.15 + .75 * hot).toFixed(2)})`], [1, 'rgba(70,30,22,1)']]); bx.fillRect(56, 158, 228, 196);
+  if (gas) { const f = performance.now() / 150; for (let i = 0; i < 11; i++) { const x = 74 + i * 19, h = (9 + Math.sin(f + i * 1.9) * 2.5) * (.4 + .6 * hot); bx.beginPath(); bx.moveTo(x - 6, 346); bx.quadraticCurveTo(x - 5, 346 - h, x, 346 - h * 2); bx.quadraticCurveTo(x + 5, 346 - h, x + 6, 346); bx.closePath(); bx.fillStyle = 'rgba(80,170,255,.95)'; bx.fill(); bEl(x, 343, 2.4, 4, '#dff3ff'); } }
+  else [176, 338].forEach(y => { for (let i = 0; i < 3; i++) bL(() => { bx.moveTo(76, y + i * 4 - 4); bx.lineTo(264, y + i * 4 - 4); }, 2.6, `rgba(255,${90 + 60 * hot | 0},50,${(.25 + .75 * hot).toFixed(2)})`); });
+  bL(() => { bx.moveTo(62, 278); bx.lineTo(278, 278); }, 4, '#cfd6dc'); bx.restore();
+}
+function bCDoor(o) { if (o < .05) { bx.save(); rr(bx, 62, 164, 216, 184, 10); bx.clip(); bx.beginPath(); bx.moveTo(82, 164); bx.lineTo(116, 164); bx.lineTo(74, 290); bx.lineTo(62, 290); bx.lineTo(62, 226); bx.closePath(); bx.fillStyle = 'rgba(255,255,255,.14)'; bx.fill(); bx.restore(); bL(() => rr(bx, 56, 158, 228, 196, 14), 8, ck.oven === 'gas' ? '#eef2f5' : '#5d6b80'); bR(88, 360, 164, 11, 5, G2(0, 360, 0, 371, [[0, '#fff'], [1, '#98a6b2']])); } else { bL(() => rr(bx, 56, 158, 228, 196, 14), 8, ck.oven === 'gas' ? '#eef2f5' : '#5d6b80'); bx.beginPath(); bx.moveTo(54, 352); bx.lineTo(286, 352); bx.lineTo(306, 390); bx.lineTo(34, 390); bx.closePath(); bx.fillStyle = ck.oven === 'gas' ? '#d3dae0' : '#4c586a'; bx.fill(); bR(60, 380, 220, 9, 4, '#e6ecf0'); } }
+const PST = [[0, '#fbefcf'], [.35, '#fae3ae'], [.55, '#f3c36c'], [.72, '#e39f42'], [.85, '#a4602a'], [1, '#43271a']];
+function sheet(x, y, s, k) { // a layer on a tray, seen a little from above; k: how far it is baked
+  bx.save(); bx.translate(x, y); bx.scale(s, s); bx.beginPath(); bx.moveTo(-92, 14); bx.lineTo(-78, -16); bx.lineTo(78, -16); bx.lineTo(92, 14); bx.closePath(); bx.fillStyle = '#59636d'; bx.fill(); bR(-93, 12, 186, 8, 4, '#39424b'); bx.beginPath(); bx.moveTo(-84, 11); bx.lineTo(-72, -13); bx.lineTo(72, -13); bx.lineTo(84, 11); bx.closePath(); bx.fillStyle = '#fff8ea'; bx.fill();
+  const c = lerpCol(PST, k), h = 3 + 6 * eio(cl01(k / .5)); bEl(0, 2, 64, 11.5, shade(c, .74)); bEl(0, 2 - h, 64, 11.5, GR(0, -h, 66, [[0, mix(c, .25)], [.75, c], [1, shade(c, .86)]])); for (let i = 0; i < 15; i++) { const a = rnd(i) * 6.28, r = Math.sqrt(rnd(i + 30)) * .85, X = Math.cos(a) * r * 62, Y = 2 - h + Math.sin(a) * r * 10; if (k > .4) bEl(X, Y, 4.5 + rnd(i + 60) * 4, 1.6, `rgba(${k > .8 ? '40,20,10' : '176,96,24'},${(.1 + k * .3).toFixed(2)})`); else bEl(X, Y, 1.4, .8, 'rgba(150,100,50,.55)'); } bx.restore();
+}
+function plateB(x, y, s) { bx.save(); bx.translate(x, y); bx.scale(s, s); bEl(0, 10, 128, 24, 'rgba(110,60,25,.22)'); bEl(0, 2, 126, 25, '#dbe8f0'); bEl(0, -1, 126, 25, '#ffffff'); bL(() => bx.ellipse(0, -1, 112, 20.5, 0, 0, 7), 1.6, '#bcd6e6'); bx.restore(); }
+const LH = 7, CH = 5.6; // height of a layer and of the cream
+function stackC(n, cream) { // n layers, the last one with or without cream on top
+  for (let i = 0; i < n; i++) { const y = -i * (LH + CH), c = i % 2 ? '#e2a14c' : '#e9ad58', w = 90 + (rnd(i + 5) - .5) * 4; bEl(0, y, w, 17, shade(c, .74)); bR(-w, y - LH, w * 2, LH, 0, G2(-w, 0, w, 0, [[0, shade(c, .78)], [.35, mix(c, .22)], [1, shade(c, .72)]])); bEl(0, y - LH, w, 17, c); if (i === n - 1) for (let q = 0; q < 12; q++) { const a = rnd(q + i) * 6.28, r = Math.sqrt(rnd(q + 40)) * .86; bEl(Math.cos(a) * r * w, y - LH + Math.sin(a) * r * 16, 6, 2, 'rgba(180,100,30,.28)'); }
+    if (i < n - 1 || cream > 0) { const k = i < n - 1 ? 1 : cream, W = 86 * k; bx.globalAlpha = Math.min(1, k * 2); bEl(0, y - LH, W, 16 * k, '#f3dfa6'); bR(-W, y - LH - CH * k, W * 2, CH * k, 0, G2(-W, 0, W, 0, [[0, '#efd68f'], [.35, '#fff7d8'], [1, '#ecd088']])); bEl(0, y - LH - CH * k, W, 16 * k, '#fff3c8'); if (k > .9) [[-52, 9], [-20, 14], [18, 14], [50, 10]].forEach(([a, b], q) => { if ((q + i) % 2) bEl(a, y - LH + b * .9, 7, 4.5, '#fff1c2'); }); bx.globalAlpha = 1; } }
+}
+// the finished cake: x,y the middle of its bottom; crumb 0…1 how much is covered; cut: a slice is moved out by m
+function napo(x, y, s, n, crumb, cut, m) {
+  const H = 8 * (LH + CH), W = 94; bx.save(); bx.translate(x, y); bx.scale(s, s); plateB(0, 8, 1); if (crumb < 1) stackC(n, 1);
+  if (crumb > 0) {
+    const im = ckOnce('napo', 200, 160, () => { bx.translate(100, 126); bx.beginPath(); bx.ellipse(0, 0, W, 19, 0, 0, Math.PI); bx.lineTo(-W, -H); bx.ellipse(0, -H, W, 19, 0, Math.PI, 0); bx.closePath(); bx.fillStyle = G2(-W, 0, W, 0, [[0, '#cf9a52'], [.3, '#f6d594'], [.6, '#edc27a'], [1, '#c08a44']]); bx.fill(); bx.save(); bx.clip(); for (let i = 0; i < 520; i++) { const a = rnd(i) * 2 - 1, X = a * W, d = Math.sqrt(1 - a * a) * 19, Y = -H + d + rnd(i + 700) * H; const z = rnd(i + 1400); bEl(X, Y, 2.2 + z * 2.8, 1.4 + z * 1.6, ['#fbe5b4', '#dba355', '#f3cf8a', '#c98d40', '#fff2d2'][i % 5]); } bx.restore(); bEl(0, -H, W, 19, GR(-20, -H, 110, [[0, '#ffeec6'], [1, '#e3b265']])); for (let i = 0; i < 260; i++) { const a = rnd(i + 31) * 6.28, r = Math.sqrt(rnd(i + 811)); bEl(Math.cos(a) * r * (W - 2), -H + Math.sin(a) * r * 17.5, 2 + rnd(i + 90) * 3.2, 1.2 + rnd(i + 91) * 1.5, ['#fff0cb', '#d99c4c', '#f6d596', '#c98a3c', '#fffbe9'][i % 5]); } });
+    bx.save(); if (crumb < 1) { bx.beginPath(); for (let i = 0; i < 40; i++) { if (rnd(i + 5) > crumb * 1.15) continue; const X = -100 + (i % 8) * 28.5, Y = -130 + Math.floor(i / 8) * 34; bx.moveTo(X + 24, Y); bx.ellipse(X, Y, 24, 24, 0, 0, 7); } bx.clip(); } bx.drawImage(im, -100, -126, 200, 160); bx.restore();
+  }
+  if (cut) { // the gap in the cake and the slice
+    const Y0 = -H, px = 0, py = Y0 - 1, ax = -34, bxx = 26, ay = Y0 + 17.8, by2 = Y0 + 18.3; const face = (x1, y1, x2, y2, dark) => { bx.save(); bx.beginPath(); bx.moveTo(x1, y1); bx.lineTo(x2, y2); bx.lineTo(x2, y2 + H); bx.lineTo(x1, y1 + H); bx.closePath(); bx.clip(); for (let i = 0; i < 8; i++) { const o = i * (LH + CH), q = (a, h, c) => { bx.beginPath(); bx.moveTo(x1, y1 + a); bx.lineTo(x2, y2 + a); bx.lineTo(x2, y2 + a + h); bx.lineTo(x1, y1 + a + h); bx.closePath(); bx.fillStyle = c; bx.fill(); }; q(o, CH, dark ? '#e6cf92' : '#fff1c0'); q(o + CH, LH, dark ? '#b97a30' : '#dc9a48'); q(o + CH + 2.6, 1.3, dark ? '#d39a4e' : '#f2c078'); } bx.restore(); };
+    if (m > 0) { bx.beginPath(); bx.moveTo(px, py); bx.lineTo(ax, ay); bx.lineTo(bxx, by2); bx.closePath(); bx.fillStyle = '#fff'; bx.beginPath(); bx.moveTo(px, py); bx.lineTo(ax, ay); bx.lineTo(ax, ay + H); bx.lineTo(bxx, by2 + H); bx.lineTo(bxx, by2); bx.closePath(); bx.fillStyle = '#fff'; bx.fill(); face(ax, ay, px, py, 1); face(px, py, bxx, by2, 0); }
+    const dx = 58 * m, dy = 26 * m; bx.save(); bx.translate(dx, dy); if (m > .05) bEl(0, 18 + 0, 44, 8, 'rgba(110,60,25,.2)'); face(px, py, ax, ay, 0);
+    bx.beginPath(); bx.moveTo(ax, ay); bx.quadraticCurveTo(-4, ay + 3, bxx, by2); bx.lineTo(bxx, by2 + H); bx.quadraticCurveTo(-4, ay + H + 3, ax, ay + H); bx.closePath(); bx.fillStyle = G2(ax, 0, bxx, 0, [[0, '#f3cf8a'], [1, '#dba355']]); if (m > .3) { bx.save(); bx.clip(); bx.fill(); bx.restore(); face(ax, ay, bxx, by2, 0); } else { bx.fill(); }
+    bx.beginPath(); bx.moveTo(px, py); bx.lineTo(ax, ay); bx.quadraticCurveTo(-4, ay + 3, bxx, by2); bx.closePath(); bx.fillStyle = '#f6d798'; bx.fill(); for (let i = 0; i < 22; i++) { const u = rnd(i + 3), v = rnd(i + 77), X = lerp(px, lerp(ax, bxx, v), Math.sqrt(u)), Y = lerp(py, ay, Math.sqrt(u)); bEl(X, Y, 2.6, 1.4, i % 2 ? '#fff0cb' : '#d99c4c'); } bx.restore(); }
+  bx.restore();
+}
+function hint(x, y, rx, ry) { if (ck.idle < 1.4 && ck.d.moved) return; const a = ck.t * 3; bx.setLineDash([9, 9]); bL(() => bx.ellipse(x, y, rx, ry, 0, a, a + 4.6), 4, 'rgba(240,100,30,.85)'); bx.setLineDash([]); const e = a + 4.7; bEl(x + Math.cos(e) * rx, y + Math.sin(e) * ry, 9, 9, '#fff'); bEl(x + Math.cos(e) * rx, y + Math.sin(e) * ry, 6, 6, '#f0641e'); }
+function bar(k, y = 384) { bR(60, y - 10, 220, 18, 9, '#fff'); if (k > 0) bR(63, y - 7, Math.max(12, 214 * Math.min(1, k)), 12, 6, G2(63, 0, 277, 0, [[0, '#ffc23a'], [1, '#f0641e']])); }
+
+// ----- kinds of steps -----
+const swipe = (need, snd) => (x, y, dd, d) => { if (ck.end) return; d.x = x; d.y = y; if (!dd) return; d.moved = 1; ck.idle = 0; d.k = Math.min(1, (d.k || 0) + dd / need); d.a = (d.a || 0) + dd * .02; ck.beep -= dd; if (ck.beep < 0) { ck.beep = 80; noise(.08, .09, snd); } if (d.k >= 1) { ckGood(); ckEndBtn(); } };
+const KND = {
+  pick: {
+    init(s, d) { d.bad = 0; d.got = 0; const g = ckEl('div', 'ckGrid'), all = s.ok.concat(s.no).map((k, i) => [k, rnd(i * 7 + ck.i + 3)]).sort((a, b) => a[1] - b[1]); all.forEach(([k]) => { const b = ckEl('button', 'ckIng'); b.dataset.k = k; b.appendChild(ingCv(k)); b.appendChild(ckEl('span', '', CT('ing')[k])); const sm = ckEl('small', '', ''); b.appendChild(sm); b.onclick = () => { audio(); if (b.classList.contains('ok') || b.classList.contains('no') || ck.end) return; if (s.ok.includes(k)) { b.classList.add('ok'); sm.textContent = '✓ ' + CT('amt')[k]; d.got++; click(520 + d.got * 60); ckWhy(); if (d.got === s.ok.length) { ckGood(); ckEndBtn(Math.max(0, 1 - d.bad * .3), s.id); } } else { b.classList.add('no'); d.bad++; ckBad(); ckWhy(CT('bad')[k], 'bad').style.marginTop = '8px'; } }; g.appendChild(b); }); $('ckDom').appendChild(g); },
+    draw() {}
+  },
+  quiz: {
+    init(s, d) { const q = CT('q')[s.id], box = ckEl('div', 'ckQ'), ord = [0, 1, 2].sort((a, b) => rnd(a * 5 + ck.i) - rnd(b * 5 + ck.i)), bs = {}; d.sel = -1; ord.forEach(i => { const b = ckEl('button', '', q[i][0]); b.dataset.i = i; bs[i] = b; b.onclick = () => { audio(); if (d.sel >= 0) return; d.sel = i; bs[0].classList.add('ok'); if (i) { b.classList.add('no'); ckBad(); } else ckGood(); const w = ckWhy(q[i][1], i ? 'bad' : 'good'); box.appendChild(w); ckEndBtn(i ? .25 : 1, s.id); }; box.appendChild(b); }); $('ckDom').appendChild(box); },
+    draw(d, s) {
+      const Y = -44; bx.save(); bx.translate(0, Y);
+      if (s.id === 'cold') { bEl(170, 176, 92, 20, '#dbe8f0'); bEl(170, 172, 92, 20, '#fff'); bx.save(); bx.translate(170, 144); bx.scale(1.7, 1.7); bButter(); bx.restore(); [[92, 112], [250, 104], [236, 160]].forEach(([x, y], i) => { const a = ck.t * .6 + i; bL(() => { for (let q = 0; q < 3; q++) { const w = a + q * Math.PI / 3; bx.moveTo(x - Math.cos(w) * 10, y - Math.sin(w) * 10); bx.lineTo(x + Math.cos(w) * 10, y + Math.sin(w) * 10); } }, 2.6, '#7cc6f2'); }); }
+      else if (s.id === 'knead') { bEl(170, 186, 100, 16, 'rgba(110,60,25,.15)'); bDough(170, 150, 72, 42); for (let i = 0; i < 12; i++) bEl(60 + rnd(i) * 220, 180 + rnd(i + 9) * 16, 6, 2, 'rgba(255,255,255,.75)'); }
+      else { bx.save(); bx.translate(170, 164); bx.scale(1.7, 1.7); bYolks(); bx.restore(); bL(() => { bx.moveTo(222, 92); bx.quadraticCurveTo(196, 104, 190, 150); }, 7, '#fff'); bx.save(); bx.translate(252, 84); bx.rotate(-.9); bMilk(0, 0, 0); bx.restore(); [0, 1].forEach(i => bL(() => { const x = 196 + i * 18, y = 66 - (ck.t * 12 + i * 6) % 14; bx.moveTo(x, y); bx.bezierCurveTo(x - 8, y - 9, x + 8, y - 16, x, y - 25); }, 3, 'rgba(255,255,255,.85)')); }
+      bx.restore();
+    }
+  },
+  meas: {
+    init(s, d) { d.v = 0; d.miss = 0; d.hold = false; d.rate = 0; const h = ckBtn(CT(s.jug ? 'pourW' : 'pour'), '', () => {}), up = () => { d.hold = false; }; const mk = (t, f) => { const b = ckBtn(t, 'sm', () => { if (ck.end) return; click(480); d.v = Math.max(0, Math.min(s.max, Math.round((d.v + f * s.step) / s.step) * s.step)); }); return b; }; $('ckBtns').insertBefore(mk('−', -1), h); mk('+', 1);
+      h.style.flexBasis = '40%'; h.onpointerdown = e => { e.preventDefault(); audio(); try { h.setPointerCapture(e.pointerId); } catch (x) {} d.hold = true; d.rate = 0; }; h.onpointerup = h.onpointercancel = h.onlostpointercapture = up; h.oncontextmenu = e => e.preventDefault(); d.h = h;
+      ckBtn(CT('done'), 'go', () => { if (ck.end) return; d.hold = false; const v = Math.round(d.v), e = Math.abs(v - s.need) / s.need, u = CT(s.jug ? 'ml' : 'g'); if (e <= .1) { ckGood(); ckTip(e <= .035 ? CT('exact') : CT('near'), CT('ing')[s.id] + ': ' + v + u); ckEndBtn((e <= .035 ? 1 : .8) * Math.pow(.8, d.miss), 'meas'); } else { d.miss++; ckBad(); ckTip((v < s.need ? CT('more') : CT('less')) + Math.abs(v - s.need) + u, CT('need') + s.need + u); } }); },
+    down(x, y, d) { if (!ck.end) { d.hold = true; d.rate = 0; } },
+    tick(dt, d, s) { if (d.hold && !ck.down && !(d.h && d.h.matches && d.h.matches(':active')) && d.cv) d.hold = false; if (ck.down) d.cv = 1; else if (d.cv) { d.cv = 0; d.hold = false; } if (d.hold && !ck.end) { d.rate = Math.min(1, d.rate + dt * 1.6); d.v = Math.min(s.max, d.v + dt * s.max / 4.6 * d.rate); ck.beep -= dt; if (ck.beep < 0) { ck.beep = .09; noise(.1, .05, s.jug ? 900 : 3200); } } },
+    draw(d, s) {
+      const k = d.v / s.max, on = d.hold && !ck.end, v = Math.round(d.v), u = CT(s.jug ? 'ml' : 'g'), n = Math.abs(v - s.need) / s.need <= .035, sug = s.id === 'sugar';
+      if (s.jug) { const mk = s.id === 'milk', C = mk ? '#fff' : '#8fd3f5'; bJug(k, s, mk); if (on) bL(() => { bx.moveTo(214, 74); bx.quadraticCurveTo(203, 100, 202, 342 - 200 * k); }, 9, C); bx.save(); bx.translate(252, 60); bx.rotate(on ? -1.75 : -.5); mk ? bMilk(0, 0, 0) : bGlass(1); bx.restore(); bR(12, 44, 98, 38, 12, '#2f3a42'); ckTxt(v + u, 61, 70, 20, n ? '#8dffb8' : '#ffd08a'); }
+      else { bScale(d.v, v + u, n ? '#8dffb8' : '#ffd08a'); heap(k, sug); if (on) for (let i = 0; i < 18; i++) { const p = (ck.t * 2.2 + rnd(i)) % 1; bEl(174 + Math.sin(i * 9) * (4 + p * 12), lerp(96, 250 - 60 * k, p), sug ? 2 : 4.4 - p * 1.6, sug ? 2 : 3.6 - p, 'rgba(255,255,255,.95)'); } bx.save(); bx.translate(214, 70); bx.rotate(on ? -2 : -.35); if (sug) ING.sugar(); else bFlour(0, 0, 0); bx.restore(); bR(10, 60, 118, 34, 12, '#fff'); ckTxt(CT('need') + s.need + u, 69, 83, 15, '#c24a00'); }
+    }
+  },
+  rub: { init(s, d) { d.k = 0; d.x = 230; d.y = 200; }, move: swipe(1300, 1800), draw(d) { wideBowl(0); inBowl(() => crumbs(d.k, 0)); if (!ck.end) bKnife(d.x, Math.min(262, d.y + 14), .5 + Math.sin(d.a * 9 || 0) * .12); wideBowl(1); if (!ck.end) hint(170, 236, 84, 24); bar(d.k); } },
+  mix: {
+    init(s, d) { d.k = 0; d.it = [['egg', 74], ['water', 170], ['vinegar', 266]].map(([k, x]) => ({ k, x, t: -1 })); },
+    down(x, y, d) { const l = d.it.filter(i => i.t < 0); if (!l.length) return; l.sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x)); l[0].t = 0; click(520); d.moved = 0; },
+    move(x, y, dd, d) { if (d.it.every(i => i.t >= 1)) swipe(700, 1200)(x, y, dd, d); },
+    tick(dt, d) { d.it.forEach(i => { if (i.t >= 0 && i.t < 1) { const b = i.t; i.t = Math.min(1, i.t + dt / .8); if (b < .5 && i.t >= .5) noise(.1, .25, i.k === 'egg' ? 2600 : 900); } }); },
+    draw(d) { const wet = d.it.filter(i => i.t >= .6).length / 3; wideBowl(0); inBowl(() => { crumbs(1, 0); if (wet) bEl(170, 236, 80 * wet, 22 * wet, 'rgba(255,205,90,.4)'); if (d.k > 0) { bx.globalAlpha = cl01(d.k * 1.6); bEl(170, 242, 124, 40, '#d6f0f2'); bx.globalAlpha = 1; bDough(170 + Math.sin(d.a || 0) * 8 * (1 - d.k), 232, lerp(112, 78, d.k), lerp(36, 34, d.k)); for (let i = 0; i < 24 * (1 - d.k); i++) bEl(70 + rnd(i) * 200, 212 + rnd(i + 30) * 48, 4.5, 3, '#e6c684'); } }); wideBowl(1);
+      d.it.forEach(i => { if (i.t >= 1) return; const f = eio(cl01(i.t / .45)), x = lerp(i.x, 170, f), y = lerp(110, 128, f) + (i.t < 0 ? Math.sin(ck.t * 4 + i.x) * 3 : 0); bx.save(); bx.globalAlpha = 1 - cl01((i.t - .8) / .2); if (i.k === 'egg') { if (i.t > .45) bEl(x, lerp(y, 236, cl01((i.t - .45) / .35)), 12, 12, '#ffb01f'); bEgg(x, y, cl01((i.t - .4) / .15), 0); } else { if (i.t > .45) bL(() => { bx.moveTo(x - 26, y + 6); bx.quadraticCurveTo(x - 34, y + 40, x - 32, 232); }, i.k === 'water' ? 7 : 4, i.k === 'water' ? '#9adcf8' : '#e4f0cf'); bx.translate(x, y); bx.rotate(-1.7 * cl01((i.t - .3) / .15)); i.k === 'water' ? bGlass(1) : bVin(); } bx.restore(); });
+      if (d.it.every(i => i.t >= 1)) { if (!ck.end) hint(170, 236, 84, 24); bar(d.k); } }
+  },
+  split: {
+    init(s, d) { d.n = 1; d.a = 0; }, down(x, y, d) { if (ck.end || d.n >= 8) return; d.n *= 2; d.a = 1; noise(.09, .3, 1400); click(400 + d.n * 40); if (d.n === 8) { ckGood(); ckEndBtn(); } },
+    tick(dt, d) { d.a = Math.max(0, d.a - dt * 3); },
+    draw(d) { bEl(170, 356, 150, 14, 'rgba(110,60,25,.2)'); bR(24, 120, 292, 232, 26, G2(0, 120, 0, 352, [[0, '#fff3dd'], [1, '#f1d9b4']])); bL(() => rr(bx, 24, 120, 292, 232, 26), 4, '#fff'); const P = { 1: [[170, 232]], 2: [[104, 232], [236, 232]], 4: [[104, 182], [236, 182], [104, 288], [236, 288]], 8: [[70, 184], [137, 184], [204, 184], [271, 184], [70, 286], [137, 286], [204, 286], [271, 286]] }[d.n], r = { 1: 86, 2: 58, 4: 44, 8: 28 }[d.n]; P.forEach(([x, y]) => bDough(lerp(x, 170, d.a * .3), y, r, r * (d.n === 8 ? .86 : .66))); if (d.n < 8) { const h = Math.abs(Math.sin(ck.t * 3)) * 14; bKnife(170, 112 + h, 0); ckTxt(d.n + ' → ' + d.n * 2, 170, 380, 22, '#fff', 'center', '#b5500a'); } else P.forEach(([x, y]) => ckTxt(L3('100 г', '100 g', '100 g'), x, y + 44, 14, '#a35a1c')); }
+  },
+  yolk: {
+    init(s, d) { d.e = [0, 1, 2, 3, 4, 5].map(i => ({ x: 45 + i * 50, t: -1 })); },
+    down(x, y, d) { const l = d.e.filter(i => i.t < 0); if (!l.length) return; l.sort((a, b) => Math.abs(a.x - x) - Math.abs(b.x - x)); l[0].t = 0; click(560); },
+    tick(dt, d) { d.e.forEach(i => { if (i.t < 0 || i.t >= 1) return; const b = i.t; i.t = Math.min(1, i.t + dt / .75); if (b < .35 && i.t >= .35) noise(.07, .35, 2600); }); if (!ck.end && d.e.every(i => i.t >= 1)) { ckGood(); ckEndBtn(); } },
+    draw(d) { const n = d.e.filter(i => i.t >= .9).length; [[95, '#4ba9cd', '#a9e2f5'], [248, '#b56bc4', '#efc0f5']].forEach(([x, a, b], j) => { bEl(x, 372, 62, 9, 'rgba(110,60,25,.25)'); bx.beginPath(); bx.moveTo(x - 66, 286); bx.bezierCurveTo(x - 62, 350, x - 30, 370, x, 370); bx.bezierCurveTo(x + 30, 370, x + 62, 350, x + 66, 286); bx.closePath(); bx.fillStyle = G2(x - 66, 0, x + 66, 0, [[0, a], [.4, b], [1, a]]); bx.fill(); bEl(x, 286, 66, 20, '#fff'); if (n) { if (j) { bEl(x, 288, 56 * Math.min(1, .5 + n / 12), 15, '#e6f1df'); bEl(x - 14, 284, 16, 4, '#fff'); } else for (let i = 0; i < n; i++) { const X = x + [-30, 0, 30, -16, 16, 0][i], Y = 280 + [0, -4, 1, 8, 9, 3][i]; bEl(X, Y, 15, 8.5, '#ffad1a'); bEl(X - 5, Y - 3, 5, 2.2, 'rgba(255,255,255,.75)'); } } ckTxt(j ? CT('ing').white : CT('ing').yolk, x, 342, 14, '#fff', 'center', shade(a, .8)); });
+      d.e.forEach((i, q) => { if (i.t >= 1) return; const f = eio(cl01(i.t / .3)), x = lerp(i.x, 172, f), y = lerp(150, 196, f) + (i.t < 0 ? Math.sin(ck.t * 4 + q) * 3 : 0); if (i.t > .4) { const p = cl01((i.t - .4) / .5); bEl(lerp(x, 95, p), lerp(y, 282, p * p), 12, 9, '#ffad1a'); bEl(lerp(x, 248, p), lerp(y, 286, p * p), 13, 6, 'rgba(240,250,235,.95)'); } bx.globalAlpha = 1 - cl01((i.t - .75) / .25); bEgg(x, y, cl01((i.t - .32) / .15), q); bx.globalAlpha = 1; }); }
+  },
+  whisk: { init(s, d) { d.k = 0; d.x = 220; d.y = 230; }, move: swipe(1200, 1700), draw(d) { wideBowl(0); inBowl(() => { const c = lerpCol([[0, '#ffb01f'], [1, '#fff0b4']], d.k); bEl(170, 244, 124, 40, shade(c, .88)); bEl(170, 240, 122, 38, c); bx.globalAlpha = 1 - cl01(d.k * 1.7); bEl(130, 226, 42, 12, '#fff'); bEl(216, 238, 34, 10, '#f4f8fb'); [[140, 250], [172, 256], [204, 222], [170, 236]].forEach(([x, y]) => bEl(x, y, 15, 8, '#ff9d12')); bx.globalAlpha = 1; if (d.k > .05) for (let q = 0; q < 5; q++) bL(() => { const r = 22 + q * 20, a = (d.a || 0) * (1.2 - q * .1) + q * 1.4; bx.ellipse(170, 240, r, r * .31, 0, a, a + 2); }, 4, q % 2 ? '#ffe08a' : '#fffbe2'); }); if (!ck.end) { const dx = cl01(Math.abs(d.x - 170) / 96) * Math.sign(d.x - 170) * 96, dy = Math.max(-26, Math.min(26, d.y - 238)); bWhisk(170 + dx, 244 + dy); } wideBowl(1); if (!ck.end) hint(170, 238, 88, 26); bar(d.k); } },
+  boil: {
+    init(s, d) { d.T = 25; d.b = 0; d.lump = 0; d.x = 230; d.y = 214; d.a = 0; d.st = 9; d.btn = ckBtn(CT('off'), '', () => { if (d.T < 60 || ck.end) return; const q = d.b < 45 ? 'early' : d.b <= 100 ? 'good' : 'late', lum = Math.min(3, Math.floor(d.lump)); d.q = q; let v = q === 'good' ? 1 : .45; if (lum) v = Math.max(.25, v - lum * .15); (v >= .85 ? ckGood : ckBad)(); ckTip(CT('boQ')[q === 'good' && lum ? 'lump' : q], ''); ckEndBtn(v, 'boil'); }); d.btn.classList.add('off'); },
+    move(x, y, dd, d) { if (ck.end) return; d.x = x; d.y = y; if (dd) { d.moved = 1; ck.idle = 0; d.a += dd * .02; ck.beep -= dd; if (ck.beep < 0) { ck.beep = 110; noise(.09, .06, 700); } } },
+    tick(dt, d) { if (ck.end) return; if (d.T < 100) { d.T = Math.min(100, d.T + dt * 11.5); if (d.T >= 100) tone([880, 1100], .08); } else { d.b += dt * 20; if (d.b >= 150) { d.btn.onclick(); return; } } d.btn.classList.toggle('off', d.T < 60); if (d.T > 50 && ck.idle > 1.1) { const o = Math.floor(d.lump); d.lump += dt * .8; if (Math.floor(d.lump) > o && o < 3) { ckBad(); ckTip(undefined, CT('boQ').lump); } } ckReal(d.T < 100 ? (d.T - 25) / 75 * 7 : 7 + d.b / 60); },
+    draw(d) {
+      const th = cl01((d.T - 60) / 40) * .7 + cl01(d.b / 60) * .3, bo = d.T >= 100 && !ck.end; bR(40, 318, 260, 26, 8, '#59636d'); bR(56, 306, 228, 14, 5, '#39424b'); if (!ck.end) for (let i = 0; i < 9; i++) { const x = 98 + i * 18, h = 12 + Math.sin(ck.t * 9 + i * 2) * 3; bx.beginPath(); bx.moveTo(x - 7, 310); bx.quadraticCurveTo(x - 6, 310 - h, x, 310 - h * 1.7); bx.quadraticCurveTo(x + 6, 310 - h, x + 7, 310); bx.closePath(); bx.fillStyle = 'rgba(70,160,255,.92)'; bx.fill(); }
+      bL(() => { bx.moveTo(276, 226); bx.lineTo(344, 206); }, 15, '#39424b'); bEl(170, 208, 116, 36, '#aebbc5'); bx.save(); bx.beginPath(); bx.ellipse(170, 208, 110, 32, 0, 0, 7); bx.clip(); const c = lerpCol([[0, '#fff8dc'], [1, '#ffe594']], th); bEl(170, 216, 112, 34, shade(c, .9)); bEl(170, 213, 109, 31, c); for (let q = 0; q < 4; q++) bL(() => { const r = 24 + q * 22, a = d.a * (1.2 - q * .1) + q * 1.4; bx.ellipse(170, 213, r, r * .28, 0, a, a + 1.9); }, 3 + th * 4, q % 2 ? mix(c, .5) : shade(c, .93)); for (let i = 0; i < Math.min(3, d.lump) * 6; i++) bEl(86 + rnd(i) * 168, 194 + rnd(i + 20) * 36, 5 + rnd(i + 3) * 4, 3.4, '#f0c65c'); if (bo) for (let i = 0; i < 12; i++) { const p = (ck.t * 1.6 + rnd(i)) % 1, r = 9 * p; bL(() => bx.ellipse(84 + rnd(i + 5) * 172, 196 + rnd(i + 50) * 34, r, r * .55, 0, 0, 7), 2.4, `rgba(255,255,255,${(1 - p).toFixed(2)})`); } bx.restore();
+      if (!ck.end) { const X = 170 + Math.max(-84, Math.min(84, d.x - 170)), Y = 214 + Math.max(-20, Math.min(20, d.y - 214)); bx.save(); bx.beginPath(); bx.rect(-60, -60, 460, 290); bx.clip(); bWhisk(X, Y + 6); bx.restore(); }
+      bx.beginPath(); bx.moveTo(54, 208); bx.lineTo(62, 296); bx.quadraticCurveTo(64, 306, 80, 306); bx.lineTo(260, 306); bx.quadraticCurveTo(276, 306, 278, 296); bx.lineTo(286, 208); bx.bezierCurveTo(280, 256, 60, 256, 54, 208); bx.closePath(); bx.fillStyle = G2(54, 0, 286, 0, [[0, '#8e9ca8'], [.25, '#f2f6f9'], [.5, '#c2ced7'], [.75, '#eef3f6'], [1, '#7d8c98']]); bx.fill(); bL(() => bx.ellipse(170, 208, 116, 36, 0, 0, 7), 4, '#fff');
+      if (d.T > 70) for (let i = 0; i < 3; i++) bL(() => { const x = 120 + i * 48, y = 160 - (ck.t * 22 + i * 9) % 26; bx.moveTo(x, y); bx.bezierCurveTo(x - 9, y - 12, x + 9, y - 22, x, y - 34); }, 4, 'rgba(255,255,255,.7)');
+      bR(12, 20, 92, 34, 12, '#fff'); ckTxt(Math.round(d.T) + CT('deg'), 58, 44, 19, d.T >= 100 ? '#d8380c' : '#c27a00'); if (d.T >= 100) { const g = d.b >= 45 && d.b <= 100; bR(112, 16, 218, 42, 14, g ? '#22b07d' : '#ef6a1a'); ckTxt(CT('boilT') + mmss(Math.round(d.b)), 221, 43, 16, '#fff'); }
+      if (!ck.end) hint(170, 212, 78, 20); }
+  },
+  film: {
+    init(s, d) { d.s = 0; d.k = 0; }, down(x, y, d) { if (ck.end || d.k > 0 && d.k < 1) return; if (d.s === 0) { d.s = 1; d.k = .01; click(520); } else if (d.s === 1) { d.s = 2; d.k = .01; noise(.25, .15, 3000); } },
+    tick(dt, d) { if (d.k > 0 && d.k < 1) { d.k = Math.min(1, d.k + dt / .8); if (d.k >= 1 && d.s === 2 && !ck.end) { ckGood(); ckEndBtn(); } } },
+    draw(d) { wideBowl(0); inBowl(() => { bEl(170, 244, 124, 40, '#e9c968'); bEl(170, 240, 122, 38, '#ffe594'); for (let q = 0; q < 3; q++) bL(() => { const r = 34 + q * 28; bx.ellipse(170, 240, r, r * .3, 0, q, q + 2.6); }, 5, '#fff0b8'); if (d.s === 1) { const m = d.k; bx.globalAlpha = 1 - cl01((m - .5) * 2) * .55; bEl(170, 238, lerp(20, 60, m), lerp(10, 16, m), '#ffd04a'); bx.globalAlpha = 1; } if (d.s === 2) { bx.globalAlpha = .55 * d.k; bEl(170, 240, 122 * d.k, 38 * d.k, '#e8f6ff'); bx.globalAlpha = 1; for (let i = 0; i < 6; i++) bL(() => { const a = i + .4; bx.moveTo(170 + Math.cos(a) * 30, 240 + Math.sin(a) * 9); bx.lineTo(170 + Math.cos(a) * 100 * d.k, 240 + Math.sin(a * 1.2) * 28 * d.k); }, 2.4, 'rgba(255,255,255,.95)'); } }); wideBowl(1);
+      const b = Math.sin(ck.t * 4) * 3; if (d.s === 0 || (d.s === 1 && d.k < .4)) { const f = d.s ? cl01(d.k / .4) : 0; bx.save(); bx.translate(170, lerp(120 + b, 220, f)); bx.scale(1 - f * .3, 1 - f * .3); bButter(); bx.restore(); if (!f) ckTxt(CT('amt').butter2, 170, 174, 18, '#fff', 'center', '#c27a00'); } else if (d.s === 1) { bx.save(); bx.translate(170, 118 + b); bR(-54, -20, 108, 40, 18, G2(0, -20, 0, 20, [[0, '#f4fbff'], [1, '#b8d9ec']])); bEl(54, 0, 9, 20, '#8fb9d3'); bEl(54, 0, 4, 9, '#e0c49a'); bx.beginPath(); bx.moveTo(-54, 12); bx.lineTo(-54, 50); bx.lineTo(40, 46); bx.lineTo(48, 18); bx.closePath(); bx.fillStyle = 'rgba(225,243,255,.75)'; bx.fill(); bx.restore(); } }
+  },
+  rush: {
+    init(s, d) { d.D = s.id === 'night' ? 4.6 : 3.8; if (s.id === 'heat') ckTip(undefined, CT('s').heat[1]); },
+    tick(dt, d, s) { const k = cl01(ck.t / d.D); if (k < 1) { ckReal(ckMin(s) * k); ck.beep -= dt; if (ck.beep < 0) { ck.beep = .13; tone([900], .018); } } else if (!ck.end) { ckReal(ckMin(s)); ckGood(); ckEndBtn(); } },
+    draw(d, s) {
+      const k = cl01(ck.t / d.D), e = k * k * (3 - 2 * k), m = ckMin(s), N = s.id === 'night';
+      if (N) { bx.save(); bx.setTransform(1, 0, 0, 1, 0, 0); const day = cl01((k - .75) * 4); bx.fillStyle = `rgba(30,28,80,${(.62 * (1 - day)).toFixed(2)})`; bx.fillRect(0, 0, ccv.width, ccv.height); bx.restore(); const a = Math.PI * (1.05 + k * .9), mx = 170 + Math.cos(a) * 150, my = 150 + Math.sin(a) * 120; if (day < 1) { bEl(mx, my, 19, 19, '#fff3c4'); bEl(mx + 7, my - 4, 16, 16, 'rgba(60,56,110,.95)'); for (let i = 0; i < 12; i++) bStar(20 + rnd(i) * 300, 10 + rnd(i + 20) * 90, 3 + Math.sin(ck.t * 4 + i), 'rgba(255,240,180,.9)'); } }
+      if (s.id === 'cool' || N) { bFridge(); if (N) { bx.save(); rr(bx, 92, 134, 156, 236, 12); bx.clip(); napo(170, 262, .7, 8, 1, 0, 0); bx.restore(); } else { [0, 1, 2, 3].forEach(i => bDough(112 + i * 38, 190, 16, 13)); [0, 1, 2, 3].forEach(i => bDough(112 + i * 38, 266, 16, 13)); bx.save(); bx.translate(170, 336); bx.scale(1.2, 1.2); bYolks(); bEl(0, -4, 27, 7.5, '#ffe594'); bEl(0, -4, 27, 7.5, 'rgba(232,246,255,.5)'); bx.restore(); } for (let i = 0; i < 9; i++) { const y = 140 + (rnd(i) * 220 + ck.t * 26) % 220; bEl(100 + rnd(i + 9) * 140, y, 2, 2, '#fff'); } bigClock(170, 66, 50, (N ? 1320 : 0) + m * e, N ? '#8f7bff' : 0); }
+      else if (s.id === 'heat') { bCOven(0, Math.round(lerp(25, 200, e)), e); bCDoor(0); bigClock(170, 48, 42, m * e); }
+      else { const n = 1 + Math.floor(7.001 * e); bCOven(0, 200, 1); if (k < 1) sheet(170, 262, 1, (e * 7 % 1) * .62); bCDoor(0); bx.save(); bx.translate(282, 382); bx.scale(.5, .5); for (let i = 0; i < n; i++) { const c = '#e5a550', y = -i * 13; bEl(0, y, 92, 16, shade(c, .74)); bEl(0, y - 7, 92, 16, i % 2 ? c : mix(c, .2)); } bx.restore(); bR(8, 66, 104, 30, 12, '#fff'); ckTxt(CT('layer') + n + CT('of') + 8, 60, 86, 14, '#c24a00'); bigClock(214, 48, 42, m * e); }
+      const tx = N ? (() => { const q = (22 * 60 + m * e) % 1440; return String(q / 60 | 0).padStart(2, '0') + ':' + String(Math.floor(q % 60 / 10) * 10).padStart(2, '0'); })() : CT('pass') + Math.round(m * e) + CT('of') + m + CT('m'); bx.font = '900 18px ' + FONT; const w = bx.measureText(tx).width + 28; const yy = s.id === 'heat' || s.id === 'bake7' ? 300 : 392; if (yy === 392) { bR(170 - w / 2, 366, w, 32, 16, '#ef6a1a'); ckTxt(tx, 170, 389, 18, '#fff'); } else { bR(170 - w / 2, 204, w, 32, 16, '#ef6a1a'); ckTxt(tx, 170, 227, 18, '#fff'); }
+    }
+  },
+  oven: {
+    init(s, d) { d.v = 150; d.miss = 0; const seg = ['el', 'gas'].map(k => { const b = ckBtn(CT(k), 'seg', () => { if (ck.end) return; ck.oven = k; click(520); upd(); }); b.dataset.k = k; return b; }), upd = () => { seg.forEach(b => b.classList.toggle('on', b.dataset.k === ck.oven)); if (!d.said) ckTip(undefined, CT('ovS')[ck.oven]); }, st = q => () => { if (ck.end) return; d.v = Math.max(50, Math.min(280, d.v + q)); click(400 + d.v); }; ckBtn('−', 'sm', st(-10)).style.flex = '1 1 40%'; ckBtn('+', 'sm', st(10)).style.flex = '1 1 40%';
+      ckBtn(CT('on'), 'go', () => { if (ck.end) return; if (d.v >= 190 && d.v <= 210) { d.v = 200; ckGood(); ckTip(CT('exact') + ' 200' + CT('deg'), CT('ovS')[ck.oven]); d.hot = 1; ckEndBtn(Math.max(.2, 1 - d.miss * .35), 'oven'); } else { d.miss++; ckBad(); ckTip(undefined, CT(d.v < 190 ? 'ovLow' : 'ovHigh')); } }); upd(); },
+    draw(d) { bCOven(0, d.v, d.hot ? 1 : .15); bCDoor(0); const a = -2.2 + (d.v - 50) / 230 * 4.4; bEl(170, 48, 41, 41, 'rgba(110,60,25,.25)'); bEl(170, 45, 40, 40, '#fff'); for (let i = 0; i <= 11; i++) { const q = -2.2 + i * .4; bL(() => { bx.moveTo(170 + Math.sin(q) * 36, 45 - Math.cos(q) * 36); bx.lineTo(170 + Math.sin(q) * 31, 45 - Math.cos(q) * 31); }, 2, '#b98a6a'); } bEl(170, 45, 26, 26, G2(0, 20, 0, 70, [[0, '#ffb457'], [1, '#e8611c']])); bL(() => { bx.moveTo(170 + Math.sin(a) * 6, 45 - Math.cos(a) * 6); bx.lineTo(170 + Math.sin(a) * 23, 45 - Math.cos(a) * 23); }, 5, '#fff'); }
+  },
+  roll: { init(s, d) { d.k = 0; d.x = 170; d.y = 250; }, move: swipe(1150, 500), draw(d) { const e = eio(d.k), r = lerp(52, 134, e); bx.fillStyle = '#fffdf6'; bx.save(); bx.translate(170, 238); bx.rotate(-.02); bR(-158, -118, 316, 246, 6, '#fff9ec'); bx.restore(); for (let i = 0; i < 22; i++) bEl(26 + rnd(i) * 288, 130 + rnd(i + 30) * 220, 7, 2.6, 'rgba(240,225,200,.8)'); const w = (1 - Math.abs(e - .5) * 2) * 5; bx.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 2, R = r + Math.sin(a * 3 + 1) * w + Math.sin(a * 5) * w * .6; bx.lineTo(170 + Math.cos(a) * R, 240 + Math.sin(a) * R * .82); } bx.closePath(); bx.save(); bx.shadowColor = 'rgba(110,60,25,.35)'; bx.shadowBlur = lerp(14, 4, e) * ck.S; bx.shadowOffsetY = lerp(8, 2, e) * ck.S; bx.fillStyle = GR(170, 240, r * 1.1, [[0, '#fff5d8'], [1, '#f1d7a2']]); bx.fill(); bx.restore();
+      bx.setLineDash([8, 7]); bL(() => bx.ellipse(170, 240, 118, 97, 0, 0, 7), 3, d.k > .9 ? '#22b07d' : 'rgba(240,100,30,.65)'); bx.setLineDash([]); if (!ck.end) { bx.save(); bx.translate(d.x, Math.max(130, Math.min(350, d.y))); bx.rotate(.12); bEl(0, 15, 84, 7, 'rgba(110,60,25,.25)'); bR(-116, -6, 232, 12, 6, '#c9793a'); bR(-78, -15, 156, 30, 13, G2(0, -15, 0, 15, [[0, '#ffd9a4'], [.45, '#e8a860'], [1, '#b56e2c']])); bx.restore(); } bR(50, 62, 240, 36, 14, '#fff'); ckTxt(CT('thick') + Math.round(lerp(12, 2, Math.pow(d.k, .7))) + CT('mm') + '   ⌀ ' + Math.round(lerp(9, 24, e)) + L3(' см', ' sm', ' cm'), 170, 86, 16, '#c24a00'); if (!ck.end) bar(d.k, 384); } },
+  prick: { init(s, d) { d.h = []; }, down(x, y, d) { d.x = x; d.y = y; }, move(x, y, dd, d) { d.x = x; d.y = y; if (!ck.down || ck.end) return; const a = (x - 170) / 112, b = (y - 240) / 90; if (a * a + b * b > 1 || d.h.some(q => Math.hypot(q[0] - x, q[1] - y) < 24)) return; d.h.push([x, y]); noise(.04, .2, 2400); click(500 + d.h.length * 20); if (d.h.length >= 16) { ckGood(); ckEndBtn(); } },
+    draw(d) { bR(12, 120, 316, 246, 6, '#fff9ec'); bEl(170, 244, 119, 98, 'rgba(110,60,25,.2)'); bEl(170, 240, 118, 97, GR(170, 240, 130, [[0, '#fff5d8'], [1, '#f1d7a2']])); d.h.forEach(([x, y]) => [-7, -2.3, 2.3, 7].forEach(o => { bEl(x + o, y, 1.7, 2.2, '#b98a4a'); })); if (!ck.end) { const x = d.x === undefined ? 200 + Math.sin(ck.t * 2) * 30 : d.x, y = (d.y === undefined ? 230 : d.y) - (ck.down ? 0 : 10); [-7, -2.3, 2.3, 7].forEach(o => bR(x + o - 1.2, y - 30, 2.4, 30, 1, '#b9c6cf')); bR(x - 9, y - 42, 18, 14, 5, '#cfd9e0'); bR(x - 4, y - 112, 8, 74, 4, G2(x - 4, 0, x + 4, 0, [[0, '#eef3f6'], [1, '#a9b7c2']])); bar(d.h.length / 16); } } },
+  bake: {
+    init(s, d) { d.m = 0; d.b = ckBtn(CT('out'), '', () => this.out(d)); },
+    down(x, y, d) { this.out(d); },
+    out(d) { if (ck.end || d.m < 1) return; d.q = d.m < 4.7 ? 'pale' : d.m <= 7.4 ? 'gold' : 'burnt'; if (d.q === 'gold') { ckGood(); recConfetti(); } else ckBad(); ckTip(CT('bkQ')[d.q], ''); d.t0 = ck.t; ckEndBtn(d.q === 'gold' ? 1 : d.q === 'pale' ? .5 : .2, 'bake'); },
+    tick(dt, d) { if (ck.end) return; const w = d.m; d.m += dt * 1.15; ckReal(d.m); ck.beep -= dt; if (ck.beep < 0) { ck.beep = .43; tone([d.m > 7.4 ? 980 : 720], .02); } if (w < 5 && d.m >= 5) tone([1320, 1760], .06); if (d.m >= 10) this.out(d); },
+    draw(d) { const k = d.m <= 5 ? d.m / 5 * .56 : d.m <= 7.4 ? lerp(.56, .72, (d.m - 5) / 2.4) : Math.min(1, lerp(.72, 1, (d.m - 7.4) / 2)), e = ck.end ? eio(cl01((ck.t - d.t0) / .45)) : 0; bCOven(e, 200, 1); if (!e) { sheet(170, 262, 1.04, k); bCDoor(0); } else { bCDoor(1); sheet(170, lerp(262, 300, e), lerp(1.04, 1.72, e), k); if (d.q === 'gold') [[64, 214, 12], [278, 208, 14], [300, 320, 9]].forEach(([x, y, r], i) => bStar(x, y, r * (1 + Math.sin(ck.t * 5 + i) * .15), '#ffd34d', Math.sin(ck.t * 2 + i) * .3)); }
+      if ((d.m > 7.4) && !(ck.end && d.q !== 'burnt')) for (let i = 0; i < 6; i++) { const p = (ck.t * .7 + rnd(i)) % 1; bEl(110 + i * 26 + Math.sin(p * 6 + i) * 8, lerp(e ? 270 : 170, 60, p), 9 + p * 14, 9 + p * 14, `rgba(90,70,70,${(.38 * (1 - p)).toFixed(2)})`); }
+      bigClock(170, 48, 42, d.m); const m = Math.floor(d.m), q = Math.floor(d.m * 60 % 60); bR(222, 30, 104, 36, 12, '#2f3a42'); ckTxt(m + ':' + String(q).padStart(2, '0'), 274, 56, 22, d.m >= 5 && d.m <= 7.4 ? '#8dffb8' : d.m > 7.4 ? '#ff8a7a' : '#ffd08a'); }
+  },
+  build: {
+    init(s, d) { d.n = 0; d.k = 1; }, down(x, y, d) { if (ck.end || d.k < .55) return; if (d.n < 8) { d.n++; d.k = 0; noise(.08, .2, 700); click(420 + d.n * 50); } },
+    tick(dt, d) { const w = d.k; d.k = Math.min(1, d.k + dt / .62); if (w < .5 && d.k >= .5) noise(.12, .08, 1500); if (d.n === 8 && d.k >= 1 && !ck.end) { ckGood(); ckEndBtn(); } },
+    draw(d) { bx.save(); bx.translate(170, 330); bx.scale(1.2, 1.2); plateB(0, 8, 1); const drop = 1 - eio(cl01(d.k / .4)); if (d.n) { if (drop > 0) { stackC(d.n - 1, 1); bx.translate(0, -(d.n - 1) * (LH + CH) - drop * 90); stackC(1, 0); } else stackC(d.n, cl01((d.k - .4) / .6)); } bx.restore(); if (!d.n) { const b = Math.sin(ck.t * 4) * 5; bx.save(); bx.translate(170, 190 + b); stackC(1, 0); bx.restore(); bx.beginPath(); bx.moveTo(156, 226 + b); bx.lineTo(184, 226 + b); bx.lineTo(170, 246 + b); bx.closePath(); bx.fillStyle = '#ef6a1a'; bx.fill(); } bR(108, 40, 124, 36, 14, '#fff'); ckTxt(CT('layer') + d.n + CT('of') + 8, 170, 64, 17, '#c24a00'); }
+  },
+  crumb: { init(s, d) { d.k = 0; d.x = 170; d.y = 150; }, move: swipe(1200, 2600), draw(d) { napo(170, 326, 1.2, 8, d.k, 0, 0); if (!ck.end) { for (let i = 0; i < 12; i++) { const p = (ck.t * 1.8 + rnd(i)) % 1; if (ck.idle < .3) bEl(d.x + (rnd(i + 4) - .5) * 60, d.y + p * 70, 3.4, 2.2, i % 2 ? '#e2a14c' : '#fbe5b4'); } bx.save(); bx.translate(d.x, d.y - 8); bEl(0, 0, 34, 12, '#7ed3df'); bEl(0, -3, 30, 9, '#f0c67c'); for (let i = 0; i < 10; i++) bEl(-22 + rnd(i) * 44, -6 + rnd(i + 5) * 6, 4, 2.4, i % 2 ? '#fbe5b4' : '#c98d40'); bx.restore(); hint(170, 212, 96, 34); bar(d.k, 390); } } },
+  cut: { init(s, d) { d.k = 0; d.m = 0; d.x = 176; d.y = 130; }, move(x, y, dd, d) { if (d.done) return; d.x = x; d.y = y; if (!ck.down || !dd) return; d.moved = 1; ck.idle = 0; d.k += dd / 150; if (d.k >= 1) { d.done = 1; noise(.2, .2, 1500); ckGood(); recConfetti(); } },
+    tick(dt, d) { if (d.done) { d.m = Math.min(1, d.m + dt / .8); if (d.m >= 1 && !ck.end) ckEndBtn(); } },
+    draw(d) { napo(162, 316, 1.16, 8, 1, d.done ? 1 : 0, eio(d.m)); if (!d.done) { bKnife(d.x, d.y + 34, .1); if (!d.moved || ck.idle > 1.4) { const p = (ck.t * .8) % 1; bL(() => { bx.moveTo(236, 170); bx.lineTo(236, 170 + 90 * p); }, 5, '#ef6a1a'); bx.beginPath(); bx.moveTo(224, 170 + 90 * p); bx.lineTo(248, 170 + 90 * p); bx.lineTo(236, 188 + 90 * p); bx.closePath(); bx.fillStyle = '#ef6a1a'; bx.fill(); } } else [[50, 150, 13], [290, 130, 15], [300, 250, 9], [40, 260, 10]].forEach(([x, y, r], i) => bStar(x, y, r * (1 + Math.sin(ck.t * 5 + i) * .15), '#ffd34d', Math.sin(ck.t * 2 + i) * .3)); } }
+};
 // ---------- loop ----------
 let last = performance.now();
 function loop(now) {
@@ -2339,6 +2915,7 @@ function loop(now) {
     else hud();
   }
   else if (state === 'bake' && !recPaused) bakeTick(dt);
+  else if (state === 'cook') cookTick(dt);
   else if (state === 'dare') { time -= dt; if (time <= 0) { time = 0; hud(); endDare(true); } else hud(); }
   requestAnimationFrame(loop);
 }
@@ -2537,7 +3114,7 @@ $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid')
 
 window.__bank = v => { bank = v; saveBank(); render(); };
 dareFromLink();
-window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set day(v) { day = v; }, get day() { return day; }, get hearts() { return hearts; }, set hearts(v) { hearts = v; }, get time() { return time; }, bk, takeOut, bakeTick, bkDraw, closeBake, get sponge() { return sponge; }, get room() { return room; }, get dare() { return dare; }, packCake, unpackCake, likeness, cakePic, openDare, startDare, endDare, openDareMake, snap, dareTime, set time(v) { time = v; }, openRoom, drawScene, rIcon, get patienceMax() { return patienceMax; }, set sponge(v) { sponge = v; }, set bakeAuto(v) { bakeAuto = v; }, recCompose, set served(v) { served = v; } };
+window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set day(v) { day = v; }, get day() { return day; }, get hearts() { return hearts; }, set hearts(v) { hearts = v; }, get time() { return time; }, bk, takeOut, bakeTick, bkDraw, closeBake, get sponge() { return sponge; }, get room() { return room; }, get dare() { return dare; }, ck, CKS, KND, CKT, openCook, ckStart, ckNext, ckEnter, cookTick, ckDraw, ckLeave, ckScore, rcPic, rcText, get ckSave() { return ckSave; }, packCake, unpackCake, likeness, cakePic, openDare, startDare, endDare, openDareMake, snap, dareTime, set time(v) { time = v; }, openRoom, drawScene, rIcon, get patienceMax() { return patienceMax; }, set sponge(v) { sponge = v; }, set bakeAuto(v) { bakeAuto = v; }, recCompose, set served(v) { served = v; } };
 })();
 </script>
 </body>
