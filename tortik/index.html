@@ -264,6 +264,26 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 @media (prefers-reduced-motion:reduce){#snow{display:none}}
 @media (max-height:760px){#hero{width:84px;height:84px}#mText{font-size:14px;line-height:1.35}#menu .panel{padding-bottom:16px}}
 @media (max-height:700px){.opt{width:43px;height:42px}.opt svg{width:34px;height:34px}#say{font-size:13px;line-height:1.18}#say small{font-size:11px;margin:0}#want{width:54px;height:54px}#controls{gap:4px}#app{gap:6px}.row b{font-size:11px;width:50px}}
+/* ===== 27 Dec: the player bakes the sponge: eggs, whisk, oven ===== */
+#bake{position:fixed;inset:0;z-index:9;display:flex;justify-content:center;background:linear-gradient(165deg,#ff8fc4 0%,#ffb9dc 32%,#e3b6ff 70%,#a9d4ff 100%)}
+#bkBox{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;gap:9px;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));box-sizing:border-box}
+#bkTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#bkSteps{display:flex;gap:5px}
+#bkSteps span{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.55);border:3px solid #fff;box-sizing:border-box;transition:transform .2s}
+#bkSteps span svg{width:25px;height:25px}
+#bkSteps span.on{background:linear-gradient(180deg,#fff6c9,#ffd45a);transform:scale(1.12)}
+#bkSteps span.ok{background:linear-gradient(180deg,#a9efcb,#4fcf98)}
+#bkSkip{border:2px solid #fff;border-radius:999px;background:rgba(255,255,255,.8);color:#8a2a6a;font:900 14px Nunito,sans-serif;padding:10px 14px;cursor:pointer;box-shadow:0 3px 0 rgba(214,70,140,.35)}
+#bkTip{text-align:center;background:#fff;border:3px solid #ffd0e4;border-radius:18px;padding:9px 12px;font:900 18px/1.2 Nunito,sans-serif;color:var(--ink);box-shadow:0 4px 0 rgba(214,70,140,.3)}
+#bkTip small{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-top:2px}
+#bkWrap{position:relative;flex:1;min-height:0;border:3px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 4px 0 rgba(214,70,140,.35),0 8px 20px rgba(160,60,160,.2);background:#ffd3e6}
+#bkCv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+#bkBtn{border:0;border-radius:18px;font:900 22px Nunito,sans-serif;padding:16px;cursor:pointer;color:#fff;background:linear-gradient(180deg,#ff8cc0 0%,#ff4f93 55%,#f2367f 100%);box-shadow:0 4px 0 #c42466;text-shadow:0 2px 0 rgba(160,20,80,.35);touch-action:manipulation}
+#bkBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #c42466}
+#bkBtn.off{visibility:hidden}
+#bkBtn.gold{background:linear-gradient(180deg,#8fe9bd,#22b07d);box-shadow:0 4px 0 #14865c;text-shadow:0 2px 0 rgba(0,80,50,.35)}
+#spBadge{position:absolute;left:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:999px;padding:3px 9px 3px 5px;font:900 14px Nunito,sans-serif;color:#7a4a00;box-shadow:0 3px 0 #f07db5;pointer-events:none}
+#spBadge svg{width:26px;height:20px}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -286,7 +306,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
       <div id="patience"><i></i></div>
     </div>
   </div>
-  <div id="stage"><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="snow"></div><svg id="cake" viewBox="0 0 200 200"></svg><canvas id="deco" width="300" height="300"></canvas><svg id="flames" viewBox="0 0 200 200"></svg>
+  <div id="stage"><div id="spBadge" class="playOnly"><svg viewBox="0 0 52 40"><path id="spC" d="M3,20 Q3,6 26,6 Q49,6 49,20 V32 Q49,37 26,37 Q3,37 3,32Z" fill="#f3b95c" stroke="#9a5a1e" stroke-width="2"/><path d="M4,22 Q26,31 48,22" fill="none" stroke="#fff6e0" stroke-width="4"/></svg><b id="spN"></b></div><svg id="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="snow"></div><svg id="cake" viewBox="0 0 200 200"></svg><canvas id="deco" width="300" height="300"></canvas><svg id="flames" viewBox="0 0 200 200"></svg>
     <div id="tools" class="hidden"><button id="szBtn" data-s="1" aria-label="size"><i></i></button><button id="eraBtn" aria-label="eraser"><svg viewBox="0 0 24 24"><g transform="rotate(-40 12 12)"><rect x="2" y="7.5" width="20" height="9.5" rx="2.6" fill="#ff9cc6" stroke="#8a2a6a" stroke-width="1.6"/><path d="M9.5 7.5h10a2.6 2.6 0 0 1 2.6 2.6v4.3a2.6 2.6 0 0 1-2.6 2.6h-10z" fill="#8fd0ff" stroke="#8a2a6a" stroke-width="1.6"/></g></svg></button><button id="undoBtn" aria-label="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3.5 8.5 8 13"/><path d="M4 8.5h10a5.5 5.5 0 0 1 0 11H9"/></svg></button></div><div id="tip"></div><div id="float"></div><div id="combo"></div></div>
   <div id="controls">
     <div id="tabs"><button data-tab="base" data-t="tabBase"></button><button data-tab="deco" data-t="tabDeco"></button><button data-tab="text" class="freeOnly" data-t="tabText"></button></div>
@@ -320,6 +340,12 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
     <p class="muted" id="mBest"></p>
   </div>
 </div>
+<div id="bake" class="hidden"><div id="bkBox">
+  <div id="bkTop"><div id="bkSteps"><span><svg viewBox="0 0 24 24"><path d="M12,2 C17,2 20,10 20,14.5 C20,19 16.5,22 12,22 C7.5,22 4,19 4,14.5 C4,10 7,2 12,2Z" fill="#fff" stroke="#b5703a" stroke-width="1.6"/><circle cx="12" cy="14" r="4" fill="#ffb21e"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M2,11 H22 Q21,21 12,21 Q3,21 2,11Z" fill="#ff7fb1" stroke="#a02a62" stroke-width="1.6"/><path d="M14,11 L20,2" stroke="#6b7f8c" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><svg viewBox="0 0 24 24"><rect x="2.5" y="3" width="19" height="18" rx="3.5" fill="#7fd8c0" stroke="#2f8f72" stroke-width="1.6"/><rect x="5.5" y="9" width="13" height="9" rx="2" fill="#ff9a3a" stroke="#7a2f22" stroke-width="1.2"/><circle cx="8" cy="6" r="1.2" fill="#d9427f"/><circle cx="12" cy="6" r="1.2" fill="#d9427f"/></svg></span></div><button id="bkSkip"></button></div>
+  <div id="bkTip"></div>
+  <div id="bkWrap"><canvas id="bkCv" width="340" height="440"></canvas></div>
+  <button id="bkBtn"></button>
+</div></div>
 <div id="ny" class="screen hidden">
   <div class="panel">
     <svg id="nyFace" viewBox="0 0 80 80"></svg>
@@ -394,7 +420,7 @@ body:not(.free) .freeOnly,body.free .playOnly{display:none!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-25-r5';
+window.TORT_BUILD = '2026-12-27-r6';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -654,7 +680,7 @@ function drawCake(svg, c, opts = {}) {
   el('ellipse', { cx: 100, cy: 145, rx: 94, ry: 30, fill: grad(defs, 'radialGradient', [[0, SC[1]], [.75, SC[2]], [1, SC[0]]], { cx: .4, cy: .35, r: .7 }) }, g);
   el('ellipse', { cx: 70, cy: 136, rx: 30, ry: 6, fill: 'rgba(255,255,255,.8)' }, g);
   if (!c.shape) { if (opts.hint) { const tx = el('text', { x: 100, y: 150, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#c99aae', 'font-family': 'Nunito,sans-serif' }, g); tx.textContent = opts.hint; } return; }
-  const col = CREAMS[c.cream] || '#fff4e6';
+  const bare = opts.sponge && !c.cream, col = CREAMS[c.cream] || (bare ? opts.sponge : '#fff4e6');
   YS = .62;
   const layers = c.tiers === 2 ? [[110, 72], [76, 46]] : [[98, 72]];
   const sideFill = grad(defs, 'linearGradient', [[0, shade(col, .5)], [.14, shade(col, .78)], [.32, mix(col, .42)], [.46, col], [.78, shade(col, .74)], [1, shade(col, .48)]]);
@@ -672,6 +698,12 @@ function drawCake(svg, c, opts = {}) {
     el('path', { d: shapePath(c.shape, 101, cy + side + 4, s * 1.04), fill: 'rgba(90,30,50,.22)' }, g);
     // side wall: stacked slices, with a light cream filling band in the middle
     for (let k = side; k > 0; k -= 2) el('path', { d: shapePath(c.shape, 100, cy + k, s), fill: k > side * .44 && k < side * .58 ? fillBand : sideFill }, g);
+    if (bare) { // just out of the tin: soft top with little pores, a cream layer inside
+      el('path', { d: shapePath(c.shape, 100, cy, s), fill: topFill, stroke: shade(col, .72), 'stroke-width': 1.6 }, g);
+      for (let k = 0; k < (li ? 9 : 16); k++) { const a = k * 2.4, q = Math.sqrt((k + .6) / (li ? 9 : 16)) * s * .5; el('ellipse', { cx: (100 + Math.cos(a) * q).toFixed(1), cy: (cy + Math.sin(a) * q * YS).toFixed(1), rx: 2.6 - (k % 3) * .6, ry: 1.3, fill: shade(col, .82), opacity: .6 }, g); }
+      el('path', { d: shapePath(c.shape, 94, cy - 3, s * .6), fill: grad(defs, 'radialGradient', [[0, '#fff', .4], [1, '#fff', 0]], { cx: .4, cy: .4, r: .6 }) }, g);
+      return;
+    }
     // satin sheen down the front-left of the side wall, and a darker glaze line just under the rim
     { const sh = grad(defs, 'linearGradient', [[0, '#fff', 0], [.5, '#fff', .42], [1, '#fff', 0]], { x1: 0, y1: 0, x2: 1, y2: 0 });
       const cid = 'cl' + (++gid), cp = el('clipPath', { id: cid }, defs); for (let k = side; k >= 0; k -= 3) el('path', { d: shapePath(c.shape, 100, cy + k, s) }, cp);
@@ -942,14 +974,14 @@ function serve(timeout) {
   else if (score === total) {
     mood = 'happy'; perfect++; served++; streak++;
     const pf = patience / patienceMax, fast = Math.round(pf * 25), st = Math.min(25, (streak - 1) * 5), tip = pf > .5 ? 5 + (Math.random() * 11 | 0) : 0;
-    const art = artBonus(); gain = 25 + fast + st + tip + art; const ded = who.sp === 'ded' ? gain : 0; gain += ded; const gb = guestBonus(who.sp); if (gb) gain += gb[0]; const hb = endless() && served % 10 === 0 && hearts < 3; if (hb) hearts++;
-    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : '', ded ? t('nyDed') + ' +' + ded : '', gb ? t(gb[1]) + ' +' + gb[0] : '', hb ? t('heart') : ''].filter(Boolean).join('\n');
+    const art = artBonus(); gain = 25 + fast + st + tip + art; const ded = who.sp === 'ded' ? gain : 0; gain += ded; const gb = guestBonus(who.sp); if (gb) gain += gb[0]; const sb = spongeBonus(); gain += sb; const hb = endless() && served % 10 === 0 && hearts < 3; if (hb) hearts++;
+    const extra = [fast ? t('fast') + ' +' + fast : '', st ? t('streak') + ' +' + st : '', tip ? t('tip') + ' +' + tip : '', art ? t('art') + ' +' + art : '', ded ? t('nyDed') + ' +' + ded : '', gb ? t(gb[1]) + ' +' + gb[0] : '', sb ? t('bkE')[sponge.q] + (sb > 0 ? ' +' : ' −') + Math.abs(sb) : '', hb ? t('heart') : ''].filter(Boolean).join('\n');
     floatText(t('perfect') + ' +' + gain, '#ff4f93', extra); tone([660, 880, 1320], .09); confetti(); coinSound(Math.min(6, 2 + (gain / 20 | 0))); loveHearts();
   }
   else if (score >= 3) { mood = 'ok'; streak = 0; const fast = Math.round(patience / patienceMax * 10); gain = 10 + fast; served++; floatText(t('good') + ' +' + gain, '#f39c12', fast ? t('fast') + ' +' + fast : ''); tone([520, 660], .1); }
   else { mood = 'sad'; streak = 0; hearts--; floatText(t('bad'), '#e2365b'); tone([300, 220], .15); }
   } catch (e) { mood = mood || 'ok'; window.tortReport && tortReport('serve: ' + e.message); }
-  coins += gain;
+  coins += gain; if (!timeout) { sponge.left = Math.max(0, sponge.left - 1); bkBadge(); }
   try { $('combo').textContent = t('combo') + 'x' + streak; $('combo').classList.toggle('on', streak >= 2); drawFace($('face'), who, mood); hud(); } catch (e) { window.tortReport && tortReport('serve fx: ' + e.message); }
 }
 // next customer after a short pause; busySince lets the loop un-stick the game if this ever fails
@@ -958,7 +990,8 @@ function nextCustomer() {
   busy = false; busySince = 0;
   if (hearts <= 0) { end(false); return; }
   if (state !== 'play') return;
-  try { newOrder(); drawFace($('face'), who, 'wait'); } catch (e) { window.tortReport && tortReport('newOrder: ' + e.message); }
+  const go = () => { try { newOrder(); drawFace($('face'), who, 'wait'); } catch (e) { window.tortReport && tortReport('newOrder: ' + e.message); } };
+  if (sponge.left <= 0 && (endless() || time > 9)) openBake(true, go); else go();
 }
 let round = 0;
 function start() {
@@ -966,7 +999,7 @@ function start() {
   window.kpGP && kpGP(1);
   state = 'play'; time = dayDef().time || 1; coins = 0; hearts = 3; served = 0; perfect = 0; busy = false; streak = 0; $('combo').classList.remove('on');
   $('menu').classList.add('hidden'); $('over').classList.add('hidden');
-  newOrder(); drawFace($('face'), who, 'wait');
+  hud(); openBake(false, () => { newOrder(); drawFace($('face'), who, 'wait'); });
 }
 function end(timeUp) {
   state = 'over'; act = null; window.kpGP && kpGP(0); window.kpAd && kpAd();
@@ -1202,7 +1235,7 @@ const BASS = [0, -3, -7, -5];
 let mNext = 0, mStep = 0;
 function mNote(freq, t0, dur, vol, type) { const o = AC.createOscillator(), g = AC.createGain(); o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + .02); g.gain.exponentialRampToValueAtTime(.0008, t0 + dur); o.connect(g).connect(OUT); o.start(t0); o.stop(t0 + dur + .02); }
 function musicTick() {
-  if (!AC || !musicOn || (state !== 'play' && state !== 'free') || recPaused || document.hidden || AC.state !== 'running') { mNext = 0; return; }
+  if (!AC || !musicOn || (state !== 'play' && state !== 'free' && state !== 'bake') || recPaused || document.hidden || AC.state !== 'running') { mNext = 0; return; }
   const step = 60 / 116 / 2;
   if (mNext < AC.currentTime) mNext = AC.currentTime + .06;
   while (mNext < AC.currentTime + .35) {
@@ -1414,7 +1447,7 @@ function refit(was) {
 // two tiers: on the side of the big one; one tier: in the middle of the top
 const textY = () => cur.tiers === 2 ? Math.round(front(cur.shape, 110, 72)[100] + 14) : cur.shape === 'heart' ? 92 : 96;
 function drawGame() {
-  drawCake($('cake'), { shape: cur.shape, cream: cur.cream, tiers: cur.tiers, tops: [] }, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow() });
+  drawCake($('cake'), { shape: cur.shape, cream: cur.cream, tiers: cur.tiers, tops: [] }, { hint: L3('Выберите форму ↓', 'Shaklni tanlang ↓', 'Choose a shape ↓'), stand: standNow(), sponge: SPCOL[sponge.q] });
   buildMask(); redraw();
 }
 
@@ -1754,6 +1787,250 @@ function drawGuest(g, D, who, mood) {
     for (let k = 0; k < 7; k++) { const a = Math.PI * (1 - k / 6); C(40 + Math.cos(a) * 12, 62 + Math.sin(a) * 6, 1.9, '#fff', { stroke: '#cbb6da', 'stroke-width': .5 }); }
   }
 }
+// ---------- 27 Dec: bake the sponge: break the eggs, whisk, take it out of the oven in time ----------
+// It happens between customers, so neither the day clock nor the customer's patience runs. One batch is enough for BKN cakes.
+Object.assign(T.ru, { bkSkip: 'Пропустить', bk0: 'Разбейте яйца и добавьте муку', bk0s: 'Нажимайте на продукты', bk1: 'Взбейте тесто!', bk1s: 'Крутите венчик по кругу', bk2: 'Ставим в духовку…', bk3: 'Выньте, когда корж станет золотистым!', bkGo: 'Вынуть!', bkOk: 'Дальше', bkMore: 'Коржи закончились, печём ещё',
+  bkQ: { gold: ['Золотистый корж!', 'Гости доплатят: +8 🪙 за каждый торт'], pale: ['Корж бледноват', 'Можно было подождать ещё чуть-чуть: +3 🪙 за торт'], burnt: ['Корж подгорел!', 'Гости заметят: −5 🪙 за торт'] }, bkE: { gold: '🍰 вкусный корж', pale: '🍰 свой корж', burnt: '💨 подгорел' } });
+Object.assign(T.uz, { bkSkip: 'O‘tkazib yuborish', bk0: 'Tuxumlarni chaqing va un qo‘shing', bk0s: 'Masalliqlarni bosing', bk1: 'Xamirni ko‘pirtiring!', bk1s: 'Ko‘pirtirgichni aylantiring', bk2: 'Pechga qo‘yamiz…', bk3: 'Korj tillarang bo‘lganda oling!', bkGo: 'Olish!', bkOk: 'Davom etish', bkMore: 'Korjlar tugadi, yana pishiramiz',
+  bkQ: { gold: ['Tillarang korj!', 'Mijozlar qo‘shimcha beradi: har tortga +8 🪙'], pale: ['Korj biroz oqish', 'Yana ozgina kutish mumkin edi: har tortga +3 🪙'], burnt: ['Korj kuyib ketdi!', 'Mijozlar sezadi: har tortga −5 🪙'] }, bkE: { gold: '🍰 mazali korj', pale: '🍰 o‘z korjimiz', burnt: '💨 kuygan' } });
+Object.assign(T.en, { bkSkip: 'Skip', bk0: 'Break the eggs and add the flour', bk0s: 'Tap the ingredients', bk1: 'Whisk the batter!', bk1s: 'Move the whisk in circles', bk2: 'Into the oven…', bk3: 'Take it out when it turns golden!', bkGo: 'Take it out!', bkOk: 'Next', bkMore: 'Out of sponge, let’s bake more',
+  bkQ: { gold: ['Golden sponge!', 'Customers pay extra: +8 🪙 per cake'], pale: ['A bit pale', 'It could stay in a little longer: +3 🪙 per cake'], burnt: ['Burnt!', 'Customers will notice: −5 🪙 per cake'] }, bkE: { gold: '🍰 tasty sponge', pale: '🍰 home-baked', burnt: '💨 burnt' } });
+const SPQ = { gold: 8, pale: 3, shop: 0, burnt: -5 }, SPCOL = { gold: '#f3b95c', pale: '#fbe3b0', shop: '#f6d59a', burnt: '#8a5434' };
+let sponge = { q: 'shop', left: 0 }, bakeAuto = '';
+const bkN = () => endless() ? 10 : 6;
+const spongeBonus = () => SPQ[sponge.q] || 0;
+const bk = { step: 0, t: 0, more: false, done: null, items: [], mix: 0, ang: 0, wx: 170, wy: 268, px: null, k: 0, T: 6, g0: .6, g1: .82, q: '', out: 0, sm: [], beep: 0, bg: null, sz: 0, idle: 0 };
+const bcv = $('bkCv'), bx = bcv.getContext('2d');
+const lerp = (a, b, k) => a + (b - a) * k, cl01 = k => Math.max(0, Math.min(1, k)), eio = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const lerpCol = (stops, k) => { let i = 0; while (i < stops.length - 2 && k > stops[i + 1][0]) i++; const [a, A] = stops[i], [b, B] = stops[i + 1], f = cl01((k - a) / (b - a)), p = rgbOf(A), q = rgbOf(B); return '#' + p.map((v, j) => Math.round(lerp(v, q[j], f)).toString(16).padStart(2, '0')).join(''); };
+function noise(dur, vol, freq) { if (!AC) return; try { const n = AC.sampleRate * dur | 0, b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq; g.gain.value = vol; s.connect(f).connect(g).connect(OUT); s.start(); } catch (e) {} }
+
+function openBake(more, done) {
+  if (bakeAuto) { sponge = { q: bakeAuto, left: bkN() }; bkBadge(); done(); return; }
+  state = 'bake'; const lv = mode === 'ny' ? nyDay + 1 : endless() ? 5 : day;
+  Object.assign(bk, { step: more ? 2 : 0, t: 0, more, done, mix: more ? 1 : 0, ang: 0, wx: 170, wy: 268, px: null, k: 0, T: Math.max(4.6, 6.6 - lv * .28), g0: .6, g1: lv < 2 ? .84 : .81, q: '', out: 0, sm: [], beep: 0, idle: 0, end: 0 });
+  bk.items = [['egg', 46, 398], ['egg', 88, 410], ['egg', 128, 402], ['milk', 214, 392], ['flour', 288, 384]].map(([k, x, y], i) => ({ k, x, y, i, t: -1 }));
+  $('bake').classList.remove('hidden'); bkFit(); bkText(); bkDraw();
+}
+function closeBake(q) {
+  if (state !== 'bake') return;
+  sponge = { q, left: bkN() }; state = 'play'; bk.step = -1; $('bake').classList.add('hidden'); bkBadge(); last = performance.now();
+  const d = bk.done; bk.done = null; d && d();
+}
+function bkText() {
+  const s = bk.step, tip = $('bkTip'), sm = document.createElement('small'), b = $('bkBtn');
+  let a = '', c = '';
+  if (s === 0) { a = t('bk0'); c = t('bk0s'); } else if (s === 1) { a = t('bk1'); c = t('bk1s'); } else if (s === 2) { a = t('bk2'); c = bk.more ? t('bkMore') : ''; } else if (s === 3) { a = t('bk3'); c = bk.more ? t('bkMore') : ''; } else if (s === 4) [a, c] = t('bkQ')[bk.q];
+  tip.textContent = a; sm.textContent = c || ' '; tip.appendChild(sm);
+  $('bkSkip').textContent = t('bkSkip'); $('bkSkip').style.visibility = s === 4 ? 'hidden' : '';
+  b.textContent = s === 4 ? t('bkOk') : t('bkGo'); b.classList.toggle('off', s !== 3 && s !== 4); b.classList.toggle('gold', s === 4);
+  [...$('bkSteps').children].forEach((e, i) => { const at = s >= 2 ? 2 : s; e.classList.toggle('on', i === at && s !== 4); e.classList.toggle('ok', i < at || s === 4); });
+}
+function bkBadge() { $('spN').textContent = '×' + sponge.left; $('spC').setAttribute('fill', SPCOL[sponge.q]); }
+
+function bkFit() {
+  const w = $('bkWrap').clientWidth || 336, h = $('bkWrap').clientHeight || 440, r = Math.min(LITE ? 1.5 : 2, window.devicePixelRatio || 1);
+  const W = Math.round(w * r), H = Math.round(h * r); if (bcv.width !== W || bcv.height !== H) { bcv.width = W; bcv.height = H; }
+  bk.S = Math.min(W / 340, H / 440); bk.ox = (W - 340 * bk.S) / 2; bk.oy = (H - 440 * bk.S) * .6; bk.bg = null;
+}
+addEventListener('resize', () => { if (state === 'bake') { bkFit(); bkDraw(); } });
+const bkPos = e => { const r = bcv.getBoundingClientRect(); return [((e.clientX - r.left) * bcv.width / r.width - bk.ox) / bk.S, ((e.clientY - r.top) * bcv.height / r.height - bk.oy) / bk.S]; };
+
+// ----- playing -----
+bcv.addEventListener('pointerdown', e => {
+  if (state !== 'bake' || recPaused) return; e.preventDefault(); audio(); try { bcv.setPointerCapture(e.pointerId); } catch (x) {}
+  const [x, y] = bkPos(e); bk.px = [x, y];
+  if (bk.step === 0) { const l = bk.items.filter(i => i.t < 0); if (!l.length) return; l.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y)); l[0].t = 0; click(520); }
+  else if (bk.step === 1) bkWhisk(x, y, 0);
+  else if (bk.step === 3) takeOut();
+});
+bcv.addEventListener('pointermove', e => { // a mouse whisks without holding the button too
+  if (state !== 'bake' || bk.step !== 1 || recPaused) return; e.preventDefault();
+  const [x, y] = bkPos(e), p = bk.px; bk.px = [x, y]; bkWhisk(x, y, p ? Math.min(60, Math.hypot(x - p[0], y - p[1])) : 0);
+});
+bcv.addEventListener('pointerup', () => { bk.px = null; }); bcv.addEventListener('pointercancel', () => { bk.px = null; });
+function bkWhisk(x, y, d) {
+  let dx = (x - 170) / 78, dy = (y - 266) / 21; const r = Math.hypot(dx, dy); if (r > 1) { dx /= r; dy /= r; }
+  bk.wx = 170 + dx * 78; bk.wy = 266 + dy * 21; if (!d) return;
+  bk.idle = 0; bk.ang += d * .02; bk.mix = Math.min(1, bk.mix + d / 1050); bk.beep -= d; if (bk.beep < 0) { bk.beep = 90; noise(.09, .1, 1500 + bk.mix * 900); }
+  if (bk.mix >= 1) { bk.step = 2; bk.t = 0; tone([660, 880], .08); bkText(); }
+}
+function takeOut() {
+  if (bk.step !== 3 || bk.k < .12) return;
+  bk.q = bk.k >= bk.g1 ? 'burnt' : bk.k >= bk.g0 ? 'gold' : 'pale'; bk.step = 4; bk.t = 0; bkText();
+  if (bk.q === 'gold') { tone([660, 880, 1100, 1320], .09); recConfetti(); } else if (bk.q === 'pale') tone([520, 600], .1); else { tone([330, 247], .16); noise(.5, .08, 500); }
+}
+$('bkBtn').onclick = () => { audio(); if (bk.step === 3) takeOut(); else if (bk.step === 4 && bk.t > .3) closeBake(bk.q); };
+$('bkSkip').onclick = () => { audio(); click(420); if (bk.step < 4) closeBake('shop'); };
+function bakeTick(dt) {
+  bk.t += dt; bk.idle += dt;
+  if (bk.step === 0) {
+    let all = true; bk.items.forEach(i => { if (i.t < 0) { all = false; return; } const b = i.t; i.t = Math.min(1, i.t + dt / .85); if (i.t < 1) all = false; if (i.k === 'egg' && b < .42 && i.t >= .42) noise(.07, .35, 2600); if (i.k !== 'egg' && b < .4 && i.t >= .4) noise(.35, .09, i.k === 'milk' ? 900 : 3200); if (i.k === 'egg' && b < .8 && i.t >= .8) tone([300], .05); });
+    if (all) { bk.step = 1; bk.t = 0; bk.idle = 0; bkText(); }
+  } else if (bk.step === 2) { if (bk.t > 1.15) { bk.step = 3; bk.t = 0; bk.k = 0; bk.beep = .5; noise(.12, .2, 300); bkText(); } }
+  else if (bk.step === 3) {
+    const was = bk.k; bk.k = Math.min(1, bk.k + dt / bk.T); bk.beep -= dt; if (bk.beep <= 0) { bk.beep = .5; tone([bk.k > bk.g1 ? 980 : 740], .025); }
+    if (was < bk.g0 && bk.k >= bk.g0) tone([1320, 1760], .07);
+    if (bk.k >= 1) takeOut();
+  } else if (bk.step === 4 && bk.t > 3.2) { closeBake(bk.q); return; }
+  if ((bk.step === 3 && bk.k > bk.g1 - .02) || (bk.step === 4 && bk.q === 'burnt')) { if (Math.random() < dt * 14) bk.sm.push({ x: 170 + (Math.random() - .5) * 90, y: bk.step === 3 ? 128 : 236, t: 0, r: 8 + Math.random() * 10, v: (Math.random() - .5) * 26 }); }
+  bk.sm = bk.sm.filter(s => (s.t += dt) < 1.5);
+  bkDraw();
+}
+
+// ----- drawing: a 340x440 picture on one canvas -----
+const G2 = (x0, y0, x1, y1, st) => { const g = bx.createLinearGradient(x0, y0, x1, y1); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+const GR = (x, y, r, st, fx, fy) => { const g = bx.createRadialGradient(fx === undefined ? x : fx, fy === undefined ? y : fy, 0, x, y, r); st.forEach(([o, c]) => g.addColorStop(o, c)); return g; };
+const bEl = (x, y, rx, ry, f) => { bx.beginPath(); bx.ellipse(x, y, rx, ry, 0, 0, 7); bx.fillStyle = f; bx.fill(); };
+const bR = (x, y, w, h, r, f) => { rr(bx, x, y, w, h, r); bx.fillStyle = f; bx.fill(); };
+const bL = (d, w, c) => { bx.strokeStyle = c; bx.lineWidth = w; bx.lineCap = 'round'; bx.lineJoin = 'round'; bx.beginPath(); d(); bx.stroke(); };
+function bkBack() { // wall and table do not change: drawn once per size
+  if (!bk.bg) {
+    const c = document.createElement('canvas'); c.width = bcv.width; c.height = bcv.height; const m = bx.save; void m;
+    bx.setTransform(1, 0, 0, 1, 0, 0); bx.clearRect(0, 0, bcv.width, bcv.height); bx.setTransform(bk.S, 0, 0, bk.S, bk.ox, bk.oy);
+    const x0 = -bk.ox / bk.S - 2, x1 = 342 + bk.ox / bk.S, y0 = -bk.oy / bk.S - 2, y1 = (bcv.height - bk.oy) / bk.S + 2, w = x1 - x0;
+    bx.fillStyle = G2(0, y0, 0, 300, [[0, '#ffc3de'], [1, '#ffe6f1']]); bx.fillRect(x0, y0, w, y1 - y0);
+    for (let r = 0, y = 294; y > y0 - 30; y -= 30, r++) for (let x = Math.floor(x0 / 44) * 44 + (r % 2 ? 22 : 0) - 44; x < x1; x += 44) { bR(x + 1.5, y - 28.5, 41, 27, 5, r % 3 === 1 && (Math.round(x / 22) % 5 === 0) ? '#ffd9ea' : '#fff3f8'); bL(() => { bx.moveTo(x + 6, y - 25); bx.lineTo(x + 24, y - 25); }, 1.6, 'rgba(255,255,255,.95)'); }
+    bx.fillStyle = GR(170, 150, 230, [[0, 'rgba(255,250,225,.85)'], [1, 'rgba(255,250,225,0)']]); bx.fillRect(x0, y0, w, 330);
+    // rail with tools
+    if (bk.step < 2) {
+      bR(24, 40, 292, 6, 3, G2(0, 40, 0, 46, [[0, '#ffe08a'], [1, '#d79a2b']]));
+      [[62, 0], [112, 1], [228, 2], [280, 3]].forEach(([x, k]) => { bL(() => { bx.arc(x, 49, 5, Math.PI, 0); bx.lineTo(x + 5, 54); }, 2, '#b98a3a'); bR(x - 3, 54, 6, 44, 3, G2(x - 3, 0, x + 3, 0, [[0, '#d99a66'], [1, '#a8683d']]));
+        if (k === 0) { bEl(x, 112, 13, 15, G2(x - 13, 0, x + 13, 0, [[0, '#eef3f6'], [1, '#b9c6cf']])); bEl(x, 110, 8, 9, '#dfe7ec'); } else if (k === 1) { bR(x - 10, 96, 20, 34, 6, '#7fd8c0'); [-4, 0, 4].forEach(a => bR(x + a - 1, 103, 2, 18, 1, 'rgba(255,255,255,.8)')); } else if (k === 2) { bR(x - 9, 96, 18, 36, 9, '#ff8fbf'); bR(x - 5, 100, 4, 22, 2, 'rgba(255,255,255,.6)'); } else { bEl(x, 113, 11, 16, G2(x - 11, 0, x + 11, 0, [[0, '#e3b184'], [1, '#b97b4c']])); bEl(x - 2, 112, 6, 10, 'rgba(120,60,20,.25)'); } });
+    }
+    if (nyOn) { bL(() => { bx.moveTo(x0, 6); bx.quadraticCurveTo(170, 44, x1, 6); }, 1.6, '#2f8f5a'); for (let i = 0; i < 13; i++) { const f = (i + .5) / 13, x = lerp(x0, x1, f), y = 6 + 19 * 4 * f * (1 - f) + 4, c = ['#ff5a6e', '#ffd25e', '#6cc7ff', '#7fe08c'][i % 4]; bEl(x, y, 9, 9, GR(x, y, 9, [[0, c], [1, 'rgba(255,255,255,0)']])); bEl(x, y, 3, 4, c); } }
+    // table
+    bx.fillStyle = G2(0, 292, 0, y1, [[0, '#f7d6b2'], [.5, '#e9b98c'], [1, '#d79a68']]); bx.fillRect(x0, 292, w, y1 - 292); bx.fillStyle = 'rgba(255,255,255,.65)'; bx.fillRect(x0, 292, w, 3);
+    for (let i = 0; i < 6; i++) bL(() => { const y = 312 + i * 26; bx.moveTo(x0, y); bx.bezierCurveTo(90, y - 6 + i * 2, 220, y + 7 - i * 2, x1, y); }, 1.2, 'rgba(150,85,45,.22)');
+    const x = c.getContext('2d'); x.drawImage(bcv, 0, 0); bk.bg = c; bk.bgS = bk.step < 2;
+  }
+  bx.setTransform(1, 0, 0, 1, 0, 0); bx.drawImage(bk.bg, 0, 0); bx.setTransform(bk.S, 0, 0, bk.S, bk.ox, bk.oy);
+}
+const eggPath = (rx, ry) => { bx.beginPath(); bx.moveTo(0, -ry); bx.bezierCurveTo(rx * .75, -ry, rx, -ry * .1, rx, ry * .25); bx.bezierCurveTo(rx, ry * .8, rx * .55, ry, 0, ry); bx.bezierCurveTo(-rx * .55, ry, -rx, ry * .8, -rx, ry * .25); bx.bezierCurveTo(-rx, -ry * .1, -rx * .75, -ry, 0, -ry); };
+function bEgg(x, y, k, i) { // k: 0 whole … 1 open
+  const halves = k > 0 ? [-1, 1] : [0];
+  halves.forEach(h => { bx.save(); bx.translate(x + h * k * 17, y - k * 4); bx.rotate(h * k * .9); if (h) { bx.beginPath(); const s = h; bx.moveTo(0, -30); for (let q = 0; q <= 6; q++) bx.lineTo((q % 2 ? 3.4 : -3.4), -24 + q * 8); bx.lineTo(s * 40, 30); bx.lineTo(s * 40, -30); bx.closePath(); bx.clip(); }
+    eggPath(17, 22); bx.fillStyle = GR(0, 0, 34, [[0, ['#fffaf0', '#ffe9d2', '#fff3e6'][i % 3]], [.6, ['#f8dcbc', '#f0bf94', '#f6d2ae'][i % 3]], [1, '#d99a6b']], -6, -8); bx.fill(); bx.globalAlpha *= .75; bEl(-6, -9, 4, 6, '#fff'); bx.restore(); });
+}
+function bFlour(x, y, a) {
+  bx.save(); bx.translate(x, y); bx.rotate(a); bR(-25, -32, 50, 64, 7, G2(-25, 0, 25, 0, [[0, '#fff'], [.5, '#fff8f0'], [1, '#e8d8cc']])); bR(-25, -32, 50, 12, 4, '#f3e5da'); bR(-25, -6, 50, 24, 0, '#ff7fb1');
+  bx.fillStyle = '#fff'; bx.font = '900 13px ' + FONT; bx.textAlign = 'center'; bx.fillText(L3('МУКА', 'UN', 'FLOUR'), 0, 11); bL(() => { bx.moveTo(0, -12); bx.lineTo(0, -19); bx.moveTo(-3, -13); bx.lineTo(-6, -17); bx.moveTo(3, -13); bx.lineTo(6, -17); }, 2, '#e0a83a'); bx.restore();
+}
+function bMilk(x, y, a) {
+  bx.save(); bx.translate(x, y); bx.rotate(a); bx.beginPath(); bx.moveTo(-9, -36); bx.lineTo(9, -36); bx.lineTo(9, -22); bx.bezierCurveTo(18, -14, 18, -8, 18, 0); bx.lineTo(18, 28); bx.quadraticCurveTo(18, 34, 12, 34); bx.lineTo(-12, 34); bx.quadraticCurveTo(-18, 34, -18, 28); bx.lineTo(-18, 0); bx.bezierCurveTo(-18, -8, -18, -14, -9, -22); bx.closePath();
+  bx.fillStyle = G2(-18, 0, 18, 0, [[0, '#ffffff'], [.6, '#f3f8ff'], [1, '#cfdfee']]); bx.fill(); bR(-11, -41, 22, 9, 3, '#6cb8ff'); bR(-18, 4, 36, 17, 0, '#8fd0ff'); bEl(0, 12, 7, 6, '#fff'); bR(-13, -8, 4, 34, 2, 'rgba(255,255,255,.9)'); bx.restore();
+}
+function bWhisk(x, y) {
+  bx.save(); bx.translate(x, y); bx.rotate(.32); bx.strokeStyle = '#8fa3b0'; bx.lineCap = 'round';
+  [-15, -8, 0, 8, 15].forEach((w, i) => { bx.lineWidth = 2.4; bx.strokeStyle = i % 2 ? '#c3d0d8' : '#93a6b3'; bx.beginPath(); bx.moveTo(0, -62); bx.bezierCurveTo(w * 1.5, -40, w * 1.4, 4, 0, 4); bx.stroke(); });
+  bR(-5, -72, 10, 14, 3, '#dfe8ee'); bR(-7, -140, 14, 72, 7, G2(-7, 0, 7, 0, [[0, '#ff9cc6'], [.5, '#ff6fa6'], [1, '#d9427f']])); bR(-4, -134, 3, 56, 1.5, 'rgba(255,255,255,.6)'); bx.restore();
+}
+function bBowl(front) {
+  if (!front) { bEl(170, 384, 92, 12, 'rgba(120,60,30,.22)'); bx.beginPath(); bx.ellipse(170, 262, 106, 35, 0, 0, 7); bx.fillStyle = G2(64, 0, 276, 0, [[0, '#e986b2'], [.5, '#ffd9ea'], [1, '#f3a3c6']]); bx.fill(); return; }
+  bx.beginPath(); bx.moveTo(64, 262); bx.bezierCurveTo(66, 336, 104, 382, 170, 382); bx.bezierCurveTo(236, 382, 274, 336, 276, 262); bx.bezierCurveTo(276, 282, 228, 297, 170, 297); bx.bezierCurveTo(112, 297, 64, 282, 64, 262); bx.closePath();
+  bx.fillStyle = G2(64, 0, 276, 0, [[0, '#e8619b'], [.22, '#ff9cc6'], [.42, '#ffc4de'], [.7, '#ff86b8'], [1, '#d24a88']]); bx.fill();
+  [[104, 322], [140, 338], [178, 342], [216, 334], [246, 314], [122, 356], [198, 364], [160, 366]].forEach(([x, y]) => bEl(x, y, 4.6, 5, 'rgba(255,255,255,.75)'));
+  bL(() => { bx.moveTo(84, 300); bx.quadraticCurveTo(94, 340, 120, 360); }, 6, 'rgba(255,255,255,.45)');
+  bL(() => { bx.ellipse(170, 262, 106, 35, 0, 0, 7); }, 5, '#fff'); bL(() => { bx.ellipse(170, 262, 106, 35, 0, .15, 3); }, 1.5, 'rgba(214,70,140,.4)');
+}
+function bInside() { // what is in the bowl
+  bx.save(); bx.beginPath(); bx.ellipse(170, 262, 104, 33, 0, 0, 7); bx.clip();
+  const L = bk.items.filter(i => i.t > .8 || bk.step > 0), m = bk.mix, any = L.length;
+  if (any) {
+    const lv = 272 - 6 * Math.min(1, any / 5), col = lerpCol([[0, '#fff6dc'], [.35, '#fff0c4'], [1, '#ffdf9a']], m);
+    bEl(170, lv + 2, 98, 28, shade(col, .86)); bEl(170, lv, 96, 26, GR(170, lv, 100, [[0, mix(col, .45)], [1, col]], 140, lv - 10));
+    const has2 = k => bk.step > 0 || L.some(i => i.k === k);
+    bx.globalAlpha = 1 - cl01(m * 1.6);
+    if (has2('milk')) bEl(206, lv + 6, 40, 10, 'rgba(255,255,255,.95)');
+    if (has2('flour')) { bEl(132, lv - 6, 40, 12, '#fff'); bEl(126, lv - 11, 26, 9, '#fffdf8'); bEl(140, lv - 13, 13, 6, '#fff'); }
+    bk.items.filter(i => i.k === 'egg' && (i.t > .8 || bk.step > 0)).forEach((e, j) => { const a = j * 2.1 + .9 + bk.ang, r = 34 + j * 6, x = 178 + Math.cos(a) * r * 1.3, y = lv + Math.sin(a) * r * .32; bEl(x, y, 19, 8, 'rgba(255,255,255,.55)'); bEl(x, y - 1, 13 + m * 8, 7.5 - m * 2, GR(x, y, 15, [[0, '#ffd84a'], [1, '#ff9d1e']], x - 4, y - 4)); bEl(x - 4, y - 4, 3.6, 1.8, 'rgba(255,255,255,.85)'); });
+    bx.globalAlpha = 1;
+    if (m > 0) { const c1 = lerpCol([[0, '#ffb52e'], [1, '#fff3cf']], m), c2 = lerpCol([[0, '#ffffff'], [1, '#f2c877']], m);
+      for (let k = 0; k < 5; k++) { const r = 18 + k * 16, a = bk.ang * (1.3 - k * .12) + k * 1.3; bL(() => { bx.ellipse(170, lv, r, r * .27, 0, a, a + 2.1 - k * .15); }, 4.2 - k * .3, k % 2 ? c1 : c2); }
+      if (m > .5) for (let k = 0; k < 9; k++) { const a = k * 2.4 + bk.ang * .7, r = 20 + k * 7.5; bEl(170 + Math.cos(a) * r, lv + Math.sin(a) * r * .27, 2.4, 1.5, 'rgba(255,255,255,.8)'); } }
+  }
+  bx.restore();
+}
+function bItem(i) {
+  const f = eio(cl01(i.t / .38)), x = lerp(i.x, 170 + (i.k === 'egg' ? (i.i - 1) * 24 : i.k === 'milk' ? 62 : -74), f), y = lerp(i.y, i.k === 'egg' ? 186 : 176, f) - Math.sin(f * Math.PI) * 26, k = i.t;
+  if (i.t < 0) { const b = Math.sin(performance.now() / 260 + i.i * 1.4) * 2.2; bEl(i.x, i.y + (i.k === 'egg' ? 21 : 33), i.k === 'egg' ? 15 : 25, 4, 'rgba(120,60,30,.22)'); if (i.k === 'egg') bEgg(i.x, i.y - Math.max(0, b), 0, i.i); else if (i.k === 'milk') bMilk(i.x, i.y - Math.max(0, b), 0); else bFlour(i.x, i.y - Math.max(0, b), 0); return; }
+  bx.globalAlpha = 1 - cl01((k - .8) / .2);
+  if (i.k === 'egg') { const o = cl01((k - .42) / .2); if (k > .46 && k < .84) { const d = cl01((k - .46) / .36), yy = lerp(y, 264, d * d); bEl(x, yy, 12, 13 - d * 3, GR(x, yy, 15, [[0, '#ffd84a'], [1, '#ff9d1e']], x - 4, yy - 4)); } bEgg(x, y, o, i.i); }
+  else { const a = cl01((k - .3) / .15) * (i.k === 'milk' ? -1.9 : 2.1), fl = i.k === 'flour'; if (k > .42 && k < .92) { const sx = fl ? x + 30 : x - 34, sy = y + 16;
+      if (fl) for (let q = 0; q < 16; q++) { const p = (k * 5 + q * .37) % 1; bEl(sx + Math.sin(q * 5.1) * (6 + p * 12), lerp(sy, 262, p), 4.5 - p * 1.5, 4 - p, 'rgba(255,255,255,' + (.95 - p * .35) + ')'); }
+      else bL(() => { bx.moveTo(sx, sy); bx.quadraticCurveTo(sx - 10, sy + 20, sx - 9, 264); }, 7, '#fff'); }
+    if (fl) bFlour(x, y, a); else bMilk(x, y, a); }
+  bx.globalAlpha = 1;
+}
+const SPST = [[0, '#fff0c8'], [.35, '#ffe3a0'], [.62, '#f8bf5a'], [.8, '#e59a3a'], [.88, '#a8622c'], [1, '#4a2a1c']];
+// the tin with the sponge: k is how far it is baked, s the size, mood of the little face
+function bTin(x, y, s, k, face) {
+  bx.save(); bx.translate(x, y); bx.scale(s, s); const c = lerpCol(SPST, k), h = 6 + 27 * eio(cl01(k / .62)), w = 50;
+  bEl(0, 25, 50, 6, 'rgba(70,20,20,.3)');
+  // risen dome
+  bx.beginPath(); bx.moveTo(-w, 2); bx.bezierCurveTo(-w - 3, -h * .8, -w * .62, -h - 4, 0, -h - 4); bx.bezierCurveTo(w * .62, -h - 4, w + 3, -h * .8, w, 2); bx.closePath(); bx.fillStyle = GR(0, -h * .3, 62, [[0, mix(c, .35)], [.6, c], [1, shade(c, .78)]], -16, -h); bx.fill();
+  if (k > .3) { [[-26, -.72], [18, -.9], [31, -.5], [-9, -.98]].forEach(([a, b], i) => bEl(a, b * h, 5 - i * .6, 1.8, 'rgba(150,80,20,' + (.12 + k * .2).toFixed(2) + ')')); }
+  // tin
+  bx.beginPath(); bx.moveTo(-w - 3, 0); bx.lineTo(w + 3, 0); bx.lineTo(w - 4, 26); bx.quadraticCurveTo(0, 32, -w + 4, 26); bx.closePath(); bx.fillStyle = G2(-w, 0, w, 0, [[0, '#8b9aa8'], [.25, '#e8eff4'], [.5, '#b7c4ce'], [.75, '#f2f6f9'], [1, '#7f8e9c']]); bx.fill(); bR(-w - 5, -3, w * 2 + 10, 6, 3, G2(0, -3, 0, 3, [[0, '#f7fafc'], [1, '#9fb0bd']]));
+  if (face) { const fy = -h * .45, ink = k > .86 ? '#fff0dc' : '#6a3a1c'; const e = (a, d) => bL(d, 2.2, ink);
+    if (face === 'sleep') { [-13, 13].forEach(a => e(a, () => bx.arc(a, fy - 1, 4, .3, 2.85))); bL(() => bx.arc(0, fy + 4, 2.4, .2, 2.9), 1.8, ink); }
+    else if (face === 'happy') { [-13, 13].forEach(a => e(a, () => bx.arc(a, fy + 1, 4.2, 3.4, 6))); bx.beginPath(); bx.arc(0, fy + 2.5, 4.4, 0, Math.PI); bx.fillStyle = '#c4364f'; bx.fill(); }
+    else if (face === 'calm') { [-13, 13].forEach(a => bEl(a, fy, 2.5, 3.2, ink)); bL(() => bx.arc(0, fy + 2, 3, .3, 2.85), 1.9, ink); }
+    else { [-13, 13].forEach(a => { bL(() => { bx.moveTo(a - 3, fy - 3); bx.lineTo(a + 3, fy + 3); bx.moveTo(a + 3, fy - 3); bx.lineTo(a - 3, fy + 3); }, 2.2, ink); }); bL(() => { bx.moveTo(-6, fy + 8); bx.quadraticCurveTo(-3, fy + 4, 0, fy + 8); bx.quadraticCurveTo(3, fy + 11, 6, fy + 7); }, 2, ink); }
+    if (face !== 'sad') [-21, 21].forEach(a => bEl(a, fy + 5, 4, 2.4, 'rgba(255,110,130,.5)')); }
+  bx.restore();
+}
+function bOven(open) { // open: 0 shut … 1 open
+  bEl(170, 372, 150, 12, 'rgba(120,60,30,.25)');
+  bR(30, 66, 280, 302, 22, G2(30, 0, 310, 0, [[0, '#4fbf9e'], [.12, '#8fe3cc'], [.5, '#a8ecd6'], [.88, '#7fd8c0'], [1, '#3fa98a']]));
+  bR(30, 66, 280, 46, 20, G2(0, 66, 0, 112, [[0, '#fffdf6'], [1, '#f4e3cf']])); bR(30, 98, 280, 14, 0, '#f4e3cf');
+  [62, 94, 246, 278].forEach((x, i) => { bEl(x, 90, 12, 12, '#d9427f'); bEl(x, 89, 10, 10, GR(x, 89, 11, [[0, '#ffb3d2'], [1, '#ff5f9e']], x - 3, 85)); bx.save(); bx.translate(x, 89); bx.rotate(i * .8 + (i === 2 ? bk.k * 3 : 0)); bR(-1.3, -8, 2.6, 8, 1.3, '#fff'); bx.restore(); });
+  bR(134, 76, 72, 27, 8, '#40304a'); bx.fillStyle = bk.step === 3 && bk.k > bk.g1 ? '#ff6a6a' : '#8dffb8'; bx.font = '900 18px ' + FONT; bx.textAlign = 'center'; bx.fillText('180°', 172, 96);
+  // inside
+  bR(58, 134, 224, 176, 16, '#5a2a22'); rr(bx, 64, 140, 212, 164, 12); bx.save(); bx.clip(); bx.fillStyle = GR(170, 260, 170, [[0, '#ffd27a'], [.5, '#f08a3c'], [1, '#7a2f22']]); bx.fillRect(60, 136, 220, 172);
+  const fl = performance.now() / 180; for (let i = 0; i < 9; i++) { const x = 78 + i * 23, h = 9 + Math.sin(fl + i * 1.7) * 3; bx.beginPath(); bx.moveTo(x - 6, 304); bx.quadraticCurveTo(x - 5, 304 - h, x, 304 - h * 1.7); bx.quadraticCurveTo(x + 5, 304 - h, x + 6, 304); bx.closePath(); bx.fillStyle = i % 2 ? '#ffd34d' : '#ff9a3a'; bx.fill(); }
+  bL(() => { bx.moveTo(60, 276); bx.lineTo(280, 276); }, 4, '#d8dde2'); for (let x = 76; x < 276; x += 16) bL(() => { bx.moveTo(x, 276); bx.lineTo(x, 283); }, 2, 'rgba(230,235,240,.7)');
+}
+function bDoor(open) { // front of the oven over the tin
+  if (open < .02) {
+    bx.fillStyle = 'rgba(255,200,120,.10)'; bx.fillRect(60, 136, 220, 172); bx.beginPath(); bx.moveTo(84, 140); bx.lineTo(120, 140); bx.lineTo(74, 250); bx.lineTo(64, 250); bx.lineTo(64, 190); bx.closePath(); bx.fillStyle = 'rgba(255,255,255,.2)'; bx.fill(); bx.restore();
+    bL(() => { rr(bx, 58, 134, 224, 176, 16); }, 9, '#fff6ec'); bL(() => { rr(bx, 63, 139, 214, 166, 12); }, 1.6, 'rgba(120,50,40,.45)');
+    bR(96, 320, 148, 13, 6.5, G2(0, 320, 0, 333, [[0, '#fff'], [.5, '#dfe6ec'], [1, '#a9b7c2']])); bR(104, 316, 9, 12, 3, '#c3cfd8'); bR(227, 316, 9, 12, 3, '#c3cfd8');
+  } else {
+    bx.restore(); bL(() => { rr(bx, 58, 134, 224, 176, 16); }, 9, '#fff6ec'); const d = 14 + open * 34; bx.beginPath(); bx.moveTo(56, 310); bx.lineTo(284, 310); bx.lineTo(284 + open * 22, 310 + d); bx.lineTo(56 - open * 22, 310 + d); bx.closePath(); bx.fillStyle = G2(0, 310, 0, 310 + d, [[0, '#d8c9bd'], [1, '#fff6ec']]); bx.fill(); bR(110, 306 + d, 120, 9, 4.5, '#c3cfd8');
+  }
+}
+function bGauge() {
+  const x = 30, y = 392, w = 280, X = k => x + w * k; bR(x - 6, y - 6, w + 12, 34, 17, '#fff'); bx.save(); rr(bx, x, y, w, 22, 11); bx.clip();
+  bx.fillStyle = '#ffeec4'; bx.fillRect(x, y, w, 22); bx.fillStyle = '#ffd98a'; bx.fillRect(X(bk.g0 - .16), y, w * .16, 22); bx.fillStyle = G2(0, y, 0, y + 22, [[0, '#7fe9b2'], [1, '#2fbf83']]); bx.fillRect(X(bk.g0), y, w * (bk.g1 - bk.g0), 22); bx.fillStyle = G2(X(bk.g1), 0, x + w, 0, [[0, '#a8562c'], [1, '#3a1e16']]); bx.fillRect(X(bk.g1), y, w, 22); bx.fillStyle = 'rgba(255,255,255,.35)'; bx.fillRect(x, y + 2, w, 6); bx.restore();
+  bStar((X(bk.g0) + X(bk.g1)) / 2, y + 11, 9, '#fff');
+  const m = X(bk.k), gd = bk.k >= bk.g0 && bk.k < bk.g1, p = gd ? 1 + Math.sin(performance.now() / 90) * .12 : 1; bx.save(); bx.translate(m, y + 11); bx.scale(p, p); bEl(0, 1, 16, 16, 'rgba(120,30,70,.3)'); bEl(0, 0, 15, 15, '#fff'); bEl(0, 0, 11, 11, lerpCol(SPST, bk.k)); bx.restore();
+}
+function bStar(x, y, r, c, a) { bx.beginPath(); for (let k = 0; k < 10; k++) { const q = (a || 0) - Math.PI / 2 + k * Math.PI / 5, R = k % 2 ? r * .45 : r; bx.lineTo(x + Math.cos(q) * R, y + Math.sin(q) * R); } bx.closePath(); bx.fillStyle = c; bx.fill(); }
+function bkDraw() {
+  if (bk.bg && bk.bgS !== (bk.step < 2)) bk.bg = null; bkBack();
+  const now = performance.now();
+  if (bk.step < 2) {
+    bBowl(0); bInside();
+    if (bk.step === 1) { bx.save(); bx.beginPath(); bx.rect(-200, -200, 800, 200 + 266 + 26); bx.clip(); bWhisk(bk.wx, bk.wy + 6); bx.restore(); }
+    bBowl(1); bk.items.forEach(i => { if (bk.step === 0 && i.t < 1) bItem(i); });
+    if (bk.step === 1) {
+      if (bk.mix < .06 || bk.idle > 1.6) { const a = now / 330; bx.setLineDash([9, 9]); bL(() => bx.ellipse(170, 266, 78, 22, 0, a, a + 4.6), 4, 'rgba(255,79,147,.85)'); bx.setLineDash([]); const e = a + 4.7; bEl(170 + Math.cos(e) * 78, 266 + Math.sin(e) * 22, 8, 8, '#ff4f93'); bEl(170 + Math.cos(e) * 78, 266 + Math.sin(e) * 22, 4, 4, '#fff'); }
+      bR(64, 404, 212, 20, 10, '#fff'); bR(67, 407, Math.max(14, 206 * bk.mix), 14, 7, G2(67, 0, 273, 0, [[0, '#ffc23a'], [1, '#ff4f93']]));
+    }
+    return;
+  }
+  if (bk.step === 2) { const k = bk.t / 1.15, m = eio(cl01(k / .7)), op = k < .75 ? 1 : 1 - (k - .75) / .25; bOven(op); if (m > .6) bTin(170, 252, 1, 0); bDoor(Math.max(.021, op)); if (m <= .6) bTin(170, lerp(400, 262, m / .6), lerp(1.35, 1, m / .6), 0); return; }
+  if (bk.step === 3) { bOven(0); const jig = bk.k > bk.g1 ? Math.sin(now / 40) * 1.5 : 0; bTin(170 + jig, 250, 1.12, bk.k, bk.k < bk.g0 ? 'sleep' : bk.k < bk.g1 ? 'happy' : 'sad'); bDoor(0); bGauge(); }
+  if (bk.step === 4) {
+    const m = eio(cl01(bk.t / .45)), gold = bk.q === 'gold'; bOven(1); bDoor(1);
+    if (gold) { bx.save(); bx.translate(170, 270); bx.rotate(now / 2400); bx.globalAlpha = .75 * m; for (let i = 0; i < 12; i++) { bx.rotate(Math.PI / 6); bx.beginPath(); bx.moveTo(0, 0); bx.lineTo(-15, -170); bx.lineTo(15, -170); bx.closePath(); bx.fillStyle = G2(0, 0, 0, -170, [[0, 'rgba(255,240,150,.95)'], [1, 'rgba(255,240,150,0)']]); bx.fill(); } bx.restore(); bx.globalAlpha = 1; }
+    bTin(170, lerp(252, 312, m), lerp(1.12, 2.1, m), bk.q === 'gold' ? .7 : bk.q === 'pale' ? Math.min(.45, bk.k) : .95, gold ? 'happy' : bk.q === 'pale' ? 'calm' : 'sad');
+    if (gold) [[70, 220, 13], [272, 214, 15], [54, 300, 9], [290, 306, 10], [170, 196, 11]].forEach(([x, y, r], i) => { const p = cl01(bk.t * 3 - i * .3); bStar(x, y, r * p * (1 + Math.sin(now / 200 + i) * .12), '#ffd34d', Math.sin(now / 500 + i) * .3); });
+    else if (bk.q === 'pale') for (let i = 0; i < 3; i++) bL(() => { const x = 130 + i * 40, y = 226 - (bk.t * 14 % 12); bx.moveTo(x, y); bx.bezierCurveTo(x - 9, y - 12, x + 9, y - 20, x, y - 32); }, 4, 'rgba(255,255,255,.7)');
+  }
+  bk.sm.forEach(s => { const k = s.t / 1.5; bEl(s.x + s.v * s.t, s.y - s.t * 62, s.r * (1 + k * 1.3), s.r * (1 + k * 1.3), 'rgba(90,70,80,' + (.42 * (1 - k)).toFixed(2) + ')'); });
+}
 // ---------- loop ----------
 let last = performance.now();
 function loop(now) {
@@ -1765,6 +2042,7 @@ function loop(now) {
     if (time <= 0) { time = 0; hud(); end(true); }
     else hud();
   }
+  else if (state === 'bake' && !recPaused) bakeTick(dt);
   requestAnimationFrame(loop);
 }
 
@@ -1883,6 +2161,7 @@ function recCompose() {
   // the cake sits on the counter exactly as on the phone screen (square, as tall as the stage)
   const cake = svgPic('cake'); if (cake) c.drawImage(cake, RW / 2 - sh / 2, sy, sh, sh); if (cur.shape) c.drawImage(dcv, RW / 2 - sh / 2, sy, sh, sh);
   c.restore();
+  if (state === 'bake') { const bw = RW - 48, bh = 830, k = Math.max(bw / bcv.width, bh / bcv.height); c.save(); rr(c, 24, 244, bw, bh, 40); c.clip(); c.drawImage(bcv, RW / 2 - bcv.width * k / 2, 244 + bh / 2 - bcv.height * k / 2, bcv.width * k, bcv.height * k); c.restore(); c.textAlign = 'center'; c.lineWidth = 9; c.strokeStyle = '#fff'; c.font = '900 40px ' + FONT; c.strokeText($('bkTip').firstChild.textContent, RW / 2, 306, RW - 90); c.fillStyle = '#d81e6c'; c.fillText($('bkTip').firstChild.textContent, RW / 2, 306, RW - 90); }
   // "Perfect! +45" floating text
   const f = recFx.float;
   if (f) { const k = (now - f.t0) / 1000; if (k < 1.1) { c.globalAlpha = k < .2 ? k / .2 : Math.max(0, 1 - (k - .4) / .7); c.textAlign = 'center'; c.lineWidth = 10; c.strokeStyle = '#fff'; c.font = '900 64px ' + FONT; const y = sy + 260 - k * 120; c.strokeText(f.txt, RW / 2, y); c.fillStyle = f.color; c.fillText(f.txt, RW / 2, y); if (f.extra) { c.font = '900 32px ' + FONT; f.extra.split('\n').forEach((l, i) => { c.strokeText(l, RW / 2, y + 46 + i * 38); c.fillStyle = '#c27a00'; c.fillText(l, RW / 2, y + 46 + i * 38); }); } c.globalAlpha = 1; } else recFx.float = null; }
@@ -1933,7 +2212,7 @@ function recTick() {
   const s = (performance.now() - rec.t0) / 1000;
   $('recBtn').textContent = '■' + (s / 60 | 0) + ':' + String(s % 60 | 0).padStart(2, '0');
   if (state === 'over') { if (!rec.overT) rec.overT = performance.now(); if (performance.now() - rec.overT > 3500) recStop(); } // keep the result card for 3.5 s
-  else if (state !== 'play') recStop();
+  else if (state !== 'play' && state !== 'bake') recStop();
   if (s >= REC_MAX) recStop();
 }
 function recDone() {
@@ -1942,7 +2221,7 @@ function recDone() {
   if (!rec.blob.size) return;
   if (rec.url) URL.revokeObjectURL(rec.url);
   rec.url = URL.createObjectURL(rec.blob);
-  if (state === 'play') { recPaused = true; }
+  if (state === 'play' || state === 'bake') { recPaused = true; }
   const v = $('recVid'); v.src = rec.url;
   $('recInfo').textContent = Math.round((performance.now() - rec.t0) / 1000) + L3(' сек · ', ' soniya · ', ' s · ') + (rec.blob.size / 1048576).toFixed(1) + L3(' МБ', ' MB', ' MB');
   const f = recFile(); $('recShare').style.display = f && navigator.canShare && navigator.canShare({ files: [f] }) ? '' : 'none';
@@ -1960,7 +2239,7 @@ $('recShare').onclick = async () => { const f = recFile(); if (!f) return; try {
 $('recClose').onclick = () => { $('recBox').classList.add('hidden'); $('recVid').pause(); recPaused = false; last = performance.now(); };
 
 window.__bank = v => { bank = v; saveBank(); render(); };
-window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set day(v) { day = v; }, get day() { return day; }, get hearts() { return hearts; }, set hearts(v) { hearts = v; }, get time() { return time; }, set served(v) { served = v; } };
+window.__tort = { recStart, recStop, get rec() { return rec; }, endNow: () => end(true), get order() { return order; }, get cur() { return cur; }, start, serve, choose, get coins() { return coins; }, get deco() { return deco; }, get state() { return state; }, get tab() { return tab; }, get hist() { return hist.length; }, startFree, leaveFree, setTab, setText, undo, makePic, topsOn, sprT, openNy, drawFace, icon, get mode() { return mode; }, get nyDay() { return nyDay; }, get who() { return who; }, set day(v) { day = v; }, get day() { return day; }, get hearts() { return hearts; }, set hearts(v) { hearts = v; }, get time() { return time; }, bk, takeOut, bakeTick, bkDraw, closeBake, get sponge() { return sponge; }, set sponge(v) { sponge = v; }, set bakeAuto(v) { bakeAuto = v; }, recCompose, set served(v) { served = v; } };
 })();
 </script>
 </body>
