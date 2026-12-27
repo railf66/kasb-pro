@@ -335,6 +335,7 @@ body.dare #homeBtn{display:inline-block!important}
 #cookBtn{position:relative;width:100%;margin-top:10px;border:0;border-radius:16px;padding:11px;font:900 18px Nunito,sans-serif;color:#fff;background:linear-gradient(180deg,#ffb457,#f07f1f);box-shadow:0 4px 0 #b9570a,0 6px 14px rgba(200,100,20,.3);text-shadow:0 2px 0 rgba(130,55,0,.35);cursor:pointer;touch-action:manipulation}
 #cookBtn small{display:block;font-size:12px;font-weight:800;opacity:.97}
 #cookBtn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9570a}
+body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
 #cook{position:fixed;inset:0;z-index:9;display:flex;justify-content:center;background:linear-gradient(165deg,#ffd08a 0%,#ffc2b0 34%,#ffb4d8 70%,#c9b8ff 100%)}
 #ckBox{width:100%;max-width:440px;height:100%;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));box-sizing:border-box}
 #ckTop{display:flex;align-items:center;gap:8px}
@@ -393,7 +394,8 @@ body.dare #homeBtn{display:inline-block!important}
 #ckRc .tp{background:#fff6ea;border:2px solid #ffdcb0;border-radius:14px;padding:8px 11px;margin:8px 0;font:800 14px/1.35 Nunito,sans-serif;color:#5b3420}
 #ckImg img{width:auto;max-width:100%;max-height:56vh;border-radius:14px;border:2px solid #ffdcb0}
 @media (max-height:700px){#ckTip{font-size:16px;padding:6px 10px}#ckTip small{font-size:12px}#ckBtns button{padding:11px 8px;font-size:18px}#ckBtns{min-height:46px}.ckIng canvas{width:52px;height:52px}#cookBtn{padding:8px}}
-@media (max-width:380px){#ckPh span{font-size:10px}#ckReal{font-size:13px;padding:4px 7px}#ckX{padding:9px 9px}}
+@media (max-width:430px){#ckPh{gap:3px}#ckPh span{font-size:10px;letter-spacing:-.35px}#ckTop{gap:6px}#ckX{padding:9px 10px;font-size:13px}#ckReal{font-size:13px;padding:4px 7px}}
+@media (max-width:380px){#ckPh span{font-size:9.5px}#ckReal{font-size:13px;padding:4px 7px}#ckX{padding:9px 9px}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -2606,7 +2608,7 @@ const hm = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; r
 
 // ----- opening, steps, leaving -----
 function openCook() {
-  audio(); click(560); state = 'cook'; ck.on = false; $('menu').classList.add('hidden'); $('ckIn').classList.remove('hidden');
+  audio(); click(560); state = 'cook'; ck.on = false; document.body.classList.add('cook'); $('menu').classList.add('hidden'); $('ckIn').classList.remove('hidden');
   $('ckInT').textContent = CT('inT'); $('ckInP').textContent = CT('inP'); $('ckInB').textContent = ckSave.p ? CT('best') + ckSave.p + '%' : ''; $('ckInB').classList.toggle('hidden', !ckSave.p);
   $('ckGo').textContent = CT(ckSave.cur ? 'inC' : 'inG'); $('ckNew').textContent = CT('inN'); $('ckNew').classList.toggle('hidden', !ckSave.cur); $('ckSee').textContent = CT('inR'); $('ckInM').textContent = CT('menu');
   heroDraw($('ckHero'));
@@ -2617,7 +2619,7 @@ function ckStart(fresh) {
   state = 'cook'; ['ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden')); $('cook').classList.remove('hidden'); ckFit(); ckEnter();
 }
 function ckLeave() {
-  ck.on = false; ck.down = false; state = 'menu'; ['cook', 'ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden')); $('menu').classList.remove('hidden'); render();
+  ck.on = false; document.body.classList.remove('cook'); ck.down = false; state = 'menu'; ['cook', 'ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden')); $('menu').classList.remove('hidden'); render();
 }
 function ckEnter() {
   const s = S0(); Object.assign(ck, { t: 0, d: {}, p: null, down: false, idle: 0, beep: 0, end: false }); $('ckDom').textContent = ''; $('ckBtns').textContent = ''; ck.bg = null;
@@ -2692,9 +2694,9 @@ function ckFit() {
 addEventListener('resize', () => { if (state === 'cook' && ck.on) { ckFit(); ckDraw(); } });
 const ckPos = e => { const r = ccv.getBoundingClientRect(); return [((e.clientX - r.left) * ccv.width / r.width - ck.ox) / ck.S, ((e.clientY - r.top) * ccv.height / r.height - ck.oy) / ck.S]; };
 ccv.addEventListener('pointerdown', e => { if (state !== 'cook' || !ck.on) return; e.preventDefault(); audio(); try { ccv.setPointerCapture(e.pointerId); } catch (x) {} const [x, y] = ckPos(e), k = KND[S0().k]; ck.p = [x, y]; ck.down = true; k.down && k.down(x, y, ck.d); k.move && k.move(x, y, 0, ck.d); });
-ccv.addEventListener('pointermove', e => { if (state !== 'cook' || !ck.on) return; const k = KND[S0().k]; if (!k.move || (!ck.down && e.pointerType !== 'mouse')) return; e.preventDefault(); const [x, y] = ckPos(e), p = ck.p; ck.p = [x, y]; k.move(x, y, p ? Math.min(60, Math.hypot(x - p[0], y - p[1])) : 0, ck.d); });
+ccv.addEventListener('pointermove', e => { if (state !== 'cook' || !ck.on) return; const k = KND[S0().k]; if (!k.move || (!ck.down && e.pointerType !== 'mouse')) return; e.preventDefault(); const [x, y] = ckPos(e), p = ck.p; ck.p = [x, y]; k.move(x, y, p ? Math.min(170, Math.hypot(x - p[0], y - p[1])) : 0, ck.d); });
 const ckUp = () => { ck.down = false; }; ['pointerup', 'pointercancel'].forEach(n => ccv.addEventListener(n, ckUp));
-function cookTick(dt) { if (!ck.on) return; ck.t += dt; ck.idle += dt; const i = ck.i, k = KND[S0().k]; k.tick && k.tick(dt, ck.d, S0()); if (ck.on && ck.i === i) ckDraw(); }
+function cookTick(dt) { if (!ck.on) return; ck.t += dt; ck.idle += dt; const i = ck.i, k = KND[S0().k]; k.tick && k.tick(dt, ck.d, S0()); if (ck.on && ck.i === i && (!LITE || (ck.dr = (ck.dr || 0) + dt) > .03)) { ck.dr = 0; ckDraw(); } } // about 30 pictures a second are enough on a weak computer
 function ckDraw() { const W = $('ckWrap'); if (W.clientWidth !== ck.cw || W.clientHeight !== ck.ch) ckFit(); const o = bx; bx = cx; try { ckBack(); const s = S0(); KND[s.k].draw(ck.d, s); } finally { bx = o; } }
 const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 const ckTxt = (x, px, py, s, col, al, st) => { bx.font = '900 ' + s + 'px ' + FONT; bx.textAlign = al || 'center'; if (st) { bx.lineWidth = s * .28; bx.lineJoin = 'round'; bx.strokeStyle = st; bx.strokeText(x, px, py); } bx.fillStyle = col; bx.fillText(x, px, py); };
@@ -2899,7 +2901,7 @@ const KND = {
     draw(d) { bx.save(); bx.translate(170, 330); bx.scale(1.2, 1.2); plateB(0, 8, 1); const drop = 1 - eio(cl01(d.k / .4)); if (d.n) { if (drop > 0) { stackC(d.n - 1, 1); bx.translate(0, -(d.n - 1) * (LH + CH) - drop * 90); stackC(1, 0); } else stackC(d.n, cl01((d.k - .4) / .6)); } bx.restore(); if (!d.n) { const b = Math.sin(ck.t * 4) * 5; bx.save(); bx.translate(170, 190 + b); stackC(1, 0); bx.restore(); bx.beginPath(); bx.moveTo(156, 226 + b); bx.lineTo(184, 226 + b); bx.lineTo(170, 246 + b); bx.closePath(); bx.fillStyle = '#ef6a1a'; bx.fill(); } bR(108, 40, 124, 36, 14, '#fff'); ckTxt(CT('layer') + d.n + CT('of') + 8, 170, 64, 17, '#c24a00'); }
   },
   crumb: { init(s, d) { d.k = 0; d.x = 170; d.y = 150; }, move: swipe(1200, 2600), draw(d) { napo(170, 326, 1.2, 8, d.k, 0, 0); if (!ck.end) { for (let i = 0; i < 12; i++) { const p = (ck.t * 1.8 + rnd(i)) % 1; if (ck.idle < .3) bEl(d.x + (rnd(i + 4) - .5) * 60, d.y + p * 70, 3.4, 2.2, i % 2 ? '#e2a14c' : '#fbe5b4'); } bx.save(); bx.translate(d.x, d.y - 8); bEl(0, 0, 34, 12, '#7ed3df'); bEl(0, -3, 30, 9, '#f0c67c'); for (let i = 0; i < 10; i++) bEl(-22 + rnd(i) * 44, -6 + rnd(i + 5) * 6, 4, 2.4, i % 2 ? '#fbe5b4' : '#c98d40'); bx.restore(); hint(170, 212, 96, 34); bar(d.k, 390); } } },
-  cut: { init(s, d) { d.k = 0; d.m = 0; d.x = 176; d.y = 130; }, move(x, y, dd, d) { if (d.done) return; d.x = x; d.y = y; if (!ck.down || !dd) return; d.moved = 1; ck.idle = 0; d.k += dd / 150; if (d.k >= 1) { d.done = 1; noise(.2, .2, 1500); ckGood(); recConfetti(); } },
+  cut: { init(s, d) { d.k = 0; d.m = 0; d.x = 176; d.y = 130; }, down(x, y, d) { d.y0 = y; }, move(x, y, dd, d) { if (d.done) return; d.x = x; d.y = y; if (!ck.down || !dd) return; d.moved = 1; ck.idle = 0; d.k += dd / 260; if (d.k >= 1 || y - d.y0 > 100) { d.done = 1; noise(.2, .2, 1500); ckGood(); recConfetti(); } },
     tick(dt, d) { if (d.done) { d.m = Math.min(1, d.m + dt / .8); if (d.m >= 1 && !ck.end) ckEndBtn(); } },
     draw(d) { napo(162, 316, 1.16, 8, 1, d.done ? 1 : 0, eio(d.m)); if (!d.done) { bKnife(d.x, d.y + 34, .1); if (!d.moved || ck.idle > 1.4) { const p = (ck.t * .8) % 1; bL(() => { bx.moveTo(236, 170); bx.lineTo(236, 170 + 90 * p); }, 5, '#ef6a1a'); bx.beginPath(); bx.moveTo(224, 170 + 90 * p); bx.lineTo(248, 170 + 90 * p); bx.lineTo(236, 188 + 90 * p); bx.closePath(); bx.fillStyle = '#ef6a1a'; bx.fill(); } } else [[50, 150, 13], [290, 130, 15], [300, 250, 9], [40, 260, 10]].forEach(([x, y, r], i) => bStar(x, y, r * (1 + Math.sin(ck.t * 5 + i) * .15), '#ffd34d', Math.sin(ck.t * 2 + i) * .3)); } }
 };
