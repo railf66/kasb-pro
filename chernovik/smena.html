@@ -91,7 +91,7 @@ p{margin:0}.mut{color:var(--mut);font-size:15px}
   <div id="game" class="hid">
     <div id="top"><button id="exit" type="button"></button><div id="phs"><span></span><span></span><span></span><span></span></div><div id="clk"></div></div>
     <div id="tip" aria-live="polite"></div>
-    <div id="wrap"><canvas id="cv"></canvas><div id="grid"></div><div id="say" aria-live="polite"></div></div>
+    <div id="wrap"><canvas id="cv" role="img"></canvas><div id="grid"></div><div id="say" aria-live="polite"></div></div>
     <div id="btm"></div>
   </div>
   <div id="out" class="scr hid"></div>
@@ -101,7 +101,7 @@ p{margin:0}.mut{color:var(--mut);font-size:15px}
 // All words of the game. s: [title, hint]; q: options, the first one is right (they are shuffled on screen); e: why; r: the rule shown in the evening review.
 const TXT = {
 ru: {
-  title: 'Смена медсестры', brand: '‹ Медсестра Pro', ph: ['Утро', 'День', 'Срочно', 'Вечер'],
+  title: 'Смена медсестры', brand: '‹ Медсестра Pro', ph: ['Утро', 'День', 'Срочно', 'Вечер'], phs: ['Утро', 'День', 'Срочно', 'Вечер'],
   lead: 'Рабочий день пройдёт за несколько минут. Примите пациентов, помогите в срочном случае и посмотрите вечером, что получилось.',
   safe: 'Это тренировка. Она не заменяет практику с преподавателем. Если человеку плохо по-настоящему, сразу звоните 103.',
   go: 'Начать смену', cont: 'Продолжить смену', anew: 'Начать заново', best: 'Лучшая смена: ', parts: 'Потренировать отдельно', back: 'Назад', exit: '‹ Выйти',
@@ -160,7 +160,7 @@ ru: {
   }
 },
 uz: {
-  title: 'Hamshira smenasi', brand: '‹ Hamshira Pro', ph: ['Ertalab', 'Kunduzi', 'Shoshilinch', 'Kechqurun'],
+  title: 'Hamshira smenasi', brand: '‹ Hamshira Pro', ph: ['Ertalab', 'Kunduzi', 'Shoshilinch', 'Kechqurun'], phs: ['Tong', 'Kun', '103', 'Kech'],
   lead: "Ish kuni bir necha daqiqada o'tadi. Bemorlarni qabul qiling, shoshilinch holatda yordam bering va kechqurun natijani ko'ring.",
   safe: "Bu mashq. U o'qituvchi bilan amaliyot o'rnini bosmaydi. Odamning ahvoli chindan yomon bo'lsa, darhol 103 ga qo'ng'iroq qiling.",
   go: 'Smenani boshlash', cont: 'Smenani davom ettirish', anew: 'Boshidan boshlash', best: 'Eng yaxshi smena: ', parts: 'Alohida mashq qilish', back: 'Orqaga', exit: '‹ Chiqish',
@@ -436,8 +436,8 @@ const cur = () => ST[P.list[P.i]], cid = () => P.list[P.i];
 // ----- steps -----
 function enter() {
   const id = cid(), s = cur(); P.t = 0; P.d = {}; P.end = false; P.down = false; P.wait = false; ['btm', 'grid', 'say'].forEach(i => clear($(i))); P.bgK = null;
-  $('exit').textContent = X().exit; [...$('phs').children].forEach((e, i) => { const all = P.list.filter(q => ST[q].ph === i), dn = all.filter(q => P.list.indexOf(q) < P.i).length; e.textContent = X().ph[i]; e.className = s.ph === i ? 'on' : ''; e.style.setProperty('--p', (all.length ? Math.round(dn / all.length * 100) : 0) + '%'); });
-  tip(Q(id).t); clk(); KND[s.k].init(s, P.d, id); draw();
+  $('exit').textContent = X().exit; [...$('phs').children].forEach((e, i) => { const all = P.list.filter(q => ST[q].ph === i), dn = all.filter(q => P.list.indexOf(q) < P.i).length; e.textContent = X().phs[i]; e.className = s.ph === i ? 'on' : ''; e.style.setProperty('--p', (all.length ? Math.round(dn / all.length * 100) : 0) + '%'); });
+  tip(Q(id).t); cv.setAttribute('aria-label', Q(id).t[0]); clk(); KND[s.k].init(s, P.d, id); draw();
 }
 let clkS = ''; function clk() { const s = cur(), u = s.ph === 2, v = u ? Math.floor(P.urg / 60) + ':' + String(Math.floor(P.urg % 60)).padStart(2, '0') : hhmm(P.d.min !== undefined ? P.d.min : s.m), l = u ? X().real : ''; if (clkS === v + l + lang) return; clkS = v + l + lang; const e = clear($('clk')); e.className = u ? 'hot' : ''; e.appendChild(document.createTextNode(v)); if (l) e.appendChild(E('small', '', l.split(' ')[0])); }
 // finish the step: q from 0 to 1, text to show
