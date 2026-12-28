@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Проверка экранов</title><body style="margin:0;background:#667;font:14px sans-serif;color:#fff"><pre id="o">идёт проверка</pre><div id="f"></div><script>
+// opens the game (?<raw address>) in phone-size frames; without #s it measures every screen, with #s=id,id it only shows them
+const h=new URLSearchParams(location.hash.slice(1)),u=location.search.slice(1).replace('github.com','raw.githubusercontent.com').replace('/blob/','/').replace(/[^/]*$/,'')+(h.get('f')||'index.html'),o=document.getElementById('o'),res=[];
+const SZ=(h.get('z')||'320x454,320x568,360x560,360x640,360x668,360x724,360x780,375x553,375x667,390x664,393x852,412x732,430x932,480x900,568x300,740x340,800x360').split(',');
+const inFrame=function(){
+ const out={bad:[],lv:[0,0,0,0],min:1,minId:'',n:0},W=innerWidth,H=innerHeight,land=W>H,longest=q=>Object.values(q).filter(v=>typeof v==='string').sort((a,b)=>b.length-a.length)[0];
+ const chk=n=>{tight();out.n++;const G=$('game'),w=$('wrap'),e=[];G.className.replace(/l(\d)/,(m,d)=>out.lv[d]++);if(G.scrollHeight>G.clientHeight+1)e.push('scroll '+(G.scrollHeight-G.clientHeight));
+  ['top','tip','wrap','btm'].forEach(i=>{const r=$(i).getBoundingClientRect();if(r.top<-.5||r.left<-.5||r.right>W+.5||r.bottom>H+.5)e.push(i+' out')});document.querySelectorAll('#btm button,#btm .why,#grid button,#tip').forEach(b=>{if(b.scrollWidth>b.clientWidth+1)e.push('wide '+b.textContent.slice(0,14))});
+  if($('grid').firstChild&&$('grid').scrollHeight>w.clientHeight+1)e.push('grid '+($('grid').scrollHeight-w.clientHeight));if(Math.abs(cv.width/w.clientWidth-cv.height/w.clientHeight)>.02||F.w!==w.clientWidth||F.h!==w.clientHeight)e.push('touch');
+  const k=w.clientHeight/H;if(!land&&!$('grid').firstChild&&k<out.min){out.min=k;out.minId=n+' '+w.clientHeight+'px'}if(e.length)out.bad.push(lang+' '+n+': '+e.join(', '))};
+ for(const l of ['ru','uz']){lang=l;sv.best=70;sv.cur=null;menu();const m=$('menu');out['menu '+l]=m.scrollHeight-m.clientHeight;sv.cur={cs:'c',i:3,res:{},bp:[120,80]};menu();out['menu2 '+l]=m.scrollHeight-m.clientHeight;sv.cur=null;
+  for(const c of ['c','r','b'])for(const id of listOf(c)){if(c!=='c'&&!CASE[c].includes(id))continue;const go=()=>start([id],0,c),B=()=>[...$('btm').querySelectorAll('button')],quiz=()=>{chk(id+' q');for(const i of ['0','1','2']){pre();const b=B().find(e=>e.dataset.i===i);if(!b)continue;b.click();chk(id+' a'+i)}};let pre=go;go();
+   const k=ST[id].k;if(k!=='quiz')chk(id);
+   if(k==='pulse')pre=()=>{go();P.d.st=1;P.d.N=30;P.d.c=30;step(.04)};if(k==='skin')pre=()=>{go();P.d.pr=1;KND.skin.up(P.d)};if(k==='feed')pre=()=>{go();P.d.n=4;P.d.st='chew';P.d.len=0;P.d.u=1;step(.04)};
+   if(['quiz','pulse','skin','feed'].includes(k)){pre();quiz()}else{if(k==='cpr'){KND.cpr.breath(P.d);chk(id+' breath')}go();end(.3,longest(Q(id))||'');chk(id+' end')}}
+  for(const p of [0,1,2]){const L=listOf('c');P.part=-1;start(L,-1,'c');const i=L.findIndex((q,j)=>j&&ST[q].ph===p+1);P.i=i;P.wait=true;P.brk=p;['btm','grid','say'].forEach(x=>clear($(x)));tip([X().brk[p],'']);$('btm').appendChild(E('div','why',X().brkP[p]));btn(X().next||'>','',()=>{});chk('brk'+p)}}
+ return out};
+const show=function(s,L,G){lang=L;const id=s.replace(/[!?*]/,''),b=i=>[...$('btm').querySelectorAll('button')].find(e=>e.dataset.i==i);if(id==='menu')return menu();if(id==='out'){P.list=listOf('c');P.part=-1;P.cs='c';P.list.forEach((q,i)=>P.res[q]=i%6?1:.3);return finish()}
+ start([id],0,Object.keys(CASE).find(c=>CASE[c].includes(id))||'c');setTimeout(()=>{if(s.includes('!'))b(0).click();if(s.includes('?'))b(1).click();if(s.includes('*'))end(1,Q(id).e||Q(id).g||'')},600)};
+fetch(u).then(r=>r.text()).then(async t=>{t=t.replace(/<script src=[^>]*><\/script>/g,'');const s=h.get('s'),L=h.get('l')||'ru';if(h.get('over'))t=t.replace('height:100dvh','height:calc(100dvh + 56px)');
+ const add=(z,code)=>{const [w,H]=z.split('x'),f=document.createElement('iframe');f.width=w;f.height=H;f.style.cssText='border:0;margin:3px';f.setAttribute('sandbox','allow-scripts');f.srcdoc=t.replace(/<\/body>\s*<\/html>\s*$/,`<scr${''}ipt>${code}<\/script></body></html>`);document.getElementById('f').appendChild(f);return f};
+ if(s){o.remove();SZ.slice(0,h.get('z')?9:1).forEach(z=>s.split(',').forEach(x=>add(z,`(${show})('${x}','${L}')`)));return}
+ let done=0;o.textContent='';addEventListener('message',e=>{o.textContent+=e.data+'\n';if(++done<SZ.length)next(done);else o.textContent+='ГОТОВО'});
+ const next=i=>{document.getElementById('f').textContent='';add(SZ[i],`document.fonts.ready.then(()=>setTimeout(()=>{let r;try{r=JSON.stringify((${inFrame})())}catch(e){r='CRASH '+e.stack}parent.postMessage('${SZ[i]} '+r,'*')},500))`)};next(0)})
+</script>
