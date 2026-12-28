@@ -16,12 +16,14 @@
 <style>
 :root{--ink:#173033;--mut:#54696c;--teal:#1fae93;--teal2:#127a66;--deep:#123a3c;--coral:#ff7a59;--coral2:#cf4a2a;--mint:#dff3ec;--disp:"Unbounded","Golos Text",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%}
-body{background:var(--mint);color:var(--ink);font:500 16px/1.4 var(--body);touch-action:manipulation;overscroll-behavior:none}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--mint);color:var(--ink);font:500 16px/1.4 var(--body);touch-action:manipulation;overscroll-behavior:none;position:fixed;inset:0;width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 .hid{display:none!important}
-#app{height:100vh;height:100dvh;max-width:460px;margin:0 auto;display:flex;flex-direction:column}
-#game{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))}
+/* never 100vh or 100dvh here: inside the installed Kasb Pro app Android reports them 56px taller than the visible page */
+#app{height:100%;max-height:var(--vh,none);max-width:460px;margin:0 auto;display:flex;flex-direction:column}
+#game{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:max(8px,env(safe-area-inset-top,0px)) 10px max(10px,env(safe-area-inset-bottom,0px))}
+#top,#tip,#btm{flex:none}
 #top{display:flex;align-items:center;gap:8px}
 #exit{border:0;border-radius:12px;background:#fff;padding:10px 11px;font-weight:700;font-size:14px;white-space:nowrap}
 #phs{flex:1;display:flex;gap:4px;min-width:0}
@@ -59,14 +61,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .why{background:#fff;border-radius:16px;padding:10px 14px;font-size:15.5px;line-height:1.35}
 .why b{color:var(--teal2)}.why.bad b{color:#b03a1d}
 .scr{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
-.hero{position:relative;flex:none;height:min(43vh,330px);background:#cfe9e2;overflow:hidden}
+.hero{position:relative;flex:1 0 170px;max-height:330px;background:#cfe9e2;overflow:hidden}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%}
 .bar{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;padding:max(10px,env(safe-area-inset-top,0px)) 12px 0}
 .bar a{background:#fff;color:var(--ink);text-decoration:none;border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px}
 .lang{display:flex;background:#fff;border-radius:12px;overflow:hidden}
 .lang button{border:0;background:none;padding:10px 12px;font-weight:700;font-size:14px}
 .lang button[aria-pressed=true]{background:var(--teal);color:#00261e}
-.bd{padding:18px 16px max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:11px}
+#out .hero{flex:none;height:min(40%,300px);min-height:170px}
+.bd{flex:none;padding:18px 16px max(20px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:11px}
 h1{font:700 29px/1.1 var(--disp);margin:0;letter-spacing:-.01em;text-wrap:balance}
 h2{font:700 24px/1.15 var(--disp);margin:0;text-wrap:balance}
 h3{font-size:16px;margin:6px 0 0}
@@ -86,7 +89,17 @@ p{margin:0}.mut{color:var(--mut);font-size:15px}
 #mod{position:fixed;inset:0;background:rgba(10,45,45,.55);display:flex;align-items:flex-end;justify-content:center;z-index:5}
 #mod>div{background:#fff;width:100%;max-width:460px;max-height:86%;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:11px}
 #mod ol{margin:0;padding-left:22px;font-size:15.5px;line-height:1.42}#mod li{margin:7px 0}
-@media (max-height:700px){#tip{font-size:16.5px;padding:7px 11px}#tip small{font-size:13px}.b.opt{padding:10px 13px;font-size:15px}.b{padding:12px}#grid button{min-height:74px;font-size:12.5px}#grid canvas{width:46px;height:46px}.why{padding:8px 12px;font-size:14.5px}#btm{gap:6px}#game{gap:6px}}
+/* l1, l2, l3: smaller words and buttons, chosen by tight() only when the screen is short */
+.l1 #tip{font-size:16.5px;padding:7px 11px}.l1 #tip small{font-size:13px;margin-top:2px}.l1 .b{padding:12px}.l1 .b.opt{padding:10px 13px;font-size:15px}.l1 .why{padding:8px 12px;font-size:14.5px}.l1 #btm{gap:6px;min-height:0}#game.l1{gap:6px}
+.l1 #grid button{min-height:74px;font-size:12.5px}.l1 #grid canvas{width:46px;height:46px}
+.l2 #tip{font-size:15.5px;padding:6px 10px;border-radius:13px}.l2 #tip small{font-size:12.5px;line-height:1.22;margin-top:1px}.l2 .b{padding:10px;font-size:16px}.l2 .b.opt{padding:8px 12px;font-size:14.5px}.l2 .why{padding:7px 11px;font-size:14px;line-height:1.28;border-radius:13px}.l2 #btm{gap:5px;min-height:0}#game.l2{gap:5px;padding-bottom:max(7px,env(safe-area-inset-bottom,0px))}.l2 #exit{padding-top:8px;padding-bottom:8px}.l2 .two .b{font-size:14px;padding:7px 9px;min-height:44px}.l2 .thr .b{padding:11px 4px;font-size:14px}
+.l2 #grid{gap:5px;padding:5px}.l2 #grid button{min-height:60px;font-size:12px;padding:2px 2px 4px}.l2 #grid canvas{width:36px;height:36px}
+.l3 #tip{font-size:14.5px;line-height:1.15;padding:4px 9px;border-radius:11px}.l3 #tip small{font-size:12px;line-height:1.16;margin-top:1px}.l3 .b{padding:8px;font-size:15px;border-radius:12px}.l3 .b.opt{padding:6px 11px;font-size:13.5px;line-height:1.15}.l3 .why{padding:5px 10px;font-size:13px;line-height:1.22;border-radius:11px}.l3 #btm{gap:4px;min-height:0}#game.l3{gap:4px;padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:max(5px,env(safe-area-inset-bottom,0px))}.l3 #exit{padding-top:6px;padding-bottom:6px}.l3 .two .b{font-size:13px;padding:5px 8px;min-height:38px}.l3 .thr .b{padding:9px 3px;font-size:13px}
+.l3 #grid{gap:4px;padding:4px}.l3 #grid button{min-height:44px;font-size:11.5px;padding:1px 2px 3px;border-radius:12px}.l3 #grid canvas{width:28px;height:28px}
+#menu.l1 .bd{padding-top:13px;gap:8px}.l1 h1{font-size:25px}#menu.l1 p{font-size:15px;line-height:1.32}#menu.l1 .safe{font-size:13.5px;padding:8px 12px}#menu.l1 .pt{padding:8px 12px;font-size:14.5px}#menu.l1 .pt small{font-size:12px;margin-top:0}#menu.l1 .pts{gap:6px}
+#menu.l2 .hero{flex-basis:140px}#menu.l2 .bd{padding:10px 14px max(10px,env(safe-area-inset-bottom,0px));gap:6px}.l2 h1{font-size:22px}#menu.l2 p{font-size:14px;line-height:1.28}#menu.l2 .safe{font-size:12.5px;padding:6px 10px}#menu.l2 h3{margin:2px 0 0;font-size:14.5px}#menu.l2 .pt{padding:6px 11px;font-size:14px}#menu.l2 .pt small{font-size:11.5px;margin-top:0}#menu.l2 .pts{gap:5px}
+#menu.l3 .hero{flex-basis:112px}#menu.l3 .bd{padding:7px 12px max(7px,env(safe-area-inset-bottom,0px));gap:5px}.l3 h1{font-size:19px}#menu.l3 p{font-size:13px;line-height:1.22}#menu.l3 .safe{font-size:12px;padding:5px 9px;line-height:1.22}#menu.l3 h3{margin:0;font-size:13.5px}#menu.l3 .pt{padding:5px 10px;font-size:13px}#menu.l3 .pt small{font-size:11px;margin-top:0}#menu.l3 .pts{gap:4px}
+@media (orientation:landscape) and (max-height:520px){#app{max-width:900px}#game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto minmax(min-content,1fr);column-gap:10px}#top,#tip,#btm{grid-column:2}#wrap{grid-column:1;grid-row:1/4;min-height:0}#btm{align-self:end}#mod>div{max-width:620px}#menu{flex-direction:row}#menu .hero{flex:0 0 42%!important;height:100%;max-height:none;position:sticky;top:0}#menu .bd{flex:1;min-width:0;align-self:flex-start}}
 @media (max-width:380px){#phs span{font-size:9.8px;letter-spacing:-.2px}#exit{padding:10px 8px;font-size:13px}#top{gap:6px}#clk{min-width:56px;padding:5px 6px}}
 </style>
 </head>
@@ -465,14 +478,14 @@ const pct = l => { let a = 0, b = 0; l.forEach(id => { const w = ST[id].w === un
 
 // ----- first screen, result, lesson -----
 function langBox() { const l = E('div', 'lang'); ['ru', 'uz'].forEach(k => { const b = E('button', '', k.toUpperCase()); b.type = 'button'; b.setAttribute('aria-pressed', lang === k); b.onclick = () => { lang = k; try { localStorage.setItem('ep_lang', JSON.stringify(k)); } catch (e) {} document.documentElement.lang = k; menu(); }; l.appendChild(b); }); return l; }
-function hero(box, f, ph) { const h = E('div', 'hero'), c = E('canvas'); h.appendChild(c); box.appendChild(h); const go = () => { const w = h.clientWidth || 440, H = h.clientHeight || 320, r = Math.min(2, window.devicePixelRatio || 1), s = Math.max(w / 455, H / 330) * r; c.width = w * r; c.height = H * r; const o = g; g = c.getContext('2d'); try { g.setTransform(s, 0, 0, s, (c.width - 340 * s) / 2, c.height - 392 * s); ROOM[ph](-60, 400, -120, 420); f(); } finally { g = o; } }; go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go).catch(() => {}); return h; }
+function hero(box, f, ph) { const h = E('div', 'hero'), c = E('canvas'); h.appendChild(c); box.appendChild(h); const go = () => { const w = h.clientWidth || 440, H = h.clientHeight || 320, r = Math.min(2, window.devicePixelRatio || 1), s = Math.min(w / 330, H / 330, (H - 50) / 268) * r, hx = (w * r / s - 340) / 2 + 4; c.width = w * r; c.height = H * r; const o = g; g = c.getContext('2d'); try { g.setTransform(s, 0, 0, s, (c.width - 340 * s) / 2, c.height - 392 * s); ROOM[ph](-hx, 340 + hx, 388 - H * r / s, 396); f(); } finally { g = o; } }; go(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(go).catch(() => {}); if (window.ResizeObserver) new ResizeObserver(() => { if (h.clientHeight) go(); }).observe(h); return h; }
 function menu() {
   show('menu'); const T = X(), m = clear($('menu')), h = hero(m, () => { windowP(20, 108, .25); bedSide(38, 'smile', 1); helper(268, 196, null, 'happy'); limb([[262, 206], [236, 232]], 21, C.teal, C.teal2); limb([[236, 232], [206, 236]], 17, C.skin, C.skin2); }, 'ward'), bar = E('div', 'bar'), a = E('a', '', T.brand); a.href = PREV ? 'https://kasbpro.uz/medsestra/' : '../'; bar.appendChild(a); bar.appendChild(langBox()); h.appendChild(bar);
   const b = E('div', 'bd'); m.appendChild(b); b.appendChild(E('h1', '', T.title)); b.appendChild(E('p', '', T.lead)); if (sv.best) b.appendChild(E('p', 'mut', T.best + sv.best + '%'));
   btn(sv.cur ? T.cont : T.go, '', () => { S.click(); sv.cur ? start(listOf(sv.cur.cs), -1, sv.cur.cs, sv.cur) : fresh(); }, b); if (sv.cur) btn(T.anew, 'low', fresh, b); b.appendChild(E('p', 'safe', T.safe));
   b.appendChild(E('h3', '', T.parts)); const g2 = E('div', 'pts'); b.appendChild(g2); const pt = (n, sub, open, f) => { const e = E('button', 'pt', n); e.type = 'button'; if (sub) e.appendChild(E('small', '', sub)); e.disabled = !open; e.onclick = () => { audio(); S.click(); f(); }; g2.appendChild(e); }, op = p => PREV || sv.ph >= p || sv.n > 0;
   [0, 1].forEach(p => pt(T.ph[p], T.partS[p], op(p), () => start(PH[p].slice(), p, 'c'))); CO.forEach(c => pt(T.cases[c], T.partS[2], op(2), () => start(CASE[c].slice(), 2, c))); pt(T.ph[3], T.partS[3], op(3), () => start(PH[3].slice(), 3, 'c'));
-  const sn = E('button', 'pt', T.snd[sv.snd ? 0 : 1]); sn.type = 'button'; sn.onclick = () => { sv.snd = sv.snd ? 0 : 1; store(); sn.textContent = X().snd[sv.snd ? 0 : 1]; audio(); S.click(); }; b.appendChild(sn);
+  const sn = E('button', 'pt', T.snd[sv.snd ? 0 : 1]); sn.type = 'button'; sn.onclick = () => { sv.snd = sv.snd ? 0 : 1; store(); sn.textContent = X().snd[sv.snd ? 0 : 1]; audio(); S.click(); }; b.appendChild(sn); tight();
 }
 function fresh() { S.click(); sv.cur = null; store(); const c = newCase(); start(listOf(c), -1, c); }
 function finish() {
@@ -504,7 +517,17 @@ function draw() {
 function brkPic(p) { if (p === 0) { windowP(222, 40, .5); bedSide(30, 'smile', P.t); } else if (p === 1) { helper(120, 190, [[150, 226], [172, 246]], 'happy'); rr(196, 250, 120, 12, 4, C.wood); rr(250, 262, 12, 104, 4, C.wood2); el(250, 246, 30, 7, '#fff'); el(250, 243, 22, 5, '#e6863a'); for (let i = 0; i < 3; i++) ln(() => { const x = 238 + i * 12, y = 232 - (P.t * 9 + i * 5) % 14; g.moveTo(x, y); g.quadraticCurveTo(x + 5, y - 6, x, y - 12); }, 2.4, 'rgba(255,255,255,.85)'); } else { windowP(222, 40, .92); helper(130, 190, [[164, 222], [186, 192]], 'happy'); } }
 let last = 0, acc = 0; function step(dt) { if (!P.on) return; P.t += dt; if (live()) { if (cur().ph === 2) P.urg += dt; const i = P.i, k = KND[cur().k]; k.tick && k.tick(dt, P.d, cur(), cid()); if (P.i === i && P.on) clk(); } draw(); }
 function loop(t) { const dt = Math.min(.1, (t - last) / 1000 || 0); last = t; acc += dt; if (acc >= .03) { step(acc); acc = 0; } requestAnimationFrame(loop); } // about 30 pictures a second: enough, and easy for an old computer
-addEventListener('resize', () => { if (P.on) { fit(); draw(); } });
+// The visible height: the smallest of what the phone reports. In the installed app 100dvh is too tall, so it is not used.
+function vis() { const v = window.visualViewport, a = [document.documentElement.clientHeight, window.innerHeight]; if (v && Math.abs(v.scale - 1) < .02) a.push(v.height); const h = Math.floor(Math.min(...a.filter(x => x > 200))); if (isFinite(h)) $('app').style.setProperty('--vh', h + 'px'); }
+// Words and buttons get smaller, step by step, until the whole screen fits and the picture stays large enough
+function tight() {
+  const m = P.on ? $('game') : $('menu'), w = $('wrap'), gr = $('grid'); if (!m.clientHeight || m.classList.contains('hid')) return; const side = innerWidth > innerHeight && innerHeight <= 520;
+  for (let l = 0; l < 4; l++) { m.classList.remove('l0', 'l1', 'l2', 'l3'); m.classList.add('l' + l); if (m.scrollHeight > m.clientHeight + 1) continue; if (!P.on) break; if (gr.firstChild ? gr.scrollHeight <= w.clientHeight + 1 : side || w.clientHeight >= Math.min(m.clientHeight * .46, w.clientWidth * .92)) break; }
+  if (P.on) { m.scrollTop = 0; draw(); }
+}
+const again = () => { vis(); tight(); }; vis();
+addEventListener('resize', again); addEventListener('orientationchange', () => setTimeout(again, 250)); if (window.visualViewport) visualViewport.addEventListener('resize', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again).catch(() => {});
+{ const o = new MutationObserver(() => { if (P.on) tight(); }); ['tip', 'btm', 'grid'].forEach(i => o.observe($(i), { childList: true, characterData: true, subtree: true })); }
 // ===== the steps themselves =====
 const roomOf = id => ({ ring: 'sink', wash: 'sink', dry: 'sink', tap: 'sink', gel: 'plain', cuff: 'desk', pump: 'desk', listen: 'desk', rec: 'desk', fing: 'desk', pulse: 'desk', goff: 'plain', teethp: 'plain', turn: 'plain', skin: 'plain', pil: 'plain', two: 'plain', sheet: 'plain', c1: 'cafe', c2: 'cafe', blow: 'cafe', thr: 'cafe', c5: 'cafe', b1: 'cafe', b2: 'sink', b3: 'sink', b4: 'sink', b5: 'sink', r1: 'street', r2: 'street', r3: 'street', r6: 'street', r4: 'street', r5: 'street', sort: 'plain' }[id] || 'ward');
 const DONE1 = { legs: 1, back: 1, arm: 1, slv: 1 };
