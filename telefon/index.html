@@ -568,6 +568,7 @@ function home(){
   if(S.tab===1){app.innerHTML=h+`<main class="wrap">${calcBlock()}</main>`;bindCalc();return}
   const tg_=topGrade();
   h+=`<main class="wrap"><div class="progress"><div class="t"><span>${L.prog}</span><b>${L.of(d,total)}</b></div><div class="meter"><i style="width:${d/total*100}%"></i></div></div>`;
+  h+=`<a class="game" href="smena/"><span class="gi">📱</span><span class="tx"><b>${lang==='uz'?'O\'yin «Telefon ustasi smenasi»':'Игра «Смена мастера по телефонам»'}</b><span class="s">${lang==='uz'?'Ish kuni bir necha daqiqada: singan ekran, quvvatlash, plata, shoshilinch holat':'Рабочий день за несколько минут: разбитый экран, зарядка, плата, срочный случай'}</span></span><span class="go">›</span></a>`;
   h+=`<div class="card lvlcard"><div class="medals">${GRADES.map((g,i)=>medal(g.n,grades.has(i),34)).join('')}</div><div><span class="expl">${L.lvlT}</span><b>${tg_<0?L.lvlNone:L.lvlHas(GRADES[tg_].n)}</b></div>${tg_<0?'':`<button class="btn" id="cert" type="button">${L.cert}</button><p class="note" id="certmsg"></p>`}${KRB()}</div>`;
   GRADES.forEach((g,lv)=>{
     const chip=lv===0||!PAYWALL?'':`<span class="chip pro">${L.pro}</span>`;
@@ -712,6 +713,8 @@ function render(){({home,lesson,quiz,result})[S.screen]();bindCommon()}
 function go(s){S.screen=s;render();window.scrollTo(0,0)}
 document.documentElement.lang=lang;
 go('home');
+// ссылка из игры «Смена мастера по телефонам» на урок: /telefon/#b2
+{const m=/^#([abcd][0-9]+)$/.exec(location.hash);const x=m&&LESSONS.find(y=>y.id===m[1]);if(x&&!isPaid(x)){S.id=x.id;go('lesson')}}
 // faq.js грузится с defer, после первой отрисовки: дорисовать кнопку
 addEventListener('DOMContentLoaded',()=>{if(S.screen==='home'&&window.KasbFAQ)render()});
 </script>
