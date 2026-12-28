@@ -17,8 +17,8 @@ const inFrame=function(){
  return out};
 const show=function(s,L,G){lang=L;const id=s.replace(/[!?*]/,''),b=i=>[...$('btm').querySelectorAll('button')].find(e=>e.dataset.i==i);if(id==='menu')return menu();if(id==='out'){P.list=listOf('c');P.part=-1;P.cs='c';P.list.forEach((q,i)=>P.res[q]=i%6?1:.3);return finish()}
  start([id],0,Object.keys(CASE).find(c=>CASE[c].includes(id))||'c');setTimeout(()=>{if(s.includes('!'))b(0).click();if(s.includes('?'))b(1).click();if(s.includes('*'))end(1,Q(id).e||Q(id).g||'')},600)};
-fetch(u).then(r=>r.text()).then(async t=>{t=t.replace(/<script src=[^>]*><\/script>/g,'');const s=h.get('s'),L=h.get('l')||'ru';if(h.get('over'))t=t.replace('height:100dvh','height:calc(100dvh + 56px)');
- const add=(z,code)=>{const [w,H]=z.split('x'),f=document.createElement('iframe');f.width=w;f.height=H;f.style.cssText='border:0;margin:3px';f.setAttribute('sandbox','allow-scripts');f.srcdoc=t.replace(/<\/body>\s*<\/html>\s*$/,`<scr${''}ipt>${code}<\/script></body></html>`);document.getElementById('f').appendChild(f);return f};
+fetch(u).then(r=>r.text()).then(async t=>{t=t.replace(new RegExp('<scr'+'ipt src=[^>]*></scr'+'ipt>','g'),'');const s=h.get('s'),L=h.get('l')||'ru';if(h.get('over'))t=t.replace('height:100dvh','height:calc(100dvh + 56px)');
+ const add=(z,code)=>{const [w,H]=z.split('x'),f=document.createElement('iframe');f.width=w;f.height=H;f.style.cssText='border:0;margin:3px';f.setAttribute('sandbox','allow-scripts');f.srcdoc=t.replace(/<\/body>\s*<\/html>\s*$/,'<scr'+'ipt>'+code+'</scr'+'ipt></body></html>');document.getElementById('f').appendChild(f);return f};
  if(s){o.remove();SZ.slice(0,h.get('z')?9:1).forEach(z=>s.split(',').forEach(x=>add(z,`(${show})('${x}','${L}')`)));return}
  let done=0;o.textContent='';addEventListener('message',e=>{o.textContent+=e.data+'\n';if(++done<SZ.length)next(done);else o.textContent+='ГОТОВО'});
  const next=i=>{document.getElementById('f').textContent='';add(SZ[i],`document.fonts.ready.then(()=>setTimeout(()=>{let r;try{r=JSON.stringify((${inFrame})())}catch(e){r='CRASH '+e.stack}parent.postMessage('${SZ[i]} '+r,'*')},500))`)};next(0)})
