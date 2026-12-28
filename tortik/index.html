@@ -418,6 +418,20 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
 #ckCnt i.on{background:#22b07d;border-color:#22b07d}
 #cook .look{animation:ckLook 1.1s ease-in-out infinite;outline:4px solid #ff8a2b;outline-offset:1px}
 @keyframes ckLook{50%{transform:scale(1.045)}}
+/* ===== 28 Dec: ask for a recipe ===== */
+.ckAskB{grid-column:1/-1;display:flex;align-items:center;gap:12px;text-align:left;border:3px dashed #f3a75e;border-radius:20px;background:#fff8ee;padding:10px 14px;cursor:pointer;font:900 16px/1.2 Nunito,sans-serif;color:#8a3a10;touch-action:manipulation}
+.ckAskB:active{transform:translateY(2px)}
+.ckAskB i{flex:0 0 40px;height:40px;border-radius:50%;background:linear-gradient(180deg,#ffb457,#f07f1f);color:#fff;font:900 28px/38px Nunito,sans-serif;text-align:center}
+.ckAskB small{display:block;font:800 13px/1.25 Nunito,sans-serif;color:#a06c48;margin-top:2px}
+#ckAskL{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0}
+#ckAskL button{border:2px solid #ffc4de;border-radius:999px;background:#fff;color:#8a3a6a;font:900 15px/1 Nunito,sans-serif;padding:11px 13px;cursor:pointer;touch-action:manipulation}
+#ckAskL button.on{background:linear-gradient(180deg,#ff8fbf,#ef3f8d);border-color:#fff;color:#fff;box-shadow:0 2px 0 #b8205f}
+#ckAskL button.old{border-color:#9fe0c2;color:#12875a}
+#ckAskI{width:100%;box-sizing:border-box;border:2px solid #ffc4de;border-radius:16px;background:#fff;color:#4a2a3a;font:800 17px Nunito,sans-serif;padding:12px 14px;margin-bottom:4px}
+#ckAskI:focus{outline:3px solid #ffb457;outline-offset:0}#ckAskI::placeholder{color:#a88a98}
+#ckAskM{min-height:20px;font:900 15px/1.3 Nunito,sans-serif;margin:6px 0}#ckAskM.good{color:#12875a}#ckAskM.bad{color:#c43a1c}
+#ckAskG:disabled{opacity:.6}
+#ckAsk #ckAskN{font-size:13px;color:#85604a}#ckAsk #ckAskS{color:#12875a}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -490,6 +504,7 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
   <div id="ckBtns"></div>
 </div></div>
 <div id="ckCh" class="screen ckP hidden"><div class="panel"><div class="title" style="font-size:28px" id="ckChT"></div><p id="ckChP"></p><div id="ckList"></div><button class="btn2" id="ckChM"></button></div></div>
+<div id="ckAsk" class="screen ckP hidden"><div class="panel"><div class="title" style="font-size:27px" id="ckAskT"></div><p id="ckAskP"></p><p id="ckAskS" class="hidden"></p><div id="ckAskL"></div><input id="ckAskI" type="text" maxlength="40" autocomplete="off" enterkeyhint="send"><div id="ckAskM" role="status"></div><button class="btn big" id="ckAskG"></button><p id="ckAskN"></p><button class="btn2" id="ckAskX"></button></div></div>
 <div id="ckIn" class="screen ckP hidden"><div class="panel">
   <div class="title" style="font-size:28px" id="ckInT"></div><canvas class="ckH" id="ckHero" width="600" height="480"></canvas><p id="ckInP"></p><p id="ckInB" style="color:#c27a00"></p>
   <button class="btn big" id="ckGo"></button><button class="btn2" id="ckNew"></button><button class="btn2" id="ckSee"></button><button class="btn2" id="ckInM"></button>
@@ -608,7 +623,7 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-28-r12';
+window.TORT_BUILD = '2026-12-28-r13';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -2832,10 +2847,10 @@ const ckMinTo = i => CKS.slice(0, i).reduce((a, s) => a + ckMin(s), 0), ckMin = 
 const hm = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? h + CT('h') + (r ? ' ' + r + CT('m') : '') : r + CT('m'); };
 
 // ----- opening, steps, leaving -----
-const ckHide = () => ['cook', 'ckCh', 'ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden'));
+const ckHide = () => ['cook', 'ckCh', 'ckAsk', 'ckIn', 'ckOut', 'ckRc', 'ckImg'].forEach(i => $(i).classList.add('hidden'));
 function openCook() { // the list of recipes
   audio(); click(560); state = 'cook'; ck.on = false; document.body.classList.add('cook'); $('menu').classList.add('hidden'); ckHide(); $('ckCh').classList.remove('hidden'); $('ckChT').textContent = CT('chT'); $('ckChP').textContent = CT('chP'); $('ckChM').textContent = CT('menu');
-  const g = $('ckList'); g.textContent = ''; RK.forEach(r => { const b = ckEl('button', 'ckCard'), v = ckAll[r], c = document.createElement('canvas'); b.dataset.r = r; c.width = 300; c.height = 240; heroDraw(c, r); b.appendChild(c); b.appendChild(ckEl('b', '', CT('names')[r])); b.appendChild(ckEl('small', '', '🕒 ' + CT('tm')[r])); const st = ckEl('span', 'st', v.cur ? CT('inC') : ''); if (!v.cur) for (let i = 0; i < 3; i++) st.appendChild(ckEl('i', i < v.s ? '' : 'off', '⭐')); b.appendChild(st); b.onclick = () => { ckPick(r); ckIntro(); }; g.appendChild(b); }); $('ckCh').scrollTop = 0;
+  const g = $('ckList'); g.textContent = ''; RK.forEach(r => { const b = ckEl('button', 'ckCard'), v = ckAll[r], c = document.createElement('canvas'); b.dataset.r = r; c.width = 300; c.height = 240; heroDraw(c, r); b.appendChild(c); b.appendChild(ckEl('b', '', CT('names')[r])); b.appendChild(ckEl('small', '', '🕒 ' + CT('tm')[r])); const st = ckEl('span', 'st', v.cur ? CT('inC') : ''); if (!v.cur) for (let i = 0; i < 3; i++) st.appendChild(ckEl('i', i < v.s ? '' : 'off', '⭐')); b.appendChild(st); b.onclick = () => { ckPick(r); ckIntro(); }; g.appendChild(b); }); if (askCan()) { const b = ckEl('button', 'ckAskB'); b.appendChild(ckEl('i', '', '+')); const w = ckEl('span', '', CT('askB')); w.appendChild(ckEl('small', '', CT('askS'))); b.appendChild(w); b.onclick = openAsk; g.appendChild(b); } $('ckCh').scrollTop = 0;
 }
 function ckIntro() {
   audio(); click(620); ckHide(); $('ckIn').classList.remove('hidden');
@@ -2922,6 +2937,38 @@ async function openImg() {
   $('ckRc').classList.add('hidden'); $('ckImg').classList.remove('hidden'); $('ckImg').scrollTop = 0; ckDown();
 }
 function ckDown() { if (!ckBlob) return; if (window.kpSave) { kpSave(CKR[ck.r].file + '.png', ckBlob); return; } const a = document.createElement('a'), u = URL.createObjectURL(ckBlob); a.href = u; a.download = CKR[ck.r].file + '.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 20000); }
+// ---------- 28 Dec: a player asks for a recipe. Only the name of the dish is sent, to the same Telegram message box as the site's «Пожелания» form ----------
+const CKW = [['Эклеры', 'Eklerlar', 'Eclairs'], ['Чизкейк', 'Chizkeyk', 'Cheesecake'], ['«Птичье молоко»', '«Qush suti» torti', 'Bird’s milk cake'], ['Тирамису', 'Tiramisu', 'Tiramisu'], ['Пахлава', 'Paxlava', 'Baklava'], ['Лепёшки', 'Non', 'Uzbek bread'], ['Пирожки', 'Pirojki', 'Pirozhki'], ['Пицца', 'Pitsa', 'Pizza']];
+const CK_SOON = []; // names from CKW that are being made now: they get the line «Уже готовится»
+Object.assign(CKT.ru, { askB: 'Какой рецепт добавить?', askS: 'Попросите своё любимое блюдо', askP: 'Выберите блюдо или напишите своё. Сначала делаем то, что просят чаще.', askI: 'Другое блюдо', askG: 'Попросить рецепт', askN: 'Уйдёт только название блюда. Имя и телефон не нужны.', askOk: 'Спасибо! Просьба отправлена: ', askWait: 'Отправляем…', askE: 'Сначала выберите блюдо или напишите название.', askBad: 'Напишите только название блюда, без ссылок и номеров.', askDup: 'Это блюдо вы уже просили.', askHave: 'Такой рецепт уже есть в списке!', askLim: 'Сегодня вы попросили три рецепта. Приходите завтра!', askErr: 'Не получилось отправить. Проверьте интернет и попробуйте ещё раз.', askPv: 'Всё работает. Это предпросмотр, поэтому просьба не отправлена: ', askSoon: 'Уже готовится: ' });
+Object.assign(CKT.uz, { askB: 'Qaysi retseptni qo‘shaylik?', askS: 'Sevimli taomingizni so‘rang', askP: 'Taomni tanlang yoki o‘zingiz yozing. Avval ko‘proq so‘ralganini qilamiz.', askI: 'Boshqa taom', askG: 'Retsept so‘rash', askN: 'Faqat taom nomi yuboriladi. Ism va telefon kerak emas.', askOk: 'Rahmat! So‘rov yuborildi: ', askWait: 'Yuborilmoqda…', askE: 'Avval taomni tanlang yoki nomini yozing.', askBad: 'Faqat taom nomini yozing, havola va raqamlarsiz.', askDup: 'Bu taomni so‘ragansiz.', askHave: 'Bu retsept ro‘yxatda bor!', askLim: 'Bugun uchta retsept so‘radingiz. Ertaga keling!', askErr: 'Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.', askPv: 'Hammasi ishlaydi. Bu sinov ko‘rinishi, so‘rov yuborilmadi: ', askSoon: 'Tayyorlanmoqda: ' });
+Object.assign(CKT.en, { askB: 'Which recipe should we add?', askS: 'Ask for your favourite dish', askP: 'Pick a dish or type your own. We start with what people ask for most.', askI: 'Another dish', askG: 'Ask for the recipe', askN: 'Only the name of the dish is sent. No name or phone needed.', askOk: 'Thank you! Your request is sent: ', askWait: 'Sending…', askE: 'Pick a dish or type its name first.', askBad: 'Type only the name of the dish, no links or numbers.', askDup: 'You have already asked for this dish.', askHave: 'This recipe is already on the list!', askLim: 'You asked for three recipes today. Come back tomorrow!', askErr: 'It was not sent. Check the internet and try again.', askPv: 'It works. This is a preview, so nothing was sent: ', askSoon: 'Being made now: ' });
+const askCan = () => !!window.KP_PREVIEW || !window.KP_PORTAL, askDay = () => new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10), askKey = x => x.toLowerCase().replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+let askSel = -1, askBusy = false, askLog = { d: '', n: 0, l: [] };
+{ let v = null; try { v = JSON.parse(localStorage.getItem('kp_tortik_ask') || 'null'); } catch (e) {} if (v && typeof v === 'object') askLog = { d: String(v.d || ''), n: Math.max(0, +v.n || 0), l: Array.isArray(v.l) ? v.l.filter(x => typeof x === 'string').slice(-40) : [] }; }
+const askLi = () => ({ ru: 0, uz: 1, en: 2 })[lang] || 0, askOld = i => askLog.l.includes(askKey(CKW[i][0]));
+function askName(x) { // a dish, not a link, a phone or a row of random keys
+  x = x.replace(/\s+/g, ' ').trim(); if (!x) return ''; const w = (x.match(/\p{L}/gu) || []).length;
+  return w < 3 || /[^\p{L}\p{N} ,'’‘ʻʼ«»"“”()\-–%]/u.test(x) || /\d{3,}/.test(x) || /(\d\D?){5,}/.test(x) || /(.)\1{3,}/u.test(x) || /http|www|[а-яёa-z]{26,}/i.test(x) || !/[аеёиоуыэюяaeiouyўў]/i.test(x) ? null : x;
+}
+function askMsg(k, x, ok) { const e = $('ckAskM'); e.textContent = k ? CT(k) + (x || '') : ''; e.className = k ? (ok ? 'good' : 'bad') : ''; }
+function askShow() {
+  $('ckAskT').textContent = CT('askB'); $('ckAskP').textContent = CT('askP'); $('ckAskI').placeholder = CT('askI'); $('ckAskI').setAttribute('aria-label', CT('askI')); $('ckAskG').textContent = askBusy ? CT('askWait') : CT('askG'); $('ckAskG').disabled = askBusy; $('ckAskN').textContent = CT('askN'); $('ckAskX').textContent = CT('back');
+  $('ckAskS').textContent = CK_SOON.length ? CT('askSoon') + CK_SOON.map(q => (CKW.find(w => w[0] === q) || [q, q, q])[askLi()]).join(', ') : ''; $('ckAskS').classList.toggle('hidden', !CK_SOON.length);
+  const g = $('ckAskL'); g.textContent = ''; CKW.forEach((w, i) => { const old = askOld(i), b = ckEl('button', askSel === i ? 'on' : old ? 'old' : '', (old ? '✓ ' : '') + w[askLi()]); b.dataset.i = i; b.setAttribute('aria-pressed', askSel === i); b.onclick = () => { if (askBusy) return; click(560); askSel = askSel === i ? -1 : i; $('ckAskI').value = ''; askMsg(old && askSel === i ? 'askDup' : ''); askShow(); }; g.appendChild(b); });
+}
+function openAsk() { click(600); askSel = -1; $('ckAskI').value = ''; askMsg(''); ckHide(); $('ckAsk').classList.remove('hidden'); $('ckAsk').scrollTop = 0; askShow(); }
+async function askSend() {
+  if (askBusy) return; audio(); const typed = askSel < 0 ? askName($('ckAskI').value) : CKW[askSel][0], say = askSel < 0 ? typed : CKW[askSel][askLi()], no = k => { ckBad(); askMsg(k); };
+  if (typed === '') return no('askE'); if (typed === null) return no('askBad');
+  const hit = CKW.find(w => w.some(q => askKey(q) === askKey(typed))), dish = hit ? hit[0] : typed, key = askKey(dish); // one dish is one name for the count, in any language
+  if (Object.values(CKT).some(o => o.names && Object.values(o.names).some(q => askKey(q) === key))) return no('askHave'); if (askLog.l.includes(key)) return no('askDup');
+  const d = askDay(); if (askLog.d === d && askLog.n >= 3) return no('askLim');
+  if (!window.KP_PREVIEW) { askBusy = true; askMsg(''); askShow(); try { await fetch('https://hook.eu1.make.com/3wlehy4owvje6954yuua2k3vo9yegks4', { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ text: '🍰 Просят рецепт в «Тортик»: ' + dish, contact: '', who: '', lang, page: location.pathname }) }); } catch (e) { askBusy = false; askShow(); return no('askErr'); } askBusy = false; }
+  askLog = { d, n: askLog.d === d ? askLog.n + 1 : 1, l: askLog.l.concat(key).slice(-40) }; try { localStorage.setItem('kp_tortik_ask', JSON.stringify(askLog)); } catch (e) {}
+  askSel = -1; $('ckAskI').value = ''; $('ckAskI').blur(); ckGood(); askMsg(window.KP_PREVIEW ? 'askPv' : 'askOk', say, 1); askShow(); if ($('ckAskM').scrollIntoView) $('ckAskM').scrollIntoView({ block: 'nearest' });
+}
+$('ckAskG').onclick = askSend; $('ckAskX').onclick = openCook; $('ckAskI').oninput = () => { if (askSel >= 0) { askSel = -1; askShow(); } askMsg(''); }; $('ckAskI').onkeydown = e => { e.stopPropagation(); if (e.key === 'Enter') askSend(); };
 $('cookBtn').onclick = openCook; $('ckInM').onclick = $('ckOutM').onclick = openCook; $('ckChM').onclick = () => { click(420); ckLeave(); }; $('ckX').onclick = () => { click(420); ckLeave(); };
 $('ckGo').onclick = () => { click(660); ckStart(!ckSave.cur); }; $('ckNew').onclick = $('ckAgain').onclick = () => { click(660); ckStart(true); };
 $('ckSee').onclick = () => openRc('ckIn'); $('ckOutR').onclick = () => openRc('ckOut'); $('ckRcX').onclick = () => { click(420); $('ckRc').classList.add('hidden'); $(ckRcFrom).classList.remove('hidden'); };
