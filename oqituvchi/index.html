@@ -326,6 +326,7 @@ function home(){
   h+='<div class="menu">';
   if(ex&&ex.mode==='exam')h+='<button class="mi main" data-act="cont"><div class="ic">⏱</div><div><b>'+esc(T.cont)+'</b><span>'+esc(T.contD)+' '+(ex.i+1)+' / '+ex.items.length+'</span></div></button>';
   else h+='<button class="mi main" data-act="examintro"><div class="ic">📝</div><div><b>'+esc(T.exam)+'</b><span>'+esc(T.examD)+'</span></div></button>';
+  h+='<a class="mi" href="smena/" style="text-decoration:none"><div class="ic">🍎</div><div><b>'+(lang==='uz'?"O'yin «O'qituvchi smenasi»":'Игра «Смена учителя»')+'</b><span>'+(lang==='uz'?"Maktab kuni bir necha daqiqada: darslar, shoshilinch holat, daftarlar":'Школьный день за несколько минут: уроки, срочный случай, тетради')+'</span></div></a>';
   h+='<button class="mi" data-act="prac"><div class="ic">🎯</div><div><b>'+esc(T.prac)+'</b><span>'+esc(T.pracD)+'</span></div></button>';
   h+='<button class="mi" data-act="wrong"><div class="ic">🔁</div><div><b>'+esc(T.wrong)+(wr.length?' ('+wr.length+')':'')+'</b><span>'+esc(wr.length?T.wrongD:T.wrongNone)+'</span></div></button>';
   h+='<button class="mi" data-act="calc"><div class="ic">💰</div><div><b>'+esc(T.calc)+'</b><span>'+esc(T.calcD)+'</span></div></button>';
@@ -580,7 +581,8 @@ function render(){
   app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){if(view==='exam'&&cur)ls('cur',cur);go(b.dataset.go)}});
   app.querySelectorAll('[data-lang]').forEach(function(b){b.onclick=function(){try{localStorage.setItem('ep_lang',JSON.stringify(b.dataset.lang))}catch(e){}location.reload()}});
 }
-render();
+// ссылка из игры «Смена учителя»: /oqituvchi/#m открывает тренировку блока (u язык, m математика, p педагогика)
+var hb=/^#([ump])$/.exec(location.hash); if(hb)startPracBlock(hb[1]); else render();
 })();
 </script>
 </body>
