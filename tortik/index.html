@@ -406,6 +406,11 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
 .ckCard .st i{font-style:normal;font-size:14px}.ckCard .st i.off{filter:grayscale(1);opacity:.3}
 @media (max-width:380px){.ckCard{font-size:14px}}
 .ckGrid.many{gap:6px}.many .ckIng{padding:3px 3px 4px;font-size:12px;gap:0}.many .ckIng canvas{width:46px;height:46px}
+/* ===== 28 Dec: the language is chosen in the menu ===== */
+#langRow{display:flex;justify-content:center;gap:4px;margin:2px 44px 6px 0}
+#langRow button{border:2px solid #ffc4de;border-radius:999px;background:#fff;color:#8a3a6a;font:900 13px/1 Nunito,sans-serif;padding:8px 9px;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+#langRow button.on{background:linear-gradient(180deg,#ff8fbf,#ef3f8d);border-color:#fff;color:#fff;box-shadow:0 2px 0 #b8205f}
+@media (max-width:350px){#langRow button{font-size:12px;padding:7px 7px}}
 </style>
 <script src="/kp-count.js" defer></script>
 </head>
@@ -415,7 +420,7 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
     <button class="lang freeOnly" id="homeBtn" data-t="homeB"></button>
     <div class="pill freeOnly" data-t="freeT"></div>
     <div class="pill playOnly" id="timer">⏱ 2:00</div>
-    <div class="pill playOnly" id="coins">🪙 0</div>
+    <div class="pill playOnly" id="coins">💰 0</div>
     <div class="pill playOnly" id="hearts">♥♥♥</div>
     <div class="sp"></div>
     <button id="recBtn" class="playOnly">⏺</button>
@@ -448,6 +453,7 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
 <div id="menu" class="screen">
   <div class="panel">
     <button id="musicBtn" aria-label="music">🎵</button>
+    <div id="langRow"><button data-l="ru">Русский</button><button data-l="uz">O‘zbekcha</button><button data-l="en">English</button></div>
     <svg id="hero" viewBox="0 0 200 200"></svg>
     <div class="title" id="mTitle"></div>
     <p id="mText"></p>
@@ -595,7 +601,7 @@ body.cook #stage{visibility:hidden}body.cook #stage *{animation:none!important}
 
 <script>
 // auto-update: phones and Telegram keep old copies of the page; compare the build mark with the server copy and reload once
-window.TORT_BUILD = '2026-12-27-r10';
+window.TORT_BUILD = '2026-12-28-r11';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
@@ -642,7 +648,7 @@ const T = {
     dn: ['Простые заказы, клиенты терпеливые.', 'Появляются двухъярусные торты.', 'Два украшения сразу, все кремы.', 'Клиенты торопятся!', 'Шеф-кондитер: всё сложно и быстро.'],
     coinsL: 'монет', servedL: 'тортов', perfectL: 'идеальных', over: 'Студия закрыта!', timeup: 'Время вышло!', best: 'Рекорд: ', newBest: '🏆 Новый рекорд!',
     perfect: 'Идеально!', good: 'Почти!', bad: 'Не то…', left: 'Ушла…', order: 'Заказ',
-    shop: '🛍 Магазин украшений', shopT: 'Магазин', back: 'Назад', menuB: 'В меню', bank: 'В копилке: ', toBank: ' монет в копилку. Всего: ', fast: '⚡ быстро', tip: '💝 чаевые', streak: '🔥 серия', own: '✓ Есть', newIn: 'Новые украшения появятся и в заказах клиентов.', combo: '🔥 Серия ',
+    shop: '🛍️ Магазин украшений', shopT: 'Магазин', back: 'Назад', menuB: 'В меню', bank: 'В копилке: ', toBank: ' монет в копилку. Всего: ', fast: '⚡ быстро', tip: '💝 чаевые', streak: '🔥 серия', own: '✓ Есть', newIn: 'Новые украшения появятся и в заказах клиентов.', combo: '🔥 Серия ',
     gShape: 'Новые формы', gCream: 'Кремы', gTop: 'Украшения', gStand: 'Подставки для торта (только для красоты)', pick: 'Выбрать', picked: '✓ Стоит', need: 'Накопите на «', needE: '»: ещё ',
     recReady: 'Видео готово!', recShare: '📤 Поделиться (YouTube, Telegram)', recSave: '💾 Сохранить', recClose: 'Продолжить', recHelp: 'Видео вертикальное — как раз для YouTube Shorts. Ссылка на игру уже на видео: kasbpro.uz/tort', recNo: 'Этот браузер не умеет записывать видео. Откройте игру в Chrome.', recPlay: 'Запись начнётся в игре: откройте студию и нажмите ⏺',
     giftB: '🎁 Подарок дня — забрать!', giftT: 'Подарок дня', giftOpen: 'Открыть подарок', giftOk: 'Ура, спасибо!', giftTap: 'Нажмите на подарок!', giftGot: 'В копилку: +', giftNote: 'Заходите каждый день — подарок будет больше! На 7-й день супер-подарок.', giftStreak: 'Дней подряд: ' },
@@ -653,7 +659,7 @@ const T = {
     dn: ['Oddiy buyurtmalar, mijozlar sabrli.', 'Ikki qavatli tortlar paydo bo‘ladi.', 'Bir vaqtda ikki bezak, barcha kremlar.', 'Mijozlar shoshilmoqda!', 'Bosh qandolatchi: hammasi qiyin va tez.'],
     coinsL: 'tanga', servedL: 'tort', perfectL: 'a’lo', over: 'Studiya yopildi!', timeup: 'Vaqt tugadi!', best: 'Rekord: ', newBest: '🏆 Yangi rekord!',
     perfect: 'A’lo!', good: 'Deyarli!', bad: 'Bu emas…', left: 'Ketib qoldi…', order: 'Buyurtma',
-    shop: '🛍 Bezaklar do‘koni', shopT: 'Do‘kon', back: 'Orqaga', menuB: 'Menyuga', bank: 'Cho‘chqachada: ', toBank: ' tanga cho‘chqachaga. Jami: ', fast: '⚡ tez', tip: '💝 choychaqa', streak: '🔥 seriya', own: '✓ Bor', newIn: 'Yangi bezaklar mijozlar buyurtmalarida ham chiqadi.', combo: '🔥 Seriya ',
+    shop: '🛍️ Bezaklar do‘koni', shopT: 'Do‘kon', back: 'Orqaga', menuB: 'Menyuga', bank: 'Cho‘chqachada: ', toBank: ' tanga cho‘chqachaga. Jami: ', fast: '⚡ tez', tip: '💝 choychaqa', streak: '🔥 seriya', own: '✓ Bor', newIn: 'Yangi bezaklar mijozlar buyurtmalarida ham chiqadi.', combo: '🔥 Seriya ',
     gShape: 'Yangi shakllar', gCream: 'Kremlar', gTop: 'Bezaklar', gStand: 'Tort taglari (faqat chiroy uchun)', pick: 'Tanlash', picked: '✓ Turibdi', need: '«', needE: '» uchun yana kerak: ',
     recReady: 'Video tayyor!', recShare: '📤 Ulashish (YouTube, Telegram)', recSave: '💾 Saqlash', recClose: 'Davom etish', recHelp: 'Video vertikal — YouTube Shorts uchun aynan mos. O‘yin havolasi videoda bor: kasbpro.uz/tort', recNo: 'Bu brauzer video yozolmaydi. O‘yinni Chrome’da oching.', recPlay: 'Yozuv o‘yin ichida boshlanadi: studiyani oching va ⏺ ni bosing',
     giftB: '🎁 Kun sovg‘asi — olish!', giftT: 'Kun sovg‘asi', giftOpen: 'Sovg‘ani ochish', giftOk: 'Voy, rahmat!', giftTap: 'Sovg‘ani bosing!', giftGot: 'Cho‘chqachaga: +', giftNote: 'Har kuni kiring — sovg‘a kattaroq bo‘ladi! 7-kuni super sovg‘a.', giftStreak: 'Ketma-ket kunlar: ' },
@@ -664,7 +670,7 @@ const T = {
     dn: ['Easy orders, patient customers.', 'Two-tier cakes appear.', 'Two toppings at once, all creams.', 'Customers are in a hurry!', 'Head pastry chef: hard and fast.'],
     coinsL: 'coins', servedL: 'cakes', perfectL: 'perfect', over: 'Studio closed!', timeup: 'Time’s up!', best: 'Best: ', newBest: '🏆 New record!',
     perfect: 'Perfect!', good: 'Almost!', bad: 'Not quite…', left: 'Left…', order: 'Order',
-    shop: '🛍 Topping shop', shopT: 'Shop', back: 'Back', menuB: 'Menu', bank: 'Piggy bank: ', toBank: ' coins to the piggy bank. Total: ', fast: '⚡ fast', tip: '💝 tip', streak: '🔥 streak', own: '✓ Owned', newIn: 'New toppings will also appear in customer orders.', combo: '🔥 Streak ',
+    shop: '🛍️ Topping shop', shopT: 'Shop', back: 'Back', menuB: 'Menu', bank: 'Piggy bank: ', toBank: ' coins to the piggy bank. Total: ', fast: '⚡ fast', tip: '💝 tip', streak: '🔥 streak', own: '✓ Owned', newIn: 'New toppings will also appear in customer orders.', combo: '🔥 Streak ',
     gShape: 'New shapes', gCream: 'Creams', gTop: 'Toppings', gStand: 'Cake stands (just for looks)', pick: 'Choose', picked: '✓ In use', need: 'Save up for “', needE: '”: ',
     recReady: 'Video ready!', recShare: '📤 Share (YouTube, Telegram)', recSave: '💾 Save', recClose: 'Continue', recHelp: 'The video is vertical — perfect for YouTube Shorts. The game link is already on the video: kasbpro.uz/tort', recNo: 'This browser can’t record video. Open the game in Chrome.', recPlay: 'Recording starts in the game: open the studio and tap ⏺',
     giftB: '🎁 Daily gift — claim it!', giftT: 'Daily gift', giftOpen: 'Open the gift', giftOk: 'Yay, thanks!', giftTap: 'Tap the gift!', giftGot: 'Piggy bank: +', giftNote: 'Come back every day — the gift gets bigger! Day 7 is a super gift.', giftStreak: 'Days in a row: ' }
@@ -1045,19 +1051,19 @@ function phrase(o) {
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
-  $('langBtn').textContent = L3('UZ', 'EN', 'RU');
+  $('langBtn').textContent = L3('UZ', 'EN', 'RU'); [...$('langRow').children].forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.setAttribute('aria-pressed', b.dataset.l === lang); });
   $('mTitle').innerHTML = t('title') + '<span></span>'; $('mTitle').lastChild.textContent = room.sgn !== 'sgn0' && room.name.trim() ? '«' + room.name.trim() + '»' : t('sub');
   $('mText').textContent = t('intro');
-  $('mBest').textContent = best ? t('best') + best + ' 🪙' : '';
+  $('mBest').textContent = best ? t('best') + best + ' 💰' : '';
   const dz = $('days'); dz.innerHTML = '';
   DAYS.forEach((d, i) => { const b = document.createElement('button'); b.textContent = (canDay(i) ? '' : '🔒 ') + (i === EDAY ? '∞' : i + 1); if (stars[i]) { const sm = document.createElement('small'); sm.textContent = starRow(stars[i]); b.appendChild(sm); } b.classList.toggle('on', i === day); b.classList.toggle('lock', !canDay(i));
     b.onclick = () => { if (!canDay(i)) { $('dayNote').textContent = i === EDAY ? t('lockE') : t('lockD') + i; return; } day = i; try { localStorage.setItem('kp_tortik_sel', i); } catch (e) {} render(); }; dz.appendChild(b); });
   $('mText').classList.toggle('hidden', best > 0);
   if (day === EDAY) $('dayNote').textContent = '∞ ' + t('eName') + '. ' + t('eNote') + (eBest ? ' ' + t('eBest') + eBest : '');
-  else $('dayNote').textContent = t('day') + (day + 1) + ': ' + t('dn')[day] + ' ' + t('goal') + ': ' + DAYS[day].goal + ' 🪙';
+  else $('dayNote').textContent = t('day') + (day + 1) + ': ' + t('dn')[day] + ' ' + t('goal') + ': ' + DAYS[day].goal + ' 💰';
   $('giftBtn').classList.toggle('hidden', !giftReady());
   $('musicBtn').classList.toggle('off', !musicOn);
-  $('bank').innerHTML = (admin ? L3('👑 Режим владельца: всё бесплатно<br>', '👑 Egasi rejimi: hammasi bepul<br>', '👑 Owner mode: everything free<br>') : '') + t('bank') + bank + ' 🪙';
+  $('bank').innerHTML = (admin ? L3('👑 Режим владельца: всё бесплатно<br>', '👑 Egasi rejimi: hammasi bepul<br>', '👑 Owner mode: everything free<br>') : '') + t('bank') + bank + ' 💰';
   if (order) {
     const nm = who.sp ? t(who.sp === 'bday' && !who.boy ? 'bdayG' : who.sp) : (lang === 'ru' ? NAMES : NAMES_UZ)[who.i];
     $('say').innerHTML = '<small>' + nm + ' · ' + t('order') + (lang === 'en' ? ' #' : ' №') + (served + 1) + '</small>' + sayPrefix() + phrase(order);
@@ -1066,7 +1072,7 @@ function render() {
   drawGame();
   const nx = SHOP.filter(it => !it.gift && !has(it.v)).sort((a, b) => a.price - b.price)[0];
   const rx = !nx && RC.flatMap(c => ROOM[c]).filter(x => !rHas(x[0])).sort((a, b) => a[1] - b[1])[0];
-  if (rx) $('nextBuy').textContent = '🏠 ' + t('rN')[rx[0]] + (bank >= rx[1] ? L3(': уже можно купить!', ': sotib olsa bo‘ladi!', ': you can buy it now!') : L3(': ещё ', ': yana ', ': ') + (rx[1] - bank) + L3(' монет', ' tanga', ' more coins')); else $('nextBuy').textContent = nx ? (bank >= nx.price ? '🛍 ' + ITEMN[lang][nx.v] + ' — ' + L3('уже можно купить!', 'sotib olsa bo‘ladi!', 'you can buy it now!') : t('need') + ITEMN[lang][nx.v] + t('needE') + (nx.price - bank) + ' 🪙') : '';
+  if (rx) $('nextBuy').textContent = '🏠 ' + t('rN')[rx[0]] + (bank >= rx[1] ? L3(': уже можно купить!', ': sotib olsa bo‘ladi!', ': you can buy it now!') : L3(': ещё ', ': yana ', ': ') + (rx[1] - bank) + L3(' монет', ' tanga', ' more coins')); else $('nextBuy').textContent = nx ? (bank >= nx.price ? '🛍️ ' + ITEMN[lang][nx.v] + ' — ' + L3('уже можно купить!', 'sotib olsa bo‘ladi!', 'you can buy it now!') : t('need') + ITEMN[lang][nx.v] + t('needE') + (nx.price - bank) + ' 💰') : '';
   buildOpts(); buildText(); syncText();
   hud();
 }
@@ -1123,7 +1129,7 @@ function hudSet(id, v, fn) { if (hudLast[id] !== v) { hudLast[id] = v; fn(v); } 
 function hud() {
   const s = Math.max(0, Math.ceil(time));
   const en = state === 'play' && endless(); hudSet('timer', en ? '∞ ' + served + ' 🎂' : '⏱ ' + (s / 60 | 0) + ':' + String(s % 60).padStart(2, '0'), v => { $('timer').textContent = v; $('timer').classList.toggle('low', !en && s <= 15); });
-  hudSet('coins', '🪙 ' + coins + (state === 'play' && dayDef().goal ? ' / ' + dayDef().goal : ''), v => $('coins').textContent = v);
+  hudSet('coins', '💰 ' + coins + (state === 'play' && dayDef().goal ? ' / ' + dayDef().goal : ''), v => $('coins').textContent = v);
   hudSet('hearts', '♥'.repeat(hearts) + '♡'.repeat(3 - hearts), v => $('hearts').textContent = v);
   const p = Math.max(0, Math.min(1, patience / patienceMax)), bar = $('patience').firstElementChild;
   hudSet('pat', Math.round(p * 200), v => bar.style.transform = 'scaleX(' + (v / 200) + ')');
@@ -1188,15 +1194,15 @@ function end(timeUp) {
     if (ny) { if (was + 1 > nyS.open && was < 6) { nyS.open = was + 1; saveNy(); } if (was === 6) nyDone(); else nyDay++; }
     else { if (day + 1 > dayOpen && day < 7) { dayOpen = day + 1; try { localStorage.setItem('kp_tortik_day', dayOpen); } catch (e) {} } if (day < 7) { day++; try { localStorage.setItem('kp_tortik_sel', day); } catch (e) {} } } }
   $('oTitle').textContent = pass ? (ny ? '🎄 ' : '') + t('day') + (was + 1) + t('dayPass') : (timeUp ? t('timeup') : t('over'));
-  $('oDay').textContent = pass ? t('reward') + extra + ' 🪙' + (was === lastD ? '\n' + t(ny ? 'nyAll' : 'allDone') : '') : t('dayFail') + ': ' + coins + ' / ' + D.goal;
+  $('oDay').textContent = pass ? t('reward') + extra + ' 💰' + (was === lastD ? '\n' + t(ny ? 'nyAll' : 'allDone') : '') : t('dayFail') + ': ' + coins + ' / ' + D.goal;
   if (pass && !ny && was === 4) $('oDay').textContent += '\n' + t('openE');
   $('again').textContent = pass && was < lastD ? t('nextDay') + (was + 2) : t('again');
   if (en) { const nw = served > eBest; if (nw) { eBest = served; try { localStorage.setItem('kp_tortik_endless', eBest); } catch (e) {} confetti(); } $('oTitle').textContent = '∞ ' + t('eDone') + served; $('oDay').textContent = nw && served ? t('eNew') : t('eBest') + eBest; }
   coins += extra;
-  bank += coins; saveBank(); $('oBank').textContent = '🪙 +' + coins + t('toBank') + bank;
+  bank += coins; saveBank(); $('oBank').textContent = '💰 +' + coins + t('toBank') + bank;
   $('rC').textContent = coins; $('rS').textContent = served; $('rP').textContent = perfect;
   if (coins > best) { best = coins; try { localStorage.setItem('kp_tortik_best', best); } catch (e) {} $('oBest').textContent = t('newBest'); }
-  else $('oBest').textContent = t('best') + best + ' 🪙';
+  else $('oBest').textContent = t('best') + best + ' 💰';
   $('over').classList.remove('hidden');
 }
 
@@ -1333,7 +1339,7 @@ function drawScene(s = $('scene'), lk = room) {
   if (lk.hlp === 'cat') bakerCat(g, kx, ky, lin); else if (nyOn) { P(`M${kx - 13},${ky - 47} Q${kx - 8},${ky - 66} ${kx + 6},${ky - 68} Q${kx + 18},${ky - 68} ${kx + 20},${ky - 56} Q${kx + 14},${ky - 61} ${kx + 12},${ky - 47}Z`, lin([[0, '#ff6a6a'], [1, '#c1123b']])); R({ x: kx - 15, y: ky - 50, width: 29, height: 6, rx: 3, fill: '#fff', stroke: '#e2d5de', 'stroke-width': .6 }); C(kx + 20, ky - 55, 3.4, '#fff', g, { stroke: '#e2d5de', 'stroke-width': .6 }); }
 }
 function renderShop() {
-  $('shopBank').innerHTML = t('bank') + bank + ' 🪙<br><small style="color:#9a7486;font-weight:700">' + t('newIn') + '</small>'; const L = $('shopList'); L.innerHTML = '';
+  $('shopBank').innerHTML = t('bank') + bank + ' 💰<br><small style="color:#9a7486;font-weight:700">' + t('newIn') + '</small>'; const L = $('shopList'); L.innerHTML = '';
   SHOPG.forEach(gr => {
    const h = document.createElement('div'); h.className = 'shopH'; h.textContent = t({ shape: 'gShape', cream: 'gCream', top: 'gTop', stand: 'gStand' }[gr]); L.appendChild(h);
    SHOP.filter(it => it.g === gr && (!it.gift || owned.includes(it.v))).forEach(it => {
@@ -1344,7 +1350,7 @@ function renderShop() {
       btn.onclick = () => { stand = on ? 'glass' : it.v; try { localStorage.setItem('kp_tortik_stand', stand); } catch (e) {} click(660); renderShop(); }; row.appendChild(btn);
     }
     else if (has(it.v)) { const o = document.createElement('span'); o.className = 'own'; o.textContent = t('own'); row.appendChild(o); }
-    else { const btn = document.createElement('button'); btn.textContent = it.price + ' 🪙'; btn.disabled = bank < it.price; btn.onclick = () => { if (bank < it.price) return; bank -= it.price; owned.push(it.v); if (it.g === 'stand') { stand = it.v; try { localStorage.setItem('kp_tortik_stand', stand); } catch (e) {} } saveBank(); audio(); tone([660, 880, 1320], .08); coinSound(4); renderShop(); }; row.appendChild(btn); }
+    else { const btn = document.createElement('button'); btn.textContent = it.price + ' 💰'; btn.disabled = bank < it.price; btn.onclick = () => { if (bank < it.price) return; bank -= it.price; owned.push(it.v); if (it.g === 'stand') { stand = it.v; try { localStorage.setItem('kp_tortik_stand', stand); } catch (e) {} } saveBank(); audio(); tone([660, 880, 1320], .08); coinSound(4); renderShop(); }; row.appendChild(btn); }
     L.appendChild(row);
    });
   });
@@ -1398,7 +1404,7 @@ function claimGift() {
   gift = { d: today(), s: n }; try { localStorage.setItem('kp_tortik_gift', JSON.stringify(gift)); } catch (e) {}
   bank += v; saveBank();
   const b = $('giftBox'); b.textContent = n === 7 ? '👑' : '💰'; b.classList.add('open');
-  $('giftText').textContent = t('giftGot') + v + ' 🪙';
+  $('giftText').textContent = t('giftGot') + v + ' 💰';
   const sp = $('giftWeek').children[n - 1]; if (sp) sp.className = 'got now';
   $('giftOpen').classList.add('hidden'); $('giftClose').classList.remove('hidden');
   tone([660, 880, 1100, 1320], .09); coinSound(5); confetti();
@@ -1752,7 +1758,7 @@ $('szBtn').onclick = () => { if (!canDraw()) return; click(500);
 $('eraBtn').onclick = () => { if (!canDraw()) return; click(380); if (tool.k === 'e') tool = tool.was || { k: 'c', v: 'white' }; else { tool = { k: 'e', was: tool }; tip(t('tipErase')); } buildOpts(); };
 $('undoBtn').onclick = undo;
 function pickTool(k, v) { tool = { k, v }; if (cur.shape) tipOnce(k === 't' ? 'tipDraw' : 'tipCream'); buildOpts(); }
-function lockTip(v) { const it = SHOP.find(i => i.v === v); if (it) tip('🔒 ' + ITEMN[lang][v] + t('inShop') + it.price + ' 🪙', 2800); }
+function lockTip(v) { const it = SHOP.find(i => i.v === v); if (it) tip('🔒 ' + ITEMN[lang][v] + t('inShop') + it.price + ' 💰', 2800); }
 
 // ----- free mode -----
 function startFree() {
@@ -1900,7 +1906,7 @@ function openNy() {
   mode = 'ny'; const z = $('nyDays'); z.textContent = '';
   NYD.forEach((d, i) => { const b = document.createElement('button'); b.textContent = (canNy(i) ? '' : '🔒 ') + (i === 6 ? '🎆 7' : i + 1); if (nyS.stars[i]) { const s = document.createElement('small'); s.textContent = starRow(nyS.stars[i]); b.appendChild(s); } b.classList.toggle('on', i === nyDay); b.classList.toggle('lock', !canNy(i));
     b.onclick = () => { if (!canNy(i)) { $('nyNote').textContent = t('lockD') + i; return; } nyDay = i; click(560); openNy(); }; z.appendChild(b); });
-  $('nyNote').textContent = '«' + t('nyDn')[nyDay] + '». ' + t('goal') + ': ' + NYD[nyDay].goal + ' 🪙'; $('nyPrize').textContent = nyS.done ? t('nyHave') : t('nyPrize');
+  $('nyNote').textContent = '«' + t('nyDn')[nyDay] + '». ' + t('goal') + ': ' + NYD[nyDay].goal + ' 💰'; $('nyPrize').textContent = nyS.done ? t('nyHave') : t('nyPrize');
   drawFace($('nyFace'), { sp: 'ded', boy: true, skin: '#f6d2b8', hair: '#f4f8fc', bg: '#cfe9ff', shirt: '#e0264f' }, 'happy');
   $('menu').classList.add('hidden'); $('ny').classList.remove('hidden');
 }
@@ -2211,13 +2217,13 @@ function bkDraw() {
   bk.sm.forEach(s => { const k = s.t / 1.5; bEl(s.x + s.v * s.t, s.y - s.t * 62, s.r * (1 + k * 1.3), s.r * (1 + k * 1.3), 'rgba(90,70,80,' + (.42 * (1 - k)).toFixed(2) + ')'); });
 }
 // ---------- 27 Dec: my own bakery: curtains, display case, sign and helper are bought for coins and stay in the scene ----------
-Object.assign(T.ru, { shop: '🛍 Магазин', roomB: '🏠 Кондитерская', roomT: 'Моя кондитерская', rCat: { cur: 'Шторы', cas: 'Витрина', sgn: 'Вывеска', hlp: 'Помощник' }, rBuy: 'Купить за ', rSet: 'Поставить', rOn: '✓ Уже стоит', rOff: 'Убрать', rNeed: 'Не хватает монет: ', rHave: '✓ есть', rFree: 'сейчас', rSign: 'Название кондитерской', rSignD: 'Сладкий дом',
+Object.assign(T.ru, { shop: '🛍️ Магазин', roomB: '🏠 Кондитерская', roomT: 'Моя кондитерская', rCat: { cur: 'Шторы', cas: 'Витрина', sgn: 'Вывеска', hlp: 'Помощник' }, rBuy: 'Купить за ', rSet: 'Поставить', rOn: '✓ Уже стоит', rOff: 'Убрать', rNeed: 'Не хватает монет: ', rHave: '✓ есть', rFree: 'сейчас', rSign: 'Название кондитерской', rSignD: 'Сладкий дом',
   rN: { cur0: 'Розовые', mintc: 'Мятные', lilac: 'Лавандовые', berryc: 'Клубничные', night: 'Звёздные', cas0: 'Без витрины', glassc: 'Стеклянная', goldc: 'Золотая', sgn0: 'Без вывески', wood: 'Деревянная', neon: 'Неоновая', royal: 'Королевская', hlp0: 'Без помощника', cat: 'Кот-пекарь', robot: 'Робот-пекарь' },
   rFx: { cur: 'С новыми шторами уютнее: гости ждут на 1 секунду дольше', glassc: 'Гости видят сладости: +2 монеты за каждый торт', goldc: 'Гости в восторге: +4 монеты за каждый торт', wood: '+20 монет за каждый пройденный день', neon: '+35 монет за каждый пройденный день', royal: '+50 монет за каждый пройденный день', cat: 'Сам печёт новую партию, когда коржи кончаются', robot: 'Сам печёт новые коржи и развлекает гостей: ждут на 3 секунды дольше' }, rCase: '🍩 витрина', rHelp: { cat: 'Кот испёк новые коржи!', robot: 'Робот испёк новые коржи!' } });
-Object.assign(T.uz, { shop: '🛍 Do‘kon', roomB: '🏠 Qandolatxona', roomT: 'Mening qandolatxonam', rCat: { cur: 'Pardalar', cas: 'Vitrina', sgn: 'Peshtaxta', hlp: 'Yordamchi' }, rBuy: 'Sotib olish: ', rSet: 'O‘rnatish', rOn: '✓ Turibdi', rOff: 'Olib qo‘yish', rNeed: 'Tanga yetmayapti: ', rHave: '✓ bor', rFree: 'hozir', rSign: 'Qandolatxona nomi', rSignD: 'Shirin uy',
+Object.assign(T.uz, { shop: '🛍️ Do‘kon', roomB: '🏠 Qandolatxona', roomT: 'Mening qandolatxonam', rCat: { cur: 'Pardalar', cas: 'Vitrina', sgn: 'Peshtaxta', hlp: 'Yordamchi' }, rBuy: 'Sotib olish: ', rSet: 'O‘rnatish', rOn: '✓ Turibdi', rOff: 'Olib qo‘yish', rNeed: 'Tanga yetmayapti: ', rHave: '✓ bor', rFree: 'hozir', rSign: 'Qandolatxona nomi', rSignD: 'Shirin uy',
   rN: { cur0: 'Pushti', mintc: 'Yalpizrang', lilac: 'Binafsharang', berryc: 'Qulupnayli', night: 'Yulduzli', cas0: 'Vitrinasiz', glassc: 'Shisha', goldc: 'Oltin', sgn0: 'Peshtaxtasiz', wood: 'Yog‘och', neon: 'Neon', royal: 'Shohona', hlp0: 'Yordamchisiz', cat: 'Mushuk novvoy', robot: 'Robot novvoy' },
   rFx: { cur: 'Yangi pardalar bilan shinamroq: mijozlar 1 soniya ko‘proq kutadi', glassc: 'Mijozlar shirinliklarni ko‘radi: har tortga +2 tanga', goldc: 'Mijozlar xursand: har tortga +4 tanga', wood: 'Har bir o‘tilgan kun uchun +20 tanga', neon: 'Har bir o‘tilgan kun uchun +35 tanga', royal: 'Har bir o‘tilgan kun uchun +50 tanga', cat: 'Korjlar tugaganda yangisini o‘zi pishiradi', robot: 'Yangi korjlarni o‘zi pishiradi va mijozlarni ovutadi: 3 soniya ko‘proq kutishadi' }, rCase: '🍩 vitrina', rHelp: { cat: 'Mushuk yangi korj pishirdi!', robot: 'Robot yangi korj pishirdi!' } });
-Object.assign(T.en, { shop: '🛍 Shop', roomB: '🏠 My bakery', roomT: 'My bakery', rCat: { cur: 'Curtains', cas: 'Display', sgn: 'Sign', hlp: 'Helper' }, rBuy: 'Buy for ', rSet: 'Put it up', rOn: '✓ In place', rOff: 'Remove', rNeed: 'Coins still needed: ', rHave: '✓ yours', rFree: 'now', rSign: 'Name of the bakery', rSignD: 'Sweet Home',
+Object.assign(T.en, { shop: '🛍️ Shop', roomB: '🏠 My bakery', roomT: 'My bakery', rCat: { cur: 'Curtains', cas: 'Display', sgn: 'Sign', hlp: 'Helper' }, rBuy: 'Buy for ', rSet: 'Put it up', rOn: '✓ In place', rOff: 'Remove', rNeed: 'Coins still needed: ', rHave: '✓ yours', rFree: 'now', rSign: 'Name of the bakery', rSignD: 'Sweet Home',
   rN: { cur0: 'Pink', mintc: 'Mint', lilac: 'Lavender', berryc: 'Strawberry', night: 'Starry', cas0: 'No display', glassc: 'Glass', goldc: 'Golden', sgn0: 'No sign', wood: 'Wooden', neon: 'Neon', royal: 'Royal', hlp0: 'No helper', cat: 'Baker cat', robot: 'Baker robot' },
   rFx: { cur: 'New curtains feel cozy: customers wait 1 second longer', glassc: 'Customers see the sweets: +2 coins per cake', goldc: 'Customers love it: +4 coins per cake', wood: '+20 coins for every day you complete', neon: '+35 coins for every day you complete', royal: '+50 coins for every day you complete', cat: 'Bakes a new batch when you run out of sponge', robot: 'Bakes new sponge and entertains customers: they wait 3 seconds longer' }, rCase: '🍩 display', rHelp: { cat: 'The cat baked new sponge!', robot: 'The robot baked new sponge!' } });
 const ROOM = { cur: [['cur0', 0], ['mintc', 150], ['lilac', 150], ['berryc', 250], ['night', 350]], cas: [['cas0', 0], ['glassc', 300], ['goldc', 700]], sgn: [['sgn0', 0], ['wood', 200], ['neon', 450], ['royal', 800]], hlp: [['hlp0', 0], ['cat', 600], ['robot', 1200]] };
@@ -3391,6 +3397,7 @@ if (LITE) document.body.classList.add('lite');
 drawScene();
 decorate();
 $('langBtn').onclick = () => { setLang(L3('uz', 'en', 'ru')); render(); if (room.sgn !== 'sgn0' && !room.name.trim()) drawScene(); };
+[...$('langRow').children].forEach(b => { b.onclick = () => { if (b.dataset.l === lang) return; audio(); click(620); setLang(b.dataset.l); render(); if (room.sgn !== 'sgn0' && !room.name.trim()) drawScene(); }; });
 
 drawCake($('hero'), { shape: 'heart', tiers: 2, cream: 'pink', tops: ['straw', 'candle'] });
 setTab('base'); render();
@@ -3459,7 +3466,7 @@ function recCompose() {
   { const tg = c.createLinearGradient(100, 0, RW - 100, 0); tg.addColorStop(0, '#ff3d8b'); tg.addColorStop(.5, '#c25cff'); tg.addColorStop(1, '#ff8a3d'); c.fillStyle = tg; } c.font = '900 74px ' + FONT; c.fillText(L3('Тортик-студия', 'Tortik studiyasi', 'Cake Studio'), RW / 2, 104);
   // status row
   const sec = Math.max(0, Math.ceil(time));
-  const pills = [[endless() ? '∞ ' + served : '⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), !endless() && sec <= 15 ? '#e2365b' : '#4a2a3a'], ['🪙 ' + coins + (dayDef().goal ? ' / ' + dayDef().goal : ''), '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
+  const pills = [[endless() ? '∞ ' + served : '⏱ ' + (sec / 60 | 0) + ':' + String(sec % 60).padStart(2, '0'), !endless() && sec <= 15 ? '#e2365b' : '#4a2a3a'], ['💰 ' + coins + (dayDef().goal ? ' / ' + dayDef().goal : ''), '#c27a00'], ['♥'.repeat(Math.max(0, hearts)) + '♡'.repeat(3 - Math.max(0, hearts)), '#ff6f9f']];
   c.font = '900 34px ' + FONT; let px = 40;
   const pw = pills.map(p => c.measureText(p[0]).width + 40), gap = (RW - 80 - pw.reduce((a, b) => a + b, 0)) / 2;
   pills.forEach((p, i) => { c.fillStyle = '#fff'; rr(c, px, 136, pw[i], 58, 29); c.fill(); c.fillStyle = p[1]; c.textAlign = 'center'; c.fillText(p[0], px + pw[i] / 2, 177); px += pw[i] + gap; });
@@ -3496,7 +3503,7 @@ function recCompose() {
     c.fillStyle = 'rgba(253,231,239,.9)'; c.fillRect(0, 0, RW, RH);
     c.fillStyle = '#fff'; rr(c, 60, 360, RW - 120, 520, 44); c.fill();
     c.textAlign = 'center'; c.fillStyle = '#ff6f9f'; c.font = '900 56px ' + FONT; wrap(c, $('oTitle').textContent, RW / 2, 460, RW - 180, 62, 2);
-    c.fillStyle = '#4a2a3a'; c.font = '900 96px ' + FONT; c.fillText('🪙 ' + $('rC').textContent, RW / 2, 650);
+    c.fillStyle = '#4a2a3a'; c.font = '900 96px ' + FONT; c.fillText('💰 ' + $('rC').textContent, RW / 2, 650);
     c.font = '800 34px ' + FONT; c.fillStyle = '#9a7486'; c.fillText('🎂 ' + $('rS').textContent + ' · ⭐ ' + $('rP').textContent + ' ' + t('perfectL'), RW / 2, 730);
     c.fillStyle = '#c27a00'; c.font = '900 32px ' + FONT; c.fillText($('oBest').textContent, RW / 2, 810);
   }
