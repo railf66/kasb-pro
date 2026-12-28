@@ -1138,7 +1138,7 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='2026-12-28-smena';
+const TR_BUILD='2026-12-28-smena2';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD='([^']+)'/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,exam,examRes,trq,trr})[S.screen]();bindCommon()}
@@ -1146,7 +1146,7 @@ function go(s){S.screen=s;render();window.scrollTo(0,0)}
 document.documentElement.lang=lang;
 go('home');
 // ссылка из игры «Смена электрика» на урок: /elektrik/#b4
-{const m=/^#([bma][1-9])$/.exec(location.hash);const x=m&&LESSONS.find(y=>y.id===m[1]);if(x&&!isPaid(x)){S.id=x.id;go('lesson')}}
+{const m=/^#([bman][0-9]+)$/.exec(location.hash);const x=m&&LESSONS.find(y=>y.id===m[1]);if(x&&!isPaid(x)){S.id=x.id;go('lesson')}}
 // faq.js грузится с defer, после первой отрисовки: дорисовать кнопку
 addEventListener('DOMContentLoaded',()=>{if(S.screen==='home'&&window.KasbFAQ)render()});
 
