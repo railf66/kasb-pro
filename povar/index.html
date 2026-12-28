@@ -461,6 +461,30 @@ const LESSONS=[
 
 // New lessons added 27 Nov 2026 to fill grades (разряды). lv is set by GCFG.order in grades-cfg.js.
 LESSONS.push(
+{id:'b6',lv:0,min:6,add:true,
+ warnB:{ru:"Скорая помощь: 103.",uz:"Tez yordam: 103."},warn:{ru:"Сначала уберите опасность: выключите огонь, отложите нож. Если человеку плохо или вы сомневаетесь, звоните 103 сразу.",uz:"Avval xavfni bartaraf qiling: olovni o'chiring, pichoqni chetga qo'ying. Odamning ahvoli yomon bo'lsa yoki ikkilansangiz, darhol 103 ga qo'ng'iroq qiling."},
+ t:{ru:"Первая помощь: ожог и порез",uz:"Birinchi yordam: kuyish va kesilish"},s:{ru:"20 минут под водой, чистая салфетка, когда звонить 103",uz:"Suv ostida 20 daqiqa, toza salfetka, qachon 103"},
+ svg:l=>svg(
+  `<path d="M22 12q9 11 9 17a9 9 0 0 1-18 0q0-6 9-17z" fill="${BLUE}"/>`+tx(40,32,R(l,'Ожог','Kuyish'),{a:'start',w:700,s:14})+
+  flow(10,46,104,50,R(l,'1. Вода','1. Suv'),R(l,'20 минут','20 daqiqa'))+flow(128,46,104,50,R(l,'2. Снять','2. Yechish'),R(l,'кольца, часы','uzuk, soat'))+flow(246,46,104,50,R(l,'3. Накрыть','3. Yopish'),R(l,'чистая плёнка','toza plyonka'))+
+  line('M116 71H125','var(--muted)',2)+line('M234 71H243','var(--muted)',2)+
+  `<g transform="rotate(-35 22 128)"><rect x="8" y="121" width="28" height="14" rx="7" fill="${BLUE}"/><rect x="17" y="121" width="10" height="14" fill="#fff" opacity=".75"/></g>`+tx(44,133,R(l,'Порез','Kesilish'),{a:'start',w:700,s:14})+
+  flow(10,146,104,50,R(l,'1. Прижать','1. Bosish'),R(l,'чистая салфетка','toza salfetka'))+flow(128,146,104,50,R(l,'2. Поднять','2. Ko\'tarish'),R(l,'руку вверх','qo\'lni yuqoriga'))+flow(246,146,104,50,R(l,'3. Пластырь','3. Plastir'),R(l,'и перчатка','va qo\'lqop'))+
+  line('M116 171H125','var(--muted)',2)+line('M234 171H243','var(--muted)',2)+
+  `<rect x="10" y="212" width="340" height="30" rx="8" fill="${RED}"/>`+tx(180,232,R(l,'Большой ожог или кровь не остановить: 103','Katta kuyish yoki qon to\'xtamasa: 103'),{w:700,s:12,c:'#fff'}),
+  R(l,"Схема. Ожог: вода 20 минут, снять кольца и часы, накрыть чистой плёнкой. Порез: прижать салфеткой, поднять руку, заклеить пластырем и надеть перчатку. Большой ожог или кровь не остановить: звонить 103","Sxema. Kuyish: 20 daqiqa suv, uzuk va soatni yechish, toza plyonka bilan yopish. Kesilish: salfetka bilan bosish, qo'lni ko'tarish, plastir yopishtirib qo'lqop kiyish. Katta kuyish yoki qon to'xtamasa: 103 ga qo'ng'iroq"),250),
+ table:{head:{ru:["Что случилось","Чего не делать"],uz:["Nima bo'ldi","Nima qilmaslik kerak"]},rows:{
+  ru:[["Ожог","Не прикладывать лёд. Не мазать маслом, кремом или зубной пастой. Не прокалывать пузыри и не отрывать прилипшую одежду"],["Порез","Не сыпать соль, не заматывать тряпкой со стола. Стекло из раны не вытаскивать"],["Кровь попала на еду","Не споласкивать и не жарить: такой продукт выбрасывают целиком"]],
+  uz:[["Kuyish","Muz bosmang. Yog', krem yoki tish pastasi surtmang. Pufaklarni teshmang, yopishgan kiyimni yulib olmang"],["Kesilish","Tuz sepmang, stoldagi latta bilan o'ramang. Yaradagi shishani sug'urmang"],["Ovqatga qon tomdi","Chaymang va qovurmang: bunday mahsulot butunlay tashlanadi"]]}},
+ steps:{ru:["<b>Ожог:</b> сразу подставьте руку под прохладную проточную воду и держите <b>20 минут</b>. Ледяная вода не нужна: она тоже вредит коже.","Пока льётся вода, снимите кольца, часы и рукав, если он не прилип. Место быстро опухнет.","Накройте ожог чистой пищевой плёнкой, не обматывая, или нетугой чистой повязкой. Ничем не мажьте.","<b>Порез:</b> сильно прижмите чистой салфеткой и поднимите руку вверх. Салфетка промокла: первую не снимайте, положите вторую сверху и давите дальше.","Кровь остановилась, порез маленький: промойте его водой и заклейте. По санитарным правилам к продуктам с порезом на руке допускают, только если на нём непромокаемый пластырь, а сверху одноразовая перчатка. Скажите об этом старшему.","Еду, на которую попала кровь, выбросьте. Доску, нож и стол вымойте и обеззаразьте.","<b>Звоните 103</b>, если ожог больше ладони пострадавшего, глубокий, на лице или кистях, от тока или химии. При порезе: если он глубокий, кровь не останавливается или палец не чувствует."],
+       uz:["<b>Kuyish:</b> qo'lni darhol salqin oqar suvga tuting va <b>20 daqiqa</b> ushlab turing. Muzdek suv kerak emas: u ham teriga zarar qiladi.","Suv oqib turganda uzuk va soatni yeching, yopishmagan bo'lsa, yengni ham. Bu joy tez shishadi.","Kuygan joyni toza oziq-ovqat plyonkasi bilan o'ramasdan yoping yoki toza, bo'sh bog'lam qo'ying. Hech narsa surtmang.","<b>Kesilish:</b> toza salfetka bilan qattiq bosing va qo'lni yuqoriga ko'taring. Salfetka qonga bo'yalsa, birinchisini olmang, ustiga ikkinchisini qo'yib, bosib turing.","Qon to'xtadi, kesilgan joy kichik: suv bilan yuving va plastir yopishtiring. Sanitariya qoidalariga ko'ra, qo'li kesilgan xodim mahsulot bilan faqat suv o'tkazmaydigan plastir va ustidan bir martalik qo'lqop bilan ishlashi mumkin. Buni kattaga ayting.","Qon tekkan ovqatni tashlang. Taxta, pichoq va stolni yuvib, zararsizlantiring.","<b>103 ga qo'ng'iroq qiling</b>, agar kuygan joy jabrlanuvchining kaftidan katta, chuqur, yuzda yoki qo'l panjasida bo'lsa, tok yoki kimyoviy moddadan bo'lsa. Kesilganda: yara chuqur bo'lsa, qon to'xtamasa yoki barmoq sezmasa."]},
+ tip:{ru:"Берите яркий пластырь, лучше синий: его сразу видно, если он упадёт в еду. С гнойной раной к еде нельзя совсем, даже в перчатке.",uz:"Yorqin, yaxshisi ko'k plastir oling: ovqatga tushsa, darhol ko'rinadi. Yiringli yara bilan ovqatga umuman yaqinlashib bo'lmaydi, qo'lqopda ham."},
+ quiz:[
+  {a:1,ru:{q:"На руку плеснуло горячее масло. Что сделать первым?",o:["Приложить лёд","Держать под прохладной водой 20 минут","Смазать маслом или кремом"],e:"Вода забирает жар из кожи. Лёд вредит коже, а масло держит жар внутри."},uz:{q:"Qo'lga qaynoq yog' sachradi. Birinchi nima qilinadi?",o:["Muz bosish","Salqin suv ostida 20 daqiqa ushlash","Yog' yoki krem surtish"],e:"Suv teridagi issiqni oladi. Muz teriga zarar qiladi, yog' esa issiqni ichkarida ushlab qoladi."}},
+  {a:2,ru:{q:"Салфетка на порезе промокла кровью. Что делать?",o:["Снять её и посмотреть рану","Опустить руку вниз","Положить вторую сверху и давить дальше"],e:"Если снять первую салфетку, кровь пойдёт снова."},uz:{q:"Kesilgan joydagi salfetka qonga bo'yaldi. Nima qilish kerak?",o:["Uni olib, yaraga qarash","Qo'lni pastga tushirish","Ustiga ikkinchisini qo'yib, bosib turish"],e:"Birinchi salfetka olinsa, qon yana oqa boshlaydi."}},
+  {a:1,ru:{q:"Порез маленький, кровь остановилась. Как вернуться к продуктам?",o:["Замотать палец бумажной салфеткой","Непромокаемый пластырь и одноразовая перчатка","Просто вымыть руки"],e:"Так требуют санитарные правила: кровь и микробы не попадут в еду."},uz:{q:"Kesilgan joy kichik, qon to'xtadi. Mahsulotlarga qanday qaytiladi?",o:["Barmoqqa qog'oz salfetka o'rab","Suv o'tkazmaydigan plastir va bir martalik qo'lqop bilan","Shunchaki qo'lni yuvib"],e:"Sanitariya qoidalari shuni talab qiladi: qon va mikroblar ovqatga tushmaydi."}},
+  {a:0,ru:{q:"При каком ожоге сразу звонят 103?",o:["Он больше ладони или на лице","Кожа на пальце чуть покраснела","При любом, даже самом маленьком"],e:"Большие и глубокие ожоги, ожоги лица и кистей показывают врачу сразу."},uz:{q:"Qanday kuyishda darhol 103 ga qo'ng'iroq qilinadi?",o:["Kaftdan katta yoki yuzda bo'lsa","Barmoq terisi sal qizarsa","Har qandayida, eng kichigida ham"],e:"Katta va chuqur kuyish, yuz va qo'l panjasidagi kuyish darhol shifokorga ko'rsatiladi."}}]},
+
 {id:'n1',lv:1,min:7,
  t:{ru:"Супы и бульоны: шурпа, мастава",uz:"Sho'rvalar va bulyonlar: sho'rva, mastava"},s:{ru:"Прозрачный бульон, закладка, соль",uz:"Tiniq bulyon, solish tartibi, tuz"},
  table:{head:{ru:["Продукт","Когда закладывать в суп"],uz:["Mahsulot","Sho'rvaga qachon solinadi"]},rows:{
@@ -492,10 +516,13 @@ LESSONS.push(
 
 // Grades (разряды) for Повар Pro, ETKS-style: index 0 = 2-й разряд … 3 = 5-й разряд. Used by src/grades.js.
 const GCFG={
- order:[['b1','b2','b3','b4'],['b5','m1','m2','n1'],['m3','m4','a1','n2'],['a2','a3','a4']],
+ order:[['b1','b2','b3','b6','b4'],['b5','m1','m2','n1'],['m3','m4','a1','n2'],['a2','a3','a4']],
  nums:['2','3','4','5'],
  prof:{ru:'Повар',uz:'Oshpaz'},url:'kasbpro.uz/povar/',start:'povar',
  tag:{ru:`Подготовка к разрядам со 2-го по 5-й · ${LESSONS.length} уроков со схемами`,uz:`2-razryaddan 5-razryadgacha tayyorgarlik · sxemali ${LESSONS.length} ta dars`},
+ srcAdd:{
+  ru:['СанПиН № 0079-24 «Общие санитарные правила, нормы и гигиенические нормативы безопасности пищевой продукции» (утв. 14.11.2024)','ВОЗ, «Ожоги»: первая помощь при ожогах','Национальная служба здравоохранения Великобритании (NHS): помощь при ожогах и порезах'],
+  uz:['0079-24-son SanQvaN «Oziq-ovqat mahsuloti xavfsizligining umumiy sanitariya qoidalari, normalari va gigiyena normativlari» (14.11.2024)','JSST, «Kuyishlar»: kuyishda birinchi yordam','Buyuk Britaniya Milliy sog\'liqni saqlash xizmati (NHS): kuyish va kesilishda yordam']},
  sources:{
   ru:['ЕТКС, выпуск 51, раздел «Торговля и общественное питание»: «Повар», 2–5 разряды','Национальный классификатор занятий OʻzMSt 641:2025 (НКЗ-2025): «Oshpaz», код 51200005, разряды 2–6','ГОСТ 30524-2013 «Услуги общественного питания. Требования к персоналу»','ГОСТ 31987-2012 «Услуги общественного питания. Технологические документы на продукцию общественного питания»','ГОСТ 30390-2013 «Услуги общественного питания. Продукция общественного питания, реализуемая населению»','СанПиН № 0027-22 «Санитарно-гигиенические требования к предприятиям общественного питания» (утв. 14.07.2022)','СанПиН № 0054-23 «Гигиенические требования к срокам годности, хранению и перевозке пищевых продуктов» (утв. 09.08.2023)'],
   uz:['ETKS (YaTMS), 51-son, «Savdo va umumiy ovqatlanish» bo\'limi: «Oshpaz», 2–5 razryadlar','OʻzMSt 641:2025 Mashgʻulotlar milliy klassifikatori (MMK-2025): «Oshpaz», kodi 51200005, 2–6-razryadlar','GOST 30524-2013 «Umumiy ovqatlanish xizmatlari. Xodimlarga talablar»','GOST 31987-2012 «Umumiy ovqatlanish xizmatlari. Umumiy ovqatlanish mahsulotlariga texnologik hujjatlar»','GOST 30390-2013 «Umumiy ovqatlanish xizmatlari. Aholiga sotiladigan umumiy ovqatlanish mahsulotlari»','0027-22-son SanQvaN «Umumiy ovqatlanish korxonalariga qo\'yiladigan sanitariya-gigiyena talablari» (14.07.2022)','0054-23-son SanQvaN «Oziq-ovqat mahsulotlarining yaroqlilik muddati, ularni saqlash va tashishga qo\'yiladigan gigiyenik talablar» (09.08.2023)']}};
@@ -567,7 +594,7 @@ function tabs(){const L=U();return `<nav class="tabs" role="tablist">${L.tabs.ma
 
 /* «Частые вопросы» (работа и учёба): тексты в ../faq/ */
 const faqBtn=()=>window.KasbFAQ?window.KasbFAQ.button('povar',lang):'';
-function srcBlock(){const ru=lang==='ru';const L=(GCFG.sources[lang]||GCFG.sources.ru);
+function srcBlock(){const ru=lang==='ru';const L=(GCFG.sources[lang]||GCFG.sources.ru).concat(GCFG.srcAdd[lang]);
   return `<details class="card srcs"><summary><b>${ru?'Источники программы':'Dastur manbalari'}</b><span class="expl">${ru?'Документы, на которые опирается курс':'Kurs tayanadigan hujjatlar'}</span></summary><ul>${L.map(s=>`<li>${s}</li>`).join('')}</ul><p class="expl">${ru?'Краткий ознакомительный курс Kasb Pro. Не является документом государственного образца. Нормы и стандарты обновляются: перед работой сверяйтесь с действующими редакциями.':'Kasb Pro qisqa tanishtiruv kursi. Davlat namunasidagi hujjat emas. Me\'yor va standartlar yangilanadi: ishdan oldin amaldagi tahrirlari bilan solishtiring.'}</p></details>`}
 function home(){
   const L=U();const total=LESSONS.length;const d=LESSONS.filter(x=>done.has(x.id)).length;
@@ -585,7 +612,7 @@ function home(){
       const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
       const sub=!open&&!isDone?(isPaid(x)?L.paid:tr(x.s)):tr(x.s);
       h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
-      h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
+      h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}${skipAdd(x)?` <i class="chip free" style="font-style:normal">${lang==='ru'?'Новый':'Yangi'}</i>`:''}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
     });
     h+='</div>'+examBtn(lv)+'</section>';
   });
@@ -984,7 +1011,7 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='2026-12-28-smena';
+const TR_BUILD='2026-12-28-pomosh';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD='([^']+)'/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,exam,examRes,trq,trr})[S.screen]();bindCommon()}
@@ -1006,7 +1033,9 @@ const GRADE_NUM=GCFG.nums;
  UI.ru.passLast=LV?'Вы прошли все уроки уровня. Теперь можно сдать экзамен.':'Вы прошли все уроки разряда. Теперь можно сдать экзамен.';
  UI.uz.passLast=LV?'Siz darajaning barcha darslarini o\'tdingiz. Endi imtihon topshirish mumkin.':'Siz razryadning barcha darslarini o\'tdingiz. Endi imtihon topshirish mumkin.';}
 let grades=new Set(store.get('grades',[]));
-const gradeDone=g=>byLv(g).every(x=>done.has(x.id));
+const skipAdd=x=>{const l=byLv(x.lv);return !!x.add&&!done.has(x.id)&&l.slice(l.indexOf(x)+1).some(y=>done.has(y.id))};
+const exLes=g=>byLv(g).filter(x=>!skipAdd(x));
+const gradeDone=g=>exLes(g).every(x=>done.has(x.id));
 const topGrade=()=>{let t=-1;grades.forEach(g=>{if(g>t&&g<GRADE_NUM.length)t=g});return t};
 const gname=(g,l)=>UI[l||lang].lv[g];
 const GX=GCFG.level?{
@@ -1052,8 +1081,8 @@ uz:{mine:'Sizning darajangiz',none:`Birinchi nishonni olish uchun ${GRADE_NUM[0]
  allDone:'Barcha razryadlar o\'tildi! Imtihonni har bir razryad darslari ostidagi tugma orqali qayta topshirish mumkin.',exLeft:k=>`${k} ta dars qoldi`}};
 const G=()=>GX[lang];
 const medal=(n,sz=44)=>`<svg class="medal" width="${sz}" height="${sz}" viewBox="0 0 48 48" aria-hidden="true"><path d="M15 2h7l4 14h-7zM33 2h-7l-4 14h7z" fill="var(--accent)"/><circle cx="24" cy="30" r="16" fill="#c9a227"/><circle cx="24" cy="30" r="12.5" fill="var(--navy)"/><text x="24" y="35.5" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${n}</text></svg>`;
-const examN=g=>byLv(g).length*2;
-function nextStep(){for(let g=0;g<GRADE_NUM.length;g++){if(grades.has(g))continue;const ls=byLv(g);if(isPaid(ls[0]))return null;
+const examN=g=>exLes(g).length*2;
+function nextStep(){for(let g=0;g<GRADE_NUM.length;g++){if(grades.has(g))continue;const ls=exLes(g);if(isPaid(ls[0]))return null;
   const d=ls.filter(x=>done.has(x.id)).length;return {g,d,n:ls.length,x:ls.find(x=>!done.has(x.id)&&isOpen(x))||null}}return {all:true}}
 function stepBlock(){const Gx=G(),st=nextStep();if(!st)return '';if(st.all)return `<p class="gstep">✅ ${Gx.allDone}</p>`;
   const ex=st.d>=st.n;return `<div class="gstep"><b>${ex?Gx.stepE(st.g):Gx.stepL(st.g,st.d,st.n)}</b><div class="meter"><i style="width:${st.d/st.n*100}%"></i></div></div>`+
@@ -1062,11 +1091,11 @@ function gradeCard(){const Gx=G();const t=topGrade();
   return `<div class="card lvcard">${t>=0?`<div class="lvrow">${medal(GRADE_NUM[t],52)}<div><span class="s">${Gx.mine}</span><b>${Gx.have(t)}</b></div></div><button class="btn ghost" id="cert" type="button">${Gx.cert}</button>`:`<div class="lvrow">${medal('?',52)}<div><span class="s">${Gx.mine}</span><b>${Gx.none}</b></div></div>`}${stepBlock()}<details class="ghow"><summary>❓ ${Gx.how.split(':')[0]}?</summary><p>${Gx.how.slice(Gx.how.indexOf(':')+1).trim()}</p></details>${KRB()}</div>`}
 function gradeHead(lv){return `${grades.has(lv)?medal(GRADE_NUM[lv],26):''}`}
 function gradeChip(lv){return grades.has(lv)?`<span class="chip free">✓ ${G().passedChip}</span>`:''}
-function examBtn(lv){if(isPaid(byLv(lv)[0]))return '';return gradeDone(lv)?`<button class="btn exam${grades.has(lv)?' ghost':''}" type="button" data-exam="${lv}">${grades.has(lv)?G().exDone:G().exam(lv,examN(lv))}</button>`:`<p class="exlock">🔒 ${G().exLock} · ${G().exLeft(byLv(lv).filter(x=>!done.has(x.id)).length)}</p>`}
+function examBtn(lv){if(isPaid(byLv(lv)[0]))return '';return gradeDone(lv)?`<button class="btn exam${grades.has(lv)?' ghost':''}" type="button" data-exam="${lv}">${grades.has(lv)?G().exDone:G().exam(lv,examN(lv))}</button>`:`<p class="exlock">🔒 ${G().exLock} · ${G().exLeft(exLes(lv).filter(x=>!done.has(x.id)).length)}</p>`}
 function bindGrades(){document.querySelectorAll('[data-exam]').forEach(b=>b.onclick=()=>startExam(+b.dataset.exam));const ce=$('#cert');if(ce)ce.onclick=openCert;const gs=$('#gstep');if(gs)gs.onclick=()=>{S.id=gs.dataset.sid;go('lesson')}}
 function openCert(){const t=topGrade();if(t<0||!window.KasbCert)return;
-  const topics={ru:[],uz:[]};LESSONS.filter(x=>grades.has(x.lv)&&x.lv<=t).forEach(x=>{topics.ru.push(x.t.ru);topics.uz.push(x.t.uz)});
-  const o={prefix:pk('x').replace(/_x$/,''),lang,prof:GCFG.prof,grade:GRADE_NUM[t],topics,sources:GCFG.sources,url:GCFG.url,start:GCFG.start};
+  const topics={ru:[],uz:[]};LESSONS.filter(x=>grades.has(x.lv)&&x.lv<=t&&(!x.add||done.has(x.id))).forEach(x=>{topics.ru.push(x.t.ru);topics.uz.push(x.t.uz)});
+  const o={prefix:pk('x').replace(/_x$/,''),lang,prof:GCFG.prof,grade:GRADE_NUM[t],topics,sources:done.has('b6')?{ru:GCFG.sources.ru.concat(GCFG.srcAdd.ru),uz:GCFG.sources.uz.concat(GCFG.srcAdd.uz)}:GCFG.sources,url:GCFG.url,start:GCFG.start};
   if(GCFG.level){o.unit={ru:'УРОВЕНЬ',uz:'DARAJA'};o.did={ru:`прошёл(ла) сокращённый курс «${GCFG.prof.ru}», уровень «${gname(t,'ru')}»`,uz:`«${GCFG.prof.uz}» qisqartirilgan kursini o'tdi, daraja: «${gname(t,'uz')}»`};
     o.note={ru:'Краткий ознакомительный курс Kasb Pro по уходу и первой помощи. Не является документом государственного образца, медицинским образованием или допуском к работе медсестрой.',uz:'Kasb Pro parvarish va birinchi yordam bo\'yicha qisqa tanishtiruv kursi. Davlat namunasidagi hujjat, tibbiy ta\'lim yoki hamshira bo\'lib ishlashga ruxsat emas.'};
     o.shareText={ru:`Я прошёл(ла) курс «${GCFG.prof.ru}» (уровень «${gname(t,'ru')}») в Kasb Pro. Попробуй тоже:`,uz:`Men Kasb Pro'da «${GCFG.prof.uz}» kursini o'tdim («${gname(t,'uz')}» darajasi). Sen ham sinab ko'r:`}}
@@ -1075,7 +1104,7 @@ function openCert(){const t=topGrade();if(t<0||!window.KasbCert)return;
 /* grade exam: 2 random questions from every lesson of the grade, pass = 80% */
 const needEx=n=>Math.ceil(n*0.8);
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function startExam(g){const qs=[];byLv(g).forEach(x=>shuf(x.quiz.map((_,i)=>i)).slice(0,2).forEach(i=>qs.push({l:x.id,i})));
+function startExam(g){const qs=[];exLes(g).forEach(x=>shuf(x.quiz.map((_,i)=>i)).slice(0,2).forEach(i=>qs.push({l:x.id,i})));
   S.ex={g,qs:shuf(qs),qi:0,score:0,picked:null,miss:new Set()};go('exam')}
 function exam(){
   const L=U(),Gx=G();const E=S.ex;const it=E.qs[E.qi];const x=LESSONS.find(y=>y.id===it.l);const item=x.quiz[it.i];const Q=tr(item);const p=E.picked;const N=E.qs.length;
