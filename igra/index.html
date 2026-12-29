@@ -346,7 +346,7 @@ window.GAME_BUILD = '2026-12-27-r29';
 (function () {
   try {
     fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => {
-      const m = t.match(/GAME_BUILD = '([^']+)'/); if (!m || m[1] === window.GAME_BUILD) return;
+      const m = t.match(/GAME_BUILD = .([\w.-]+)/); if (!m || m[1] === window.GAME_BUILD) return;
       const k = 'sd_upd_' + m[1]; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + location.hash);
     }).catch(() => {});
