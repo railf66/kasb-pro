@@ -112,13 +112,21 @@ process.on('SIGTERM', () => { saveKst(); saveStats(); process.exit(0); }); // is
 const kIpHits = new Map();
 setInterval(() => kIpHits.clear(), 60000);
 const kDay = k => kst.days[k] || (kst.days[k] = { all: { uniq: 0, nw: 0 }, apps: {}, src: {}, me: { open: 0, lesson: 0, exam: 0 } });
-function countKHit(q, ip) {
-  const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 60) return; // flood guard per IP per minute
-  const e = ['open', 'lesson', 'exam'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
+// robots: search crawlers, link previews, headless browsers, scripts. (?<!cu): CUBOT is a phone brand
+const BOT_UA = /(?<!cu)bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|pagespeed|inspectiontool|googleother|google-read-aloud|mediapartners|facebookexternalhit|preview|monitor|python|curl|wget|java\/|okhttp|axios|node-fetch|go-http/i;
+const isBot = ua => !ua || BOT_UA.test(ua);
+// load = page opened, open with c=1 = the same page got a human touch; the difference is what the filter dropped
+const dropped = b => b ? Math.max(0, (b.load || 0) - (b.ok || 0)) : 0;
+function countLoad(o, q, e, bot) { const b = o.bots || (o.bots = { load: 0, ok: 0 }); if (e === 'load') b.load++; else if (!bot && q.get('c') === '1') b.ok++; kstDirty = true; }
+function countKHit(q, ip, bot) {
+  const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 120) return; // flood guard per IP per minute
+  const e = ['load', 'open', 'lesson', 'exam'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
   const a = String(q.get('a') || 'hub').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24) || 'hub';
   if (!KAPP[a] && !(a.endsWith('-igra') && KAPP[a.slice(0, -5)])) return; // only known pages
   const d = kDay(dayKey());
-  if (q.get('me') === '1') { d.me[e]++; kstDirty = true; return; } // owner's own devices: kept apart
+  if (q.get('me') === '1') { if (e === 'load') return; d.me[e]++; kstDirty = true; return; } // owner's own devices: kept apart
+  if (e === 'load' || e === 'open') countLoad(d, q, e, bot);
+  if (e === 'load' || bot) return;
   const ap = d.apps[a] || (d.apps[a] = { open: 0, uniq: 0, lesson: 0, exam: 0 });
   ap[e]++;
   if (e === 'open') {
@@ -136,13 +144,15 @@ function countKHit(q, ip) {
 // ---------- Other sites (getyordamchi.uz, relax-mind.uz): /shit from count.js on each site; shown in the same summary ----------
 const KSITE = { gy: 'getyordamchi.uz', rm: 'relax-mind.uz', cs: 'creastudio.uz' }; // cs also sends lesson / cert (finished lessons and whole courses)
 const SPAGE = { '/': 'Главная', '/uz/': 'Главная UZ', '/taro/': 'Таро', '/privacy': 'Политика', '/privacy.html': 'Политика' };
-function countSHit(q, ip) {
-  const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 60) return; // flood guard per IP per minute
+function countSHit(q, ip, bot) {
+  const c = (kIpHits.get(ip) || 0) + 1; kIpHits.set(ip, c); if (c > 120) return; // flood guard per IP per minute
   const site = String(q.get('site') || ''); if (!KSITE[site]) return;
-  const e = ['open', 'click', 'lesson', 'cert'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
+  const e = ['load', 'open', 'click', 'lesson', 'cert'].includes(q.get('e')) ? q.get('e') : null; if (!e) return;
   const d = kDay(dayKey()), ss = d.sites || (d.sites = {});
   const x = ss[site] || (ss[site] = { uniq: 0, nw: 0, views: 0, clicks: 0, pages: {}, src: {}, me: 0 });
-  if (q.get('me') === '1') { x.me++; kstDirty = true; return; } // owner's own devices: kept apart
+  if (q.get('me') === '1') { if (e === 'load') return; x.me++; kstDirty = true; return; } // owner's own devices: kept apart
+  if (e === 'load' || e === 'open') countLoad(x, q, e, bot);
+  if (e === 'load' || bot) return;
   if (e === 'click') { x.clicks++; kstDirty = true; return; }
   if (e === 'lesson' || e === 'cert') { x.les = (x.les || 0) + 1; if (e === 'cert') x.cert = (x.cert || 0) + 1; kstDirty = true; return; } // the last lesson of a course comes as cert
   x.views++;
@@ -170,6 +180,7 @@ function sText() {
     const t = sSum(site, [tk]), w = sSum(site, w7), gy = site === 'gy', cs = site === 'cs';
     return `\n\n🌐 ${KSITE[site]} за ${ddmm(tk)}\n` +
       `Людей: ${t.uniq} (новых ${t.nw}), просмотров страниц: ${t.views}` + (gy ? `, нажали на бота/контакт: ${t.clicks}` : '') + '\n' + (cs ? `Пройдено уроков: ${t.les}, курсов целиком: ${t.cert}\n` : '') +
+      (dropped(((kst.days[tk] || {}).sites || {})[site] && kst.days[tk].sites[site].bots) ? `Не посчитано (роботы и открытия без касания): ${dropped(kst.days[tk].sites[site].bots)}\n` : '') +
       (t.views ? `Страницы: ${topList(t.pages, sName, 6)}\nОткуда: ${topList(t.src, s => KSRC[s], 6) || 'нет данных'}\n` : '') +
       `За 7 дней: людей ${w.uniq}, новых ${w.nw}` + (gy ? `, нажали на бота ${w.clicks}` : '') + (cs ? `, уроков ${w.les}, курсов ${w.cert}` : '');
   }).join('');
@@ -207,7 +218,8 @@ function kText() {
   const td = kSum([tk]);
   return `📊 Kasb Pro за ${ddmm(tk)} (время Ташкента)\n\n` +
     `Людей на сайте: ${d.all.uniq} (новых ${d.all.nw}, вернулись ${Math.max(0, d.all.uniq - d.all.nw)})\n` +
-    `Пройдено уроков: ${td.lesson}, сдано экзаменов: ${td.exam}\n\n` +
+    `Пройдено уроков: ${td.lesson}, сдано экзаменов: ${td.exam}\n` +
+    (dropped(d.bots) ? `Не посчитано (роботы и открытия без касания): ${dropped(d.bots)}\n` : '') + '\n' +
     `По приложениям:\n${appLines}\n\nОткуда пришли: ${src}\n\n` +
     `За 7 дней: новых людей ${w.nw}, уроков ${w.lesson}, экзаменов ${w.exam}\n` +
     `С ${ddmm(first)} всего новых людей: ${all.nw}, уроков ${all.lesson}, экзаменов ${all.exam}\n\n` +
@@ -235,7 +247,7 @@ p{font-size:12px;opacity:.6}.me{margin-top:10px;background:#12301f;border-radius
 <h2>По дням</h2><table><tr><th>День</th><th>Людей</th><th>Новых</th><th>Уроков</th><th>Экзам.</th></tr>${dayRows}</table>
 <h2>За 7 дней по приложениям</h2><table><tr><th>Приложение</th><th>Люде-дней</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(w)}</table>
 <h2>За всё время</h2><table><tr><th>Приложение</th><th>Люде-дней</th><th>Уроков</th><th>Экзам.</th></tr>${appRows(all)}<tr><td><b>Новых людей всего</b></td><td colspan=3><b>${all.nw}</b></td></tr></table>
-<p>«Людей» — сколько разных телефонов/компьютеров открыли сайт или приложение за день. «Новых» — открыли Kasb Pro впервые. «Люде-дней» — сумма по дням (один человек 3 дня подряд = 3). Урок считается, когда пройден тест урока; экзамен — когда сдан экзамен разряда/уровня (в O'qituvchi — каждый пробный тест). Счёт идёт с 14.12.2026. Время ташкентское.</p>
+<p>«Людей» — сколько разных телефонов/компьютеров открыли сайт или приложение за день. «Новых» — открыли Kasb Pro впервые. «Люде-дней» — сумма по дням (один человек 3 дня подряд = 3). Урок считается, когда пройден тест урока; экзамен — когда сдан экзамен разряда/уровня (в O'qituvchi — каждый пробный тест). Счёт идёт с 14.12.2026. С 31.12.2026 роботы не считаются: человек засчитывается после первого касания экрана, движения мыши или клавиши. Время ташкентское.</p>
 ${sPage()}
 </body></html>`;
 }
@@ -261,12 +273,12 @@ const server = http.createServer((req, res) => {
   if (ish.handle(req, res, u, String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim())) return;
   if (u.pathname === '/khit') {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-    countKHit(u.searchParams, ip);
+    countKHit(u.searchParams, ip, isBot(req.headers['user-agent']));
     res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); res.end(); return;
   }
   if (u.pathname === '/shit') {
     const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
-    countSHit(u.searchParams, ip);
+    countSHit(u.searchParams, ip, isBot(req.headers['user-agent']));
     res.writeHead(204, { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' }); res.end(); return;
   }
   if (u.pathname === '/kpush') { // /stats in @kasbpro_uz_bot: send the summary to Rail now (goes only to Rail's chat)
