@@ -34,13 +34,28 @@
     try{if(navigator.sendBeacon&&navigator.sendBeacon(u))return}catch(e){}
     try{fetch(u,{mode:'no-cors',keepalive:true})}catch(e){}
   }
+  // роботы открывают страницу и уходят, поэтому человек считается после первого касания, движения мыши,
+  // колёсика или клавиши. load = «страницу открыли», open = «открыл человек»: разница видна в сводке как отсеянное
+  var sent=false, wait=false, EV=['pointerdown','pointermove','touchstart','wheel','keydown','click'];
+  function seen(){try{return sessionStorage.getItem('kpc_hum')==='1'}catch(e){return false}}
+  function human(ev){if(!ev.isTrusted)return;try{sessionStorage.setItem('kpc_hum','1')}catch(e){}open()}
+  function start(){
+    if(me||(seen()&&!navigator.webdriver)){open();return}
+    wait=true; hit('load','');
+    if(!navigator.webdriver)EV.forEach(function(k){addEventListener(k,human,{capture:true,passive:true})});
+  }
   // заход: u=1 — первый заход в это приложение сегодня, d=1 — первый заход сегодня на весь сайт,
   // n=1 — этот телефон впервые на Kasb Pro
-  var d=today(), extra='&s='+src();
-  if(get('kpc_a_'+app)!==d){set('kpc_a_'+app,d);extra+='&u=1'}
-  if(get('kpc_day')!==d){set('kpc_day',d);extra+='&d=1'}
-  if(!get('kpc_first')){set('kpc_first',d);extra+='&n=1'}
-  hit('open',extra);
+  function open(){
+    if(sent)return; sent=true;
+    EV.forEach(function(k){removeEventListener(k,human,true)});
+    var d=today(), extra='&s='+src()+(wait?'&c=1':'');
+    if(get('kpc_a_'+app)!==d){set('kpc_a_'+app,d);extra+='&u=1'}
+    if(get('kpc_day')!==d){set('kpc_day',d);extra+='&d=1'}
+    if(!get('kpc_first')){set('kpc_first',d);extra+='&n=1'}
+    hit('open',extra);
+  }
+  start();
   // уроки и экзамены: приложения хранят пройденное в <приставка>_done и <приставка>_grades (массивы);
   // в «O'qituvchi» каждый пробный тест пишется в oq_hist
   function len(v){try{var a=JSON.parse(v);return Array.isArray(a)?a.length:(a&&typeof a==='object'?Object.keys(a).length:0)}catch(e){return 0}}
@@ -56,7 +71,7 @@
         }
       }catch(e){}
       var r=orig.apply(this,arguments);
-      if(ev)hit(ev,'');
+      if(ev&&sent)hit(ev,''); // урок без единого касания = робот
       return r;
     };
   }catch(e){}
