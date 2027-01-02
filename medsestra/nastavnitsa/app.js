@@ -24,7 +24,7 @@ function cert(g,man){let x=null;const K=window.KasbCert,real=K.open,keep=grades;
   x.lang=lang==='uz'?'uz':'ru';return x}
 function meet(g){if(!window.KasbCert||Mentor.isOpen())return;
   const names=l=>GRADE_NUM.map((_,i)=>gname(i,l)),next=byLv(2)[0];
-  try{Mentor.open({lang,g,have:upTo(g),nameKey:'ms_certname',level:{ru:gname(g,'ru'),uz:gname(g,'uz')},levels:{ru:names('ru'),uz:names('uz')},
+  try{Mentor.open({lang,g,have:upTo(g),nums:[LESSONS.length,GRADE_NUM.length,LESSONS.reduce((n,x)=>n+x.quiz.length,0)+GRADE_NUM.reduce((n,_,i)=>n+examN(i),0)],nameKey:'ms_certname',level:{ru:gname(g,'ru'),uz:gname(g,'uz')},levels:{ru:names('ru'),uz:names('uz')},
     cert:(n,man)=>KasbCert.draw(cert(g,man),n),openCert:(n,man)=>KasbCert.open(cert(g,man)),
     next:isPaid(next)?null:()=>{S.tab=0;go('home');const e=document.querySelector(`[data-id="${next.id}"]`);if(e)e.scrollIntoView({block:'center'})},
     onLang(l){lang=l;store.set('lang',l);document.documentElement.lang=l;render()}})}
@@ -41,7 +41,7 @@ const res0=examRes;examRes=function(){res0();const E=S.ex;if(!E||E.score<needEx(
   if(E.met)return;E.met=true;const t0=Date.now();
   load().then(()=>setTimeout(()=>{if(S.screen==='examRes'&&S.ex===E&&Date.now()-t0<9000&&!document.querySelector('.kc-bg,.kq,#kp-fb,#kp-add'))meet(E.g)},Math.max(0,1300-(Date.now()-t0))),()=>{})};
 // кто сдал уровни раньше, открывает подарки с главного экрана
-const home0=home;home=function(){home0();const card=S.tab===0&&document.querySelector('.lvcard');const have=[0,1,2].filter(g=>grades.has(g)&&g<GRADE_NUM.length);if(!card||!have.length)return;
+const home0=home;home=function(){home0();if(!grades.size)store.set('waydate',null);const card=S.tab===0&&document.querySelector('.lvcard');const have=[0,1,2].filter(g=>grades.has(g)&&g<GRADE_NUM.length);if(!card||!have.length)return;
   const t=T[lang],d=document.createElement('div');d.className='card';d.id='nast';const h=document.createElement('h3'),p=document.createElement('p');h.textContent=t.h;p.textContent=t.p;d.append(h,p);
   have.forEach(g=>{const b=mk(g===2&&have.length<3?t.g3:t.g[g],'btn ghost',g);b.style.marginTop='8px';d.append(b)});if(have.includes(2)&&have.length<3){const w=document.createElement('p');w.style.marginTop='10px';w.textContent=t.way;d.append(w)}card.after(d)};
 if(S.screen==='home'&&grades.size)render();

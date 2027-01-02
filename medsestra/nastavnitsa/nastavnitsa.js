@@ -486,7 +486,7 @@ window.NastCard={draw,fonts,kit:{mk,atlas,fit,wrap,big,txt,C:{INK,TEAL,MINT,ROSE
 })();
 
 // Резюме (после 2 уровня) и плакат «Мой путь» (после 3 уровня). Рисуется в браузере, ничего не отправляется.
-// NastPapers.cv({lang,name,role,city,exp,when,contact,levels}) -> canvas A4, levels: сданные уровни [0,2] или число первых уровней; way({lang,name,levels}) -> canvas 1080×1440
+// NastPapers.cv({lang,name,role,city,exp,when,contact,levels}) -> canvas A4, levels: сданные уровни [0,2] или число первых уровней; way({lang,name,man,levels,date:'2027-01-02',nums:[уроки,экзамены,вопросы]}) -> canvas 2160×2880
 (function(){
 const K=window.NastCard.kit,{mk,atlas,fit,wrap,big,txt,C}=K;
 const bare=s=>String(s).replace(/^\d+\s*·\s*/,'');
@@ -497,14 +497,22 @@ ru:{roles:['Сиделка','Санитарка','Медсестра'],rolesM:['
  can:'Что изучено на курсе',sk:[['Гигиена рук, перчатки, маска, халат','Пульс, дыхание, температура и давление: измерить и записать','Профилактика пролежней, поворот лежачего больного'],['Помощь при пересадке и ходьбе, профилактика падений','Умывание лежачего больного и смена белья','Кормление и питьё, признаки, что еда идёт не туда','Дезинфекция и сбор медицинских отходов по классам'],['Порядок сердечно-лёгочной реанимации и вызов 103','Помощь, если человек подавился','Остановка кровотечения','Помощь при ожогах и обмороке']],
  src:'Курс составлен с опорой на: руководство ВОЗ по гигиене рук (2009), рекомендации Европейского совета по реанимации (ERC) и Американской кардиологической ассоциации (AHA) 2025 года.',
  note:'Это краткий онлайн-курс. Он не заменяет медицинский диплом и не даёт права работать медсестрой без медицинского образования.',
- way:'Мой путь',wayS:'13 уроков и 3 экзамена позади',lv:n=>`${n} уровень`},
+ way:'Мой путь',lv:n=>`${n} уровень`,
+ warm:'Поздравляем! Вы учились заботиться о\u00a0людях и дошли до конца.',
+ wsk:['Чистые руки, пульс, давление, защита от\u00a0пролежней','Помочь встать, умыть, накормить, навести чистоту','Реанимация, удушье, кровотечение, ожоги'],
+ num:[['урок','урока','уроков'],['экзамен','экзамена','экзаменов'],['вопрос','вопроса','вопросов']],
+ day:(d,m,y)=>`${d} ${'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split(' ')[m]} ${y}`},
 uz:{roles:['Bemorga qarovchi','Sanitarka','Hamshira'],rolesM:['Bemorga qarovchi','Sanitar','Hamshira'],when:['Kunduzgi smenalar','Tungi smenalar','Sutkalik','Istalgan jadval'],city:'Shahar',sched:'Jadval',cont:'Aloqa',
  exp:'Tajriba',noexp:"Hozircha ish tajribam yo'q.",dip:"Tibbiy diplomim bor, suhbatda ko'rsataman.",edu:"Ta'lim",
  course:(n,d)=>`Kasb Pro onlayn kursi «Bemorlarni parvarish qilish va birinchi yordam», ${n.length===3?'3 ta darajaning hammasi':n.length>1?`3 darajadan ${n.map((i,k)=>i+1+(k<n.length-1?'-':'-daraja')).join(' va ')}`:`3 darajadan ${n[0]+1}-daraja`}. ${n.length>1?'Imtihonlar':'Imtihon'} topshirilgan, ${d}.`,
  can:"Kursda o'rganilgan",sk:[["Qo'l gigiyenasi, qo'lqop, niqob, xalat","Puls, nafas, harorat va bosimni o'lchash va yozib borish","Yotoq yaralarining oldini olish, yotib qolgan bemorni yonboshiga o'girish"],["O'tirish va yurishda yordam berish, yiqilishning oldini olish","Yotib qolgan bemorni yuvintirish va choyshab almashtirish","Ovqatlantirish va suv ichirish, ovqat tomoqqa tiqilib qolganining belgilari","Dezinfeksiya va tibbiy chiqindilarni sinflar bo'yicha yig'ish"],["Yurak-o'pka reanimatsiyasi tartibi va 103 ga qo'ng'iroq","Tomog'iga narsa tiqilgan odamga yordam","Qon ketishini to'xtatish","Kuyish va hushdan ketishda yordam"]],
  src:"Kurs quyidagilarga tayanib tuzilgan: JSSTning qo'l gigiyenasi bo'yicha qo'llanmasi (2009), Yevropa reanimatsiya kengashi (ERC) va Amerika kardiologiya assotsiatsiyasining (AHA) 2025-yilgi tavsiyalari.",
  note:"Bu qisqa onlayn kurs. U tibbiy diplom o'rnini bosmaydi va tibbiy ta'lim olmagan kishiga hamshira bo'lib ishlash huquqini bermaydi.",
- way:"Mening yo'lim",wayS:'13 ta dars va 3 ta imtihon ortda qoldi',lv:n=>`${n}-daraja`}};
+ way:"Mening yo'lim",lv:n=>`${n}-daraja`,
+ warm:"Tabriklaymiz! Siz odamlarga g'amxo'rlik qilishni o'rganib, yo'lni oxirigacha bosib o'tdingiz.",
+ wsk:["Toza qo'llar, puls, bosim, yotoq yaralaridan himoya","Turishga yordam, yuvintirish, ovqat, tozalik","Reanimatsiya, bo'g'ilish, qon ketishi, kuyish"],
+ num:[['ta dars'],['ta imtihon'],['ta savol']],
+ day:(d,m,y)=>`${y}-yil ${d}-${'yanvar fevral mart aprel may iyun iyul avgust sentabr oktabr noyabr dekabr'.split(' ')[m]}`}};
 // если текста много, верх листа рисуется чуть мельче, чтобы всё осталось на одной странице
 function cv(o){let c;for(const k of[1,.94,.88,.82]){c=sheet(o,k);if(c.fits)break}return c}
 function sheet(o,k){const HV=Array.isArray(o.levels)?o.levels:[0,1,2].slice(0,o.levels);const t=T[o.lang]||T.ru,H=1754;let W=1240,M=96;const c=mk(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
@@ -524,18 +532,26 @@ function sheet(o,k){const HV=Array.isArray(o.levels)?o.levels:[0,1,2].slice(0,o.
   // внизу: на чём основан курс и что он не заменяет
   x.font=txt(23,500);const a=wrap(x,t.src,W-2*M),b=wrap(x,o.man?t.note.replace("медсестрой","медбратом"):t.note,W-2*M);let z=H-60-(a.length+b.length)*32-44;c.fits=y<z-30;
   x.fillStyle='#d5e3e3';x.fillRect(M,z-20,W-2*M,2);x.fillStyle=G;z+=14;a.concat('',b).forEach(l=>{if(l)x.fillText(l,M,z);z+=l?32:12});x.fillStyle=C.TEAL;x.font=txt(23,600);x.fillText('kasbpro.uz/medsestra',M,H-34);return c}
-function way(o){const t=T[o.lang]||T.ru,W=1080,H=1440,c=mk(W,H),x=c.getContext('2d');x.fillStyle=C.INK;x.fillRect(0,0,W,H);
-  // дорога из атласа: от первого уровня внизу к третьему наверху
-  const a=mk(W,H);atlas(a.getContext('2d'));const P=[[300,1215],[560,930],[330,645]];
-  const road=(w,f)=>{x.lineCap='round';x.lineJoin='round';x.lineWidth=w;x.strokeStyle=f;x.beginPath();x.moveTo(140,1500);x.bezierCurveTo(140,1330,180,1215,300,1215);x.bezierCurveTo(560,1215,760,1080,560,930);x.bezierCurveTo(420,830,170,800,330,645);x.bezierCurveTo(470,520,820,560,1160,430);x.stroke()};
-  road(168,C.MILK);road(140,x.createPattern(a,'repeat'));
-  x.textAlign='left';x.textBaseline='alphabetic';x.fillStyle=C.SUN;const[bf]=fit(x,t.way,W-140,104);x.font=big(bf);x.fillText(t.way,70,150);
-  const[f,ls]=fit(x,o.name,W-140,58);x.fillStyle='#fff';x.font=big(f);ls.forEach((l,i)=>x.fillText(l,70,150+f+30+i*f*1.16));let y=150+30+f+(ls.length-1)*f*1.16+50;
-  x.fillStyle=C.MINT;x.font=txt(34);x.fillText(t.wayS,70,y);
-  P.forEach(([px,py],i)=>{x.fillStyle=C.MILK;x.beginPath();x.arc(px,py,74,0,7);x.fill();x.fillStyle=i===2?C.ROSE:C.TEAL;x.beginPath();x.arc(px,py,62,0,7);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=big(60);x.fillText(i+1,px,py+22);
-    // подпись справа на своей плашке
-    const right=i===1?660:400,w=i===1?370:610;x.textAlign='left';x.font=txt(36,600);const q=wrap(x,bare(o.levels[i]),w-50);const h=62+q.length*42,ty=py-h/2+(i===1?0:0);x.fillStyle=C.MILK;rr(x,right,ty,Math.max(...q.map(s=>x.measureText(s).width),170)+50,h,20);x.fill();x.fillStyle=C.TEAL;x.font=txt(27,600);x.fillText(t.lv(i+1),right+25,ty+38);x.fillStyle=C.INK;x.font=txt(36,600);q.forEach((l,k)=>x.fillText(l,right+25,ty+80+k*42))});
-  x.fillStyle='#fff';x.font=txt(30,600);x.textAlign='right';x.fillText((o.lang==='uz'?'Hamshira Pro':o.man?'Медбрат Pro':'Медсестра Pro')+'  ·  kasbpro.uz',W-60,H-46);return c}
+// имя крупно: из нескольких слов в две строки, каждая как можно крупнее
+const nf=(n,s)=>/[қғҳҚҒҲ]/.test(n)?txt(s,600):big(s); // этих узбекских букв в Unbounded нет
+function name2(x,n,max,top){const ws=n.trim().split(/\s+/);let best=null;for(let i=1;i<=ws.length;i++){const q=[ws.slice(0,i).join(' '),ws.slice(i).join(' ')].filter(Boolean);x.font=nf(n,100);const f=Math.min(top,...q.map(l=>100*max/x.measureText(l).width));if(!best||f>best[0]+.5||(f>=best[0]-.5&&q.length>best[1].length))best=[f,q]}return best}
+// плакат «Мой путь»: белый, одна линия пульса рисует каплю, чашку и сердце. Вдвое крупнее, чтобы хорошо печатался
+function way(o){const t=T[o.lang]||T.ru,W=1080,H=1440,INK='#12333f',ACC='#e0523f',G='#5c7078',c=mk(W*2,H*2),x=c.getContext('2d');x.scale(2,2);x.textBaseline='alphabetic';x.lineJoin=x.lineCap='round';
+  const put=(ls,px,y,lh)=>{ls.forEach((l,i)=>x.fillText(l,px,y+i*lh));return y+(ls.length-1)*lh};
+  const dt=/^(\d{4})-(\d\d)-(\d\d)$/.exec(o.date||''),now=new Date(),day=dt&&+dt[2]<13?t.day(+dt[3],dt[2]-1,dt[1]):t.day(now.getDate(),now.getMonth(),now.getFullYear());
+  const N=Array.isArray(o.nums)&&o.nums.length===3&&o.nums.every(n=>n>0&&n<1000)?o.nums:[13,3,78],word=(n,w)=>w.length<3?w[0]:n%10===1&&n%100!==11?w[0]:n%10>1&&n%10<5&&(n%100<12||n%100>14)?w[1]:w[2];
+  x.fillStyle='#fff';x.fillRect(0,0,W,H);x.textAlign='left';x.fillStyle=ACC;x.font=txt(36,600);x.fillText(t.way,72,120);x.textAlign='right';x.fillStyle=G;x.font=txt(30,500);x.fillText(day,W-72,120);x.textAlign='left';
+  const[f,ls]=name2(x,o.name,W-150,142);x.fillStyle=INK;x.font=nf(o.name,f);const y0=put(ls,72-f*.04,140+f+Math.max(0,(440-140-ls.length*f*1.04)*.4),f*1.04);x.font=txt(38,500);put(wrap(x,t.warm,880),72,y0+76,50);
+  // одна линия: пульс, капля, чашка, сердце
+  const Y=780,beat=l=>{x.lineTo(l,Y);x.lineTo(l+18,Y-44);x.lineTo(l+38,Y+46);x.lineTo(l+58,Y)};x.strokeStyle=ACC;x.lineWidth=7;x.beginPath();x.moveTo(-10,Y);beat(54);x.lineTo(150,Y);
+  x.bezierCurveTo(102,Y-14,92,Y-62,122,Y-106);x.bezierCurveTo(140,Y-134,160,Y-156,172,Y-182);x.bezierCurveTo(184,Y-156,204,Y-134,222,Y-106);x.bezierCurveTo(252,Y-62,242,Y-14,194,Y);x.lineTo(150,Y);x.moveTo(194,Y);
+  beat(300);x.lineTo(470,Y);x.bezierCurveTo(436,Y-20,424,Y-70,424,Y-122);x.lineTo(580,Y-122);x.bezierCurveTo(636,Y-130,640,Y-46,568,Y-48);x.moveTo(580,Y-122);x.bezierCurveTo(580,Y-70,568,Y-20,534,Y);x.lineTo(470,Y);x.moveTo(534,Y);
+  beat(650);x.lineTo(842,Y);x.bezierCurveTo(800,Y-38,744,Y-76,744,Y-126);x.bezierCurveTo(744,Y-186,818,Y-194,842,Y-140);x.bezierCurveTo(866,Y-194,940,Y-186,940,Y-126);x.bezierCurveTo(940,Y-76,884,Y-38,842,Y);beat(1002);x.lineTo(W+10,Y);x.stroke();
+  x.lineWidth=5;for(const k of[-26,0,26]){x.beginPath();x.moveTo(502+k,Y-148);x.bezierCurveTo(492+k,Y-164,512+k,Y-174,502+k,Y-190);x.stroke()}
+  // три уровня и числа
+  const X=[72,402,732];X.forEach((l,i)=>{x.fillStyle=ACC;x.font=txt(28,600);x.fillText(t.lv(i+1),l,Y+92);x.fillStyle=INK;x.font=txt(35,600);const y=put(wrap(x,bare(o.levels[i]).replace(/ (по|bo'yicha) /,' $1\u00a0'),290),l,Y+140,43);x.fillStyle=G;x.font=txt(28,500);put(wrap(x,t.wsk[i],290),l,y+46,37);
+    x.fillStyle=INK;x.font=big(92);x.fillText(N[i],l-4,1278);x.fillStyle=G;x.font=txt(32,500);x.fillText(word(N[i],t.num[i]),l,1326)});
+  x.fillStyle='#dfe7e9';x.fillRect(72,1166,W-144,2);x.fillStyle=G;x.font=txt(27,500);x.fillText((o.lang==='uz'?'Hamshira Pro':o.man?'Медбрат Pro':'Медсестра Pro')+' · kasbpro.uz',72,1396);return c}
 function rr(x,l,t,w,h,r){x.beginPath();x.moveTo(l+r,t);x.arcTo(l+w,t,l+w,t+h,r);x.arcTo(l+w,t+h,l,t+h,r);x.arcTo(l,t+h,l,t,r);x.arcTo(l,t,l+w,t,r);x.closePath()}
 // PDF из одной картинки JPEG, лист A4
 function pdf(jpg,w,h){const e=s=>Uint8Array.from(s,c=>c.charCodeAt(0)&255),out=[],off=[];let n=0;const put=b=>{out.push(b);n+=b.length},obj=(i,s,b)=>{off[i]=n;put(e(`${i} 0 obj\n${s}\n`));if(b){put(e('stream\n'));put(b);put(e('\nendstream\n'))}put(e('endobj\n'))};
@@ -772,6 +788,8 @@ function loop(n){if(!F.run)return;const d=Math.min(.05,Math.max(0,(n-F.last)/100
 let root=null,o=null,step='',name='',draft={t:'',c:''},onClose=null,Q={seen:[],cur:''},V=null,talkI=0;const QMAX=3;const G=()=>o.g||0,qset=()=>A.qs[G()],qone=k=>qset().find(x=>x.k===k);// ответы для резюме лежат только в браузере ученицы (ms_cv), кнопка «Стереть» убирает их
 // уровни можно сдавать не по порядку: в резюме идут только сданные (o.have), плакат «Мой путь» только после всех трёх
 const whole=()=>!o.have||o.have.length>G(),aft=()=>whole()?'way':'quest';
+// дата на плакате: день, когда его открыли в первый раз
+const wayDay=()=>{let d=ls.get('ms_waydate');if(!/^\d{4}-\d\d-\d\d$/.test(d||'')){const n=new Date(),z=v=>String(v).padStart(2,'0');d=n.getFullYear()+'-'+z(n.getMonth()+1)+'-'+z(n.getDate());ls.set('ms_waydate',d)}return d};
 const CVK='ms_cv',blank=()=>({role:-1,city:'',exp:'',when:3,contact:''});const newV=()=>{const v=blank();try{const d=JSON.parse(ls.get(CVK));if([0,1,2].includes(d.role))v.role=d.role;if([0,1,2,3].includes(d.when))v.when=d.when;[['city',40],['exp',300],['contact',60]].forEach(([k,n])=>{if(typeof d[k]==='string')v[k]=d[k].slice(0,n)})}catch(e){}return v};const keepV=()=>ls.set(CVK,JSON.stringify(V));const cvOk=()=>V.role>=0&&V.city.trim()&&V.contact.trim();const afterCv=()=>{if(G()===2){talkI=0;show('talk')}else show('quest')};
 const wipe=()=>{ls.del(CVK);V=blank();show('cvask',true);const p=$('#mnW');p.textContent=L().wiped;p.hidden=false};
 const $=s=>root.querySelector(s);
@@ -803,7 +821,7 @@ const S={
   on('mnEd',()=>show('cvask'));on('mnWipe',wipe);on('mnGo',afterCv);
   if(two){const b=document.createElement('div');b.className='mn-more';b.innerHTML=`<p>${t.moreT}</p>`;const s=$('#mnNow');s.before(b);b.append(s);b.insertAdjacentHTML('beforeend',btn('mnL3',t.goL3,'g'));b.after($('#mnOk'));on('mnL3',()=>{const f=o.next;Mentor.close();if(f)f()})}},
  // 3 уровень: после резюме тренировка собеседования, последним плакат
- way(){const t=L();say('way');const one=()=>NastPapers.way(wp()),wp=()=>({lang:o.lang,man:M(),name:name||'…',levels:o.levels[o.lang].map(lvN)});let c=null;
+ way(){const t=L();say('way');const one=()=>NastPapers.way(wp()),wp=()=>({lang:o.lang,man:M(),name:name||'…',levels:o.levels[o.lang].map(lvN),date:wayDay(),nums:o.nums});let c=null;
   paper('mn-way',t.wayAlt,()=>c=one(),name+o.levels[o.lang].join(''),[['mnSave',t.waySave,'',()=>({link:{k:'way',...wp()},data:bin(c.toDataURL('image/jpeg',.92)),filename:o.lang==='uz'?'mening-yolim.jpg':'moy-put.jpg'})]],t.fileOk,btn('mnGo',t.cont,'g'));
   on('mnGo',()=>show('quest'))},
  talk(){const t=L(),n=t.talk.length,q=t.talk[talkI];if(!talkI)say('talk');else $('.mn-say').innerHTML=`<b>${t.tip}</b> ${esc(q[1])}`;
