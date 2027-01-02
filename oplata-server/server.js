@@ -27,7 +27,7 @@ const SITE = E.SITE || 'https://kasbpro.uz';
 const PRICE = +E.PRICE || 30000;
 const TRIAL_PRICE = +E.TRIAL_PRICE || 1000; // пробная оплата самого Раиля со страницы /admin
 const PAY_URL = 'https://my.click.uz/services/pay';
-const MAX_DEV = 5;
+const MAX_DEV = 3; // телефон, компьютер и запас; другой браузер на том же телефоне тоже считается устройством
 const DAY = 864e5;
 const READY = !!(SERVICE_ID && MERCHANT_ID && SECRET);
 
@@ -59,6 +59,7 @@ function apply(ev) {
     case 'code': db.codes.set(ev.code, { code: ev.code, app: ev.app, src: ev.src, note: ev.note || '', at: ev.at, devs: ev.dev ? [ev.dev] : [], off: false });
       if (ev.src === 'gift' && ev.dev) db.gifts.set(ev.app + ' ' + ev.dev, ev.code); break;
     case 'dev': { const c = db.codes.get(ev.code); if (c && !c.devs.includes(ev.dev)) c.devs.push(ev.dev); break; }
+    case 'free': { const c = db.codes.get(ev.code); if (c) c.devs = []; break; }
     case 'off': { const c = db.codes.get(ev.code); if (c) c.off = !!ev.off; break; }
   }
 }
@@ -185,10 +186,11 @@ function adminApi(name, b) {
     const pays = [...db.trans.values()].filter(t => t.state !== 'prepared').slice(-300).reverse().map(t => { const o = db.orders.get(t.order) || {}; return { at: t.paidAt || t.at, doc: t.doc, state: t.state, order: t.order, app: o.app, amount: o.amount, trial: o.trial, code: t.state === 'paid' ? o.code : '' }; });
     const all = [...db.codes.values()];
     const sum = [...db.trans.values()].filter(t => t.state === 'paid').reduce((a, t) => a + (db.orders.get(t.order) || { amount: 0 }).amount, 0);
-    return [200, { ready: READY, service: SERVICE_ID, price: PRICE, trialPrice: TRIAL_PRICE, apps: APPS, sum, paid: pays.filter(x => x.state === 'paid').length, gifts: all.filter(c => c.src === 'gift').length, pays,
+    return [200, { ready: READY, service: SERVICE_ID, maxDev: MAX_DEV, price: PRICE, trialPrice: TRIAL_PRICE, apps: APPS, sum, paid: pays.filter(x => x.state === 'paid').length, gifts: all.filter(c => c.src === 'gift').length, pays,
       codes: all.slice(-300).reverse().map(c => ({ code: c.code, app: c.app, src: c.src, note: c.note || '', at: c.at, devs: c.devs.length, off: c.off })) }];
   }
   if (name === 'off') { const code = normCode(b.code); if (!db.codes.has(code)) return [404, { error: 'code' }]; write({ ev: 'off', code, off: !!b.off }); return [200, { ok: 1 }]; }
+  if (name === 'free') { const code = normCode(b.code); if (!db.codes.has(code)) return [404, { error: 'code' }]; write({ ev: 'free', code }); return [200, { ok: 1 }]; } // забыть устройства: честный покупатель сменил телефон
   if (name === 'issue') { if (!APPS.includes(b.app)) return [400, { error: 'app' }]; const code = newCode(); write({ ev: 'code', code, app: b.app, src: 'hand', note: String(b.note || '').slice(0, 80) }); return [200, { code }]; }
   if (name === 'trial') { if (!READY) return [503, { error: 'setup' }]; if (!APPS.includes(b.app)) return [400, { error: 'app' }]; return [200, { url: payUrl(makeOrder(b.app, true)) }]; }
   return [404, { error: 'path' }];

@@ -70,7 +70,7 @@
   // раз в неделю сверяем код: после возврата денег доступ закрывается. Нет связи — ничего не меняем.
   (function(){
     var c=code();if(!c||c==='gift'||Date.now()-(+get('kp_chk_'+app)||0)<7*864e5)return;
-    call('open',{code:c}).then(function(){set('kp_chk_'+app,Date.now())}).catch(function(e){if(e.known&&(e.message==='off'||e.message==='code'||e.message==='devices')){save(app,'');location.reload()}});
+    call('open',{code:c}).then(function(){set('kp_chk_'+app,Date.now())}).catch(function(e){if(e.known&&(e.message==='off'||e.message==='code'||e.message==='devices')){save(app,'');set('kp_why_'+app,e.message);location.reload()}});
   })();
 
   // ---------- тексты ----------
@@ -81,16 +81,16 @@
     title:'Все уровни этой профессии',li:['Все уроки, тесты и экзамены следующих уровней','Свидетельство Kasb Pro за каждый сданный уровень','Платите один раз, доступ без срока'],price:PRICE+' сум',once:'один раз, не подписка',
     pay:'Оплатить через Click',paying:'Открываю Click…',have:'У меня уже есть код',codeL:'Код доступа',codeB:'Открыть',help:'Вопрос по оплате? Напишите в',
     wait:'Проверяю оплату…',waitP:'Click подтверждает платёж, обычно это меньше минуты. Страницу можно закрыть: уровни откроются, когда вы вернётесь сюда.',again:'Проверить ещё раз',notYet:'Подтверждения пока нет. Если вы оплатили, подождите пару минут и проверьте ещё раз. Второй раз платить не нужно.',drop:'Я не оплачивал(а), вернуться к оплате',
-    okT:'Готово, все уровни открыты!',okP:'Сохраните этот код. По нему курс откроется и на другом телефоне.',giftT:'Вам подарок: все уровни открыты!',giftP:'Вы сдали экзамен до запуска платных уровней, поэтому для вас эта профессия бесплатна. Сохраните код, с ним курс откроется и на другом телефоне.',copy:'Скопировать код',copied:'Скопировано',go:'К урокам',mine:'Код доступа к курсу:',close:'Закрыть',
-    e:{code:'Такого кода нет. Проверьте буквы и цифры.',off:'Этот код закрыт. Напишите нам, разберёмся.',devices:'Код уже открыт на 5 телефонах. Напишите нам, поможем.',slow:'Слишком много попыток. Подождите минуту.',setup:'Оплата пока не подключена. Попробуйте позже.',other:'Код от другой профессии, там курс тоже открыт.',net:'Нет связи. Проверьте интернет и попробуйте ещё раз.'}
+    okT:'Готово, все уровни открыты!',okP:'Сохраните этот код. Он личный и открывает курс на 3 устройствах, например на телефоне и компьютере.',giftT:'Вам подарок: все уровни открыты!',giftP:'Вы сдали экзамен до запуска платных уровней, поэтому для вас эта профессия бесплатна. Сохраните код: он личный и открывает курс на 3 устройствах.',copy:'Скопировать код',copied:'Скопировано',go:'К урокам',mine:'Код доступа к курсу:',close:'Закрыть',
+    e:{code:'Такого кода нет. Проверьте буквы и цифры.',off:'Этот код закрыт. Напишите в бот @kasbpro_uz_bot, разберёмся.',devices:'Этот код уже открыт на 3 устройствах, больше нельзя. Если код ваш и вы сменили телефон, напишите в бот @kasbpro_uz_bot и укажите код, мы поможем.',slow:'Слишком много попыток. Подождите минуту.',setup:'Оплата пока не подключена. Попробуйте позже.',other:'Код от другой профессии, там курс тоже открыт.',net:'Нет связи. Проверьте интернет и попробуйте ещё раз.'}
   },uz:{
     card:'Keyingi darajalar',cardP:'Bitta to\'lov shu kasbning barcha darajalarini ochadi. Birinchi daraja bepul qoladi.',cardB:PRICE+' so\'mga ochish',
     tgP:'Keyingi darajalar kasbpro.uz saytida o\'tiladi. O\'tgan darslaringiz ham ko\'chiriladi.',tgB:'Saytda davom etish',
     title:'Shu kasbning barcha darajalari',li:['Keyingi darajalarning barcha darslari, testlari va imtihonlari','Har bir topshirilgan daraja uchun Kasb Pro guvohnomasi','Bir marta to\'laysiz, muddati cheklanmagan'],price:PRICE+' so\'m',once:'bir marta, obuna emas',
     pay:'Click orqali to\'lash',paying:'Click ochilmoqda…',have:'Menda kod bor',codeL:'Kirish kodi',codeB:'Ochish',help:'To\'lov bo\'yicha savol bormi? Yozing:',
     wait:'To\'lov tekshirilmoqda…',waitP:'Click to\'lovni tasdiqlayapti, odatda bu bir daqiqadan kam. Sahifani yopsangiz ham bo\'ladi: qaytib kelganingizda darajalar ochiladi.',again:'Yana tekshirish',notYet:'Hozircha tasdiq yo\'q. To\'lagan bo\'lsangiz, bir-ikki daqiqa kutib, yana tekshiring. Ikkinchi marta to\'lash shart emas.',drop:'Men to\'lamadim, to\'lovga qaytish',
-    okT:'Tayyor, barcha darajalar ochildi!',okP:'Bu kodni saqlab qo\'ying. U bilan kurs boshqa telefonda ham ochiladi.',giftT:'Sizga sovg\'a: barcha darajalar ochildi!',giftP:'Siz imtihonni pullik darajalar ishga tushishidan oldin topshirgansiz, shuning uchun bu kasb siz uchun bepul. Kodni saqlab qo\'ying, u bilan kurs boshqa telefonda ham ochiladi.',copy:'Kodni nusxalash',copied:'Nusxalandi',go:'Darslarga',mine:'Kursga kirish kodi:',close:'Yopish',
-    e:{code:'Bunday kod yo\'q. Harf va raqamlarni tekshiring.',off:'Bu kod yopilgan. Bizga yozing, yordam beramiz.',devices:'Kod 5 ta telefonda ochilgan. Bizga yozing, yordam beramiz.',slow:'Urinishlar juda ko\'p. Bir daqiqa kuting.',setup:'To\'lov hali ulanmagan. Keyinroq urinib ko\'ring.',other:'Bu boshqa kasbning kodi, u yerda ham kurs ochildi.',net:'Aloqa yo\'q. Internetni tekshirib, yana urinib ko\'ring.'}
+    okT:'Tayyor, barcha darajalar ochildi!',okP:'Bu kodni saqlab qo\'ying. U shaxsiy, kursni 3 ta qurilmada ochadi, masalan, telefon va kompyuterda.',giftT:'Sizga sovg\'a: barcha darajalar ochildi!',giftP:'Siz imtihonni pullik darajalar ishga tushishidan oldin topshirgansiz, shuning uchun bu kasb siz uchun bepul. Kodni saqlab qo\'ying: u shaxsiy va kursni 3 ta qurilmada ochadi.',copy:'Kodni nusxalash',copied:'Nusxalandi',go:'Darslarga',mine:'Kursga kirish kodi:',close:'Yopish',
+    e:{code:'Bunday kod yo\'q. Harf va raqamlarni tekshiring.',off:'Bu kod yopilgan. @kasbpro_uz_bot botiga yozing, yordam beramiz.',devices:'Bu kod allaqachon 3 ta qurilmada ochilgan, ortiq mumkin emas. Kod sizniki bo\'lsa va telefoningizni almashtirgan bo\'lsangiz, @kasbpro_uz_bot botiga yozing va kodni ko\'rsating, yordam beramiz.',slow:'Urinishlar juda ko\'p. Bir daqiqa kuting.',setup:'To\'lov hali ulanmagan. Keyinroq urinib ko\'ring.',other:'Bu boshqa kasbning kodi, u yerda ham kurs ochildi.',net:'Aloqa yo\'q. Internetni tekshirib, yana urinib ko\'ring.'}
   }};
   function L(){return T[uz()?'uz':'ru']}
   function err(e){var x=L().e;return e&&e.known?(x[e.message]||x.net):x.net}
@@ -138,7 +138,7 @@
     };
     $('#khave').onclick=enter;
   }
-  function enter(){
+  function enter(why){
     var t=L();
     win('<h2>'+t.have+'</h2><label for="kin">'+t.codeL+'</label><input id="kin" maxlength="16" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="KP-XXXX-XXXX"><p class="er" id="ker" role="alert" hidden></p><button class="btn" id="kgo" type="button">'+t.codeB+'</button><p class="s">'+t.help+' '+BOT+'</p>',t.have);
     var f=function(){
@@ -146,6 +146,7 @@
       call('open',{code:$('#kin').value}).then(function(r){save(r.app,r.code);if(r.app===app)location.reload();else{var e=new Error('other');e.known=true;throw e}})
         .catch(function(e){b.disabled=false;$('#ker').textContent=err(e);$('#ker').hidden=false});
     };
+    if(typeof why==='string'&&t.e[why]){$('#ker').textContent=t.e[why];$('#ker').hidden=false}
     $('#kgo').onclick=f;$('#kin').onkeydown=function(e){if(e.key==='Enter')f()};$('#kin').focus();
   }
   function done(isGift){
@@ -203,7 +204,9 @@
     var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
     var root=document.getElementById('app');if(root)new MutationObserver(paint).observe(root,{childList:true});
     paint();
-    if(get('kp_new_'+app)){del('kp_new_'+app);done(false)}
+    var why=get('kp_why_'+app);del('kp_why_'+app);
+    if(why&&!code())enter(why); // доступ закрылся сам: объясняем, почему
+    else if(get('kp_new_'+app)){del('kp_new_'+app);done(false)}
     else if(back&&!code())waiting();
     else if(!code())check(0,false); // оплатили и закрыли страницу раньше: тихо проверяем
     if(gift){var n=0,w=setInterval(function(){if(/^KP-/.test(code())){clearInterval(w);done(true)}else if(++n>20)clearInterval(w)},500)}
