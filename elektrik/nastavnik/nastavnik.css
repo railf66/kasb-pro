@@ -6,7 +6,7 @@
 .mn-ib{min-width:44px;height:44px;border:0;border-radius:12px;background:rgba(120,190,190,.16);color:#eef6f5;font:inherit;font-weight:600;font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0 8px}
 .mn-stage{position:relative;height:var(--mh,46dvh);overflow:hidden;transition:height .55s cubic-bezier(.3,.8,.3,1);flex:none;-webkit-mask-image:linear-gradient(#000 90%,transparent);mask-image:linear-gradient(#000 90%,transparent)}
 .mn-cv{position:absolute;top:0;max-width:none;transform-origin:50% 0;transition:transform .55s cubic-bezier(.3,.8,.3,1);pointer-events:none}
-.mn-pic{position:absolute;left:50%;top:0;height:170%;transform:translate(-50%,-6%)}
+.mn-pic{position:absolute;left:50%;top:0;height:139.64%;transform:translate(-50%,-4.04%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .mn-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:0 16px calc(22px + env(safe-area-inset-bottom));margin-top:-26px}
 .mn-box{background:#0e2f3a;border-radius:18px;padding:12px 16px 14px}.mn-say{font-size:17px;line-height:1.42;text-wrap:pretty}
 .mn-say b{font-weight:700;color:#ffd77a}
