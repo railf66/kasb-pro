@@ -8,7 +8,7 @@
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="ekzamen/voprosy.js?v=20270102y" defer></script>
-<script src="ekzamen/ekzamen.js?v=20270102y" defer></script>
+<script src="ekzamen/ekzamen.js?v=20270103e" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
 <script src="../faq/data.js?v=20261222c" defer></script>
 <script src="../faq/faq.js?v=20261222c" defer></script>
@@ -1142,7 +1142,7 @@ function trr(){const T=TU();const n=TR.list.length;const pct=TR.score/n*10;const
   $('#toList').onclick=()=>{S.tab=2;go('home')};
 }
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const TR_BUILD='20270103d';
+const TR_BUILD='20270103e';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/TR_BUILD=.([\w.-]+)/);if(!m||m[1]===TR_BUILD)return;try{if(sessionStorage.getItem('tr_rl'+location.pathname)===m[1])return;sessionStorage.setItem('tr_rl'+location.pathname,m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 function render(){({home,lesson,quiz,result,exam,examRes,trq,trr})[S.screen]();bindCommon()}

@@ -30,7 +30,7 @@ window.exam=function(){
   app.innerHTML=header(`<div class="row"><button class="back" id="back" type="button">${L.all}</button>${langSw()}</div><h1 class="ttl">${G().exT(GRADE_NUM[E.g])}</h1><p>${T().sub(KEEP,N)}</p>`)+`<main class="wrap">${E.qi===0?KRB():''}
    <div class="progress"><div class="q-top"><span>${L.qn(E.qi+1,N)}</span><span>${T().ans(a,N)}</span></div><div class="meter"><i style="width:${a/N*100}%"></i></div></div>
    <p class="q">${Q.q}</p><div class="opts">${it.ord.map(k=>`<button class="opt${it.p===k?' pick':''}" type="button" data-k="${k}" aria-pressed="${it.p===k}">${Q.o[k]}</button>`).join('')}</div>
-   <div class="ekn">${E.qi?`<button class="btn ghost" id="prev" type="button">${T().prev}</button>`:''}${last?`<button class="btn" id="end" type="button">${free?T().left(free):T().end}</button>`:`<button class="btn" id="next" type="button"${it.p===null?' disabled':''}>${T().next}</button>`}</div></main>`;
+   <div class="ekn">${E.qi?`<button class="btn ghost" id="prev" type="button">${T().prev}</button>`:''}${last?`<button class="btn" id="end" type="button"${free===1&&it.p===null?' disabled':''}>${free&&!(free===1&&it.p===null)?T().left(free):T().end}</button>`:`<button class="btn" id="next" type="button"${it.p===null?' disabled':''}>${T().next}</button>`}</div></main>`;
   $('#back').onclick=()=>go('home');
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{it.p=+b.dataset.k;render()});
   const p=$('#prev');if(p)p.onclick=()=>{E.qi--;go('exam')};
