@@ -580,6 +580,9 @@ ru:{
  lvl:l=>`Уровень «${l}»`,
  zoom:"Нажмите на свидетельство, чтобы открыть крупно",
  go:"Спасибо! Дальше",
+ certSave:"Сохранить свидетельство",
+ certOk:"Свидетельство сохранено. Ищите файл в загрузках.",
+ certNo:"Сохранить кнопкой не получилось. Нажмите на свидетельство, потом подержите на нём палец и выберите «Сохранить».",
  cardSave:"Сохранить открытку",
  cardAlt:n=>`Открытка: чаша со змеёй и имя ${n}`,
  cardNo:"Сохранить кнопкой не получилось. Нажмите на открытку, потом подержите на ней палец и выберите «Сохранить».",
@@ -657,6 +660,9 @@ uz:{
  lvl:l=>`«${l}» darajasi`,
  zoom:"Kattalashtirish uchun guvohnomani bosing",
  go:"Rahmat! Davom etamiz",
+ certSave:"Guvohnomani saqlash",
+ certOk:"Guvohnoma saqlandi. Faylni yuklamalardan toping.",
+ certNo:"Tugma bilan saqlab bo'lmadi. Guvohnomani bosing, keyin uni barmog'ingiz bilan bosib turing va «Saqlash»ni tanlang.",
  cardSave:"Otkritkani saqlash",
  cardAlt:n=>`Otkritka: ilonli kosa va ${n} ismi`,
  cardNo:"Tugma bilan saqlab bo'lmadi. Otkritkani bosing, keyin uni barmog'ingiz bilan bosib turing va «Saqlash»ni tanlang.",
@@ -805,8 +811,10 @@ const S={
   const i=$('#mnName');i.oninput=()=>{name=i.value};i.onkeydown=e=>{if(e.key==='Enter')$('#mnGo').click()};
   on('mnGo',()=>{const v=i.value.trim().replace(/\s+/g,' ');if(!v){$('#mnE').hidden=false;i.focus();return}name=v;ls.set(o.nameKey,v);ls.set('ms_who',who);i.blur();show('cert')})},
  cert(){const t=L();say('cert',name.split(' ')[0]+'!');const c=o.cert(name,M());const u=c.toDataURL('image/png');
-  body(`<button type="button" class="mn-cert" id="mnC" aria-label="${t.zoom}"><img src="${u}" alt=""></button><p class="mn-cap">${esc(t.lvl(lvN(o.level[o.lang])))}. ${t.zoom}</p>`+btn('mnGo',t.go));
-  on('mnC',()=>o.openCert(name,M()));on('mnGo',()=>show(G()?cvOk()?'cv':'cvask':'card'))},
+  body(`<button type="button" class="mn-cert" id="mnC" aria-label="${t.zoom}"><img src="${u}" alt=""></button><p class="mn-cap">${esc(t.lvl(lvN(o.level[o.lang])))}. ${t.zoom}</p>`+btn('mnSave',t.certSave)+`<p class="mn-cap" id="mnOk" role="status" hidden></p>`+btn('mnGo',t.go,'g'));
+  const r=root,lang=o.lang,save=()=>{if(TG()){o.openCert(name,M());return}const b=$('#mnSave'),note=x=>{if(root!==r||step!=='cert'||o.lang!==lang)return;b.disabled=false;const p=$('#mnOk');p.textContent=x;p.hidden=!x};b.disabled=true;
+    saveFile({data:bin(c.toDataURL('image/jpeg',.95)),filename:certFile(lang,G()+1)}).then(()=>note(t.certOk),()=>note(t.certNo))};
+  on('mnSave',save);on('mnC',()=>o.openCert(name,M()));on('mnGo',()=>show(G()?cvOk()?'cv':'cvask':'card'))},
  // 2 уровень: резюме; 3 уровень: то же резюме, дополненное первой помощью
  cvask(){const t=L();say('cvask');const seg=(id,q,list,v)=>`<fieldset class="mn-seg" id="${id}"><legend>${q}</legend>${list.map((x,i)=>`<button type="button" data-v="${i}" aria-pressed="${i===v}">${x}</button>`).join('')}</fieldset>`;
   const fld=(id,q,v,max,ph='')=>`<label class="mn-fld"><span>${q}</span><input type="text" id="${id}" maxlength="${max}" placeholder="${ph}" value="${esc(v)}" autocomplete="off"></label>`;
@@ -853,6 +861,7 @@ const S={
 };
 // сохранить файл. В Telegram скачать нельзя: открываем sohranit.html в обычном браузере, данные идут после # и на сервер не попадают
 function bin(u){return new Blob([bytes(u)],{type:'image/jpeg'})}
+const certFile=(l,g)=>(l==='uz'?'guvohnoma-hamshira-pro-':'svidetelstvo-medsestra-pro-')+g+'.jpg';
 function paper(cls,alt,make,text,saves,ok,rest,top=''){const t=L(),r=root,st=step,lang=o.lang;let u='';const here=()=>root===r&&step===st&&o.lang===lang;
   body((top?`<p class="mn-cap">${top}</p>`:'')+`<button type="button" class="mn-card ${cls}" id="mnC" aria-label="${esc(alt)}"><img alt=""></button>`+saves.map(x=>btn(x[0],x[1],x[2])).join('')+`<p class="mn-cap" id="mnOk" role="status" hidden></p>`+rest);
   const paint=()=>{if(!here())return;u=make().toDataURL('image/jpeg',.92);$('#mnC').firstChild.src=u};paint();NastCard.fonts(text,'Резюме Опыт Мой путь Mening yo\'lim Kasb Pro 0123').then(paint);
@@ -879,7 +888,7 @@ const Mentor=window.Mentor={
   F.el=null;F.G=null;F.o=0;F.t=0;faceInit($('.mn-stage')).then(()=>{if(root!==r)return;if(F.G)F.m=0;F.goal=0;F.run=true;F.last=performance.now();requestAnimationFrame(loop);
    setTimeout(()=>{if(root===r)F.goal=1},reduce?0:700);setTimeout(()=>{if(root!==r)return;$('.mn-main').style.visibility='';show(first)},F.G&&!reduce?2100:200)})},
  close(){if(!root)return;hush();const r=root;root=null;step='';F.goal=0;r.classList.remove('on');setTimeout(()=>{F.run=!!root;r.remove()},400);document.body.style.overflow='';document.body.classList.remove('mn-on');const gl=F.G&&F.G.gl;if(gl)setTimeout(()=>{const x=gl.getExtension('WEBGL_lose_context');if(x)x.loseContext()},500);V=null;if(onClose)onClose()},
- zoom(u,lang,cap){const b=document.createElement('div');b.className='mn-lb';b.innerHTML=`<button type="button" class="mn-ib" aria-label="${T[lang].close}">✕</button><img src="${u}" alt=""><p>${cap}</p>`;b.onclick=e=>{if(e.target.tagName!=='IMG')b.remove()};document.body.appendChild(b);b.querySelector('button').focus()},
+ zoom(u,lang,cap){const b=document.createElement('div');b.className='mn-lb';b.innerHTML=`<button type="button" class="mn-ib" aria-label="${T[lang].close}">✕</button><img src="${u}" alt=""><p>${cap}</p>`;b.onclick=e=>{if(e.target.tagName!=='IMG')b.remove()};document.body.appendChild(b);b.querySelector('button').focus();return b},
  dbg:F,isOpen:()=>!!root
 };
 addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('.kc-bg'))return;const b=document.querySelector('.mn-lb');if(b)b.remove();else if(root)Mentor.close()});
