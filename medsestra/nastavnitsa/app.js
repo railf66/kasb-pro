@@ -19,8 +19,8 @@ function cert(g,man){let x=null;const K=window.KasbCert,real=K.open,keep=grades;
   const sub=s=>s.replace('прошёл(ла)',man?'прошёл':'прошла');
   if(x.did)x.did.ru=sub(x.did.ru);if(x.shareText)x.shareText.ru=sub(x.shareText.ru);
   if(man){for(const k of['did','shareText'])if(x[k])x[k].ru=x[k].ru.replace('Младшая медсестра','Младший медбрат');if(x.note)x.note.ru=x.note.ru.replace('Работать медсестрой','Работать медбратом')}
-  // два СанПиНа: действуют ли сейчас, не подтверждено, наставница их не называет
-  x.sources={ru:x.sources.ru.filter(s=>!/0342|0317/.test(s)),uz:x.sources.uz.filter(s=>!/0342|0317/.test(s))};
+  // № 0342-17: действует ли сейчас, не подтверждено, в свидетельстве его не называем. № 0317-15 действует
+  x.sources={ru:x.sources.ru.filter(s=>!/0342/.test(s)),uz:x.sources.uz.filter(s=>!/0342/.test(s))};
   x.lang=lang==='uz'?'uz':'ru';return x}
 function meet(g){if(!window.KasbCert||Mentor.isOpen())return;
   const names=l=>GRADE_NUM.map((_,i)=>gname(i,l)),next=byLv(2)[0];

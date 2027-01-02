@@ -65,8 +65,8 @@ window.NAST_DATA={
    "uz": "Endi ish suhbatiga tayyorlanamiz. Avval o'zingiz ovoz chiqarib javob bering, keyin mening namunamni ko'ring."
   },
   "a1": {
-   "ru": "Если ткань позволяет, стирайте при 60 градусах не меньше 10 минут. Сильно испачканную форму стирайте отдельно, машину не набивайте. На каждую смену надевайте чистую.",
-   "uz": "Matosi ko'tarsa, 60 °C da kamida 10 daqiqa yuving. Juda kir kiyimni alohida yuving, mashinani to'ldirib yubormang. Har smenaga toza kiyim kiying."
+   "ru": "Нет. По правилам Узбекистана рабочую форму стирает клиника, дома её стирать запрещено. Грязную сдайте там, где скажет дежурная медсестра, на смену наденьте чистую. В форме не выходите на улицу, а свою одежду держите в другом шкафу.",
+   "uz": "Yo'q. O'zbekiston qoidalariga ko'ra ish kiyimini klinika yuvadi, uyda yuvish taqiqlangan. Kirini navbatchi hamshira aytgan joyga topshiring, smenaga toza kiyim kiying. Ish kiyimida ko'chaga chiqmang, o'z kiyimingizni boshqa shkafda saqlang."
   },
   "a2": {
    "ru": "Пока болеете, на смену не выходите и сообщите дежурной медсестре. Центр CDC в США советует вернуться, когда прошло хотя бы 3 дня от начала болезни, сутки нет температуры без жаропонижающих и вам лучше. До конца 7-го дня болезни носите маску. В вашей клинике срок может быть другим.",
@@ -130,12 +130,12 @@ window.NAST_DATA={
    {
     "k": "a1",
     "q": {
-     "ru": "Как стирать рабочую форму дома?",
-     "uz": "Ish kiyimini uyda qanday yuvish kerak?"
+     "ru": "Можно ли стирать рабочую форму дома?",
+     "uz": "Ish kiyimini uyda yuvsam bo'ladimi?"
     },
     "s": {
-     "ru": "NHS England",
-     "uz": "NHS England"
+     "ru": "СанПиН Узбекистана № 0317-15",
+     "uz": "O'zbekiston SanPiN № 0317-15"
     }
    },
    {
