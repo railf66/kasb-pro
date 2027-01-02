@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.KASB_HUB="../"</script>
+<script src="../oplata.js?v=1"></script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
@@ -549,7 +550,7 @@ const SOURCES={
 // UI for Бухгалтер Pro (Buxgalter Pro). Needs LESSONS, GRADES, SOURCES from lessons.js.
 // Levels are ETKS-style grades 2..5 (радиомеханик по ремонту радиоэлектронного оборудования). After all lessons of a grade: exam (2 random questions per lesson, pass ceil(n*0.8)) -> medal.
 // Passed grades unlock the unofficial Kasb Pro certificate (shared ../certificate.js, window.KasbCert).
-const PAYWALL=false; // true = grades above the first need payment
+const PAYWALL=!!(window.KasbPay&&window.KasbPay.on); // true = grades above the first need payment
 const UI={
 ru:{brand:'Бухгалтер Pro',tag:'Первичка, проводки, зарплата, НДС, отчёты · 15 уроков',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
  gr:n=>`Уровень ${n} · ${gname(n,'ru')}`,free:'Бесплатно',pro:'Pro',locked:'Закрыто',done:'Пройдено',
@@ -618,7 +619,7 @@ function srcBlock(){const ru=lang==='ru';
 const GN={ru:['Помощник бухгалтера','Бухгалтер','Главный бухгалтер'],uz:['Buxgalter yordamchisi','Buxgalter','Bosh buxgalter']};
 const gname=(n,l)=>GN[l||lang][(+n)-1];
 const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
-const isPaid=x=>PAYWALL&&x.lv>0;
+const isPaid=x=>PAYWALL&&x.lv>0&&!window.KasbPay.has();
 function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
 const need=n=>Math.ceil(n*0.75);
 const needEx=n=>Math.ceil(n*0.8);
@@ -649,7 +650,7 @@ function home(){
       const cls=isDone?'done open':open?'open':'locked';
       const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
       const sub=!open&&!isDone&&isPaid(x)?L.paid:tr(x.s);
-      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}"${isPaid(x)?' data-pay':''}>`;
       h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
     });
     const can=lvDone(lv),passed=grades.has(lv),n=byLv(lv).length*2;

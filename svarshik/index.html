@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.KASB_HUB="../"</script>
+<script src="../oplata.js?v=1"></script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
@@ -495,7 +496,7 @@ const GCFG={
   uz:['ETKS (YaTMS), 2-son, «Payvandlash ishlari» bo\'limi: «Elektrgazpayvandchi», «Qo\'lda payvandlovchi elektrpayvandchi», 2–5 razryadlar','OʻzMSt 641:2025 Mashgʻulotlar milliy klassifikatori (MMK-2025): «Elektr-gaz payvandchi», kodi 72122003, 3–6-razryadlar; kursning 2-razryadi — Kasb Pro tayyorlov bosqichi','Vazirlar Mahkamasining 2020-yil 20-oktyabrdagi 649-son qarori: Yong\'in xavfsizligi qoidalari (olovli va payvandlash ishlari)','O\'zbekiston Respublikasining «Mehnatni muhofaza qilish to\'g\'risida»gi Qonuni, 2016-yil 22-sentyabrdagi O\'RQ-410','GOST 5264-80 «Qo\'lda yoyli payvandlash. Payvand birikmalar»','GOST 14771-76 «Himoya gazida yoyli payvandlash. Payvand birikmalar»','GOST 9466-75 «Qo\'lda yoyli payvandlash uchun qoplamali metall elektrodlar»','GOST 12.3.003-86 «MXST. Elektr payvandlash ishlari. Xavfsizlik talablari»']}};
 
 // UI (grades layer: src/grades.js). UI for Сварщик Pro. Needs LESSONS from lessons.js.
-const PAYWALL=false; // true = intermediate and advanced levels need payment
+const PAYWALL=!!(window.KasbPay&&window.KasbPay.on); // true = intermediate and advanced levels need payment
 const UI={
 ru:{brand:'Сварщик Pro',tag:'Сварка с нуля · 13 уроков со схемами',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
  lv:['Начальный','Средний','Продвинутый'],free:'Бесплатно',pro:'Pro',lockedHint:'Пройдите предыдущий урок',locked:'Закрыто',done:'Пройдено',
@@ -539,7 +540,7 @@ const tr=o=>o&&(o[lang]??o.ru);
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
 
 const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
-const isPaid=x=>PAYWALL&&x.lv>0;
+const isPaid=x=>PAYWALL&&x.lv>0&&!window.KasbPay.has();
 function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
 const need=n=>Math.ceil(n*0.75);
 
@@ -570,7 +571,7 @@ function home(){
       const cls=isDone?'done open':open?'open':'locked';
       const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
       const sub=!open&&!isDone?(isPaid(x)?L.paid:tr(x.s)):tr(x.s);
-      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}"${isPaid(x)?' data-pay':''}>`;
       h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
     });
     h+='</div>'+examBtn(lv)+'</section>';

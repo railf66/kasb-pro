@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.KASB_HUB="../"</script>
+<script src="../oplata.js?v=1"></script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
@@ -575,7 +576,7 @@ LESSONS.push(
 );
 
 // UI for Электрик Pro. Needs LESSONS from lessons.js.
-const PAYWALL=false; // true = grades from the 3rd up need payment (2nd grade stays free)
+const PAYWALL=!!(window.KasbPay&&window.KasbPay.on); // true = grades from the 3rd up need payment (2nd grade stays free)
 // Lessons grouped by grade (разряд) per ЕТКС «Электромонтёр по ремонту и обслуживанию электрооборудования»: index 0 = 2-й разряд … 4 = 6-й разряд
 const GRADE_ORDER=[['b1','b2','n1','n2','b3','b4'],['b5','m1','n3','m4','m2','n4'],['m3','a1','a4','n5'],['a2','a3','n6','n7'],['n8','n9','n10']];
 const GRADE_NUM=['2','3','4','5','6'];
@@ -617,7 +618,7 @@ const tr=o=>o&&(o[lang]??o.ru);
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
 
 const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
-const isPaid=x=>PAYWALL&&x.lv>0;
+const isPaid=x=>PAYWALL&&x.lv>0&&!window.KasbPay.has();
 let grades=new Set(store.get('grades',[]));
 const gradeDone=g=>byLv(g).every(x=>done.has(x.id));
 const topGrade=()=>{let t=-1;grades.forEach(g=>{if(g>t)t=g});return t};
@@ -675,7 +676,7 @@ function home(){
       const cls=isDone?'done open':open?'open':'locked';
       const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
       const sub=!open&&!isDone?(isPaid(x)?L.paid:tr(x.s)):tr(x.s);
-      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}"${isPaid(x)?' data-pay':''}>`;
       h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
     });
     h+='</div>';

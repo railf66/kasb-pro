@@ -1,0 +1,29 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Kasb Pro: оплаты</title>
+<style>:root{--bg:#f3f5f7;--card:#fff;--fg:#14212b;--mut:#5b6876;--line:#dfe5ea;--acc:#123047;--ok:#15803d;--bad:#b42318}
+@media (prefers-color-scheme:dark){:root{--bg:#0d141a;--card:#17212a;--fg:#e7edf3;--mut:#9aa8b5;--line:#2a3743;--acc:#4cc3e4;--ok:#4ade80;--bad:#ff8a7a}}
+*{box-sizing:border-box}body{margin:0;padding:14px;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;max-width:720px;margin:0 auto}h1{font-size:20px;margin:4px 0 12px}h2{font-size:17px;margin:22px 0 8px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}.r{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.m{color:var(--mut);font-size:14px}b.k{font-family:ui-monospace,monospace;font-size:16px}
+button,input,select{font:inherit;border-radius:10px;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--fg)}button{cursor:pointer;font-weight:600}button.p{background:var(--acc);color:var(--card);border-color:var(--acc)}input,select{width:100%;margin:6px 0}.ok{color:var(--ok)}.bad{color:var(--bad);font-weight:600}</style></head><body>
+<h1>Kasb Pro: оплаты</h1><div id="a"></div>
+<script>
+// ключ хранится только в этом браузере, в адрес страницы не попадает
+var K='kpo_admin',A=document.getElementById('a'),D=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function call(n,b){return fetch('/admin/'+n,{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Key':localStorage.getItem(K)||''},body:JSON.stringify(b||{})}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})})}
+function when(t){return new Date(t).toLocaleString('ru-RU',{timeZone:'Asia/Tashkent',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+function sum(n){return Number(n||0).toLocaleString('ru-RU')+' сум'}
+function login(msg){A.innerHTML='<div class="c"><p>'+esc(msg||'Вставьте ключ страницы. Его показала установка на сервере.')+'</p><input id="k" type="password" autocomplete="off"><button class="p" id="go">Войти</button></div>';document.getElementById('go').onclick=function(){localStorage.setItem(K,document.getElementById('k').value.trim());load()}}
+var SRC={click:'оплачен',gift:'подарок',hand:'выдан вручную'},ST={paid:'<span class="ok">оплачен</span>',cancelled:'отменён',double:'<span class="bad">оплачен дважды: верните деньги</span>'};
+function draw(){var q=(document.getElementById('q')||{}).value||'',f=function(o){return !q||JSON.stringify(o).toLowerCase().indexOf(q.toLowerCase())>=0};
+ document.getElementById('l').innerHTML='<h2>Платежи</h2>'+(D.pays.filter(f).map(function(p){return '<div class="c"><div class="r"><b>'+esc(p.app)+(p.trial?' (проба)':'')+'</b><span>'+sum(p.amount)+'</span></div><div class="m">'+when(p.at)+' · номер в Click '+esc(p.doc||'нет')+' · заказ '+esc(p.order)+'</div><div>'+(ST[p.state]||'')+(p.code?' · <b class="k">'+esc(p.code)+'</b>':'')+'</div></div>'}).join('')||'<p class="m">Пока нет</p>')+
+ '<h2>Коды доступа</h2>'+(D.codes.filter(f).map(function(c){return '<div class="c"><div class="r"><b class="k">'+esc(c.code)+'</b><button data-c="'+esc(c.code)+'" data-o="'+(c.off?0:1)+'">'+(c.off?'Открыть снова':'Закрыть доступ')+'</button></div><div class="m">'+esc(c.app)+' · '+SRC[c.src]+(c.note?': '+esc(c.note):'')+' · '+when(c.at)+' · телефонов: '+c.devs+' из 5'+(c.off?' · <span class="bad">закрыт</span>':'')+'</div></div>'}).join('')||'<p class="m">Пока нет</p>');
+ document.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(!b.dataset.y&&b.dataset.o==='1'){b.dataset.y=1;b.textContent='Точно закрыть?';return}call('off',{code:b.dataset.c,off:b.dataset.o==='1'}).then(load)}})}
+function load(){call('list').then(function(d){D=d;var opt=d.apps.map(function(a){return '<option>'+esc(a)+'</option>'}).join('');
+ A.innerHTML='<div class="c"><div class="r"><span>Оплачено: <b>'+d.paid+'</b></span><span><b>'+sum(d.sum)+'</b></span></div><div class="m">Подарков: '+d.gifts+' · цена '+sum(d.price)+' · '+(d.ready?'<span class="ok">Click подключён, сервис '+esc(d.service)+'</span>':'<span class="bad">ключи Click ещё не вписаны</span>')+'</div></div>'+
+ '<details class="c"><summary><b>Выдать код или проверить оплату</b></summary><select id="ap">'+opt+'</select><input id="nt" placeholder="Для себя: кому или за что (необязательно)" maxlength="80"><div class="r"><button id="is">Выдать код бесплатно</button><button id="tr">Пробная оплата '+sum(d.trialPrice)+'</button></div><p id="o"></p></details><input id="q" placeholder="Поиск: номер из Click, код, профессия"><div id="l"></div>';
+ document.getElementById('q').oninput=draw;
+ document.getElementById('is').onclick=function(){call('issue',{app:document.getElementById('ap').value,note:document.getElementById('nt').value}).then(function(r){var c=r.code;return call('list').then(function(d){D=d;draw();document.getElementById('o').innerHTML='Код: <b class="k">'+esc(c)+'</b>'})})};
+ document.getElementById('tr').onclick=function(){call('trial',{app:document.getElementById('ap').value}).then(function(r){location.href=r.url}).catch(function(){document.getElementById('o').textContent='Сначала впишите ключи Click на сервере.'})};
+ draw()}).catch(function(e){localStorage.removeItem(K);login(e.message==='key'?'Ключ не подошёл, вставьте ещё раз.':e.message==='slow'?'Слишком много попыток, подождите минуту.':'')})}
+localStorage.getItem(K)?load():login();
+</script></body></html>

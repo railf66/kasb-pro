@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.KASB_HUB="../"</script>
+<script src="../oplata.js?v=1"></script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
@@ -523,7 +524,7 @@ const GCFG={
   uz:['ETKS (YaTMS), 3-son, «Qurilish, montaj va ta\'mirlash-qurilish ishlari» bo\'limi: «Qoplovchi-plitkachi», 2–5 razryadlar','OʻzMSt 641:2025 Mashgʻulotlar milliy klassifikatori (MMK-2025): «Qoplovchi-plitkachi», kodi 71220013, 2–5-razryadlar','SNiP 3.04.01-87 «Izolyatsion va pardozlash qoplamalari» (1987-yilgi eski me\'yorlar)','GOST 13996-2019 «Keramik plitkalar. Umumiy texnik shartlar»','GOST 31357-2007 «Sement bog\'lovchili quruq qurilish aralashmalari»','Yelim, zatirka va gidroizolyatsiya ishlab chiqaruvchilarining yo\'riqnomalari','O\'zbekiston Respublikasining 221-I-son «Iste\'molchilarning huquqlarini himoya qilish to\'g\'risida»gi qonuni (26.04.1996), 19-modda']}};
 
 // UI (grades layer: src/grades.js). UI for Кафельщик Pro (Kafelchi Pro). Needs LESSONS from lessons.js.
-const PAYWALL=false; // true = intermediate and advanced levels need payment
+const PAYWALL=!!(window.KasbPay&&window.KasbPay.on); // true = intermediate and advanced levels need payment
 const UI={
 ru:{brand:'Кафельщик Pro',tag:'Плитка на стены и пол, от основания до затирки · 13 уроков',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
  lv:['Начальный','Средний','Продвинутый'],free:'Бесплатно',pro:'Pro',lockedHint:'Пройдите предыдущий урок',locked:'Закрыто',done:'Пройдено',
@@ -577,7 +578,7 @@ const tr=o=>o&&(o[lang]??o.ru);
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
 
 const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
-const isPaid=x=>PAYWALL&&x.lv>0;
+const isPaid=x=>PAYWALL&&x.lv>0&&!window.KasbPay.has();
 function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
 const need=n=>Math.ceil(n*0.75);
 
@@ -609,7 +610,7 @@ function home(){
       const cls=isDone?'done open':open?'open':'locked';
       const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
       const sub=!open&&!isDone?(isPaid(x)?L.paid:tr(x.s)):tr(x.s);
-      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}"${isPaid(x)?' data-pay':''}>`;
       h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
     });
     h+='</div>'+examBtn(lv)+'</section>';

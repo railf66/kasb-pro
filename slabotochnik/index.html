@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>window.KASB_HUB="../"</script>
+<script src="../oplata.js?v=1"></script>
 <script src="../tg.js" defer></script>
 <script src="../feedback.js" defer></script>
 <script src="../certificate.js?v=20261222c" defer></script>
@@ -485,7 +486,7 @@ const GCFG={
   uz:['ETKS (YaTMS): «Qo\'riqlash-yong\'in signalizatsiyasi elektromontyori», 3–6 razryadlar','OʻzMSt 641:2025 Mashgʻulotlar milliy klassifikatori (MMK-2025): «Qoʻriqlash-yongʻin signalizatsiyasi elektromontyori», kodi 74129066, 3–6-razryadlar','ISO/IEC 11801 va ANSI/TIA-568 — tuzilmali kabel tizimlari','GOST R 52435-2015 «Qo\'riqlash signalizatsiyasining texnik vositalari»','ShNQ 2.04.09-21 «Bino va inshootlarning yong\'in avtomatikasi tizimlari. Loyihalashga talablar» (Qurilish vazirligining 2024-yil 21-noyabrdagi 01/2-81-son buyrug\'i)','SP 484.1311500.2020 «Yong\'in signalizatsiyasi tizimlari va yong\'indan himoya tizimlarini avtomatlashtirish» (Rossiya qoidalar to\'plami: datchiklar orasidagi masofa)','O\'zbekiston Respublikasining O\'RQ-701-son «Litsenziyalash, ruxsat berish va xabardor qilish tartib-taomillari to\'g\'risida»gi qonuni (14.07.2021), 1-ilova, 61-band: yong\'in signalizatsiyasini montaj qilish va xizmat ko\'rsatish uchun FVV litsenziyasi','GOST R 51241-2008 «Kirishni nazorat qilish va boshqarish vositalari va tizimlari»']}};
 
 // UI (grades layer: src/grades.js). UI for Слаботочник Pro (Slabotochnik Pro). Needs LESSONS from lessons.js.
-const PAYWALL=false; // true = intermediate and advanced levels need payment
+const PAYWALL=!!(window.KasbPay&&window.KasbPay.on); // true = intermediate and advanced levels need payment
 const UI={
 ru:{brand:'Слаботочник Pro',tag:'СКС, домофоны, сигнализация, СКУД · 13 уроков',prog:'Ваш прогресс',of:(d,t)=>`${d} из ${t} уроков`,
  lv:['Начальный','Средний','Продвинутый'],free:'Бесплатно',pro:'Pro',lockedHint:'Пройдите предыдущий урок',locked:'Закрыто',done:'Пройдено',
@@ -543,7 +544,7 @@ const tr=o=>o&&(o[lang]??o.ru);
 const tg=window.Telegram&&window.Telegram.WebApp;if(tg){try{tg.ready();tg.expand()}catch(e){}}
 
 const byLv=lv=>LESSONS.filter(x=>x.lv===lv);
-const isPaid=x=>PAYWALL&&x.lv>0;
+const isPaid=x=>PAYWALL&&x.lv>0&&!window.KasbPay.has();
 function isOpen(x){if(isPaid(x))return false;const list=byLv(x.lv);const i=list.indexOf(x);return i===0||done.has(list[i-1].id)}
 const need=n=>Math.ceil(n*0.75);
 
@@ -574,7 +575,7 @@ function home(){
       const cls=isDone?'done open':open?'open':'locked';
       const right=isDone?`<span class="go" aria-label="${L.done}">✓</span>`:open?'<span class="go">›</span>':lockI();
       const sub=!open&&!isDone?(isPaid(x)?L.paid:tr(x.s)):tr(x.s);
-      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}">`;
+      h+=open||isDone?`<button class="item ${cls}" type="button" data-id="${x.id}">`:`<div class="item ${cls}"${isPaid(x)?' data-pay':''}>`;
       h+=`<span class="n">${i+1}</span><span class="tx"><b>${tr(x.t)}</b><span>${sub}</span></span>${right}${open||isDone?'</button>':'</div>'}`;
     });
     h+='</div>'+examBtn(lv)+'</section>';
