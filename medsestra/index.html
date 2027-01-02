@@ -10,7 +10,7 @@
 <script src="../certificate.js?v=20261222c" defer></script>
 <script src="../faq/data.js?v=20261222c" defer></script>
 <script src="../faq/faq.js?v=20261222c" defer></script>
-<script src="nastavnitsa/app.js?v=20270102p" defer></script>
+<script src="nastavnitsa/app.js?v=20270102q" defer></script>
 <title>Уроки для медсестры и медбрата: уход и первая помощь — Медсестра Pro</title>
 <meta name="description" content="Бесплатные уроки по уходу и первой помощи: гигиена рук, давление и пульс, пролежни, кормление, реанимация (СЛР), кровотечения, ожоги. 13 уроков с тестами. На русском и узбекском (hamshira darslari).">
 <link rel="canonical" href="https://kasbpro.uz/medsestra/">
@@ -1226,7 +1226,7 @@ function trer(){const L=U(),T=TU(),X=T.ex,R=exRes;const n=R.list.length,k=exNeed
   $('#again').onclick=exStart;
   $('#toList').onclick=()=>{S.tab=2;go('home')}}
 // версия сборки: если на сайте уже новая — телефон один раз перезагружает страницу (против старого кэша)
-const MS_BUILD='20270102p';
+const MS_BUILD='20270102q';
 (function(){if(location.protocol.indexOf('http')!==0||!window.fetch)return;fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/MS_BUILD=.([\w.-]+)/);if(!m||m[1]===MS_BUILD)return;try{if(sessionStorage.getItem('ms_rl')===m[1])return;sessionStorage.setItem('ms_rl',m[1])}catch(e){return}location.replace(location.pathname+'?v='+encodeURIComponent(m[1])+location.hash)}).catch(()=>{})})();
 
 // start-up moved to grades.js (shared grade layer)
