@@ -1,5 +1,6 @@
 // Голос Малики для getyordamchi.uz (замена malika-voice.php, чтобы сайт мог жить на GitHub Pages).
 //   POST ?a=tts  JSON {"text": "...", "lang": "ru|uz|en"}  -> audio/wav (голос Kore)
+//                необязательное поле "voice" выбирает голос из списка VOICES, иначе всегда Kore
 //   POST ?a=stt  multipart, поле "audio" (+ "mime")         -> JSON {"text": "..."}
 //   POST ?a=clientlog JSON {"m": "..."}                     -> записывает строку в журнал
 //   GET  ?a=log                                              -> последние ошибки
@@ -16,6 +17,7 @@ const PORT = +process.env.PORT || 8091;
 const KEY = (process.env.GEMINI_KEY || '').trim();
 const DATA = process.env.DATA_DIR || '/var/lib/malika-voice';
 const VOICE = 'Kore';
+const VOICES = ['Kore', 'Charon']; // Charon: мужской, для мастера в Kasb Pro
 const TTS_MODEL = process.env.TTS_MODEL || 'gemini-3.8-flash-tts';
 const STT_MODEL = process.env.STT_MODEL || 'gemini-3.8-flash';
 const MAX_TEXT = 700, MAX_AUDIO = 3000000, MAX_BODY = 3500000;
@@ -145,13 +147,14 @@ function tts(req, res, buf) {
   text = text.replace(/\s+/g, ' ').trim();
   if (!text) return fail(res, 'tts', 400, 'empty text');
   if (Array.from(text).length > MAX_TEXT) text = Array.from(text).slice(0, MAX_TEXT).join('');
-  const cache = path.join(DATA, 'tts_' + crypto.createHash('md5').update(VOICE + TTS_MODEL + text).digest('hex') + '.wav');
+  const voice = VOICES.indexOf(input.voice) >= 0 ? input.voice : VOICE;
+  const cache = path.join(DATA, 'tts_' + crypto.createHash('md5').update(voice + TTS_MODEL + text).digest('hex') + '.wav');
   if (fs.existsSync(cache)) return send(res, 200, 'audio/wav', fs.readFileSync(cache));
   gemini(TTS_MODEL, {
     contents: [{ parts: [{ text: text }] }],
     generationConfig: {
       responseModalities: ['AUDIO'],
-      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
+      speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } },
     },
   }, function (err, data) {
     if (err) return fail(res, 'tts', 502, err.message);
@@ -214,7 +217,7 @@ http.createServer(function (req, res) {
   if (a === 'log' || (req.method === 'GET' && url.pathname === '/health')) {
     let lines = [];
     try { lines = fs.readFileSync(LOG, 'utf8').trim().split('\n').slice(-15); } catch (e) {}
-    const info = 'key: ' + (KEY ? KEY.length + ' chars' : 'EMPTY') + ' | node ' + process.version + '\n\n';
+    const info = 'key: ' + (KEY ? KEY.length + ' chars' : 'EMPTY') + ' | node ' + process.version + ' | voices ' + VOICES.join(',') + '\n\n';
     return send(res, 200, 'text/plain; charset=utf-8', a === 'log' ? info + (lines.length ? lines.join('\n') : 'no errors logged') + '\n' : 'ok\n');
   }
   if (req.method !== 'POST') return fail(res, a || '-', 405, 'POST only');
