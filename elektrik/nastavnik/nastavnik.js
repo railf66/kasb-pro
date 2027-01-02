@@ -106,7 +106,7 @@ window.NAST_DATA={
   },
   "d2": {
    "ru": "Нет. Пока двигатель работает, ограждения вращающихся частей снимать запрещено. Остановите его, на пускатель повесьте «Не включать! Работают люди» и только потом открывайте. Одежда застёгнута: свободный рукав вал затянет мгновенно.",
-   "uz": "Yo'q. Dvigatel ishlab turganda aylanuvchi qismlarning to'siqlarini yechish taqiqlangan. Uni to'xtating, ishga tushirish apparatiga «Yoqmang! Odamlar ishlayapti» plakatini osing va shundan keyingina oching. Kiyimingiz tugmalangan bo'lsin: osilib turgan yengni val bir zumda tortib ketadi."
+   "uz": "Yo'q. Dvigatel ishlab turganda aylanuvchi qismlarning to'siqlarini yechish taqiqlangan. Uni to'xtating, ishga tushirish apparatiga «Ulanmasin! Odamlar ishlamoqda!» plakatini osing va shundan keyingina oching. Kiyimingiz tugmalangan bo'lsin: osilib turgan yengni val bir zumda tortib ketadi."
   },
   "d3": {
    "ru": "Вода в трубе или тяга воздуха может сама раскрутить насос или вентилятор, а с ним и двигатель. Поэтому до работы задвижки и шиберы закрывают и запирают, а ротор затормаживают. Только потом лезут руками.",

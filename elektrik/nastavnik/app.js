@@ -23,7 +23,7 @@ function cert(g,man){let x=null;const K=window.KasbCert,real=K.open,keep=grades;
   x.lang=lang==='uz'?'uz':'ru';return x}
 function meet(g){if(!window.KasbCert||Mentor.isOpen())return;
   const names=l=>ALL.map(i=>nm(i,l)),nx=ALL.slice(g+1).map(i=>byLv(i)[0])[0];
-  try{Mentor.open({lang,g,num:GRADE_NUM[g],have:upTo(g),nums:[LESSONS.length,GRADE_NUM.length,LESSONS.reduce((n,x)=>n+x.quiz.length,0)+ALL.reduce((n,i)=>n+examN(i),0)],nameKey:CFG.prefix+'_certname',level:{ru:nm(g,'ru'),uz:nm(g,'uz')},levels:{ru:names('ru'),uz:names('uz')},
+  try{Mentor.open({lang,g,num:GRADE_NUM[g],have:upTo(g),nums:[LESSONS.length,GRADE_NUM.length,LESSONS.reduce((n,x)=>n+x.quiz.length,0)+ALL.reduce((n,i)=>n+(window.KASB_EXN||examN)(i),0)],nameKey:CFG.prefix+'_certname',level:{ru:nm(g,'ru'),uz:nm(g,'uz')},levels:{ru:names('ru'),uz:names('uz')},
     preview:!!window.NAST_PREVIEW,cert:(n,man)=>KasbCert.draw(cert(g,man),n),openCert:(n,man)=>KasbCert.open(cert(g,man)),
     next:!nx||isPaid(nx)?null:()=>{S.tab=0;go('home');const e=document.querySelector(`[data-id="${nx.id}"]`);if(e)e.scrollIntoView({block:'center'})},
     onLang(l){lang=l;store.set('lang',l);document.documentElement.lang=l;render()}})}
@@ -35,7 +35,7 @@ const mk=(t,cls,g)=>{const b=document.createElement('button');b.type='button';b.
 addEventListener('click',()=>{if((S.screen==='exam'||S.screen==='examRes')&&window.Mentor&&window.NAST_DATA&&NAST_DATA.base)Mentor.unlock()},true);
 
 const exam0=exam;exam=function(){exam0();const E=S.ex;if(E&&E.qi>=E.qs.length-3)load().then(()=>{if(!E.face){E.face=true;if(!NAST_DATA.files)new Image().src=BASE+'face.'+(lang==='uz'?'uz':'ru')+'.webp?v='+V}},()=>{})};
-const res0=examRes;examRes=function(){res0();const E=S.ex;if(!E||E.score<needEx(E.qs.length))return;
+const res0=examRes;examRes=function(){res0();const E=S.ex;if(!E||(E.pass===undefined?E.score<needEx(E.qs.length):!E.pass))return; // у строгого экзамена порог свой: E.pass
   const c=document.querySelector('#cert');if(c){c.before(mk(T[lang].call,'btn',E.g));c.classList.add('ghost')}
   if(E.met)return;E.met=true;const t0=Date.now();
   load().then(()=>setTimeout(()=>{if(S.screen==='examRes'&&S.ex===E&&Date.now()-t0<9000&&!document.querySelector('.kc-bg,.kq,#kp-fb,#kp-add'))meet(E.g)},Math.max(0,1300-(Date.now()-t0))),()=>{})};
