@@ -486,28 +486,28 @@ window.NastCard={draw,fonts,kit:{mk,atlas,fit,wrap,big,txt,C:{INK,TEAL,MINT,ROSE
 })();
 
 // Резюме (после 2 уровня) и плакат «Мой путь» (после 3 уровня). Рисуется в браузере, ничего не отправляется.
-// NastPapers.cv({lang,name,role,city,exp,when,contact,levels}) -> canvas A4; way({lang,name,levels}) -> canvas 1080×1440
+// NastPapers.cv({lang,name,role,city,exp,when,contact,levels}) -> canvas A4, levels: сданные уровни [0,2] или число первых уровней; way({lang,name,levels}) -> canvas 1080×1440
 (function(){
 const K=window.NastCard.kit,{mk,atlas,fit,wrap,big,txt,C}=K;
 const bare=s=>String(s).replace(/^\d+\s*·\s*/,'');
 const T={
 ru:{roles:['Сиделка','Санитарка','Медсестра'],rolesM:['Помощник по уходу','Санитар','Медбрат'],when:['Дневные смены','Ночные смены','Сутками','График любой'],city:'Город',sched:'График',cont:'Связь',
  exp:'Опыт',noexp:'Опыта работы пока нет.',dip:'Медицинский диплом есть, предъявлю при встрече.',edu:'Обучение',
- course:(n,d)=>`Онлайн-курс Kasb Pro «Уход за больными и первая помощь», ${n===3?'все 3 уровня':'уровни 1 и 2 из 3'}. Экзамены сданы, ${d}.`,
+ course:(n,d)=>`Онлайн-курс Kasb Pro «Уход за больными и первая помощь», ${n.length===3?'все 3 уровня':n.length>1?`уровни ${n.map(i=>i+1).join(' и ')} из 3`:`${n[0]+1}-й уровень (всего в курсе 3)`}. ${n.length>1?'Экзамены сданы':'Экзамен сдан'}, ${d}.`,
  can:'Что изучено на курсе',sk:[['Гигиена рук, перчатки, маска, халат','Пульс, дыхание, температура и давление: измерить и записать','Профилактика пролежней, поворот лежачего больного'],['Помощь при пересадке и ходьбе, профилактика падений','Умывание лежачего больного и смена белья','Кормление и питьё, признаки, что еда идёт не туда','Дезинфекция и сбор медицинских отходов по классам'],['Порядок сердечно-лёгочной реанимации и вызов 103','Помощь, если человек подавился','Остановка кровотечения','Помощь при ожогах и обмороке']],
  src:'Курс составлен с опорой на: руководство ВОЗ по гигиене рук (2009), рекомендации Европейского совета по реанимации (ERC) и Американской кардиологической ассоциации (AHA) 2025 года.',
  note:'Это краткий онлайн-курс. Он не заменяет медицинский диплом и не даёт права работать медсестрой без медицинского образования.',
  way:'Мой путь',wayS:'13 уроков и 3 экзамена позади',lv:n=>`${n} уровень`},
 uz:{roles:['Bemorga qarovchi','Sanitarka','Hamshira'],rolesM:['Bemorga qarovchi','Sanitar','Hamshira'],when:['Kunduzgi smenalar','Tungi smenalar','Sutkalik','Istalgan jadval'],city:'Shahar',sched:'Jadval',cont:'Aloqa',
  exp:'Tajriba',noexp:"Hozircha ish tajribam yo'q.",dip:"Tibbiy diplomim bor, suhbatda ko'rsataman.",edu:"Ta'lim",
- course:(n,d)=>`Kasb Pro onlayn kursi «Bemorlarni parvarish qilish va birinchi yordam», ${n===3?'3 ta darajaning hammasi':'3 darajadan 1- va 2-daraja'}. Imtihonlar topshirilgan, ${d}.`,
+ course:(n,d)=>`Kasb Pro onlayn kursi «Bemorlarni parvarish qilish va birinchi yordam», ${n.length===3?'3 ta darajaning hammasi':n.length>1?`3 darajadan ${n.map((i,k)=>i+1+(k<n.length-1?'-':'-daraja')).join(' va ')}`:`3 darajadan ${n[0]+1}-daraja`}. ${n.length>1?'Imtihonlar':'Imtihon'} topshirilgan, ${d}.`,
  can:"Kursda o'rganilgan",sk:[["Qo'l gigiyenasi, qo'lqop, niqob, xalat","Puls, nafas, harorat va bosimni o'lchash va yozib borish","Yotoq yaralarining oldini olish, yotib qolgan bemorni yonboshiga o'girish"],["O'tirish va yurishda yordam berish, yiqilishning oldini olish","Yotib qolgan bemorni yuvintirish va choyshab almashtirish","Ovqatlantirish va suv ichirish, ovqat tomoqqa tiqilib qolganining belgilari","Dezinfeksiya va tibbiy chiqindilarni sinflar bo'yicha yig'ish"],["Yurak-o'pka reanimatsiyasi tartibi va 103 ga qo'ng'iroq","Tomog'iga narsa tiqilgan odamga yordam","Qon ketishini to'xtatish","Kuyish va hushdan ketishda yordam"]],
  src:"Kurs quyidagilarga tayanib tuzilgan: JSSTning qo'l gigiyenasi bo'yicha qo'llanmasi (2009), Yevropa reanimatsiya kengashi (ERC) va Amerika kardiologiya assotsiatsiyasining (AHA) 2025-yilgi tavsiyalari.",
  note:"Bu qisqa onlayn kurs. U tibbiy diplom o'rnini bosmaydi va tibbiy ta'lim olmagan kishiga hamshira bo'lib ishlash huquqini bermaydi.",
  way:"Mening yo'lim",wayS:'13 ta dars va 3 ta imtihon ortda qoldi',lv:n=>`${n}-daraja`}};
 // если текста много, верх листа рисуется чуть мельче, чтобы всё осталось на одной странице
 function cv(o){let c;for(const k of[1,.94,.88,.82]){c=sheet(o,k);if(c.fits)break}return c}
-function sheet(o,k){const t=T[o.lang]||T.ru,H=1754;let W=1240,M=96;const c=mk(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
+function sheet(o,k){const HV=Array.isArray(o.levels)?o.levels:[0,1,2].slice(0,o.levels);const t=T[o.lang]||T.ru,H=1754;let W=1240,M=96;const c=mk(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
   const band=mk(1080,1440);atlas(band.getContext('2d'));x.drawImage(band,0,60,1080,46,0,0,W,53);x.save();x.translate(0,53*(1-k));x.scale(k,k);W/=k;M/=k;
   const G='#4a5d66';let y=178;x.textAlign='left';x.textBaseline='alphabetic';
   const PH=o.photo&&o.photo.naturalWidth,NW=W-2*M-(PH?280:0);if(PH){const pw=240,ph=320,px=W-M-pw,py=104,im=o.photo,sw=im.naturalWidth;x.save();rr(x,px,py,pw,ph,18);x.clip();x.drawImage(im,0,sw*.3,sw,sw*ph/pw,px,py,pw,ph);x.restore()}
@@ -518,8 +518,8 @@ function sheet(o,k){const t=T[o.lang]||T.ru,H=1754;let W=1240,M=96;const c=mk(W,
   row(t.city,o.city);row(t.sched,t.when[o.when]);row(t.cont,o.contact);if(PH)y=Math.max(y,424);
   const head=s=>{y+=38;x.fillStyle='#d5e3e3';x.fillRect(M,y,W-2*M,2);y+=50;x.fillStyle=C.INK;x.font=txt(34,600);x.fillText(s,M,y);y+=4};
   head(t.exp);let e=o.exp||t.noexp;para(e,28,500,C.INK,40);if(o.role===2)para(t.dip,28,500,C.INK,40);
-  const d=new Date();head(t.edu);para(t.course(o.levels,String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()),28,500,C.INK,40);
-  head(t.can);t.sk.slice(0,o.levels).flat().forEach(s=>{x.font=txt(28,500);const q=wrap(x,s,W-2*M-36);q.forEach((l,i)=>{y+=i?38:43;if(!i){x.fillStyle=C.TEAL;x.beginPath();x.arc(M+9,y-9,6,0,7);x.fill()}x.fillStyle=C.INK;x.font=txt(28,500);x.fillText(l,M+36,y)})});
+  const d=new Date();head(t.edu);para(t.course(HV,String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear()),28,500,C.INK,40);
+  head(t.can);HV.flatMap(i=>t.sk[i]).forEach(s=>{x.font=txt(28,500);const q=wrap(x,s,W-2*M-36);q.forEach((l,i)=>{y+=i?38:43;if(!i){x.fillStyle=C.TEAL;x.beginPath();x.arc(M+9,y-9,6,0,7);x.fill()}x.fillStyle=C.INK;x.font=txt(28,500);x.fillText(l,M+36,y)})});
   x.restore();W=1240;M=96;y=y*k+53*(1-k);
   // внизу: на чём основан курс и что он не заменяет
   x.font=txt(23,500);const a=wrap(x,t.src,W-2*M),b=wrap(x,o.man?t.note.replace("медсестрой","медбратом"):t.note,W-2*M);let z=H-60-(a.length+b.length)*32-44;c.fits=y<z-30;
@@ -595,6 +595,7 @@ ru:{
  cvNext:"На третьем уровне они подставятся сами.",
  cvAgain:"Ответов со второго уровня здесь нет. Заполните ещё раз, это недолго.",
  cvFull:"Это полное резюме: к нему добавлена первая помощь из третьего уровня.",
+ cvPart:"В резюме вписаны только уровни, экзамен которых вы сдали.",
  wipe:"Стереть мои ответы",
  moreT:"Это резюме уже можно отправлять: в нём два пройденных уровня. Третий уровень вам открыт. Пройдёте его, и в резюме добавится первая помощь. Оно станет полным.",
  saveNow:"Сохранить сейчас",
@@ -671,6 +672,7 @@ uz:{
  cvNext:"Uchinchi darajada ular o'zi to'ldiriladi.",
  cvAgain:"Ikkinchi darajadagi javoblar bu yerda yo'q. Qaytadan to'ldiring, ko'p vaqt olmaydi.",
  cvFull:"Bu to'liq rezyume: unga uchinchi darajadagi birinchi yordam ham qo'shildi.",
+ cvPart:"Rezyumega faqat siz imtihon topshirgan darajalar yozildi.",
  wipe:"Javoblarimni o'chirish",
  moreT:"Bu rezyumeni hozir ham yuborsa bo'ladi: unda siz tugatgan ikki daraja bor. Uchinchi daraja siz uchun ochiq. Uni tugatsangiz, rezyumega birinchi yordam ham qo'shiladi va u to'liq bo'ladi.",
  saveNow:"Hozir saqlash",
@@ -768,6 +770,8 @@ function loop(n){if(!F.run)return;const d=Math.min(.05,Math.max(0,(n-F.last)/100
 
 // ---- сцена ----
 let root=null,o=null,step='',name='',draft={t:'',c:''},onClose=null,Q={seen:[],cur:''},V=null,talkI=0;const QMAX=3;const G=()=>o.g||0,qset=()=>A.qs[G()],qone=k=>qset().find(x=>x.k===k);// ответы для резюме лежат только в браузере ученицы (ms_cv), кнопка «Стереть» убирает их
+// уровни можно сдавать не по порядку: в резюме идут только сданные (o.have), плакат «Мой путь» только после всех трёх
+const whole=()=>!o.have||o.have.length>G(),aft=()=>whole()?'way':'quest';
 const CVK='ms_cv',blank=()=>({role:-1,city:'',exp:'',when:3,contact:''});const newV=()=>{const v=blank();try{const d=JSON.parse(ls.get(CVK));if([0,1,2].includes(d.role))v.role=d.role;if([0,1,2,3].includes(d.when))v.when=d.when;[['city',40],['exp',300],['contact',60]].forEach(([k,n])=>{if(typeof d[k]==='string')v[k]=d[k].slice(0,n)})}catch(e){}return v};const keepV=()=>ls.set(CVK,JSON.stringify(V));const cvOk=()=>V.role>=0&&V.city.trim()&&V.contact.trim();const afterCv=()=>{if(G()===2){talkI=0;show('talk')}else show('quest')};
 const wipe=()=>{ls.del(CVK);V=blank();show('cvask',true);const p=$('#mnW');p.textContent=L().wiped;p.hidden=false};
 const $=s=>root.querySelector(s);
@@ -792,10 +796,10 @@ const S={
   [['mnRole','role'],['mnWhen','when']].forEach(([id,k])=>$('#'+id).querySelectorAll('button').forEach(b=>b.onclick=()=>{unlock();V[k]=+b.dataset.v;keepV();$('#'+id).querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b))}));
   [['mnCity','city'],['mnExp','exp'],['mnCont','contact']].forEach(([id,k])=>{$('#'+id).oninput=e=>{V[k]=e.target.value;keepV()}});
   on('mnGo',()=>{if(!cvOk()){$('#mnE').hidden=false;return}show('cv')});on('mnNo',afterCv)},
- cv(){const t=L();say('cv');const cvp=()=>({name:name||'…',role:V.role,city:V.city.trim(),exp:V.exp.trim().replace(/\s+/g,' '),when:V.when,contact:V.contact.trim(),levels:G()+1,man:M()}),one=l=>NastPapers.cv({lang:l,...cvp()});
+ cv(){const t=L();say('cv');const cvp=()=>({name:name||'…',role:V.role,city:V.city.trim(),exp:V.exp.trim().replace(/\s+/g,' '),when:V.when,contact:V.contact.trim(),levels:o.have||G()+1,man:M()}),one=l=>NastPapers.cv({lang:l,...cvp()});
   // на 2 уровне рядом с резюме окошко: можно сохранить сейчас или пройти 3 уровень и получить полное
   const two=G()===1&&!!o.next,oth=o.lang==='uz'?['mnRu',t.saveRu,'g',()=>file('ru')]:['mnUz',t.saveUz,'g',()=>file('uz')];const file=l=>{const c=one(l);return {link:{k:'cv',lang:l,...cvp()},data:NastPapers.pdf(new Uint8Array(bytes(c.toDataURL('image/jpeg',.93))),c.width,c.height),filename:l==='uz'?'rezyume.pdf':'rezume.pdf'}};
-  paper('mn-a4',t.cvAlt,()=>one(o.lang),[name,V.city,V.exp,V.contact].join(' '),two?[['mnNow',t.saveNow,'',()=>file(o.lang)],oth]:[['mnRu',t.saveRu,'',()=>file('ru')],['mnUz',t.saveUz,'',()=>file('uz')]],t.fileOk,`<p class="mn-keep">${t.cvAsIs} ${t.cvKeep}</p>`+btn('mnEd',t.edit,'g')+btn('mnGo',t.cont,'g')+btn('mnWipe',t.wipe,'t'),G()===2?t.cvFull:'');
+  paper('mn-a4',t.cvAlt,()=>one(o.lang),[name,V.city,V.exp,V.contact].join(' '),two?[['mnNow',t.saveNow,'',()=>file(o.lang)],oth]:[['mnRu',t.saveRu,'',()=>file('ru')],['mnUz',t.saveUz,'',()=>file('uz')]],t.fileOk,`<p class="mn-keep">${t.cvAsIs} ${t.cvKeep}</p>`+btn('mnEd',t.edit,'g')+btn('mnGo',t.cont,'g')+btn('mnWipe',t.wipe,'t'),whole()?G()===2?t.cvFull:'':t.cvPart);
   on('mnEd',()=>show('cvask'));on('mnWipe',wipe);on('mnGo',afterCv);
   if(two){const b=document.createElement('div');b.className='mn-more';b.innerHTML=`<p>${t.moreT}</p>`;const s=$('#mnNow');s.before(b);b.append(s);b.insertAdjacentHTML('beforeend',btn('mnL3',t.goL3,'g'));b.after($('#mnOk'));on('mnL3',()=>{const f=o.next;Mentor.close();if(f)f()})}},
  // 3 уровень: после резюме тренировка собеседования, последним плакат
@@ -804,7 +808,7 @@ const S={
   on('mnGo',()=>show('quest'))},
  talk(){const t=L(),n=t.talk.length,q=t.talk[talkI];if(!talkI)say('talk');else $('.mn-say').innerHTML=`<b>${t.tip}</b> ${esc(q[1])}`;
   body(`<p class="mn-cap">${t.ofN(talkI+1,n)}</p><p class="mn-ask">${esc(q[0])}</p>${talkI?'':`<p class="mn-tip"><b>${t.tip}</b> ${esc(q[1])}</p>`}${btn('mnShow',t.show)}<div class="mn-tip" id="mnSm" hidden><b>${t.sample}</b> ${esc(q[2](name||'…'))}${errB(t)}</div>`+btn('mnGo',talkI<n-1?t.nextQ:t.cont,'g')+(talkI<n-1?btn('mnNo',t.skipT,'t'):''));
-  on('mnShow',()=>{$('#mnSm').hidden=false;$('#mnShow').remove();errOn(`Собеседование, пример ответа: «${T.ru.talk[talkI][0]}»`)});on('mnGo',()=>{if(talkI<n-1){talkI++;show('talk',true)}else show('way')});on('mnNo',()=>show('way'))},
+  on('mnShow',()=>{$('#mnSm').hidden=false;$('#mnShow').remove();errOn(`Собеседование, пример ответа: «${T.ru.talk[talkI][0]}»`)});on('mnGo',()=>{if(talkI<n-1){talkI++;show('talk',true)}else show(aft())});on('mnNo',()=>show(aft()))},
  // 1 уровень: открытка с именем для всех, фото не нужно
  card(){const t=L(),r=root,n=name||'…';say('card');let c=null,u='';
   body(`<button type="button" class="mn-card" id="mnC" aria-label="${esc(t.cardAlt(n))}" disabled><img alt=""></button>`+btn('mnSave',t.cardSave)+`<p class="mn-cap" id="mnOk" role="status" hidden></p>`+btn('mnGo',t.cont,'g'));

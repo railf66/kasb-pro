@@ -17,7 +17,7 @@ a{background:#12333f;color:#eef6f5;font-weight:600}p{margin:0;text-align:center;
 </head>
 <body>
 <main><button type="button" id="b" hidden></button><p id="p"></p><img id="i" alt="" hidden><a href="../" id="a"></a></main>
-<script src="nastavnitsa.js?v=20270102q"></script>
+<script src="nastavnitsa.js?v=20270102r"></script>
 <script>
 // Сюда приводит кнопка «Сохранить» из Telegram: там файлы не скачиваются. Данные лежат в адресе после #, на сервер они не уходят.
 (function(){
@@ -29,7 +29,7 @@ $('a').textContent=T.a;
 const name=d?str(d.name,48):'',man=!!(d&&d.man);let make=null,file='';
 if(d&&d.k==='card'&&name){file=uz?'hamshira-pro-otkritka.jpg':'medsestra-pro-otkrytka.jpg';make=()=>NastCard.draw({name,level:str(d.level,80),lang:d.lang,man})}
 else if(d&&d.k==='way'&&name&&Array.isArray(d.levels)&&d.levels.length===3){file=uz?'mening-yolim.jpg':'moy-put.jpg';make=()=>NastPapers.way({lang:d.lang,man,name,levels:d.levels.map(x=>str(x,80))})}
-else if(d&&d.k==='cv'&&name&&[0,1,2].includes(d.role)&&[0,1,2,3].includes(d.when)&&[2,3].includes(d.levels)){file=uz?'rezyume.pdf':'rezume.pdf';make=()=>NastPapers.cv({lang:d.lang,name,role:d.role,city:str(d.city,40),exp:str(d.exp,300),when:d.when,contact:str(d.contact,60),levels:d.levels,man})}
+else if(d&&d.k==='cv'&&name&&[0,1,2].includes(d.role)&&[0,1,2,3].includes(d.when)&&([2,3].includes(d.levels)||Array.isArray(d.levels)&&d.levels.length&&d.levels.length<4&&d.levels.every(i=>[0,1,2].includes(i)))){file=uz?'rezyume.pdf':'rezume.pdf';make=()=>NastPapers.cv({lang:d.lang,name,role:d.role,city:str(d.city,40),exp:str(d.exp,300),when:d.when,contact:str(d.contact,60),levels:d.levels,man})}
 if(!make){$('p').textContent=T.e;return}
 let c=null;const paint=()=>{c=make();$('i').src=c.toDataURL('image/jpeg',.92);$('i').hidden=false};
 paint();NastCard.fonts(JSON.stringify(d),'Резюме Опыт Мой путь Mening yo\'lim Молодец! Barakalla! Hamshira Pro Медсестра Медбрат 0123').then(paint);
